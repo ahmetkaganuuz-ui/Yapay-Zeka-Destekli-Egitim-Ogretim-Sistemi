@@ -27,6 +27,18 @@ interface CatalogEntry {
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
+/** Arama için Türkçe karakterleri sadeleştirir ("gunes" → "güneş"). */
+function normalizeSearch(value: string): string {
+  return value
+    .toLocaleLowerCase('tr-TR')
+    .replace(/ı/g, 'i')
+    .replace(/ş/g, 's')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c');
+}
+
 function emptyQuestion(): Draft {
   return {
     id: crypto.randomUUID(),
@@ -64,6 +76,7 @@ export default function TeacherPage() {
   const [aiConfigured, setAiConfigured] = useState<boolean | null>(null);
   const [catalog, setCatalog] = useState<CatalogEntry[]>([]);
   const [catalogQuery, setCatalogQuery] = useState('');
+  const [catalogSubject, setCatalogSubject] = useState('all');
   const [catalogBusyId, setCatalogBusyId] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -263,13 +276,20 @@ export default function TeacherPage() {
           subject: input.subject || 'Genel',
           difficulty: input.difficulty,
           gameMode,
-          questions: input.questions.map((q) => ({
-            questionText: q.questionText,
-            imageUrl: q.imageUrl,
-            options: q.options.map((o) => o.trim()).filter(Boolean),
-            correctOptionIndex: q.correctOptionIndex,
-            timeLimit: q.timeLimit,
-          })),
+          questions: input.questions.map((q) => {
+            // Boş seçenekler atılırken doğru cevabın indeksi kaymamalı.
+            const kept = q.options
+              .map((text, index) => ({ text: text.trim(), index }))
+              .filter((option) => option.text.length > 0);
+            const correct = kept.findIndex((option) => option.index === q.correctOptionIndex);
+            return {
+              questionText: q.questionText,
+              imageUrl: q.imageUrl,
+              options: kept.map((option) => option.text),
+              correctOptionIndex: correct < 0 ? 0 : correct,
+              timeLimit: q.timeLimit,
+            };
+          }),
         }),
       });
       const payload = await response.json();
@@ -339,13 +359,19 @@ export default function TeacherPage() {
     }
   }
 
+  const catalogSubjects = useMemo(
+    () => Array.from(new Set(catalog.map((entry) => entry.subject))).sort((a, b) => a.localeCompare(b, 'tr')),
+    [catalog],
+  );
+
   const filteredCatalog = useMemo(() => {
-    const needle = catalogQuery.trim().toLocaleLowerCase('tr-TR');
-    if (!needle) return catalog;
-    return catalog.filter((entry) =>
-      `${entry.title} ${entry.subject}`.toLocaleLowerCase('tr-TR').includes(needle),
-    );
-  }, [catalog, catalogQuery]);
+    const needle = normalizeSearch(catalogQuery.trim());
+    return catalog.filter((entry) => {
+      if (catalogSubject !== 'all' && entry.subject !== catalogSubject) return false;
+      if (!needle) return true;
+      return normalizeSearch(`${entry.title} ${entry.subject}`).includes(needle);
+    });
+  }, [catalog, catalogQuery, catalogSubject]);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">
@@ -543,12 +569,27 @@ export default function TeacherPage() {
               <p className="text-xs font-bold uppercase tracking-widest text-white/45">
                 📚 Hazır Oyun Kütüphanesi · {catalog.length}
               </p>
-              <input
-                className="input h-9 max-w-[220px] py-1 text-xs"
-                value={catalogQuery}
-                onChange={(event) => setCatalogQuery(event.target.value)}
-                placeholder="Oyun ara: güneş, çarpım…"
-              />
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  className="input h-9 max-w-[180px] py-1 text-xs"
+                  value={catalogSubject}
+                  onChange={(event) => setCatalogSubject(event.target.value)}
+                >
+                  <option value="all">Tüm dersler</option>
+                  {catalogSubjects.map((subject) => (
+                    <option key={subject} value={subject}>
+                      {subject}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  className="input h-9 max-w-[220px] py-1 text-xs"
+                  value={catalogQuery}
+                  onChange={(event) => setCatalogQuery(event.target.value)}
+                  placeholder="Oyun ara: güneş, çarpım…"
+                />
+                <span className="text-[11px] text-white/40">{filteredCatalog.length} oyun</span>
+              </div>
             </div>
             <p className="text-[11px] text-white/40">
               Yapay zekâ gerekmez. “Başlat” seçili oyun modunu kullanır:{' '}
