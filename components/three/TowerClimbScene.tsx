@@ -22,7 +22,11 @@ export function TowerClimbScene({ players }: { players: PublicPlayer[] }) {
   const sorted = [...players].sort((a, b) => b.progress - a.progress);
 
   return (
-    <SceneCanvas cameraPosition={[7, 7, 9]} className="h-[300px] w-full sm:h-[380px]">
+    <SceneCanvas
+      cameraPosition={[7, 7, 9]}
+      firstPerson={{ spawn: [5.2, 2.8, 6.4], lookAt: [0, 3.2, 0] }}
+      className="h-[300px] w-full sm:h-[380px]"
+    >
       {/* Kule gövdesi */}
       <mesh position={[0, (STEPS * STEP_HEIGHT) / 2, 0]}>
         <cylinderGeometry args={[1.3, 1.8, STEPS * STEP_HEIGHT + 0.4, 12]} />

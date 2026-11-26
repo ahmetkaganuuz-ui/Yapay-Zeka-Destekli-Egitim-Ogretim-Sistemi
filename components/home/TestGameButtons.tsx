@@ -12,7 +12,7 @@ const TEST_MODES: Array<{ mode: GameMode; label: string }> = [
   { mode: 'defense', label: '🏰 Kale Savunması' },
 ];
 
-/** Katalogdaki hazır testle anında oyun kurar, demo oyuncu ekler ve ev sahibi ekranını açar. */
+/** Katalogdaki hazır testle anında oyun kurar, demo oyuncu ekler ve tek sekmede oynanabilir odayı açar. */
 export function TestGameButtons() {
   const router = useRouter();
   const [busy, setBusy] = useState<GameMode | null>(null);
@@ -51,13 +51,22 @@ export function TestGameButtons() {
       const created = await createResponse.json();
       if (!createResponse.ok) throw new Error(created?.error ?? 'Oyun kurulamadı.');
 
-      await fetch(`/api/games/${created.pinCode}`, {
+      const joinResponse = await fetch(`/api/games/${created.pinCode}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'join', nickname: 'Deneme Oyuncusu', skin: 'astro' }),
       });
+      const joined = await joinResponse.json();
+      if (!joinResponse.ok) throw new Error(joined?.error ?? 'Demo oyuncu katılamadı.');
 
-      router.push(`/host/${created.pinCode}?host=${created.hostToken}`);
+      // Oyuncu odası oturum bilgisini sessionStorage'dan okur.
+      window.sessionStorage.setItem(
+        `tubitak:player:${created.pinCode}`,
+        JSON.stringify({ playerId: joined.playerId, nickname: joined.nickname, skin: joined.skin }),
+      );
+
+      // Deneme modu: oyuncu ekranı + ev sahibi kontrolü tek sekmede.
+      router.push(`/play/${created.pinCode}?host=${created.hostToken}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Oyun kurulamadı.');
       setBusy(null);

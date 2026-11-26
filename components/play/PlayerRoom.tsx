@@ -14,13 +14,15 @@ interface StoredPlayer {
   skin: string;
 }
 
-export function PlayerRoom({ pin }: { pin: string }) {
+export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string }) {
   const [stored, setStored] = useState<StoredPlayer | null>(null);
   const [checked, setChecked] = useState(false);
   const [answer, setAnswer] = useState<AnswerResult | null>(null);
   const [chosenIndex, setChosenIndex] = useState<number | null>(null);
   const [sending, setSending] = useState(false);
   const [answerError, setAnswerError] = useState<string | null>(null);
+  const [hostBusy, setHostBusy] = useState(false);
+  const [hostError, setHostError] = useState<string | null>(null);
 
   useEffect(() => {
     const raw = window.sessionStorage.getItem(`tubitak:player:${pin}`);
@@ -34,7 +36,7 @@ export function PlayerRoom({ pin }: { pin: string }) {
     setChecked(true);
   }, [pin]);
 
-  const { state, error } = useGameState(pin, { playerId: stored?.playerId ?? null });
+  const { state, error, refresh } = useGameState(pin, { playerId: stored?.playerId ?? null });
 
   const questionIndex = state?.session.currentQuestionIndex ?? -1;
   const status = state?.session.status ?? 'waiting';
@@ -45,6 +47,30 @@ export function PlayerRoom({ pin }: { pin: string }) {
     setChosenIndex(null);
     setAnswerError(null);
   }, [questionIndex, status]);
+
+  // Deneme modu: bağlantıda host token varsa oyunu bu ekrandan yönetebilirsin.
+  const hostAction = useCallback(
+    async (action: 'start' | 'next' | 'finish') => {
+      if (!hostToken || hostBusy) return;
+      setHostBusy(true);
+      setHostError(null);
+      try {
+        const response = await fetch(`/api/games/${pin}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, hostToken }),
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload?.error ?? 'İşlem başarısız.');
+        await refresh();
+      } catch (err) {
+        setHostError(err instanceof Error ? err.message : 'İşlem başarısız.');
+      } finally {
+        setHostBusy(false);
+      }
+    },
+    [pin, hostToken, hostBusy, refresh],
+  );
 
   const question = state?.session.question ?? null;
   const remaining = useCountdown(
@@ -136,6 +162,48 @@ export function PlayerRoom({ pin }: { pin: string }) {
         </div>
       </header>
 
+      {hostToken && status !== 'finished' && (
+        <section className="mt-4 rounded-xl border border-neon-cyan/35 bg-neon-cyan/10 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-neon-cyan">
+              Deneme modu · ev sahibi kontrolü
+            </p>
+            {status === 'waiting' ? (
+              <button
+                type="button"
+                className="btn-primary px-4 py-1.5 text-xs"
+                disabled={hostBusy}
+                onClick={() => void hostAction('start')}
+              >
+                ▶ Oyunu Başlat
+              </button>
+            ) : (
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="btn-primary px-4 py-1.5 text-xs"
+                  disabled={hostBusy}
+                  onClick={() => void hostAction('next')}
+                >
+                  {state.session.currentQuestionIndex + 1 >= state.session.totalQuestions
+                    ? '🏁 Oyunu Bitir'
+                    : 'Sonraki Soru →'}
+                </button>
+                <button
+                  type="button"
+                  className="btn-danger px-3 py-1.5 text-xs"
+                  disabled={hostBusy}
+                  onClick={() => void hostAction('finish')}
+                >
+                  Bitir
+                </button>
+              </div>
+            )}
+          </div>
+          {hostError && <p className="mt-2 text-xs font-semibold text-neon-pink">{hostError}</p>}
+        </section>
+      )}
+
       {status === 'waiting' && (
         <section className="mt-4 space-y-3">
           <div className="card overflow-hidden p-0">
@@ -219,6 +287,11 @@ export function PlayerRoom({ pin }: { pin: string }) {
                       {['A', 'B', 'C', 'D'][index]}
                     </span>
                     {option}
+                    {sending && isChosen && (
+                      <span className="ml-2 text-[11px] font-semibold text-white/45">
+                        gönderiliyor…
+                      </span>
+                    )}
                   </button>
                 );
               })}

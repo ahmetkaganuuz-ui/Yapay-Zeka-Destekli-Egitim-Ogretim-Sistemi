@@ -57,7 +57,11 @@ export function RaceScene({ players }: { players: PublicPlayer[] }) {
   const totalWidth = Math.max(4, players.length * laneWidth);
 
   return (
-    <SceneCanvas cameraPosition={[0, 7, 10]} className="h-[300px] w-full sm:h-[380px]">
+    <SceneCanvas
+      cameraPosition={[0, 7, 10]}
+      firstPerson={{ spawn: [0, 2.4, 7.5], lookAt: [0, 1.4, -8] }}
+      className="h-[300px] w-full sm:h-[380px]"
+    >
       {/* Pist */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -TRACK_LENGTH / 2]}>
         <planeGeometry args={[totalWidth + 3, TRACK_LENGTH + 8]} />

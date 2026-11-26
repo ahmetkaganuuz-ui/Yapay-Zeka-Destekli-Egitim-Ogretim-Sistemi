@@ -18,7 +18,11 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
   const spacingZ = 3.4;
 
   return (
-    <SceneCanvas cameraPosition={[0, 9, 12]} className="h-[300px] w-full sm:h-[380px]">
+    <SceneCanvas
+      cameraPosition={[0, 9, 12]}
+      firstPerson={{ spawn: [0, 2.8, 9.5], lookAt: [0, 1.2, 0] }}
+      className="h-[300px] w-full sm:h-[380px]"
+    >
       {/* Ortak deniz */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.4, 0]}>
         <planeGeometry args={[40, 40]} />
