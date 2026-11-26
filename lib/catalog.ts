@@ -175,7 +175,7 @@ const CURATED: CatalogQuiz[] = [
     ['Kanı vücuda pompalayan organ hangisidir?', 'Kalp', 'Akciğer', 'Mide', 'Böbrek'],
     ['Solunum organımız hangisidir?', 'Akciğer', 'Karaciğer', 'Kalp', 'Böbrek'],
     ['Vücudumuzun en büyük organı hangisidir?', 'Deri', 'Karaciğer', 'Beyin', 'Akciğer'],
-    ['Sindirimde besinlerin parçalandığı organ hangisidir?', 'Mide', 'Kalp', 'Akciğer', 'Beyin'],
+    ['Besinlerin mideye taşındığı organ hangisidir?', 'Yemek borusu', 'İnce bağırsak', 'Kalın bağırsak', 'Safra kesesi'],
     ['İskeleti oluşturan yapılar hangileridir?', 'Kemikler', 'Kaslar', 'Sinirler', 'Damarlar'],
   ]),
   curated('bitkiler', 'Bitkiler ve Fotosentez', 'Fen Bilimleri', 'medium', [
@@ -215,7 +215,7 @@ const CURATED: CatalogQuiz[] = [
   ]),
   curated('dunya-cografya', 'Dünya Coğrafyası', 'Sosyal Bilgiler', 'medium', [
     ['Dünyanın en büyük okyanusu hangisidir?', 'Pasifik', 'Atlas', 'Hint', 'Arktik'],
-    ['Dünyanın en uzun nehri hangisidir?', 'Nil', 'Amazon', 'Mississippi', 'Tuna'],
+    ['Nil Nehri hangi kıtadadır?', 'Afrika', 'Asya', 'Güney Amerika', 'Avrupa'],
     ['Dünyanın en büyük sıcak çölü hangisidir?', 'Sahara', 'Gobi', 'Kalahari', 'Atacama'],
     ['Dünyanın en yüksek dağı hangisidir?', 'Everest', 'K2', 'Kilimanjaro', 'Mont Blanc'],
     ['Yüzölçümü en büyük kıta hangisidir?', 'Asya', 'Afrika', 'Avrupa', 'Kuzey Amerika'],
@@ -232,14 +232,14 @@ const CURATED: CatalogQuiz[] = [
     ['Fransız Devrimi hangi yıl başlamıştır?', '1789', '1815', '1648', '1917'],
     ['Birinci Dünya Savaşı hangi yıllar arasında sürmüştür?', '1914-1918', '1939-1945', '1900-1905', '1920-1924'],
     ['Matbaayı Avrupa’da yaygınlaştıran kişi kimdir?', 'Johannes Gutenberg', 'Leonardo da Vinci', 'Isaac Newton', 'Galileo Galilei'],
-    ['Roma İmparatorluğu’nun başkenti hangi şehirdi?', 'Roma', 'Atina', 'İskenderiye', 'Paris'],
+    ['Roma İmparatorluğu’nun kurulduğu şehir hangisidir?', 'Roma', 'Atina', 'İskenderiye', 'Paris'],
   ]),
   curated('turkce-dil', 'Türkçe Dil Bilgisi', 'Türkçe', 'easy', [
     ['Türk alfabesinde kaç harf vardır?', '29', '26', '28', '32'],
     ['Türkçede kaç sesli (ünlü) harf vardır?', '8', '6', '10', '12'],
     ['“Kitap” kelimesinin çoğulu hangisidir?', 'Kitaplar', 'Kitablar', 'Kitapçık', 'Kitaplık'],
     ['Özel adlar cümle içinde nasıl yazılır?', 'Büyük harfle başlar', 'Tamamen küçük yazılır', 'Tamamen büyük yazılır', 'Kural yoktur'],
-    ['Cümlede yüklemi bulmak için hangi soru sorulur?', 'Ne, kim, nasıl', 'Nerede, ne zaman', 'Neden, niçin', 'Kaç, kaçıncı'],
+    ['Türkçede kaç ünsüz (sessiz) harf vardır?', '21', '8', '29', '19'],
   ]),
   curated('turk-edebiyat', 'Türk Edebiyatı', 'Edebiyat', 'medium', [
     ['İstiklal Marşı’nın yazarı kimdir?', 'Mehmet Akif Ersoy', 'Yahya Kemal Beyatlı', 'Orhan Veli', 'Nazım Hikmet'],
@@ -411,7 +411,7 @@ const EXTRA_CURATED_A: CatalogQuiz[] = [
   ]),
   curated('icatlar-mucitler', 'İcatlar ve Mucitler', 'Fen Bilimleri', 'easy', [
     ['Ampulü ticari olarak geliştiren kişi kimdir?', 'Thomas Edison', 'Nikola Tesla', 'Alexander Bell', 'James Watt'],
-    ['Telefonu icat eden kişi kimdir?', 'Alexander Graham Bell', 'Thomas Edison', 'Wright Kardeşler', 'Guglielmo Marconi'],
+    ['Telefonu geliştirip patentleyen kişi kimdir?', 'Alexander Graham Bell', 'Thomas Edison', 'Wright Kardeşler', 'Guglielmo Marconi'],
     ['İlk motorlu uçağı uçuranlar kimlerdir?', 'Wright Kardeşler', 'Edison ve Tesla', 'Bell ve Watson', 'Curie’ler'],
     ['Matbaayı Avrupa’da geliştiren kişi kimdir?', 'Johannes Gutenberg', 'Leonardo da Vinci', 'Galileo Galilei', 'Isaac Newton'],
     ['Penisilini keşfeden bilim insanı kimdir?', 'Alexander Fleming', 'Louis Pasteur', 'Marie Curie', 'Robert Koch'],
@@ -435,7 +435,7 @@ const EXTRA_CURATED_A: CatalogQuiz[] = [
     ['Elektrik çarpan kişiye ilk olarak ne yapılmalıdır?', 'Elektrik kaynağını kesmek', 'Su dökmek', 'Kendisi de dokunmak', 'Metal çubukla çekmek'],
     ['Islak elle prize dokunmak neden tehlikelidir?', 'Su elektriği iletir', 'Su elektriği yalıtır', 'Su prize zarar verir', 'Su buharlaşır'],
     ['Topraklama neyi önler?', 'Elektrik kaçağı kaynaklı tehlikeleri', 'Elektrik faturasını', 'Ampulün patlamasını', 'Kabloların ısınmasını'],
-    ['Hasarlı elektrik kablosu için ne yapılmalıdır?', 'Kullanılmamalı ve değiştirilmeli', 'Bantla sarılıp kullanılmalı', 'Suyla yıkanmalı', 'Kesilip atılmalı ama kullanılmalı'],
+    ['Hasarlı elektrik kablosu için ne yapılmalıdır?', 'Kullanılmamalı ve değiştirilmeli', 'Bantla sarılıp kullanılmalı', 'Suyla yıkanmalı', 'Prizde bırakılmalı'],
   ]),
   curated('ilk-yardim', 'İlk Yardım', 'Fen Bilimleri', 'medium', [
     ['Acil durumlarda aranması gereken numara nedir?', '112', '110', '155', '156'],
@@ -459,7 +459,7 @@ const EXTRA_CURATED_A: CatalogQuiz[] = [
     ['Antalya’nın plaka kodu kaçtır?', '07', '01', '20', '35'],
   ]),
   curated('turkiye-komsulari', 'Türkiye’nin Komşuları', 'Sosyal Bilgiler', 'easy', [
-    ['Türkiye’nin batıdaki komşusu hangisidir?', 'Yunanistan', 'İran', 'Gürcistan', 'Suriye'],
+    ['Türkiye’nin kuzeybatıdaki komşusu hangisidir?', 'Bulgaristan', 'Yunanistan', 'Gürcistan', 'Suriye'],
     ['Türkiye’nin doğudaki komşusu hangisidir?', 'İran', 'Bulgaristan', 'Suriye', 'Yunanistan'],
     ['Türkiye’nin güneybatıdaki komşusu hangisidir?', 'Yunanistan', 'Irak', 'Ermenistan', 'Gürcistan'],
     ['Türkiye’nin kuzeydoğudaki komşusu hangisidir?', 'Gürcistan', 'Suriye', 'Irak', 'İran'],
@@ -504,12 +504,12 @@ const EXTRA_CURATED_A: CatalogQuiz[] = [
     ['Türk adını ilk kez devlet adı olarak kullanan devlet hangisidir?', 'Göktürkler', 'Hunlar', 'Uygurlar', 'Karahanlılar'],
     ['Orhun Yazıtları hangi devletten kalmıştır?', 'Göktürkler', 'Uygurlar', 'Hunlar', 'Selçuklular'],
     ['Yerleşik yaşama geçen ilk Türk devleti hangisidir?', 'Uygurlar', 'Göktürkler', 'Hunlar', 'Avar'],
-    ['İslamiyet’i kabul eden ilk Türk devleti hangisidir?', 'Karahanlılar', 'Gazneliler', 'Selçuklular', 'Uygurlar'],
+    ['İlk Türk-İslam devleti hangisidir?', 'Karahanlılar', 'Gazneliler', 'Selçuklular', 'Uygurlar'],
     ['Büyük Hun Devleti’nin en ünlü hükümdarı kimdir?', 'Mete Han', 'Bumin Kağan', 'Bilge Kağan', 'Kül Tigin'],
   ]),
   curated('osmanli-kurulus', 'Osmanlı Kuruluş Dönemi', 'Tarih', 'medium', [
     ['Osmanlı Beyliği hangi yıl kurulmuştur?', '1299', '1071', '1453', '1402'],
-    ['Osmanlı’nın ilk başkenti hangi şehirdir?', 'Söğüt', 'Bursa', 'Edirne', 'İstanbul'],
+    ['Osmanlı Beyliği’nin ilk merkezi hangi şehirdir?', 'Söğüt', 'Bursa', 'Edirne', 'İstanbul'],
     ['Bursa’yı başkent yapan padişah kimdir?', 'Orhan Bey', 'Osman Bey', 'I. Murat', 'Yıldırım Bayezid'],
     ['Ankara Savaşı hangi yıl yapılmıştır?', '1402', '1389', '1453', '1517'],
     ['İstanbul’u fetheden padişah kimdir?', 'Fatih Sultan Mehmet', 'Yavuz Sultan Selim', 'Kanuni Sultan Süleyman', 'Yıldırım Bayezid'],
@@ -568,7 +568,7 @@ const EXTRA_CURATED_B: CatalogQuiz[] = [
     ['“ki” bağlacı cümlede nasıl yazılır?', 'Ayrı', 'Bitişik', 'Tireyle', 'Kesme işaretiyle'],
     ['Özel adlar cümle içinde nasıl yazılır?', 'Büyük harfle başlar', 'Tamamen küçük', 'Tamamen büyük', 'Kural yoktur'],
     ['Soru eki “mi” nasıl yazılır?', 'Ayrı', 'Bitişik', 'Tireyle', 'Kesme işaretiyle'],
-    ['Sayfa numaraları yazılırken hangisi doğrudur?', 'Rakamla yazılır', 'Yazıyla yazılır', 'Büyük harfle yazılır', 'Yazılmaz'],
+    ['Kısaltmalara gelen çekim ekleri nasıl yazılır?', 'Kesme işaretiyle ayrılır', 'Bitişik yazılır', 'Ayrı yazılır', 'Tireyle ayrılır'],
   ]),
   curated('noktalama', 'Noktalama İşaretleri', 'Türkçe', 'easy', [
     ['Tamamlanmış cümlelerin sonuna hangi işaret konur?', 'Nokta', 'Virgül', 'İki nokta', 'Tırnak'],
@@ -581,7 +581,7 @@ const EXTRA_CURATED_B: CatalogQuiz[] = [
     ['“Kırmızı” sözcüğü cümlede hangi türde kullanılabilir?', 'Sıfat', 'Edat', 'Bağlaç', 'Ünlem'],
     ['“Ben” sözcüğü hangi sözcük türüdür?', 'Zamir', 'Sıfat', 'Zarf', 'Edat'],
     ['“Hızlı” sözcüğü “hızlı koştu” cümlesinde hangi türdedir?', 'Zarf', 'İsim', 'Zamir', 'Edat'],
-    ['“İle” sözcüğü hangi türdedir?', 'Edat', 'Zamir', 'Sıfat', 'Fiil'],
+    ['“Gibi” sözcüğü hangi türdedir?', 'Edat', 'Zamir', 'Sıfat', 'Fiil'],
     ['“Çünkü” sözcüğü hangi türdedir?', 'Bağlaç', 'Edat', 'Zamir', 'Zarf'],
   ]),
   curated('deyimler', 'Deyimler', 'Türkçe', 'easy', [
