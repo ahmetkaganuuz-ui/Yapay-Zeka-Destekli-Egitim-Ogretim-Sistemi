@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { TestGameButtons } from '@/components/home/TestGameButtons';
 import { GAME_MODE_LABELS } from '@/lib/types';
 
 const MODES = [
@@ -73,6 +74,8 @@ export default function HomePage() {
               6 Haneli PIN ile Katıl
             </Link>
           </div>
+
+          <TestGameButtons />
 
           <p className="mt-6 text-sm text-white/45">
             <strong className="text-white/70">Şans faktörü yok:</strong> puanlar yalnızca doğru cevap,
