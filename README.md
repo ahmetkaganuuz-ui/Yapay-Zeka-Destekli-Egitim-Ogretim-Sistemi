@@ -81,20 +81,34 @@ Yanlış cevap seriyi sıfırlar; rastgele sandık, puan çalma veya yer değiş
 
 ## Dışarıdan erişim (genel URL)
 
-Site, yerel makinede üretim modunda çalıştırılıp Cloudflare tüneliyle internete açılır:
+Tek komut sunucuyu (üretim modu) ve Cloudflare tünelini ayağa kaldırır, genel adresi yazar:
 
 ```bash
-bun run build
-bun run start -- -p 3000 -H 127.0.0.1
-./.tools/cloudflared.exe tunnel --url http://127.0.0.1:3000 --no-autoupdate
+bun run public
 ```
 
-Tünel çıktısında yazan `https://<rastgele-ad>.trycloudflare.com` adresi herkesin tarayıcısından
-girebileceği genel adrestir; PIN ile oyun kurma, katılma ve 3B sahneler bu adres üzerinden çalışır.
+```
+════════════════════════════════════════════════════════════
+  GENEL URL : https://<rastgele-ad>.trycloudflare.com
+  Yerel     : http://127.0.0.1:3000
+  Süreçler  : sunucu PID …  •  tünel PID …
+════════════════════════════════════════════════════════════
+```
+
+Bu adresi giren herkes (telefon, başka bilgisayar) aynı PIN ile lobiye katılıp oynayabilir.
+
+| Komut | Ne yapar |
+| --- | --- |
+| `bun run public` | Gerekirse derler; sunucu + tünel açar. Zaten çalışıyorsa yeniden kullanır, aynı URL'yi yazar. |
+| `bun run public -- --rebuild` | Kodu değiştirdikten sonra: yeniden derleyip başlatır. |
+| `bun run public -- stop` | Scriptin başlattığı sunucu ve tüneli durdurur. |
+| `APP_PORT=3001 bun run public` | Farklı portta çalıştırır. |
+| `bun scripts/e2e-public.mjs <URL>` | Genel URL üzerinden iki istemcili uçtan uca oyun testi (katılma → cevap → sıralama). |
 
 Notlar:
+- `PORT` ortam değişkeni bilerek yok sayılır (bazı geliştirme araçları onu kendisi için ayarlıyor); port `APP_PORT` ile seçilir.
+- İlk çalıştırmada `cloudflared.exe` yoksa `.tools/` içine indirilir; ikili ve günlükler depoya eklenmez.
 - Hızlı tünel ücretsizdir ve **her yeniden başlatmada adres değişir**; kalıcı adres için Cloudflare
   hesabıyla adlandırılmış tünel veya bir sunucu gerekir.
 - Site yalnızca bu bilgisayar açıkken ve süreçler çalışırken erişilebilir.
-- `cloudflared.exe` depoya eklenmez (`.tools/` gitignore'da); indirme adresi:
-  <https://github.com/cloudflare/cloudflared/releases/latest>
+- Günlükler: `.tools/server.log`, `.tools/tunnel.log`, `.tools/build.log`.
