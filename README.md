@@ -78,3 +78,23 @@ sağlayıcı çalışır (OpenAI, Gemini OpenAI-compat uç noktası, Z.ai/GLM, O
 | Seri bonusu | Her ardışık doğru için +20 (en fazla 5 seri) |
 
 Yanlış cevap seriyi sıfırlar; rastgele sandık, puan çalma veya yer değiştirme yoktur.
+
+## Dışarıdan erişim (genel URL)
+
+Site, yerel makinede üretim modunda çalıştırılıp Cloudflare tüneliyle internete açılır:
+
+```bash
+bun run build
+bun run start -- -p 3000 -H 127.0.0.1
+./.tools/cloudflared.exe tunnel --url http://127.0.0.1:3000 --no-autoupdate
+```
+
+Tünel çıktısında yazan `https://<rastgele-ad>.trycloudflare.com` adresi herkesin tarayıcısından
+girebileceği genel adrestir; PIN ile oyun kurma, katılma ve 3B sahneler bu adres üzerinden çalışır.
+
+Notlar:
+- Hızlı tünel ücretsizdir ve **her yeniden başlatmada adres değişir**; kalıcı adres için Cloudflare
+  hesabıyla adlandırılmış tünel veya bir sunucu gerekir.
+- Site yalnızca bu bilgisayar açıkken ve süreçler çalışırken erişilebilir.
+- `cloudflared.exe` depoya eklenmez (`.tools/` gitignore'da); indirme adresi:
+  <https://github.com/cloudflare/cloudflared/releases/latest>
