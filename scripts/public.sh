@@ -148,24 +148,27 @@ is_our_app() { curl -s --max-time 8 "$1" 2>/dev/null | grep -qi 'bitak'; }
 
 tunnel_url() { grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' "$LOG_TUNNEL" 2>/dev/null | tail -1; }
 
-stop_all() {
-  local s t op i=0
+# Sunucuyu durdurur (tünel açık kalır).
+stop_server() {
+  local s op i=0
   s="$(cat "$PID_SERVER" 2>/dev/null)"
-  t="$(cat "$PID_TUNNEL" 2>/dev/null)"
-
-  # Sunucu: kayıtlı süreç ağacı + portu tutan süreç (bun → next → node zinciri).
+  # Kayıtlı süreç ağacı: bun → next.exe → node zinciri.
   if alive "$s"; then taskkill //PID "$s" //T //F >/dev/null 2>&1; fi
   while [ "$i" -lt 8 ]; do
     op="$(port_pid)"
     [ -z "$op" ] && break
-    if is_our_app "http://$HOSTIP:$PORT/"; then kill_pid "$op"; sleep 1; i=$((i + 1)); else
-      warn "Port $PORT'u başka bir uygulama tutuyor (PID $op); dokunulmadı."; break
-    fi
+    if is_our_app "http://$HOSTIP:$PORT/"; then kill_pid "$op"; sleep 1; i=$((i + 1)); else break; fi
   done
-  if [ -z "$(port_pid)" ]; then ok "Sunucu durduruldu (port $PORT boş)"; else warn "Sunucu hâlâ $PORT portunda çalışıyor."; fi
+  rm -f "$PID_SERVER"
+}
 
+stop_all() {
+  local t
+  t="$(cat "$PID_TUNNEL" 2>/dev/null)"
+  stop_server
+  if [ -z "$(port_pid)" ]; then ok "Sunucu durduruldu (port $PORT boş)"; else warn "Sunucu hâlâ $PORT portunda çalışıyor."; fi
   if alive "$t"; then kill_pid "$t" && ok "Tünel durduruldu (PID $t)"; else warn "Çalışan tünel kaydı yok."; fi
-  rm -f "$PID_SERVER" "$PID_TUNNEL"
+  rm -f "$PID_TUNNEL"
   ok "Hazır. Tekrar açmak için: bun run public"
 }
 
@@ -201,6 +204,12 @@ esac
 
 BUN="$(bun_bin)"
 say "Proje: $ROOT  •  port: $PORT"
+
+# --rebuild: çalışan sunucu varsa önce durdur (tünel açık kalır, URL değişmez).
+if [ "$REBUILD" = "1" ] && [ -n "$(port_pid)" ]; then
+  say "Yeniden derleme için sunucu durduruluyor (tünel açık kalıyor)…"
+  stop_server
+fi
 
 # --- 1) sunucu --------------------------------------------------------------
 

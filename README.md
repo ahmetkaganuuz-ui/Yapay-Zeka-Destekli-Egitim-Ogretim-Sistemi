@@ -100,7 +100,7 @@ Bu adresi giren herkes (telefon, başka bilgisayar) aynı PIN ile lobiye katıl�
 | Komut | Ne yapar |
 | --- | --- |
 | `bun run public` | Gerekirse derler; sunucu + tünel açar. Zaten çalışıyorsa yeniden kullanır, aynı URL'yi yazar. |
-| `bun run public -- --rebuild` | Kodu değiştirdikten sonra: yeniden derleyip başlatır. |
+| `bun run public -- --rebuild` | Kodu değiştirdikten sonra: çalışan sunucuyu durdurur, yeniden derler, aynı URL'de yayına alır (tünel kapanmaz, adres değişmez). |
 | `bun run public -- stop` | Scriptin başlattığı sunucu ve tüneli durdurur. |
 | `APP_PORT=3001 bun run public` | Farklı portta çalıştırır. |
 | `bun scripts/e2e-public.mjs <URL>` | Genel URL üzerinden iki istemcili uçtan uca oyun testi (katılma → cevap → sıralama). |
