@@ -40,6 +40,9 @@ export default function HomePage() {
           </div>
         </div>
         <nav className="flex items-center gap-2">
+          <Link href="/oyunlar" className="btn-secondary">
+            Oyunlar
+          </Link>
           <Link href="/ayarlar" className="btn-secondary hidden sm:inline-flex">
             Ayarlar
           </Link>
