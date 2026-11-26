@@ -6,6 +6,7 @@ import { GameScene } from '@/components/three/GameScene';
 import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { getSkin } from '@/lib/skins';
+import { readJson } from '@/lib/readJson';
 import { GAME_MODE_LABELS, type AnswerResult } from '@/lib/types';
 
 interface StoredPlayer {
@@ -60,8 +61,10 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action, hostToken }),
         });
-        const payload = await response.json();
-        if (!response.ok) throw new Error(payload?.error ?? 'İşlem başarısız.');
+        const payload = await readJson<{ error?: string }>(response);
+        if (!response.ok) {
+          throw new Error(payload?.error ?? `İşlem başarısız (HTTP ${response.status}).`);
+        }
         await refresh();
       } catch (err) {
         setHostError(err instanceof Error ? err.message : 'İşlem başarısız.');
@@ -94,9 +97,11 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             optionIndex,
           }),
         });
-        const payload = await response.json();
-        if (!response.ok) throw new Error(payload?.error ?? 'Cevap gönderilemedi.');
-        setAnswer(payload as AnswerResult);
+        const payload = await readJson<AnswerResult & { error?: string }>(response);
+        if (!response.ok || !payload) {
+          throw new Error(payload?.error ?? `Cevap gönderilemedi (HTTP ${response.status}).`);
+        }
+        setAnswer(payload);
       } catch (err) {
         setChosenIndex(null);
         setAnswerError(err instanceof Error ? err.message : 'Cevap gönderilemedi.');

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { SkinEditor } from '@/components/skins/SkinEditor';
+import { readJson } from '@/lib/readJson';
 import {
   CUSTOM_SKIN_STORAGE_KEY,
   DEFAULT_CUSTOM_SKIN,
@@ -33,8 +34,8 @@ export function AccountPanel() {
     void (async () => {
       try {
         const response = await fetch('/api/auth/me', { cache: 'no-store' });
-        const payload = await response.json();
-        if (alive) setAccount((payload?.account as AccountData | null) ?? null);
+        const payload = await readJson<{ account?: AccountData | null }>(response);
+        if (alive) setAccount(payload?.account ?? null);
       } catch {
         if (alive) setAccount(null);
       } finally {
@@ -63,10 +64,12 @@ export function AccountPanel() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload?.error ?? 'İşlem başarısız.');
-      setAccount(payload.account as AccountData);
-      rememberSkin(payload.account?.customSkin ?? null);
+      const payload = await readJson<{ account?: AccountData; error?: string }>(response);
+      if (!response.ok || !payload?.account) {
+        throw new Error(payload?.error ?? `İşlem başarısız (HTTP ${response.status}).`);
+      }
+      setAccount(payload.account);
+      rememberSkin(payload.account.customSkin ?? null);
       setPassword('');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'İşlem başarısız.');

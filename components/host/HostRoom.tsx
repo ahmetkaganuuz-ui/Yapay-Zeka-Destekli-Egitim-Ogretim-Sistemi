@@ -6,6 +6,7 @@ import { GameScene } from '@/components/three/GameScene';
 import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { GAME_MODE_LABELS } from '@/lib/types';
+import { readJson } from '@/lib/readJson';
 
 export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
   const { state, error, refresh } = useGameState(pin, { hostToken });
@@ -28,8 +29,10 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action, hostToken }),
         });
-        const payload = await response.json();
-        if (!response.ok) throw new Error(payload?.error ?? 'İşlem başarısız.');
+        const payload = await readJson<{ error?: string }>(response);
+        if (!response.ok) {
+          throw new Error(payload?.error ?? `İşlem başarısız (HTTP ${response.status}).`);
+        }
         await refresh();
       } catch (err) {
         setActionError(err instanceof Error ? err.message : 'İşlem başarısız.');

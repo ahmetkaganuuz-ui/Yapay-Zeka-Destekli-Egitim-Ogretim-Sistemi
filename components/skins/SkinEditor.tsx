@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { SceneCanvas } from '@/components/three/SceneCanvas';
 import { SkinCharacter } from '@/components/three/SkinCharacter';
+import { readJson } from '@/lib/readJson';
 import {
   CUSTOM_SKIN_STORAGE_KEY,
   SKIN_HATS,
@@ -42,8 +43,10 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ skin: encoded }),
       });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload?.error ?? 'Karakter kaydedilemedi.');
+      const payload = await readJson<{ error?: string }>(response);
+      if (!response.ok) {
+        throw new Error(payload?.error ?? `Karakter kaydedilemedi (HTTP ${response.status}).`);
+      }
       setMessage('Karakter hesabına kaydedildi.');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Karakter kaydedilemedi.');

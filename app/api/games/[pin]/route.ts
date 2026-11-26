@@ -64,8 +64,12 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       }
 
       const skin = String(body.skin ?? 'astro');
-      const player = await store.addPlayer(session.id, nickname, skin, currentAccountId());
-      return json({ playerId: player.id, nickname: player.nickname, skin: player.selectedSkin }, 201);
+      try {
+        const player = await store.addPlayer(session.id, nickname, skin, currentAccountId());
+        return json({ playerId: player.id, nickname: player.nickname, skin: player.selectedSkin }, 201);
+      } catch (error) {
+        return errorJson(error instanceof Error ? error.message : 'Oyuncu eklenemedi.', 500);
+      }
     }
 
     /* ------------------------------ Oyunu başlat ---------------------------- */

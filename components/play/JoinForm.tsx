@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CUSTOM_SKIN_STORAGE_KEY, SKINS, getSkin } from '@/lib/skins';
+import { readJson } from '@/lib/readJson';
 
 export function JoinForm({ initialPin }: { initialPin: string }) {
   const router = useRouter();
@@ -46,8 +47,15 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'join', nickname: nickname.trim(), skin }),
       });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload?.error ?? 'Oyuna katılınamadı.');
+      const payload = await readJson<{
+        playerId: string;
+        nickname: string;
+        skin: string;
+        error?: string;
+      }>(response);
+      if (!response.ok || !payload) {
+        throw new Error(payload?.error ?? `Oyuna katılınamadı (HTTP ${response.status}).`);
+      }
 
       window.sessionStorage.setItem(
         `tubitak:player:${pin}`,

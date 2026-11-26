@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { readJson } from '@/lib/readJson';
 
 const MAX_BYTES = 512 * 1024;
 
@@ -50,8 +51,10 @@ export function GameUploader() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title: title.trim(), html }),
       });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload?.error ?? 'Oyun kaydedilemedi.');
+      const payload = await readJson<{ game?: { id: string }; error?: string }>(response);
+      if (!response.ok || !payload?.game) {
+        throw new Error(payload?.error ?? `Oyun kaydedilemedi (HTTP ${response.status}).`);
+      }
       router.push(`/oyun/${payload.game.id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Oyun kaydedilemedi.');

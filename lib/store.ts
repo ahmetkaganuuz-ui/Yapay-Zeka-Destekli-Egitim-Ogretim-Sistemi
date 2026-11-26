@@ -359,9 +359,15 @@ const postgresStore: DataStore = {
 
   async addPlayer(sessionId, nickname, skin, accountId) {
     try {
+      // Hesap silinmişse (eski çerez) bağlantı null olarak yazılır, istek düşmez.
       const rows = (await sqlClient()`
         insert into public.players (session_id, nickname, selected_skin, account_id)
-        values (${sessionId}, ${nickname}, ${skin}, ${accountId ?? null})
+        values (
+          ${sessionId},
+          ${nickname},
+          ${skin},
+          (select a.id from public.accounts a where a.id = ${accountId ?? null}::uuid)
+        )
         returning *
       `) as Array<Parameters<typeof mapPlayerRow>[0]>;
       return mapPlayerRow(rows[0]);
