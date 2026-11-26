@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { errorJson, json, preflight } from '@/lib/api';
 import { getStore } from '@/lib/store';
+import { currentAccountId } from '@/lib/auth';
 import { buildGameState } from '@/lib/game';
 import { calculateScore, progressForScore } from '@/lib/scoring';
 import type { SessionStatus } from '@/lib/types';
@@ -63,7 +64,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       }
 
       const skin = String(body.skin ?? 'astro');
-      const player = await store.addPlayer(session.id, nickname, skin);
+      const player = await store.addPlayer(session.id, nickname, skin, currentAccountId());
       return json({ playerId: player.id, nickname: player.nickname, skin: player.selectedSkin }, 201);
     }
 

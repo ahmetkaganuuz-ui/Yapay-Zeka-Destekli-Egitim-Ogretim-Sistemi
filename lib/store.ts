@@ -35,7 +35,7 @@ export interface DataStore {
     sessionId: string,
     patch: Partial<Pick<GameSession, 'status' | 'currentQuestionIndex' | 'questionStartedAt'>>,
   ): Promise<void>;
-  addPlayer(sessionId: string, nickname: string, skin: string): Promise<Player>;
+  addPlayer(sessionId: string, nickname: string, skin: string, accountId?: string | null): Promise<Player>;
   getPlayers(sessionId: string): Promise<Player[]>;
   getPlayer(playerId: string): Promise<Player | null>;
   updatePlayer(
@@ -193,7 +193,7 @@ type SqlClient = ReturnType<typeof postgres>;
 
 const globalForSql = globalThis as unknown as { __tubitakSql?: SqlClient };
 
-function sqlClient(): SqlClient {
+export function sqlClient(): SqlClient {
   if (globalForSql.__tubitakSql) return globalForSql.__tubitakSql;
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL tanımlı değil.');
@@ -357,11 +357,11 @@ const postgresStore: DataStore = {
     }
   },
 
-  async addPlayer(sessionId, nickname, skin) {
+  async addPlayer(sessionId, nickname, skin, accountId) {
     try {
       const rows = (await sqlClient()`
-        insert into public.players (session_id, nickname, selected_skin)
-        values (${sessionId}, ${nickname}, ${skin})
+        insert into public.players (session_id, nickname, selected_skin, account_id)
+        values (${sessionId}, ${nickname}, ${skin}, ${accountId ?? null})
         returning *
       `) as Array<Parameters<typeof mapPlayerRow>[0]>;
       return mapPlayerRow(rows[0]);

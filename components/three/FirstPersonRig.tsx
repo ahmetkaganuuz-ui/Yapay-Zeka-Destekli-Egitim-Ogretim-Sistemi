@@ -3,6 +3,13 @@
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Vector3 } from 'three';
+import {
+  DEFAULT_KEYBINDS,
+  KEYBINDS_EVENT,
+  loadKeybinds,
+  loadSensitivity,
+  type Keybinds,
+} from '@/lib/keybinds';
 
 export interface FirstPersonView {
   /** Kameranın başlangıç konumu [x, y, z]. */
@@ -11,21 +18,9 @@ export interface FirstPersonView {
   lookAt: [number, number, number];
 }
 
-const MOVE_KEYS = new Set([
-  'w',
-  'a',
-  's',
-  'd',
-  'arrowup',
-  'arrowdown',
-  'arrowleft',
-  'arrowright',
-  'shift',
-]);
-
 /**
  * 1. şahıs bakış: sahneye tıklanınca fare kilidi alınır, fare ile bakılır,
- * WASD / ok tuşları ile yürünür, Shift ile hızlanılır, ESC ile çıkılır.
+ * atanmış tuşlarla yürünür (Ayarlar → Tuş atamaları), ESC ile çıkılır.
  */
 export function FirstPersonRig({ spawn, lookAt }: FirstPersonView) {
   const { camera, gl } = useThree();
@@ -33,6 +28,8 @@ export function FirstPersonRig({ spawn, lookAt }: FirstPersonView) {
   const pitch = useRef(0);
   const keys = useRef<Set<string>>(new Set());
   const placed = useRef(false);
+  const binds = useRef<Keybinds>({ ...DEFAULT_KEYBINDS });
+  const sensitivity = useRef(1);
 
   useEffect(() => {
     if (placed.current) return;
@@ -53,13 +50,25 @@ export function FirstPersonRig({ spawn, lookAt }: FirstPersonView) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [camera]);
 
+  // Tuş atamaları ve hassasiyet localStorage'dan okunur; ayar değişince tazelenir.
+  useEffect(() => {
+    const sync = () => {
+      binds.current = loadKeybinds();
+      sensitivity.current = loadSensitivity();
+    };
+    sync();
+    window.addEventListener(KEYBINDS_EVENT, sync);
+    return () => window.removeEventListener(KEYBINDS_EVENT, sync);
+  }, []);
+
   useEffect(() => {
     const canvas = gl.domElement;
 
     const onPointerMove = (event: MouseEvent) => {
       if (document.pointerLockElement !== canvas) return;
-      yaw.current -= event.movementX * 0.0026;
-      pitch.current = Math.max(-1.15, Math.min(1.15, pitch.current - event.movementY * 0.0022));
+      const factor = 0.0026 * sensitivity.current;
+      yaw.current -= event.movementX * factor;
+      pitch.current = Math.max(-1.15, Math.min(1.15, pitch.current - event.movementY * factor * 0.85));
       camera.rotation.set(pitch.current, yaw.current, 0);
     };
 
@@ -73,16 +82,15 @@ export function FirstPersonRig({ spawn, lookAt }: FirstPersonView) {
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
-      const key = event.key.toLowerCase();
-      if (!MOVE_KEYS.has(key)) return;
-      keys.current.add(key);
-      if (document.pointerLockElement === canvas && key.startsWith('arrow')) {
+      keys.current.add(event.code);
+      const bound = Object.values(binds.current).includes(event.code);
+      if (document.pointerLockElement === canvas && (bound || event.code.startsWith('Arrow'))) {
         event.preventDefault();
       }
     };
 
     const onKeyUp = (event: KeyboardEvent) => {
-      keys.current.delete(event.key.toLowerCase());
+      keys.current.delete(event.code);
     };
 
     const clearKeys = () => keys.current.clear();
@@ -106,15 +114,13 @@ export function FirstPersonRig({ spawn, lookAt }: FirstPersonView) {
     if (document.pointerLockElement !== gl.domElement) return;
 
     const pressed = keys.current;
-    const forward =
-      (pressed.has('w') || pressed.has('arrowup') ? 1 : 0) -
-      (pressed.has('s') || pressed.has('arrowdown') ? 1 : 0);
-    const strafe =
-      (pressed.has('d') || pressed.has('arrowright') ? 1 : 0) -
-      (pressed.has('a') || pressed.has('arrowleft') ? 1 : 0);
+    const binding = binds.current;
+    const forward = (pressed.has(binding.forward) ? 1 : 0) - (pressed.has(binding.back) ? 1 : 0);
+    const strafe = (pressed.has(binding.right) ? 1 : 0) - (pressed.has(binding.left) ? 1 : 0);
     if (!forward && !strafe) return;
 
-    const speed = (pressed.has('shift') ? 6.4 : 3.2) * Math.min(delta, 0.05);
+    const sprinting = pressed.has(binding.sprint) || pressed.has('ShiftRight');
+    const speed = (sprinting ? 6.4 : 3.2) * Math.min(delta, 0.05);
     const sin = Math.sin(yaw.current);
     const cos = Math.cos(yaw.current);
 

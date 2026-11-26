@@ -30,6 +30,83 @@ export const SKINS: SkinDefinition[] = [
 
 export const DEFAULT_SKIN = SKINS[0].id;
 
+export const SKIN_SHAPES: Array<{ id: SkinDefinition['shape']; label: string }> = [
+  { id: 'capsule', label: 'Kapsül' },
+  { id: 'orb', label: 'Küre' },
+  { id: 'crystal', label: 'Kristal' },
+  { id: 'blob', label: 'Blob' },
+];
+
+export const SKIN_HATS: Array<{ id: SkinDefinition['hat']; label: string }> = [
+  { id: 'antenna', label: 'Anten' },
+  { id: 'crown', label: 'Taç' },
+  { id: 'ears', label: 'Kulak' },
+  { id: 'none', label: 'Yok' },
+];
+
+/** Öğrencinin kendi çizdiği karakter. */
+export interface CustomSkin {
+  shape: SkinDefinition['shape'];
+  hat: SkinDefinition['hat'];
+  color: string;
+  accent: string;
+}
+
+export const DEFAULT_CUSTOM_SKIN: CustomSkin = {
+  shape: 'capsule',
+  hat: 'antenna',
+  color: '#2de2ff',
+  accent: '#0b3c5d',
+};
+
+export const CUSTOM_SKIN_PREFIX = 'custom|';
+export const CUSTOM_SKIN_STORAGE_KEY = 'tubitak:customSkin';
+
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+/**
+ * Karakteri tek bir metne sıkıştırır: custom|s:orb|c:2de2ff|a:0b3c5d|h:crown
+ * Böylece seçilen karakter veritabanında ve lobide ek tablo olmadan taşınır.
+ */
+export function encodeCustomSkin(skin: CustomSkin): string {
+  const shape = SKIN_SHAPES.some((s) => s.id === skin.shape) ? skin.shape : 'capsule';
+  const hat = SKIN_HATS.some((h) => h.id === skin.hat) ? skin.hat : 'none';
+  const color = HEX.test(skin.color) ? skin.color.slice(1).toLowerCase() : '2de2ff';
+  const accent = HEX.test(skin.accent) ? skin.accent.slice(1).toLowerCase() : '0b3c5d';
+  return `${CUSTOM_SKIN_PREFIX}s:${shape}|c:${color}|a:${accent}|h:${hat}`;
+}
+
+export function decodeCustomSkin(id: string | null | undefined): CustomSkin | null {
+  if (!id || !id.startsWith(CUSTOM_SKIN_PREFIX)) return null;
+  const fields: Record<string, string> = {};
+  for (const part of id.slice(CUSTOM_SKIN_PREFIX.length).split('|')) {
+    const [key, value] = part.split(':');
+    if (key && value) fields[key] = value;
+  }
+  const shape = SKIN_SHAPES.find((s) => s.id === fields.s)?.id ?? 'capsule';
+  const hat = SKIN_HATS.find((h) => h.id === fields.h)?.id ?? 'none';
+  const color = `#${(fields.c ?? '2de2ff').replace(/[^0-9a-fA-F]/g, '').slice(0, 6)}`;
+  const accent = `#${(fields.a ?? '0b3c5d').replace(/[^0-9a-fA-F]/g, '').slice(0, 6)}`;
+  return {
+    shape,
+    hat,
+    color: HEX.test(color) ? color : DEFAULT_CUSTOM_SKIN.color,
+    accent: HEX.test(accent) ? accent : DEFAULT_CUSTOM_SKIN.accent,
+  };
+}
+
 export function getSkin(id: string | null | undefined): SkinDefinition {
+  const custom = decodeCustomSkin(id);
+  if (custom && id) {
+    return {
+      id,
+      name: 'Kendi Karakterim',
+      emoji: '🎨',
+      color: custom.color,
+      accent: custom.accent,
+      shape: custom.shape,
+      hat: custom.hat,
+    };
+  }
   return SKINS.find((skin) => skin.id === id) ?? SKINS[0];
 }

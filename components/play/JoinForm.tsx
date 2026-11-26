@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { SKINS } from '@/lib/skins';
+import { CUSTOM_SKIN_STORAGE_KEY, SKINS, getSkin } from '@/lib/skins';
 
 export function JoinForm({ initialPin }: { initialPin: string }) {
   const router = useRouter();
@@ -12,6 +12,21 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
   const [skin, setSkin] = useState(SKINS[0].id);
   const [error, setError] = useState<string | null>(null);
   const [joining, setJoining] = useState(false);
+  const [customSkin, setCustomSkin] = useState<string | null>(null);
+
+  // Çizilen karakter ve varsa hesap adı otomatik gelir.
+  useEffect(() => {
+    setCustomSkin(window.localStorage.getItem(CUSTOM_SKIN_STORAGE_KEY));
+    void fetch('/api/auth/me', { cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        const name = payload?.account?.displayName;
+        if (typeof name === 'string' && name.length > 0) {
+          setNickname((current) => (current.length > 0 ? current : name.slice(0, 24)));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   async function handleJoin() {
     if (pin.length !== 6) {
@@ -95,6 +110,28 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
             Karakterini Seç
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {customSkin && (
+              <button
+                type="button"
+                onClick={() => setSkin(customSkin)}
+                aria-pressed={skin === customSkin}
+                className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-3 transition ${
+                  skin === customSkin
+                    ? 'border-neon-cyan bg-neon-cyan/10 shadow-glow'
+                    : 'border-white/10 bg-space-900/40 hover:border-white/25'
+                }`}
+              >
+                <span className="text-2xl" aria-hidden>
+                  🎨
+                </span>
+                <span className="text-xs font-bold text-white/85">Kendi karakterim</span>
+                <span
+                  className="h-1.5 w-8 rounded-full"
+                  style={{ backgroundColor: getSkin(customSkin).color }}
+                />
+              </button>
+            )}
+
             {SKINS.map((item) => {
               const active = item.id === skin;
               return (
@@ -122,7 +159,10 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
             })}
           </div>
           <p className="mt-3 text-[11px] text-white/40">
-            Seçtiğin karakter 3D lobide ve yarış sahnesinde seni temsil eder.
+            Seçtiğin karakter 3D lobide ve yarış sahnesinde seni temsil eder.{' '}
+            <Link href="/hesap" className="font-semibold text-neon-cyan hover:underline">
+              Kendi karakterini çiz →
+            </Link>
           </p>
         </div>
       </div>
