@@ -1,0 +1,289 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { GameScene } from '@/components/three/GameScene';
+import { useGameState } from '@/lib/useGameState';
+import { useCountdown } from '@/lib/useCountdown';
+import { getSkin } from '@/lib/skins';
+import { GAME_MODE_LABELS, type AnswerResult } from '@/lib/types';
+
+interface StoredPlayer {
+  playerId: string;
+  nickname: string;
+  skin: string;
+}
+
+export function PlayerRoom({ pin }: { pin: string }) {
+  const [stored, setStored] = useState<StoredPlayer | null>(null);
+  const [checked, setChecked] = useState(false);
+  const [answer, setAnswer] = useState<AnswerResult | null>(null);
+  const [chosenIndex, setChosenIndex] = useState<number | null>(null);
+  const [sending, setSending] = useState(false);
+  const [answerError, setAnswerError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const raw = window.sessionStorage.getItem(`tubitak:player:${pin}`);
+    if (raw) {
+      try {
+        setStored(JSON.parse(raw) as StoredPlayer);
+      } catch {
+        setStored(null);
+      }
+    }
+    setChecked(true);
+  }, [pin]);
+
+  const { state, error } = useGameState(pin, { playerId: stored?.playerId ?? null });
+
+  const questionIndex = state?.session.currentQuestionIndex ?? -1;
+  const status = state?.session.status ?? 'waiting';
+
+  // Yeni soruya geçildiğinde yerel cevap durumunu sıfırla.
+  useEffect(() => {
+    setAnswer(null);
+    setChosenIndex(null);
+    setAnswerError(null);
+  }, [questionIndex, status]);
+
+  const question = state?.session.question ?? null;
+  const remaining = useCountdown(
+    status === 'active' ? state?.session.questionStartedAt ?? null : null,
+    question?.timeLimit ?? 20,
+  );
+
+  const submitAnswer = useCallback(
+    async (optionIndex: number) => {
+      if (!stored || sending) return;
+      setSending(true);
+      setAnswerError(null);
+      setChosenIndex(optionIndex);
+      try {
+        const response = await fetch(`/api/games/${pin}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'answer',
+            playerId: stored.playerId,
+            optionIndex,
+          }),
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload?.error ?? 'Cevap gönderilemedi.');
+        setAnswer(payload as AnswerResult);
+      } catch (err) {
+        setChosenIndex(null);
+        setAnswerError(err instanceof Error ? err.message : 'Cevap gönderilemedi.');
+      } finally {
+        setSending(false);
+      }
+    },
+    [pin, stored, sending],
+  );
+
+  if (!checked) {
+    return <main className="px-5 py-20 text-center text-white/50">Yükleniyor…</main>;
+  }
+
+  if (!stored) {
+    return (
+      <main className="mx-auto max-w-md px-5 py-20 text-center">
+        <p className="text-lg font-bold">Bu odaya katılmadın.</p>
+        <p className="mt-2 text-sm text-white/50">PIN ve takma adını girerek lobiye dön.</p>
+        <Link href={`/play?pin=${pin}`} className="btn-primary mt-6">
+          Oyuna Katıl
+        </Link>
+      </main>
+    );
+  }
+
+  if (error && !state) {
+    return (
+      <main className="mx-auto max-w-md px-5 py-20 text-center">
+        <p className="text-lg font-bold text-neon-pink">{error}</p>
+        <Link href="/play" className="btn-secondary mt-6">
+          Geri dön
+        </Link>
+      </main>
+    );
+  }
+
+  if (!state) {
+    return <main className="px-5 py-20 text-center text-white/50">Odaya bağlanılıyor…</main>;
+  }
+
+  const skin = getSkin(stored.skin);
+  const rank = state.players.findIndex((player) => player.id === stored.playerId) + 1;
+  const answered = answer !== null;
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
+      <header className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <span className="text-2xl" aria-hidden>
+            {skin.emoji}
+          </span>
+          <div>
+            <p className="text-sm font-black text-white">{stored.nickname}</p>
+            <p className="text-[11px] text-white/45">
+              PIN {pin} · {state.session.title}
+            </p>
+          </div>
+        </div>
+        <div className="text-right">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Puan</p>
+          <p className="font-mono text-xl font-black text-neon-cyan">{state.me?.score ?? 0}</p>
+        </div>
+      </header>
+
+      {status === 'waiting' && (
+        <section className="mt-4 space-y-3">
+          <div className="card overflow-hidden p-0">
+            <GameScene mode={state.session.gameMode} status="waiting" players={state.players} />
+          </div>
+          <div className="card flex items-center justify-between">
+            <div>
+              <p className="text-sm font-bold">Öğretmenin başlatması bekleniyor…</p>
+              <p className="text-xs text-white/45">
+                {GAME_MODE_LABELS[state.session.gameMode]} · {state.players.length} oyuncu lobide
+              </p>
+            </div>
+            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-neon-lime" />
+          </div>
+        </section>
+      )}
+
+      {status === 'active' && question && (
+        <section className="mt-4 space-y-3">
+          <div className="card overflow-hidden p-0">
+            <GameScene mode={state.session.gameMode} status="active" players={state.players} />
+          </div>
+
+          <div className="card">
+            <div className="flex items-center justify-between">
+              <span className="badge">
+                Soru {question.index + 1} / {state.session.totalQuestions}
+              </span>
+              <span
+                className={`font-mono text-base font-black ${
+                  remaining <= 5 ? 'text-neon-pink' : 'text-neon-cyan'
+                }`}
+              >
+                {remaining}s
+              </span>
+            </div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+              <div
+                className={`h-full rounded-full transition-[width] duration-300 ${
+                  remaining <= 5 ? 'bg-neon-pink' : 'bg-neon-cyan'
+                }`}
+                style={{ width: `${(remaining / question.timeLimit) * 100}%` }}
+              />
+            </div>
+
+            <p className="mt-3 text-base font-bold leading-snug">{question.text}</p>
+            {question.imageUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={question.imageUrl}
+                alt=""
+                className="mt-2 max-h-40 rounded-xl border border-white/10 object-cover"
+              />
+            )}
+
+            <div className="mt-3 grid gap-2">
+              {question.options.map((option, index) => {
+                const isCorrectOption = answer?.correctOptionIndex === index;
+                const isChosen = chosenIndex === index;
+
+                let style = 'border-white/10 bg-space-900/50 text-white/80 hover:border-white/30';
+                if (answered) {
+                  if (isCorrectOption) {
+                    style = 'border-neon-lime/70 bg-neon-lime/15 text-neon-lime font-bold';
+                  } else if (isChosen) {
+                    style = 'border-neon-pink/70 bg-neon-pink/15 text-neon-pink';
+                  } else {
+                    style = 'border-white/10 bg-space-900/30 text-white/40';
+                  }
+                }
+
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    disabled={answered || sending || remaining === 0}
+                    onClick={() => void submitAnswer(index)}
+                    className={`rounded-xl border px-3.5 py-3 text-left text-sm transition ${style}`}
+                  >
+                    <span className="mr-2 text-[11px] font-black text-white/40">
+                      {['A', 'B', 'C', 'D'][index]}
+                    </span>
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+
+            {answerError && (
+              <p className="mt-3 text-xs font-semibold text-neon-pink">{answerError}</p>
+            )}
+
+            {answer && (
+              <div
+                className={`mt-3 rounded-xl border p-3 text-sm ${
+                  answer.correct
+                    ? 'border-neon-lime/50 bg-neon-lime/10 text-neon-lime'
+                    : 'border-neon-pink/50 bg-neon-pink/10 text-neon-pink'
+                }`}
+              >
+                {answer.correct
+                  ? `Doğru! +${answer.gained} puan (${Math.round(answer.speedMs / 100) / 10} sn, seri ${answer.streak})`
+                  : 'Yanlış cevap. Seri sıfırlandı, sonraki soruda toparla!'}
+              </div>
+            )}
+
+            {!answer && remaining === 0 && (
+              <p className="mt-3 text-xs font-semibold text-neon-amber">Süre doldu.</p>
+            )}
+          </div>
+
+          <p className="text-center text-[11px] text-white/40">
+            Sıralaman: {rank > 0 ? `${rank}. / ${state.players.length}` : '-'} · Seri: {state.me?.streak ?? 0}
+          </p>
+        </section>
+      )}
+
+      {status === 'finished' && (
+        <section className="mt-4 space-y-3">
+          <div className="card overflow-hidden p-0">
+            <GameScene mode={state.session.gameMode} status="finished" players={state.players} />
+          </div>
+          <div className="card">
+            <p className="text-sm font-bold">
+              Oyun bitti! {rank > 0 ? `Sıralaman: ${rank}. / ${state.players.length}` : ''}
+            </p>
+            <ul className="mt-3 space-y-1.5">
+              {state.players.slice(0, 10).map((player, index) => (
+                <li
+                  key={player.id}
+                  className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-sm ${
+                    player.id === stored.playerId ? 'bg-neon-cyan/10 text-white' : 'bg-white/5 text-white/70'
+                  }`}
+                >
+                  <span>
+                    <span className="mr-2 text-white/40">{index + 1}.</span>
+                    {player.nickname}
+                  </span>
+                  <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/play" className="btn-secondary mt-4 w-full">
+              Yeni Oyuna Katıl
+            </Link>
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

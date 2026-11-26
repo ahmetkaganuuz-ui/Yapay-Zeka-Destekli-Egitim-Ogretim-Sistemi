@@ -1,0 +1,268 @@
+'use client';
+
+import { useCallback, useState } from 'react';
+import Link from 'next/link';
+import { GameScene } from '@/components/three/GameScene';
+import { useGameState } from '@/lib/useGameState';
+import { useCountdown } from '@/lib/useCountdown';
+import { GAME_MODE_LABELS } from '@/lib/types';
+
+export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
+  const { state, error, refresh } = useGameState(pin, { hostToken });
+  const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const question = state?.session.question ?? null;
+  const remaining = useCountdown(
+    state?.session.status === 'active' ? state.session.questionStartedAt : null,
+    question?.timeLimit ?? 20,
+  );
+
+  const send = useCallback(
+    async (action: 'start' | 'next' | 'finish') => {
+      setBusy(true);
+      setActionError(null);
+      try {
+        const response = await fetch(`/api/games/${pin}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, hostToken }),
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload?.error ?? 'İşlem başarısız.');
+        await refresh();
+      } catch (err) {
+        setActionError(err instanceof Error ? err.message : 'İşlem başarısız.');
+      } finally {
+        setBusy(false);
+      }
+    },
+    [pin, hostToken, refresh],
+  );
+
+  if (error && !state) {
+    return (
+      <main className="mx-auto max-w-lg px-5 py-20 text-center">
+        <p className="text-lg font-bold text-neon-pink">{error}</p>
+        <Link href="/teacher" className="btn-secondary mt-6">
+          Öğretmen paneline dön
+        </Link>
+      </main>
+    );
+  }
+
+  if (!state) {
+    return <main className="px-5 py-20 text-center text-white/50">Oyun yükleniyor…</main>;
+  }
+
+  const { session, players } = state;
+  const isLastQuestion = session.currentQuestionIndex + 1 >= session.totalQuestions;
+  const joinUrl = typeof window !== 'undefined' ? `${window.location.origin}/play?pin=${pin}` : '';
+
+  return (
+    <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <Link href="/" className="text-xs font-semibold text-neon-cyan hover:underline">
+            ← Ana sayfa
+          </Link>
+          <h1 className="mt-1 text-xl font-black">{session.title}</h1>
+          <p className="text-xs text-white/50">
+            {session.subject} · {GAME_MODE_LABELS[session.gameMode]} · {session.totalQuestions} soru
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-neon-cyan/30 bg-neon-cyan/10 px-5 py-3 text-center">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-neon-cyan">Oyun PIN</p>
+          <p className="font-mono text-3xl font-black tracking-[0.35em] text-white">{pin}</p>
+        </div>
+      </header>
+
+      {actionError && (
+        <p className="mt-4 rounded-xl border border-neon-pink/40 bg-neon-pink/10 p-3 text-sm text-neon-pink">
+          {actionError}
+        </p>
+      )}
+
+      {session.status === 'waiting' && (
+        <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
+          <div className="card overflow-hidden p-0">
+            <GameScene mode={session.gameMode} status="waiting" players={players} />
+          </div>
+          <div className="space-y-4">
+            <div className="card">
+              <p className="text-xs font-bold uppercase tracking-widest text-white/45">Katılım</p>
+              <p className="mt-2 text-sm text-white/70">
+                Öğrenciler <span className="font-mono font-bold text-white">{joinUrl}</span> adresine
+                girip PIN olarak <span className="font-mono font-bold text-neon-cyan">{pin}</span>{' '}
+                yazsın.
+              </p>
+              <p className="mt-3 text-2xl font-black text-white">
+                {players.length} <span className="text-sm font-semibold text-white/40">oyuncu</span>
+              </p>
+              <button
+                type="button"
+                className="btn-primary mt-4 w-full py-3"
+                disabled={busy || players.length === 0}
+                onClick={() => void send('start')}
+              >
+                {players.length === 0 ? 'Oyuncu bekleniyor…' : '▶ Oyunu Başlat'}
+              </button>
+            </div>
+
+            <div className="card">
+              <p className="text-xs font-bold uppercase tracking-widest text-white/45">Lobidekiler</p>
+              <ul className="mt-2 max-h-56 space-y-1.5 overflow-y-auto pr-1">
+                {players.length === 0 && (
+                  <li className="text-sm text-white/40">Henüz kimse katılmadı.</li>
+                )}
+                {players.map((player) => (
+                  <li
+                    key={player.id}
+                    className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-1.5 text-sm"
+                  >
+                    <span className="text-white/85">{player.nickname}</span>
+                    <span className="text-[11px] text-white/40">{player.selectedSkin}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {session.status === 'active' && question && (
+        <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
+          <div className="space-y-4">
+            <div className="card overflow-hidden p-0">
+              <GameScene mode={session.gameMode} status="active" players={players} />
+            </div>
+
+            <div className="card">
+              <div className="flex items-center justify-between">
+                <span className="badge">
+                  Soru {session.currentQuestionIndex + 1} / {session.totalQuestions}
+                </span>
+                <span
+                  className={`font-mono text-lg font-black ${
+                    remaining <= 5 ? 'text-neon-pink' : 'text-neon-cyan'
+                  }`}
+                >
+                  {remaining}s
+                </span>
+              </div>
+              <p className="mt-3 text-lg font-bold leading-snug">{question.text}</p>
+              {question.imageUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={question.imageUrl}
+                  alt=""
+                  className="mt-3 max-h-52 rounded-xl border border-white/10 object-cover"
+                />
+              )}
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {question.options.map((option, index) => {
+                  const isCorrect = state.reveal?.correctOptionIndex === index;
+                  return (
+                    <div
+                      key={index}
+                      className={`rounded-xl border px-3 py-2 text-sm ${
+                        isCorrect
+                          ? 'border-neon-lime/70 bg-neon-lime/15 font-bold text-neon-lime'
+                          : 'border-white/10 bg-space-900/50 text-white/75'
+                      }`}
+                    >
+                      <span className="mr-2 text-[11px] font-black text-white/40">
+                        {['A', 'B', 'C', 'D'][index]}
+                      </span>
+                      {option}
+                      {isCorrect && <span className="ml-2 text-[11px]">✓ doğru</span>}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  className="btn-primary flex-1"
+                  disabled={busy}
+                  onClick={() => void send('next')}
+                >
+                  {isLastQuestion ? '🏁 Oyunu Bitir' : 'Sonraki Soru →'}
+                </button>
+                <button
+                  type="button"
+                  className="btn-danger"
+                  disabled={busy}
+                  onClick={() => void send('finish')}
+                >
+                  Bitir
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="card h-fit">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/45">Canlı Skor</p>
+            <ul className="mt-3 space-y-2">
+              {players.map((player, index) => (
+                <li key={player.id} className="rounded-xl bg-white/5 px-3 py-2">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="font-semibold text-white/90">
+                      <span className="mr-1.5 text-[11px] text-white/40">{index + 1}.</span>
+                      {player.nickname}
+                    </span>
+                    <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-lime transition-all"
+                      style={{ width: `${Math.max(2, player.progress * 100)}%` }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {session.status === 'finished' && (
+        <section className="mt-6 space-y-4">
+          <div className="card overflow-hidden p-0">
+            <GameScene mode={session.gameMode} status="finished" players={players} />
+          </div>
+          <div className="card">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/45">Sonuçlar</p>
+            <ul className="mt-3 space-y-2">
+              {players.map((player, index) => (
+                <li
+                  key={player.id}
+                  className="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2 text-sm"
+                >
+                  <span className="font-semibold text-white/90">
+                    <span className="mr-2 text-white/40">{index + 1}.</span>
+                    {player.nickname}
+                  </span>
+                  <span className="text-white/50">
+                    {player.correctCount} doğru ·{' '}
+                    <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 flex gap-2">
+              <Link href="/teacher" className="btn-primary flex-1">
+                Yeni Yarışma
+              </Link>
+              <Link href="/" className="btn-secondary">
+                Ana sayfa
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

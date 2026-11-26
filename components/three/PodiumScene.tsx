@@ -1,0 +1,66 @@
+'use client';
+
+import { Html, Sparkles } from '@react-three/drei';
+import { SkinCharacter } from './SkinCharacter';
+import { SceneCanvas } from './SceneCanvas';
+import type { PublicPlayer } from '@/lib/types';
+
+const TIERS = [
+  { height: 1.9, x: 0, medal: '🥇', label: '1.' },
+  { height: 1.3, x: -2.1, medal: '🥈', label: '2.' },
+  { height: 0.9, x: 2.1, medal: '🥉', label: '3.' },
+];
+
+/** Oyun sonu — ilk 3 karakter konfeti eşliğinde 3D podyumda. */
+export function PodiumScene({ players }: { players: PublicPlayer[] }) {
+  const top = [...players].sort((a, b) => b.score - a.score).slice(0, 3);
+
+  return (
+    <SceneCanvas cameraPosition={[0, 4.2, 9]} className="h-[340px] w-full sm:h-[440px]">
+      {TIERS.map((tier, index) => {
+        const player = top[index];
+        return (
+          <group key={tier.label} position={[tier.x, 0, 0]}>
+            <mesh position={[0, tier.height / 2, 0]}>
+              <boxGeometry args={[1.9, tier.height, 1.9]} />
+              <meshStandardMaterial
+                color={index === 0 ? '#ffb020' : index === 1 ? '#c9d3e6' : '#c98a4b'}
+                roughness={0.35}
+                metalness={0.6}
+              />
+            </mesh>
+            {player && (
+              <>
+                <SkinCharacter
+                  skin={player.selectedSkin}
+                  position={[0, tier.height + 0.05, 0]}
+                  scale={1.05}
+                  spin
+                  phase={index * 1.4}
+                />
+                <Html center distanceFactor={11} position={[0, tier.height + 2.1, 0]}>
+                  <div className="flex flex-col items-center gap-0.5">
+                    <span className="text-2xl">{tier.medal}</span>
+                    <span className="whitespace-nowrap rounded-full bg-space-900/85 px-2.5 py-1 text-[11px] font-bold text-white">
+                      {player.nickname} · {player.score}
+                    </span>
+                  </div>
+                </Html>
+              </>
+            )}
+          </group>
+        );
+      })}
+
+      {/* Podyum zemini */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
+        <circleGeometry args={[7, 48]} />
+        <meshStandardMaterial color="#0d1330" roughness={0.8} />
+      </mesh>
+
+      <Sparkles count={160} scale={[12, 10, 8]} position={[0, 5, 0]} size={5} speed={1.6} color="#ffb020" opacity={0.9} />
+      <Sparkles count={120} scale={[14, 12, 9]} position={[0, 6, 0]} size={4} speed={2.2} color="#ff2d92" />
+      <Sparkles count={120} scale={[10, 8, 8]} position={[0, 4, 0]} size={4} speed={1.2} color="#2de2ff" />
+    </SceneCanvas>
+  );
+}

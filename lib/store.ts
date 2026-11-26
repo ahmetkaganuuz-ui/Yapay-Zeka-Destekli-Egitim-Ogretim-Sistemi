@@ -1,0 +1,415 @@
+import postgres from 'postgres';
+import type { Difficulty, GameMode, GameSession, Player, Question, Quiz, SessionStatus } from '@/lib/types';
+import { mapPlayerRow, mapQuestionRow } from '@/lib/scoring';
+
+export interface CreateQuizInput {
+  teacherEmail: string;
+  title: string;
+  subject: string;
+  difficulty: Difficulty;
+  gameMode: GameMode;
+  questions: Array<{
+    questionText: string;
+    imageUrl: string | null;
+    options: string[];
+    correctOptionIndex: number;
+    timeLimit: number;
+  }>;
+}
+
+export interface CreatedGame {
+  quizId: string;
+  sessionId: string;
+  pinCode: string;
+  hostToken: string;
+}
+
+export interface DataStore {
+  readonly kind: 'supabase' | 'memory';
+  isProMember(email: string): Promise<boolean>;
+  createQuizWithSession(input: CreateQuizInput): Promise<CreatedGame>;
+  getSessionByPin(pin: string): Promise<GameSession | null>;
+  getQuiz(quizId: string): Promise<Quiz | null>;
+  getQuestions(quizId: string): Promise<Question[]>;
+  updateSession(
+    sessionId: string,
+    patch: Partial<Pick<GameSession, 'status' | 'currentQuestionIndex' | 'questionStartedAt'>>,
+  ): Promise<void>;
+  addPlayer(sessionId: string, nickname: string, skin: string): Promise<Player>;
+  getPlayers(sessionId: string): Promise<Player[]>;
+  getPlayer(playerId: string): Promise<Player | null>;
+  updatePlayer(
+    playerId: string,
+    patch: Partial<Pick<Player, 'score' | 'correctCount' | 'streak' | 'bestStreak' | 'position3d' | 'answers'>>,
+  ): Promise<void>;
+}
+
+export function generatePin(): string {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+export function generateToken(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* ========================================================================== */
+/*  Bellek içi demo deposu                                                    */
+/*  DATABASE_URL yokken uygulamanın tamamı çalışsın diye kullanılır.          */
+/* ========================================================================== */
+
+interface MemoryDb {
+  quizzes: Map<string, Quiz>;
+  questions: Map<string, Question[]>;
+  sessions: Map<string, GameSession>;
+  players: Map<string, Player>;
+  proUsers: Set<string>;
+}
+
+const globalForStore = globalThis as unknown as { __tubitakDb?: MemoryDb };
+
+function memoryDb(): MemoryDb {
+  if (!globalForStore.__tubitakDb) {
+    globalForStore.__tubitakDb = {
+      quizzes: new Map(),
+      questions: new Map(),
+      sessions: new Map(),
+      players: new Map(),
+      proUsers: new Set(),
+    };
+  }
+  return globalForStore.__tubitakDb;
+}
+
+const memoryStore: DataStore = {
+  kind: 'memory',
+  async isProMember(email) {
+    // Demo modunda görsel üretimi denenebilsin diye Pro kabul edilir.
+    memoryDb().proUsers.add(email.toLowerCase());
+    return true;
+  },
+  async createQuizWithSession(input) {
+    const db = memoryDb();
+    const quizId = crypto.randomUUID();
+    const quiz: Quiz = {
+      id: quizId,
+      teacherId: input.teacherEmail,
+      title: input.title,
+      subject: input.subject,
+      difficulty: input.difficulty,
+      gameMode: input.gameMode,
+      createdAt: new Date().toISOString(),
+    };
+    db.quizzes.set(quizId, quiz);
+    db.questions.set(
+      quizId,
+      input.questions.map((q) => ({
+        id: crypto.randomUUID(),
+        quizId,
+        questionText: q.questionText,
+        imageUrl: q.imageUrl,
+        options: q.options,
+        correctOptionIndex: q.correctOptionIndex,
+        timeLimit: q.timeLimit,
+      })),
+    );
+
+    let pinCode = generatePin();
+    while ([...db.sessions.values()].some((s) => s.pinCode === pinCode)) pinCode = generatePin();
+
+    const session: GameSession = {
+      id: crypto.randomUUID(),
+      quizId,
+      pinCode,
+      gameMode: input.gameMode,
+      status: 'waiting',
+      currentQuestionIndex: 0,
+      questionStartedAt: null,
+      hostToken: generateToken(),
+      createdAt: new Date().toISOString(),
+    };
+    db.sessions.set(session.id, session);
+    return { quizId, sessionId: session.id, pinCode, hostToken: session.hostToken };
+  },
+  async getSessionByPin(pin) {
+    return [...memoryDb().sessions.values()].find((s) => s.pinCode === pin) ?? null;
+  },
+  async getQuiz(quizId) {
+    return memoryDb().quizzes.get(quizId) ?? null;
+  },
+  async getQuestions(quizId) {
+    return memoryDb().questions.get(quizId) ?? [];
+  },
+  async updateSession(sessionId, patch) {
+    const db = memoryDb();
+    const session = db.sessions.get(sessionId);
+    if (!session) return;
+    db.sessions.set(sessionId, { ...session, ...patch });
+  },
+  async addPlayer(sessionId, nickname, skin) {
+    const db = memoryDb();
+    const player: Player = {
+      id: crypto.randomUUID(),
+      sessionId,
+      nickname,
+      selectedSkin: skin,
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      bestStreak: 0,
+      position3d: { progress: 0, step: 0 },
+      answers: {},
+      joinedAt: new Date().toISOString(),
+    };
+    db.players.set(player.id, player);
+    return player;
+  },
+  async getPlayers(sessionId) {
+    return [...memoryDb().players.values()]
+      .filter((p) => p.sessionId === sessionId)
+      .sort((a, b) => b.score - a.score || a.nickname.localeCompare(b.nickname));
+  },
+  async getPlayer(playerId) {
+    return memoryDb().players.get(playerId) ?? null;
+  },
+  async updatePlayer(playerId, patch) {
+    const db = memoryDb();
+    const player = db.players.get(playerId);
+    if (!player) return;
+    db.players.set(playerId, { ...player, ...patch });
+  },
+};
+
+/* ========================================================================== */
+/*  Supabase deposu — doğrudan Postgres bağlantısı (DATABASE_URL)             */
+/*                                                                            */
+/*  Sunucu `postgres` rolüyle bağlanır; bu rol RLS'i atlar, böylece puanlama  */
+/*  ve test kaydı service_role anahtarı gerektirmeden yapılabilir. Doğru      */
+/*  cevaplar yalnızca sunucuda kalır, tarayıcıya sızmaz.                      */
+/* ========================================================================== */
+
+type SqlClient = ReturnType<typeof postgres>;
+
+const globalForSql = globalThis as unknown as { __tubitakSql?: SqlClient };
+
+function sqlClient(): SqlClient {
+  if (globalForSql.__tubitakSql) return globalForSql.__tubitakSql;
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error('DATABASE_URL tanımlı değil.');
+  globalForSql.__tubitakSql = postgres(url, {
+    ssl: 'require',
+    max: 5,
+    idle_timeout: 20,
+    connect_timeout: 15,
+    onnotice: () => {},
+  });
+  return globalForSql.__tubitakSql;
+}
+
+/** Supabase Postgres'e bağlanacak bağlantı dizesi var mı? */
+export function isDatabaseConfigured(): boolean {
+  return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.startsWith('postgres'));
+}
+
+interface SessionRow {
+  id: string;
+  quiz_id: string;
+  pin_code: string;
+  game_mode: GameMode;
+  status: SessionStatus;
+  current_question_index: number;
+  question_started_at: string | null;
+  host_token: string;
+  created_at: string;
+}
+
+interface QuizRow {
+  id: string;
+  teacher_id: string;
+  title: string;
+  subject: string;
+  difficulty: Difficulty;
+  game_mode: GameMode;
+  created_at: string;
+}
+
+function mapSessionRow(row: SessionRow): GameSession {
+  return {
+    id: row.id,
+    quizId: row.quiz_id,
+    pinCode: row.pin_code,
+    gameMode: row.game_mode,
+    status: row.status,
+    currentQuestionIndex: row.current_question_index,
+    questionStartedAt: row.question_started_at,
+    hostToken: row.host_token,
+    createdAt: row.created_at,
+  };
+}
+
+const postgresStore: DataStore = {
+  kind: 'supabase',
+
+  async isProMember(email) {
+    const rows = (await sqlClient()`
+      select is_pro_member from public.users where lower(email) = lower(${email}) limit 1
+    `) as Array<{ is_pro_member: boolean }>;
+    return Boolean(rows[0]?.is_pro_member);
+  },
+
+  async createQuizWithSession(input) {
+    return sqlClient().begin(async (tx) => {
+      const existing = (await tx`
+        select id from public.users where lower(email) = lower(${input.teacherEmail}) limit 1
+      `) as Array<{ id: string }>;
+
+      let teacherId = existing[0]?.id;
+      if (!teacherId) {
+        const created = (await tx`
+          insert into public.users (email, role)
+          values (${input.teacherEmail}, 'teacher')
+          returning id
+        `) as Array<{ id: string }>;
+        teacherId = created[0].id;
+      }
+
+      const quizRows = (await tx`
+        insert into public.quizzes (teacher_id, title, subject, difficulty, game_mode)
+        values (${teacherId}, ${input.title}, ${input.subject}, ${input.difficulty}, ${input.gameMode})
+        returning id
+      `) as Array<{ id: string }>;
+      const quizId = quizRows[0].id;
+
+      if (input.questions.length > 0) {
+        const rows = input.questions.map((q, index) => ({
+          quiz_id: quizId,
+          question_text: q.questionText,
+          image_url: q.imageUrl,
+          options: tx.json(q.options),
+          correct_option_index: q.correctOptionIndex,
+          time_limit: q.timeLimit,
+          sort_order: index,
+        }));
+        await tx`insert into public.questions ${tx(rows)}`;
+      }
+
+      const hostToken = generateToken();
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const pinRows = (await tx`select public.generate_game_pin() as pin`) as Array<{ pin: string }>;
+        const pinCode = String(pinRows[0]?.pin ?? generatePin());
+        try {
+          const sessionRows = (await tx`
+            insert into public.game_sessions (quiz_id, pin_code, game_mode, status, host_token)
+            values (${quizId}, ${pinCode}, ${input.gameMode}, 'waiting', ${hostToken})
+            returning id
+          `) as Array<{ id: string }>;
+          return { quizId, sessionId: sessionRows[0].id, pinCode, hostToken };
+        } catch (error) {
+          if ((error as { code?: string }).code !== '23505') throw error;
+        }
+      }
+      throw new Error('Uygun PIN üretilemedi, lütfen tekrar deneyin.');
+    });
+  },
+
+  async getSessionByPin(pin) {
+    const rows = (await sqlClient()`
+      select * from public.game_sessions where pin_code = ${pin} limit 1
+    `) as SessionRow[];
+    return rows[0] ? mapSessionRow(rows[0]) : null;
+  },
+
+  async getQuiz(quizId) {
+    const rows = (await sqlClient()`
+      select * from public.quizzes where id = ${quizId} limit 1
+    `) as QuizRow[];
+    const row = rows[0];
+    if (!row) return null;
+    return {
+      id: row.id,
+      teacherId: row.teacher_id,
+      title: row.title,
+      subject: row.subject,
+      difficulty: row.difficulty,
+      gameMode: row.game_mode,
+      createdAt: row.created_at,
+    };
+  },
+
+  async getQuestions(quizId) {
+    const rows = (await sqlClient()`
+      select * from public.questions where quiz_id = ${quizId} order by sort_order asc
+    `) as Array<Parameters<typeof mapQuestionRow>[0]>;
+    return rows.map(mapQuestionRow);
+  },
+
+  async updateSession(sessionId, patch) {
+    const sql = sqlClient();
+    if (patch.status !== undefined) {
+      await sql`update public.game_sessions set status = ${patch.status} where id = ${sessionId}`;
+    }
+    if (patch.currentQuestionIndex !== undefined) {
+      await sql`update public.game_sessions set current_question_index = ${patch.currentQuestionIndex} where id = ${sessionId}`;
+    }
+    if (patch.questionStartedAt !== undefined) {
+      await sql`update public.game_sessions set question_started_at = ${patch.questionStartedAt} where id = ${sessionId}`;
+    }
+  },
+
+  async addPlayer(sessionId, nickname, skin) {
+    try {
+      const rows = (await sqlClient()`
+        insert into public.players (session_id, nickname, selected_skin)
+        values (${sessionId}, ${nickname}, ${skin})
+        returning *
+      `) as Array<Parameters<typeof mapPlayerRow>[0]>;
+      return mapPlayerRow(rows[0]);
+    } catch (error) {
+      if ((error as { code?: string }).code === '23505') {
+        throw new Error('Bu takma ad bu odada kullanılıyor.');
+      }
+      throw new Error(`Oyuncu eklenemedi: ${(error as Error).message}`);
+    }
+  },
+
+  async getPlayers(sessionId) {
+    const rows = (await sqlClient()`
+      select * from public.players where session_id = ${sessionId} order by score desc, joined_at asc
+    `) as Array<Parameters<typeof mapPlayerRow>[0]>;
+    return rows.map(mapPlayerRow);
+  },
+
+  async getPlayer(playerId) {
+    const rows = (await sqlClient()`
+      select * from public.players where id = ${playerId} limit 1
+    `) as Array<Parameters<typeof mapPlayerRow>[0]>;
+    return rows[0] ? mapPlayerRow(rows[0]) : null;
+  },
+
+  async updatePlayer(playerId, patch) {
+    const sql = sqlClient();
+    if (patch.score !== undefined) {
+      await sql`update public.players set score = ${patch.score} where id = ${playerId}`;
+    }
+    if (patch.correctCount !== undefined) {
+      await sql`update public.players set correct_count = ${patch.correctCount} where id = ${playerId}`;
+    }
+    if (patch.streak !== undefined) {
+      await sql`update public.players set streak = ${patch.streak} where id = ${playerId}`;
+    }
+    if (patch.bestStreak !== undefined) {
+      await sql`update public.players set best_streak = ${patch.bestStreak} where id = ${playerId}`;
+    }
+    if (patch.position3d !== undefined) {
+      await sql`update public.players set position_3d = ${sql.json(patch.position3d)} where id = ${playerId}`;
+    }
+    if (patch.answers !== undefined) {
+      await sql`update public.players set answers = ${sql.json(patch.answers)} where id = ${playerId}`;
+    }
+  },
+};
+
+export function getStore(): DataStore {
+  return isDatabaseConfigured() ? postgresStore : memoryStore;
+}

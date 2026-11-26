@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1000px 600px at 15% -10%, rgba(45, 226, 255, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(255, 45, 146, 0.16), transparent 55%),
+    #070b1d;
+  color: #eaf0ff;
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/10 bg-space-800/70 p-5 shadow-lg backdrop-blur;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-white/55;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-white/15 bg-space-900/70 px-3.5 py-2.5 text-sm text-white
+      placeholder:text-white/30 focus:border-neon-cyan/70 focus:outline-none focus:ring-2 focus:ring-neon-cyan/20;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold
+      transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-neon-cyan to-neon-lime text-space-900 hover:brightness-110;
+  }
+
+  .btn-secondary {
+    @apply btn border border-white/15 bg-white/5 text-white hover:bg-white/10;
+  }
+
+  .btn-danger {
+    @apply btn bg-neon-pink/90 text-white hover:bg-neon-pink;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5
+      text-[11px] font-semibold text-white/80;
+  }
+
+  .pro-badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-neon-amber/40 bg-neon-amber/15
+      px-2 py-0.5 text-[11px] font-bold text-neon-amber;
+  }
+}

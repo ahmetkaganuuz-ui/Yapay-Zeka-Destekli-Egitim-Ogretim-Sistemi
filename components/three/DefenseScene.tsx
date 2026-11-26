@@ -1,0 +1,76 @@
+'use client';
+
+import { Html, Sparkles } from '@react-three/drei';
+import { SkinCharacter } from './SkinCharacter';
+import { SceneCanvas } from './SceneCanvas';
+import type { PublicPlayer } from '@/lib/types';
+
+const MAX_BLOCKS = 12;
+
+/**
+ * Mod 3 — 3D Kale Savunması.
+ * Her doğru cevap kaleye bir blok ekler; blok sayısı yalnızca doğru cevap
+ * sayısı ve hıza bağlı puandan gelir.
+ */
+export function DefenseScene({ players }: { players: PublicPlayer[] }) {
+  const columns = Math.min(4, Math.max(1, players.length));
+  const spacingX = 3.2;
+  const spacingZ = 3.4;
+
+  return (
+    <SceneCanvas cameraPosition={[0, 9, 12]} className="h-[300px] w-full sm:h-[380px]">
+      {/* Ortak deniz */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.4, 0]}>
+        <planeGeometry args={[40, 40]} />
+        <meshStandardMaterial color="#0a1a3a" roughness={0.6} metalness={0.4} />
+      </mesh>
+
+      {players.map((player, i) => {
+        const col = i % columns;
+        const row = Math.floor(i / columns);
+        const x = (col - (columns - 1) / 2) * spacingX;
+        const z = (row - 1) * spacingZ;
+        const blocks = Math.max(1, Math.round(player.progress * MAX_BLOCKS));
+
+        return (
+          <group key={player.id} position={[x, 0, z]}>
+            {/* Ada */}
+            <mesh position={[0, -0.15, 0]}>
+              <cylinderGeometry args={[1.4, 1.6, 0.4, 8]} />
+              <meshStandardMaterial color="#123a2a" roughness={0.9} />
+            </mesh>
+
+            {/* Savunma blokları */}
+            {Array.from({ length: blocks }, (_, b) => (
+              <mesh key={b} position={[0, 0.35 + b * 0.32, 0]} rotation={[0, b * 0.22, 0]}>
+                <boxGeometry args={[1.0 - b * 0.03, 0.3, 1.0 - b * 0.03]} />
+                <meshStandardMaterial
+                  color={b >= MAX_BLOCKS - 2 ? '#ffb020' : '#2de2ff'}
+                  emissive={b >= MAX_BLOCKS - 2 ? '#ffb020' : '#2de2ff'}
+                  emissiveIntensity={0.2}
+                  roughness={0.4}
+                  metalness={0.3}
+                />
+              </mesh>
+            ))}
+
+            <SkinCharacter
+              skin={player.selectedSkin}
+              position={[1.35, 0.05, 0.9]}
+              scale={0.6}
+              phase={i * 0.8}
+            />
+
+            <Html center distanceFactor={14} position={[0, 0.35 + blocks * 0.32 + 0.8, 0]}>
+              <div className="whitespace-nowrap rounded-full bg-space-900/80 px-2 py-0.5 text-[10px] font-semibold text-neon-lime">
+                {player.nickname} · {blocks} blok
+              </div>
+            </Html>
+          </group>
+        );
+      })}
+
+      <Sparkles count={50} scale={[14, 6, 14]} size={2.5} speed={0.5} color="#a3ff12" />
+    </SceneCanvas>
+  );
+}
