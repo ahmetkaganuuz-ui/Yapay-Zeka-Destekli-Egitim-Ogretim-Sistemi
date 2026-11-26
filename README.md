@@ -112,3 +112,21 @@ Notlar:
   hesabıyla adlandırılmış tünel veya bir sunucu gerekir.
 - Site yalnızca bu bilgisayar açıkken ve süreçler çalışırken erişilebilir.
 - Günlükler: `.tools/server.log`, `.tools/tunnel.log`, `.tools/build.log`.
+
+### Kalıcı adres (adlandırılmış tünel)
+
+Hızlı tünel adresi her başlatmada değişir. Sabit bir alan adı için bir kez Cloudflare hesabı bağlanır:
+
+```bash
+bun run public -- login                        # tarayıcıda hesabı yetkilendir (tek sefer)
+bun run public -- setup oyun.alanadin.com      # tünel + DNS kaydı oluşturur
+bun run public                                 # artık KALICI URL yazılır
+```
+
+- Alan adı Cloudflare hesabında bir **zone** olarak ekli olmalı (nameserver'lar Cloudflare'e yönlendirilmiş).
+- `setup`, `tubitak` adlı tüneli oluşturur, `oyun.alanadin.com` için CNAME kaydı ekler ve
+  seçimi `.tools/named-tunnel.json` dosyasına yazar (gitignore'da, kimlik bilgisi içermez).
+- Cloudflare giriş sertifikası `%USERPROFILE%\.cloudflared\cert.pem` altında durur; depoya girmez.
+- Sabit adresi bırakmak için: `rm .tools/named-tunnel.json` → tekrar hızlı tünel kullanılır.
+- Aynı tüneli başka bir makinede kullanmak için `cloudflared tunnel token tubitak` çıktısını
+  `TUNNEL_TOKEN` ortam değişkeni olarak vermek yeterlidir.
