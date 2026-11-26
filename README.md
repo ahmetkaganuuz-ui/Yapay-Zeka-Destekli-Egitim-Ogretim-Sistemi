@@ -113,7 +113,25 @@ Notlar:
 - Site yalnızca bu bilgisayar açıkken ve süreçler çalışırken erişilebilir.
 - Günlükler: `.tools/server.log`, `.tools/tunnel.log`, `.tools/build.log`.
 
-### Kalıcı adres (adlandırılmış tünel)
+### Kalıcı adres — ngrok (alan adı gerektirmez)
+
+Cloudflare hesabında alan adı yoksa ücretsiz ngrok statik alan adı kullanılabilir:
+
+1. <https://dashboard.ngrok.com/signup> ile ücretsiz hesap aç.
+2. **Your Authtoken** sayfasındaki token'ı `.tools/ngrok-token` dosyasına yaz (chat'e/repoya koyma).
+3. **Domains → New Domain** ile ücretsiz statik adresi al (örn. `ad-soyad-tr.ngrok-free.app`).
+4. Bağla ve başlat:
+
+```bash
+bun run public -- setup-ngrok ad-soyad-tr.ngrok-free.app
+bun run public          # → KALICI URL : https://ad-soyad-tr.ngrok-free.app
+```
+
+Ücretsiz planda tarayıcıda bir kez "Visit Site" uyarı sayfası çıkar ve aylık trafik sınırı vardır;
+uygulamanın kendi API çağrıları çerez alındıktan sonra bu sayfaya takılmaz.
+Seçimi bırakmak için `.tools/ngrok.json` dosyasını sil — hızlı tünele döner.
+
+### Kalıcı adres (Cloudflare adlandırılmış tünel, alan adı gerekir)
 
 Hızlı tünel adresi her başlatmada değişir. Sabit bir alan adı için bir kez Cloudflare hesabı bağlanır:
 

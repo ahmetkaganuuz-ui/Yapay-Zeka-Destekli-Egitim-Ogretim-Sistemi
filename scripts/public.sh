@@ -6,7 +6,8 @@
 #   bun run public -- --rebuild       # her durumda yeniden derle
 #   bun run public -- stop            # bu scriptin başlattığı süreçleri durdur
 #   bun run public -- login           # Cloudflare hesabına giriş (tek sefer)
-#   bun run public -- setup <alan>    # kalıcı adres: adlandırılmış tünel + DNS kaydı
+#   bun run public -- setup <alan>    # kalıcı adres: Cloudflare adlandırılmış tünel + DNS
+#   bun run public -- setup-ngrok <alan>  # kalıcı adres: ngrok statik alan adı
 #
 # Port seçmek için: APP_PORT=3001 bun run public
 # (PORT değişkeni bilerek yok sayılır: bazı geliştirme araçları onu kendisi için ayarlıyor.)
@@ -30,6 +31,9 @@ PID_TUNNEL="$TOOLS/tunnel.pid"
 CF="$TOOLS/cloudflared.exe"
 NAMED_CFG="$TOOLS/named-tunnel.json"
 LOGIN_CERT="${USERPROFILE:-$HOME}/.cloudflared/cert.pem"
+NGROK_CFG="$TOOLS/ngrok.json"
+NGROK="$TOOLS/ngrok.exe"
+NGROK_TOKEN_FILE="$TOOLS/ngrok-token"
 
 CB=$'\033[1;36m'; OK=$'\033[1;32m'; WARN=$'\033[1;33m'; ERR=$'\033[1;31m'; DIM=$'\033[2m'; RST=$'\033[0m'
 say()  { printf "${CB}▸${RST} %s\n" "$*"; }
@@ -65,8 +69,33 @@ download_cf() {
   ok "cloudflared hazır"
 }
 
-# named-tunnel.json içinden alan oku: named_get tunnel | named_get hostname
-named_get() { sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$NAMED_CFG" 2>/dev/null | head -1; }
+# JSON ayarından alan oku: named_get tunnel | named_get hostname
+get_json() { sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$2" 2>/dev/null | head -1; }
+named_get() { get_json "$1" "$NAMED_CFG"; }
+
+download_ngrok() {
+  [ -f "$NGROK" ] && return 0
+  say "ngrok indiriliyor…"
+  local zip="$TOOLS/ngrok.zip"
+  curl -fL --retry 2 --max-time 180 -o "$zip" https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-windows-amd64.zip \
+    || die "ngrok indirilemedi; elle koyabilirsin: .tools/ngrok.exe"
+  powershell -NoProfile -Command "Expand-Archive -LiteralPath '$zip' -DestinationPath '$TOOLS' -Force" >/dev/null 2>&1 \
+    || die "ngrok arşivi açılamadı ($zip)"
+  rm -f "$zip"
+  [ -f "$NGROK" ] || die "ngrok.exe bulunamadı; .tools/ klasörünü kontrol et"
+  ok "ngrok hazır"
+}
+
+do_setup_ngrok() {
+  local domain="$1"
+  case "$domain" in *.*) ;; *) die "Geçersiz adres: $domain (örnek: ad-soyad-tr.ngrok-free.app)" ;; esac
+  domain="$(printf '%s' "$domain" | tr 'A-Z' 'a-z' | sed 's#^https\?://##; s#/$##')"
+  download_ngrok
+  [ -s "$NGROK_TOKEN_FILE" ] || die "Authtoken yok. dashboard.ngrok.com → Your Authtoken'dan kopyalayıp .tools/ngrok-token dosyasına yapıştır (bana gönderme)."
+  printf '{ "domain": "%s" }\n' "$domain" > "$NGROK_CFG"
+  ok "Statik adres kaydedildi: https://$domain"
+  ok "Şimdi çalıştır: bun run public"
+}
 
 do_login() {
   download_cf
@@ -154,8 +183,12 @@ while [ $# -gt 0 ]; do
       ACTION=setup
       if [ $# -ge 2 ]; then SETUP_HOST="$2"; shift; fi
       ;;
-    -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-    *) die "Bilinmeyen argüman: $1 (kullanım: bun run public [--rebuild|stop|login|setup <alan>])" ;;
+    setup-ngrok|--setup-ngrok)
+      ACTION=setup_ngrok
+      if [ $# -ge 2 ]; then SETUP_HOST="$2"; shift; fi
+      ;;
+    -h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) die "Bilinmeyen argüman: $1 (kullanım: bun run public [--rebuild|stop|login|setup <alan>|setup-ngrok <alan>])" ;;
   esac
   shift
 done
@@ -163,6 +196,7 @@ done
 case "$ACTION" in
   login) do_login; exit 0 ;;
   setup) [ -n "$SETUP_HOST" ] || die "Kullanım: bun run public -- setup oyun.alanadin.com"; do_setup "$SETUP_HOST"; exit 0 ;;
+  setup_ngrok) [ -n "$SETUP_HOST" ] || die "Kullanım: bun run public -- setup-ngrok ad.ngrok-free.app"; do_setup_ngrok "$SETUP_HOST"; exit 0 ;;
 esac
 
 BUN="$(bun_bin)"
@@ -212,9 +246,32 @@ fi
 TUNNEL_PID="$(cat "$PID_TUNNEL" 2>/dev/null)"
 TUNNEL_NAME="$(named_get tunnel)"
 TUNNEL_HOST="$(named_get hostname)"
+NGROK_DOMAIN="$(get_json domain "$NGROK_CFG")"
 KALICI=0
 
-if [ -n "$TUNNEL_HOST" ]; then
+if [ -n "$NGROK_DOMAIN" ]; then
+  # --- ngrok statik alan adı: adres hep aynı ---------------------------------
+  KALICI=1
+  URL="https://$NGROK_DOMAIN"
+  download_ngrok
+  [ -s "$NGROK_TOKEN_FILE" ] || die "Authtoken bulunamadı: .tools/ngrok-token (dashboard.ngrok.com → Your Authtoken)"
+  if alive "$TUNNEL_PID" && wait_http "$URL/" 8; then
+    ok "ngrok tüneli zaten çalışıyor (PID $TUNNEL_PID)"
+  else
+    say "ngrok tüneli açılıyor ($NGROK_DOMAIN)…"
+    : > "$LOG_TUNNEL"
+    NGROK_AUTHTOKEN="$(tr -d '\r\n' < "$NGROK_TOKEN_FILE")" \
+      nohup "$NGROK" http "http://$HOSTIP:$PORT" --url "https://$NGROK_DOMAIN" --log stdout > "$LOG_TUNNEL" 2>&1 &
+    TUNNEL_PID="$(winpid_of "$!")"; [ -n "$TUNNEL_PID" ] || TUNNEL_PID="$!"
+    echo "$TUNNEL_PID" > "$PID_TUNNEL"
+    for _ in $(seq 1 40); do
+      wait_http "$URL/" 1 && break
+      alive "$TUNNEL_PID" || { tail -n 15 "$LOG_TUNNEL" >&2; die "ngrok kapandı (log: .tools/tunnel.log)"; }
+      sleep 1
+    done
+    ok "ngrok tüneli açıldı (PID $TUNNEL_PID)"
+  fi
+elif [ -n "$TUNNEL_HOST" ]; then
   # --- Adlandırılmış tünel: adres hep aynı -----------------------------------
   KALICI=1
   URL="https://$TUNNEL_HOST"
@@ -277,8 +334,10 @@ printf "${OK}  Süreçler  : ${RST}sunucu PID %s  •  tünel PID %s\n" "$SERVER
 printf "${OK}%s${RST}\n" "$LINE"
 printf "  Telefon ve bilgisayar aynı adrese girip aynı PIN ile oynayabilir.\n"
 if [ "$KALICI" = 1 ]; then
-  printf "  Bu adres kalıcıdır (%s); yeniden başlatmalarda değişmez.\n" "$TUNNEL_HOST"
+  printf "  Bu adres kalıcıdır; yeniden başlatmalarda değişmez.\n"
 else
-  printf "  ${WARN}!${RST} Adres geçici ve her başlatmada değişir. Kalıcı adres: ${CB}bun run public -- login${RST} → ${CB}bun run public -- setup oyun.alanadin.com${RST}\n"
+  printf "  ${WARN}!${RST} Adres geçici ve her başlatmada değişir. Kalıcı adres için:\n"
+  printf "    ngrok (alan adı gerekmez): .tools/ngrok-token + ${CB}bun run public -- setup-ngrok ad.ngrok-free.app${RST}\n"
+  printf "    Cloudflare (alan adı gerekir): ${CB}bun run public -- login${RST} → ${CB}setup oyun.alanadin.com${RST}\n"
 fi
 printf "  Durdurmak için: ${CB}bun run public -- stop${RST}\n\n"
