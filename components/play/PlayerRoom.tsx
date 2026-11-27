@@ -54,11 +54,8 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     setAnswerError(null);
   }, [questionIndex, status]);
 
-  // Nefes göstergesi canlı kalsın.
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 500);
-    return () => clearInterval(timer);
-  }, []);
+  // Nefes göstergesi yalnızca dolarken canlı tutulur; doluyken gereksiz
+  // yeniden çizim yapılmaz.
 
   // Sunucudan gelen basamak bilgisini yerel tırmanma durumuna aktar.
   const myStep = state?.me?.step ?? 0;
@@ -109,6 +106,14 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   const maxEnergy = state?.play?.maxEnergy ?? PLAY.maxEnergy;
   const energy = climb ? refillEnergy(climb, now).energy : maxEnergy;
   const step = climb?.step ?? myStep;
+
+  // Nefes dolarken 500 ms'de bir sayaç çalışır; dolunca zamanlayıcı durur.
+  useEffect(() => {
+    if (status !== 'active' || !climb) return;
+    if (refillEnergy(climb, Date.now()).energy >= maxEnergy) return;
+    const timer = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(timer);
+  }, [status, climb, maxEnergy]);
 
   // Parkur: zıpla — basamak kazan, nefes harca.
   const hop = useCallback(async () => {

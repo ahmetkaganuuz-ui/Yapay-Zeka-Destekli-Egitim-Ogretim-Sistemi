@@ -30,6 +30,8 @@ export interface DataStore {
   isProMember(email: string): Promise<boolean>;
   createQuizWithSession(input: CreateQuizInput): Promise<CreatedGame>;
   getSessionByPin(pin: string): Promise<GameSession | null>;
+  /** Oturum ve oyuncuları tek sorguda getirir (yoklama gecikmesini yarıya indirir). */
+  getSessionSnapshot(pin: string): Promise<{ session: GameSession; players: Player[] } | null>;
   getQuiz(quizId: string): Promise<Quiz | null>;
   getQuestions(quizId: string): Promise<Question[]>;
   updateSession(
@@ -135,6 +137,11 @@ const memoryStore: DataStore = {
   },
   async getSessionByPin(pin) {
     return [...memoryDb().sessions.values()].find((s) => s.pinCode === pin) ?? null;
+  },
+  async getSessionSnapshot(pin) {
+    const session = [...memoryDb().sessions.values()].find((s) => s.pinCode === pin);
+    if (!session) return null;
+    return { session, players: await memoryStore.getPlayers(session.id) };
   },
   async getQuiz(quizId) {
     return memoryDb().quizzes.get(quizId) ?? null;
@@ -319,6 +326,31 @@ const postgresStore: DataStore = {
       select * from public.game_sessions where pin_code = ${pin} limit 1
     `) as SessionRow[];
     return rows[0] ? mapSessionRow(rows[0]) : null;
+  },
+
+  async getSessionSnapshot(pin) {
+    // Tek tur: oturum + oyuncular (iki ayrı gidiş-dönüş yerine bir tane).
+    const rows = (await sqlClient()`
+      select
+        s.id, s.quiz_id, s.pin_code, s.game_mode, s.status, s.current_question_index,
+        s.question_started_at, s.host_token, s.created_at,
+        coalesce(
+          jsonb_agg(to_jsonb(p) order by p.score desc, p.joined_at asc)
+            filter (where p.id is not null),
+          '[]'::jsonb
+        ) as players
+      from public.game_sessions s
+      left join public.players p on p.session_id = s.id
+      where s.pin_code = ${pin}
+      group by s.id
+      limit 1
+    `) as Array<SessionRow & { players: Array<Parameters<typeof mapPlayerRow>[0]> }>;
+    const row = rows[0];
+    if (!row) return null;
+    return {
+      session: mapSessionRow(row),
+      players: (row.players ?? []).map(mapPlayerRow),
+    };
   },
 
   async getQuiz(quizId) {

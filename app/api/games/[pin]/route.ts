@@ -4,6 +4,7 @@ import { getStore } from '@/lib/store';
 import { currentAccountId } from '@/lib/auth';
 import { buildGameState } from '@/lib/game';
 import { calculateScore } from '@/lib/scoring';
+import { clearSessionCache, getQuizBundle } from '@/lib/gameCache';
 import {
   PLAY,
   climbPosition,
@@ -50,7 +51,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
   const session = await store.getSessionByPin(params.pin);
   if (!session) return errorJson('Bu PIN ile aktif bir oyun bulunamadı.', 404);
 
-  const questions = await store.getQuestions(session.quizId);
+  const { questions } = await getQuizBundle(store, session.quizId);
   const isHost = Boolean(body.hostToken && body.hostToken === session.hostToken);
 
   switch (body.action) {
@@ -73,6 +74,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       const skin = String(body.skin ?? 'astro');
       try {
         const player = await store.addPlayer(session.id, nickname, skin, currentAccountId());
+        clearSessionCache(session.id);
         return json({ playerId: player.id, nickname: player.nickname, skin: player.selectedSkin }, 201);
       } catch (error) {
         return errorJson(error instanceof Error ? error.message : 'Oyuncu eklenemedi.', 500);
@@ -90,6 +92,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         currentQuestionIndex: 0,
         questionStartedAt: new Date().toISOString(),
       });
+      clearSessionCache(session.id);
       break;
     }
 
@@ -107,6 +110,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
           questionStartedAt: new Date().toISOString(),
         });
       }
+      clearSessionCache(session.id);
       break;
     }
 
@@ -114,6 +118,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
     case 'finish': {
       if (!isHost) return errorJson('Bu işlem için ev sahibi yetkisi gerekiyor.', 403);
       await store.updateSession(session.id, { status: 'finished' as SessionStatus });
+      clearSessionCache(session.id);
       break;
     }
 
@@ -182,6 +187,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       if (summit) {
         await store.updateSession(session.id, { status: 'finished' as SessionStatus });
       }
+      clearSessionCache(session.id);
 
       return json({
         correct,
@@ -223,6 +229,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       if (summit) {
         await store.updateSession(session.id, { status: 'finished' as SessionStatus });
       }
+      clearSessionCache(session.id);
 
       return json({
         step: nextStep,

@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import { LobbyScene } from './LobbyScene';
 import { TowerClimbScene } from './TowerClimbScene';
 import { RaceScene } from './RaceScene';
@@ -16,8 +17,9 @@ interface GameSceneProps {
 /**
  * Aktif oyun moduna göre doğru 3D sahneyi seçer.
  * Lobide karakter seçimi, sonuçta podyum gösterilir.
+ * memo: oyuncu listesi değişmedikçe (ör. nefes sayacı tikleri) sahne yeniden çizilmez.
  */
-export function GameScene({ mode, status, players }: GameSceneProps) {
+export const GameScene = memo(function GameScene({ mode, status, players }: GameSceneProps) {
   if (status === 'waiting') return <LobbyScene players={players} />;
   if (status === 'finished') return <PodiumScene players={players} />;
 
@@ -30,4 +32,4 @@ export function GameScene({ mode, status, players }: GameSceneProps) {
     default:
       return <TowerClimbScene players={players} />;
   }
-}
+});

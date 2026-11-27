@@ -84,10 +84,13 @@ export function useGameState(pin: string, options: Options = {}) {
   // Realtime yedeklemesi. Sorular 15 sn'de bir otomatik ilerlediği için
   // yoklama aralığı kısa tutulur; aksi halde süresi dolmuş soru ekranda kalır.
   const interval = pollMs ?? (realtime === 'subscribed' ? 2500 : 1500);
+  // Oyun bittikten sonra durum değişmez; boşuna yoklama yapılmaz.
+  const finished = state?.session.status === 'finished';
   useEffect(() => {
+    if (finished) return;
     const timer = setInterval(() => void refresh(), interval);
     return () => clearInterval(timer);
-  }, [refresh, interval]);
+  }, [refresh, interval, finished]);
 
   const sessionId = state?.session.id ?? null;
 

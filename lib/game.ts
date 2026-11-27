@@ -1,6 +1,7 @@
 import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
 import { PLAY, progressForStep, readClimb } from '@/lib/gameplay';
+import { clearSessionCache, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
 
 export interface StateOptions {
   playerId?: string | null;
@@ -47,6 +48,7 @@ async function advanceOnSchedule(
   const target = session.currentQuestionIndex + due;
   if (target >= totalQuestions) {
     await store.updateSession(session.id, { status: 'finished' });
+    clearSessionCache(session.id);
     return { ...session, status: 'finished' };
   }
 
@@ -55,6 +57,7 @@ async function advanceOnSchedule(
     currentQuestionIndex: target,
     questionStartedAt: nextStartedAt,
   });
+  clearSessionCache(session.id);
   return { ...session, currentQuestionIndex: target, questionStartedAt: nextStartedAt };
 }
 
@@ -73,16 +76,13 @@ export async function buildGameState(
   options: StateOptions = {},
 ): Promise<{ state: GameState; hostToken: string } | null> {
   const store = getStore();
-  const found = await store.getSessionByPin(pin);
-  if (!found) return null;
+  const snapshot = await getSessionSnapshot(store, pin);
+  if (!snapshot) return null;
 
-  const [quiz, questions] = await Promise.all([
-    store.getQuiz(found.quizId),
-    store.getQuestions(found.quizId),
-  ]);
-
-  const session = await advanceOnSchedule(found, questions.length, store);
-  const players = await store.getPlayers(session.id);
+  const { quiz, questions } = await getQuizBundle(store, snapshot.session.quizId);
+  const session = await advanceOnSchedule(snapshot.session, questions.length, store);
+  // Soru ilerlese de oyuncu listesi değişmez; önbellekteki listeyi kullanabiliriz.
+  const players = snapshot.players;
 
   const isHost = Boolean(
     options.hostToken && session.hostToken && options.hostToken === session.hostToken,
