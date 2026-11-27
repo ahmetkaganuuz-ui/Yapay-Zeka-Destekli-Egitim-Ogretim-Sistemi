@@ -1,0 +1,14 @@
+{
+  "id": "tarih-ataturk",
+  "title": "Atatürk'ün Hayatı ve İlkeleri",
+  "subject": "Tarih",
+  "difficulty": "easy",
+  "questions": [
+    ["Atatürk nerede doğmuştur?", "Selanik", "Ankara", "İstanbul", "İzmir"],
+    ["Atatürk hangi tarihte vefat etmiştir?", "10 Kasım 1938", "10 Kasım 1939", "29 Ekim 1938", "19 Mayıs 1938"],
+    ["Atatürk'ün soyadı kanunla hangi yıl verilmiştir?", "1934", "1923", "1928", "1930"],
+    ["Halkçılık ilkesi neyi ifade eder?", "Toplumda ayrıcalık olmamasını", "Devletin dini yönetmesini", "Özel sektörün güçlenmesini", "Ordu yönetimini"],
+    ["Laiklik ilkesi neyi ifade eder?", "Din ve devlet işlerinin ayrılmasını", "Dinin yasaklanmasını", "Devletin dini yönetmesini", "Okulların kapatılmasını"],
+    ["Atatürk'ün 'Yurtta sulh, cihanda sulh' sözü hangi ilkeyle en çok ilişkilidir?", "İnkılapçılık", "Devletçilik", "Halkçılık", "Laiklik"]
+  ]
+}

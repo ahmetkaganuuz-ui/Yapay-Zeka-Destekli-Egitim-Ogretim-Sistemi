@@ -1,0 +1,13 @@
+{
+  "id": "biyoloji-besin-zinciri",
+  "title": "Besin Zinciri ve Enerji Akışı",
+  "subject": "Biyoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Besin zincirinde otçul canlılara ne denir?", "Birincil tüketici", "Üretici", "Ayrıştırıcı", "Üçüncül tüketici"],
+    ["Enerji besin zincirinde hangi yönde akar?", "Üreticiden tüketiciye", "Tüketiciden üreticiye", "Rastgele", "Yalnızca ayrıştırıcıya"],
+    ["Bir canlının doğadaki görevine ne denir?", "Ekolojik niş", "Habitat", "Popülasyon", "Komünite"],
+    ["Aynı türe ait bireylerin oluşturduğu topluluğa ne denir?", "Popülasyon", "Komünite", "Ekosistem", "Biyom"],
+    ["Zincirde enerji miktarı her basamakta ne olur?", "Azalır", "Artar", "Değişmez", "İkiye katlanır"]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "fizik-yogunluk",
+  "title": "Yoğunluk ve Yüzdürme",
+  "subject": "Fizik",
+  "difficulty": "easy",
+  "questions": [
+    ["Yoğunluk nasıl hesaplanır?", "Kütle / hacim", "Hacim / kütle", "Kütle × hacim", "Ağırlık / kütle"],
+    ["Suyun yoğunluğu yaklaşık kaç g/cm³'tür?", "1", "0,5", "2", "10"],
+    ["Suda yüzen bir cismin yoğunluğu nasıldır?", "Suyun yoğunluğundan küçük", "Suyun yoğunluğundan büyük", "Suyun yoğunluğuna eşit ve katı", "Sıfır"],
+    ["Buz neden suda yüzer?", "Yoğunluğu sudan küçük olduğu için", "Sıcak olduğu için", "Hafif olduğu için değil, şekli yüzünden", "Suyu ittiği için"],
+    ["Aynı hacimdeki demir ve tahta karşılaştırıldığında hangisi daha ağırdır?", "Demir", "Tahta", "Eşit", "Belirlenemez"]
+  ]
+}

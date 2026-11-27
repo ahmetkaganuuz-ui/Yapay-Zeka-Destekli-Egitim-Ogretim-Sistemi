@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-solunum",
+  "title": "Solunum Sistemi",
+  "subject": "Biyoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Solunum organımız hangisidir?", "Akciğer", "Kalp", "Mide", "Böbrek"],
+    ["Gaz alışverişi akciğerde hangi yapılarda gerçekleşir?", "Alveoller", "Bronşlar", "Soluk borusu", "Diyafram"],
+    ["Soluk alırken diyafram kası ne yapar?", "Kasılıp aşağı iner", "Gevşeyip yukarı çıkar", "Hareket etmez", "Daralır"],
+    ["Hücrelerde oksijen kullanılarak enerji üretimine ne denir?", "Solunum", "Fotosentez", "Sindirim", "Boşaltım"],
+    ["Sigara akciğerlerde hangi hastalığa yol açabilir?", "Akciğer kanseri", "Diyabet", "Anemi", "Guatr"],
+    ["Soluk borusunun gırtlağın altındaki dallanma noktasına ne denir?", "Bronş", "Alveol", "Diyafram", "Plevra"]
+  ]
+}

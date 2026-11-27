@@ -1,0 +1,14 @@
+{
+  "id": "fizik-is-guc-enerji",
+  "title": "İş, Güç ve Enerji",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    ["İşin birimi nedir?", "Joule", "Newton", "Watt", "Pascal"],
+    ["Gücün birimi nedir?", "Watt", "Joule", "Newton", "Volt"],
+    ["Güç nasıl hesaplanır?", "İş / zaman", "İş × zaman", "Kuvvet × kütle", "Yol / zaman"],
+    ["Hareket eden cismin sahip olduğu enerji hangisidir?", "Kinetik enerji", "Potansiyel enerji", "Isı enerjisi", "Kimyasal enerji"],
+    ["Yüksekte duran cismin sahip olduğu enerji hangisidir?", "Potansiyel enerji", "Kinetik enerji", "Ses enerjisi", "Nükleer enerji"],
+    ["Enerjinin yoktan var olamayacağını söyleyen yasa hangisidir?", "Enerjinin korunumu", "Newton'un ikinci yasası", "Arşimet ilkesi", "Pascal ilkesi"]
+  ]
+}

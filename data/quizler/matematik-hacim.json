@@ -1,0 +1,13 @@
+{
+  "id": "matematik-hacim",
+  "title": "Hacim ve Birimler",
+  "subject": "Matematik",
+  "difficulty": "medium",
+  "questions": [
+    ["Bir ayrıtı 3 cm olan küpün hacmi kaç cm³'tür?", "27", "9", "18", "12"],
+    ["1 litre kaç mililitredir?", "1000", "100", "10", "10000"],
+    ["1 metreküp kaç litredir?", "1000", "100", "10", "10000"],
+    ["Eni 2, boyu 3, yüksekliği 4 cm olan dikdörtgenler prizmasının hacmi kaç cm³'tür?", "24", "12", "9", "36"],
+    ["1 kilogram kaç gramdır?", "1000", "100", "10", "10000"]
+  ]
+}

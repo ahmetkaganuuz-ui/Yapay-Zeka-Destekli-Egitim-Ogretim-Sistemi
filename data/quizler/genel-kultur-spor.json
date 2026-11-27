@@ -1,0 +1,13 @@
+{
+  "id": "genel-kultur-spor",
+  "title": "Spor ve Sağlık",
+  "subject": "Genel Kültür",
+  "difficulty": "easy",
+  "questions": [
+    ["Futbolda bir takım sahada kaç oyuncuyla oynar?", "11", "10", "12", "9"],
+    ["Basketbolda potaya atılan ve faul olmayan normal basket kaç puandır?", "2", "1", "3", "4"],
+    ["Yüzme hangi spor dalıdır?", "Su sporu", "Kara sporu", "Kış sporu", "Hava sporu"],
+    ["Düzenli egzersiz neyi destekler?", "Kalp ve kas sağlığını", "Uykuyu bozar", "Kas kaybını", "Nefes almayı zorlaştırır"],
+    ["Voleybolda bir takım sahada kaç oyuncuyla oynar?", "6", "5", "7", "8"]
+  ]
+}

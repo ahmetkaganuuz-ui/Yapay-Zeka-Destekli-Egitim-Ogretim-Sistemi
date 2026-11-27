@@ -1,0 +1,14 @@
+{
+  "id": "fizik-isi-sicaklik",
+  "title": "Isı ve Sıcaklık",
+  "subject": "Fizik",
+  "difficulty": "easy",
+  "questions": [
+    ["Sıcaklığın SI birimi nedir?", "Kelvin", "Joule", "Newton", "Watt"],
+    ["Isı hangi yolla ölçülür?", "Kalorimetre ile", "Termometre ile", "Barometre ile", "Ampermetre ile"],
+    ["Su deniz seviyesinde kaç °C'de kaynar?", "100", "0", "50", "212"],
+    ["Isı alışverişi hangi yönde gerçekleşir?", "Sıcaktan soğuğa", "Soğuktan sıcağa", "Her iki yönde eşit", "Yalnızca metallerde"],
+    ["Isı iletiminin en hızlı olduğu madde türü hangisidir?", "Metaller", "Plastikler", "Gazlar", "Camlar"],
+    ["Isıtılan maddelerin hacmi genellikle ne olur?", "Artar", "Azalır", "Değişmez", "Sıfırlanır"]
+  ]
+}

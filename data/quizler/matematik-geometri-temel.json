@@ -1,0 +1,14 @@
+{
+  "id": "matematik-geometri-temel",
+  "title": "Temel Geometri",
+  "subject": "Matematik",
+  "difficulty": "easy",
+  "questions": [
+    ["Üç kenarı olan çokgene ne denir?", "Üçgen", "Dörtgen", "Beşgen", "Altıgen"],
+    ["Bütün kenarları eşit olan dörtgene ne denir?", "Kare", "Dikdörtgen", "Yamuk", "Paralelkenar"],
+    ["Bir üçgenin iç açıları toplamı kaç derecedir?", "180", "90", "360", "270"],
+    ["Bir dörtgenin iç açıları toplamı kaç derecedir?", "360", "180", "270", "540"],
+    ["Dik açı kaç derecedir?", "90", "45", "180", "60"],
+    ["Çemberin merkezinden geçen en uzun kirişe ne denir?", "Çap", "Yarıçap", "Yay", "Teğet"]
+  ]
+}

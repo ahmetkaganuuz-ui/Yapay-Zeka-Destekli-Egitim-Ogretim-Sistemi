@@ -321,13 +321,14 @@ export default function TeacherPage() {
         options: string[];
         correctOptionIndex: number;
         timeLimit: number;
+        imageUrl?: string | null;
       }>).map((q) => ({
         id: crypto.randomUUID(),
         questionText: q.questionText,
         options: [...q.options, '', '', '', ''].slice(0, 4),
         correctOptionIndex: q.correctOptionIndex,
         timeLimit: q.timeLimit,
-        imageUrl: null,
+        imageUrl: q.imageUrl ?? null,
         imagePrompt: '',
       }));
 

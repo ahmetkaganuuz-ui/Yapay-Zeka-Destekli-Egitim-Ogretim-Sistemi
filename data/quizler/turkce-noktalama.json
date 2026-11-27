@@ -1,0 +1,14 @@
+{
+  "id": "turkce-noktalama",
+  "title": "Noktalama İşaretleri",
+  "subject": "Türkçe",
+  "difficulty": "easy",
+  "questions": [
+    ["Cümle sonunda hangi işaret kullanılır?", "Nokta", "Virgül", "İki nokta", "Tire"],
+    ["Soru cümlelerinin sonunda hangi işaret kullanılır?", "Soru işareti", "Ünlem", "Nokta", "Virgül"],
+    ["Eş görevli sözcükleri ayırmak için hangi işaret kullanılır?", "Virgül", "Nokta", "Kesme işareti", "Parantez"],
+    ["Özel ada gelen ekleri ayırmak için hangi işaret kullanılır?", "Kesme işareti", "Tırnak", "Virgül", "Ünlem"],
+    ["Alıntı sözleri belirtmek için hangi işaret kullanılır?", "Tırnak işareti", "Nokta", "Virgül", "Tire"],
+    ["Şaşkınlık ve heyecan bildiren cümlelerde hangi işaret kullanılır?", "Ünlem", "Soru işareti", "Nokta", "Virgül"]
+  ]
+}

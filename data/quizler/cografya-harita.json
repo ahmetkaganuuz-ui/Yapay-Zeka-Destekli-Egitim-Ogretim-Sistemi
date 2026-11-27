@@ -1,0 +1,14 @@
+{
+  "id": "cografya-harita",
+  "title": "Harita Bilgisi",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Haritanın küçültme oranına ne denir?", "Ölçek", "İz düşüm", "Lejant", "Koordinat"],
+    ["1/1000 ölçekli haritada 1 cm kaç cm'yi gösterir?", "1000", "100", "10000", "10"],
+    ["Haritada yükseltiyi gösteren çizgilere ne denir?", "Eş yükselti eğrisi", "Meridyen", "Paralel", "Lejant"],
+    ["Kuzey yönünü gösteren sembol nedir?", "Pusula gülü", "Ölçek", "Lejant", "Grid"],
+    ["Haritadaki sembollerin anlamını gösteren bölüme ne denir?", "Lejant", "Ölçek", "Kuzey oku", "Başlık"],
+    ["Büyük ölçekli harita neyi gösterir?", "Küçük bir alanı ayrıntılı", "Büyük bir alanı genel", "Yalnızca yolları", "Yalnızca iklimi"]
+  ]
+}

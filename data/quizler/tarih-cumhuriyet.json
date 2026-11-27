@@ -1,0 +1,14 @@
+{
+  "id": "tarih-cumhuriyet",
+  "title": "Cumhuriyet Dönemi",
+  "subject": "Tarih",
+  "difficulty": "easy",
+  "questions": [
+    ["Cumhuriyet hangi yıl ilan edilmiştir?", "1923", "1920", "1919", "1938"],
+    ["Cumhuriyet'in ilanından sonra Türkiye'nin ilk cumhurbaşkanı kim olmuştur?", "Mustafa Kemal Atatürk", "İsmet İnönü", "Celal Bayar", "Fevzi Çakmak"],
+    ["Halifelik hangi yıl kaldırılmıştır?", "1924", "1923", "1928", "1934"],
+    ["Harf Devrimi hangi yıl yapılmıştır?", "1928", "1923", "1934", "1926"],
+    ["Soyadı Kanunu hangi yıl çıkarılmıştır?", "1934", "1928", "1923", "1938"],
+    ["Türkiye'de kadınlara seçme ve seçilme hakkı hangi yıl verilmiştir?", "1934", "1923", "1930", "1945"]
+  ]
+}

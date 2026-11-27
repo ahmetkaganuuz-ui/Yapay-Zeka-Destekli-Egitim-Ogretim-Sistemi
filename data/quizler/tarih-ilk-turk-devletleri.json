@@ -1,0 +1,14 @@
+{
+  "id": "tarih-ilk-turk-devletleri",
+  "title": "İlk Türk Devletleri",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Tarihte Türk adıyla kurulan ilk devlet hangisidir?", "Göktürk Devleti", "Osmanlı Devleti", "Selçuklu Devleti", "Uygur Devleti"],
+    ["Orhun Yazıtları hangi devlete aittir?", "Göktürkler", "Uygurlar", "Hunlar", "Selçuklular"],
+    ["Türklerin ilk yazılı belgeleri hangileridir?", "Orhun Yazıtları", "Kutadgu Bilig", "Divanü Lugati't-Türk", "Yenisey Kitabeleri"],
+    ["Asya Hun Devleti'nin en ünlü hükümdarı kimdir?", "Mete Han", "Bilge Kağan", "Kül Tigin", "Tonyukuk"],
+    ["Uygurlar hangi alanda öne çıkmıştır?", "Yerleşik yaşam ve matbaa", "Denizcilik", "Madencilik", "Ticaret"],
+    ["İlk Türk devletlerinde hükümdarlık sembolü olarak kullanılan nesne hangisidir?", "Davul ve sancak", "Taç", "Asa", "Mühür"]
+  ]
+}

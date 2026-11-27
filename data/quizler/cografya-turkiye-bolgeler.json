@@ -1,0 +1,14 @@
+{
+  "id": "cografya-turkiye-bolgeler",
+  "title": "Türkiye'nin Coğrafi Bölgeleri",
+  "subject": "Coğrafya",
+  "difficulty": "easy",
+  "questions": [
+    ["Türkiye kaç coğrafi bölgeye ayrılmıştır?", "7", "5", "9", "6"],
+    ["Yüzölçümü en büyük bölge hangisidir?", "Doğu Anadolu", "Karadeniz", "İç Anadolu", "Akdeniz"],
+    ["Türkiye'nin başkenti hangi ilimizdedir?", "Ankara", "İstanbul", "İzmir", "Bursa"],
+    ["En fazla nüfusa sahip il hangisidir?", "İstanbul", "Ankara", "İzmir", "Bursa"],
+    ["Ege Bölgesi'nde en yaygın tarım ürünlerinden biri hangisidir?", "Zeytin", "Çay", "Fındık", "Muz"],
+    ["Karadeniz Bölgesi hangi ürünle özdeşleşmiştir?", "Çay", "Zeytin", "Pamuk", "Antep fıstığı"]
+  ]
+}

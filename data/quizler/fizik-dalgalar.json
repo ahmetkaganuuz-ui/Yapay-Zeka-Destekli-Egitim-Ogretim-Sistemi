@@ -1,0 +1,14 @@
+{
+  "id": "fizik-dalgalar",
+  "title": "Dalgalar ve Titreşim",
+  "subject": "Fizik",
+  "difficulty": "hard",
+  "questions": [
+    ["Dalga boyu neyi ifade eder?", "İki ardışık tepe arasındaki uzaklığı", "Bir saniyedeki tur sayısını", "Dalganın yüksekliğini", "Dalganın hızını"],
+    ["Frekansın birimi nedir?", "Hertz", "Newton", "Metre", "Saniye"],
+    ["Dalga hızı nasıl hesaplanır?", "Frekans × dalga boyu", "Frekans / dalga boyu", "Dalga boyu / frekans", "Frekans + dalga boyu"],
+    ["Ses dalgası hangi tür dalgadır?", "Boyuna dalga", "Enine dalga", "Elektromanyetik dalga", "Yüzey dalgası"],
+    ["Işık hangi tür dalgadır?", "Elektromanyetik dalga", "Ses dalgası", "Mekanik dalga", "Su dalgası"],
+    ["Deprem dalgalarını kaydeden alet nedir?", "Sismograf", "Barometre", "Anemometre", "Higrometre"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-sindirim",
+  "title": "Sindirim Sistemi",
+  "subject": "Biyoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Besinlerin kana geçecek kadar parçalandığı organ hangisidir?", "İnce bağırsak", "Mide", "Yemek borusu", "Kalın bağırsak"],
+    ["Sindirim hangi organda başlar?", "Ağız", "Mide", "Yemek borusu", "İnce bağırsak"],
+    ["Midede hangi asit salgılanır?", "Hidroklorik asit", "Sitrik asit", "Asetik asit", "Laktik asit"],
+    ["Karaciğerin sindirimdeki görevi nedir?", "Safra üretmek", "Besin emmek", "Su emmek", "Protein sindirmek"],
+    ["Suyun büyük kısmı hangi organda emilir?", "Kalın bağırsak", "Mide", "Yemek borusu", "Ağız"],
+    ["Besinlerin emilmesini sağlayan ince bağırsak yapıları hangileridir?", "Villuslar", "Alveoller", "Nefronlar", "Kılcal damarlar"]
+  ]
+}

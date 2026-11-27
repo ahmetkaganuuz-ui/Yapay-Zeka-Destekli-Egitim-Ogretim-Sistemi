@@ -1,0 +1,13 @@
+{
+  "id": "turkce-soz-sanatlari",
+  "title": "Söz Sanatları",
+  "subject": "Türkçe",
+  "difficulty": "hard",
+  "questions": [
+    ["İnsan dışı varlıklara insan özelliği verme sanatı hangisidir?", "Kişileştirme", "Benzetme", "Abartma", "Karşıtlık"],
+    ["Bir şeyi başka bir şeye benzeterek anlatma sanatı hangisidir?", "Benzetme", "Kişileştirme", "Abartma", "Konuşturma"],
+    ["Bir durumu olduğundan çok büyük veya küçük gösterme sanatı hangisidir?", "Abartma", "Benzetme", "Kişileştirme", "Karşıtlık"],
+    ["Zıt kavramları bir arada kullanma sanatı hangisidir?", "Karşıtlık", "Abartma", "Benzetme", "Kişileştirme"],
+    ["'Dağlar bile ağladı' cümlesinde hangi sanat vardır?", "Kişileştirme", "Karşıtlık", "Benzetme", "Abartma"]
+  ]
+}

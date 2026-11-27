@@ -1,0 +1,14 @@
+{
+  "id": "cografya-turkiye-iklim",
+  "title": "Türkiye'de İklim Tipleri",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Türkiye'nin iç kesimlerinde en yaygın iklim tipi hangisidir?", "Karasal iklim", "Akdeniz iklimi", "Karadeniz iklimi", "Muson iklimi"],
+    ["Akdeniz ikliminin belirgin özelliği nedir?", "Yazları sıcak ve kurak, kışları ılık ve yağışlı", "Her mevsim yağışlı", "Yazları serin", "Kışları çok karlı"],
+    ["Karadeniz ikliminin temel özelliği nedir?", "Her mevsim yağışlı", "Yazları kurak", "Kar yağışı yok", "Sıcaklık farkı çok yüksek"],
+    ["Türkiye'de en az yağış alan bölge hangisidir?", "İç Anadolu", "Karadeniz", "Marmara", "Akdeniz"],
+    ["Doğu Anadolu'da kışların çok sert geçmesinin nedeni nedir?", "Yüksek rakım", "Denize yakınlık", "Enlem", "Bitki örtüsü"],
+    ["Türkiye'de sıcaklık farkının en fazla olduğu bölge hangisidir?", "Doğu Anadolu", "Marmara", "Ege", "Akdeniz"]
+  ]
+}

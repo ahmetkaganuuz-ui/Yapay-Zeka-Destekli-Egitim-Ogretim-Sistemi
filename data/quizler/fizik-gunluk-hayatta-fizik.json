@@ -1,0 +1,13 @@
+{
+  "id": "fizik-gunluk-hayatta-fizik",
+  "title": "Günlük Hayatta Fizik",
+  "subject": "Fizik",
+  "difficulty": "easy",
+  "questions": [
+    ["Araba fren yaptığında yolcuların öne savrulmasının nedeni nedir?", "Eylemsizlik", "Sürtünme", "Yerçekimi", "Manyetizma"],
+    ["Buzdolabının arkasının ısınması hangi enerji dönüşümünü gösterir?", "Elektrik enerjisinden ısıya", "Isıdan elektriğe", "Kimyasaldan ışığa", "Sesten hareket enerjisine"],
+    ["Sıcak çayın kaşığının ısınması hangi yolla olur?", "İletim", "Konveksiyon", "Işıma", "Buharlaşma"],
+    ["Güneş'in Dünya'yı ısıtması hangi yolla gerçekleşir?", "Işıma", "İletim", "Konveksiyon", "Sürtünme"],
+    ["Paraşüt neden düşüşü yavaşlatır?", "Hava sürtünmesini artırdığı için", "Ağırlığı azalttığı için", "Yerçekimini kaldırdığı için", "Rüzgâr ürettiği için"]
+  ]
+}

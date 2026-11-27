@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-galaksiler",
+  "title": "Galaksiler ve Evren",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["İçinde bulunduğumuz galaksinin adı nedir?", "Samanyolu", "Andromeda", "Triangulum", "Sombrero"],
+    ["Samanyolu hangi tür bir galaksidir?", "Sarmal", "Eliptik", "Düzensiz", "Halkalı"],
+    ["Evrenin genişlediğini gösteren temel gözlem nedir?", "Galaksilerin uzaklaşması", "Yıldızların sönmesi", "Ay'ın uzaklaşması", "Güneş'in küçülmesi"],
+    ["Evrenin yaklaşık yaşı ne kadardır?", "13,8 milyar yıl", "4,6 milyar yıl", "1 milyon yıl", "100 milyar yıl"],
+    ["Büyük Patlama görüşü neyi açıklar?", "Evrenin başlangıcını ve genişlemesini", "Gezegenlerin oluşumunu", "Ay'ın evrelerini", "Mevsimleri"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "kimya-periyodik-tablo",
+  "title": "Periyodik Tablo",
+  "subject": "Kimya",
+  "difficulty": "medium",
+  "questions": [
+    ["Periyodik tabloyu ilk düzenleyen bilim insanı kimdir?", "Dmitri Mendeleyev", "Isaac Newton", "Niels Bohr", "Marie Curie"],
+    ["Periyodik tabloda yatay sıralara ne denir?", "Periyot", "Grup", "Blok", "Aile"],
+    ["Periyodik tabloda dikey sütunlara ne denir?", "Grup", "Periyot", "Katman", "Seri"],
+    ["1A grubundaki elementlere ne denir?", "Alkali metaller", "Soy gazlar", "Halojenler", "Toprak alkali metaller"],
+    ["8A grubundaki elementlere ne denir?", "Soy gazlar", "Alkali metaller", "Halojenler", "Geçiş metalleri"],
+    ["Hidrojenin atom numarası kaçtır?", "1", "2", "8", "6"]
+  ]
+}

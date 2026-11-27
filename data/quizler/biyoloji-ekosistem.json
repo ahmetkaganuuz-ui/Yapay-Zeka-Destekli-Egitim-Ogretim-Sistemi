@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-ekosistem",
+  "title": "Ekosistem ve Çevre",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Besin zincirinin ilk halkası hangisidir?", "Üreticiler", "Tüketiciler", "Ayrıştırıcılar", "Yırtıcılar"],
+    ["Canlı kalıntılarını parçalayan canlılara ne denir?", "Ayrıştırıcılar", "Üreticiler", "Otçullar", "Etçiller"],
+    ["Fotosentez yapabilen canlılar hangi gruptadır?", "Üreticiler", "Tüketiciler", "Ayrıştırıcılar", "Parazitler"],
+    ["Sera etkisinin artmasının temel nedeni nedir?", "Sera gazı salınımının artması", "Ormansızlaşma değil", "Ozon tabakasının kalınlaşması", "Güneş'in büyümesi"],
+    ["Biyolojik çeşitlilik neyi ifade eder?", "Bir bölgedeki canlı türlerinin çeşitliliğini", "Canlı sayısının azlığını", "İklim türünü", "Toprak yapısını"],
+    ["Hangisi yenilenebilir enerji kaynağıdır?", "Güneş", "Kömür", "Petrol", "Doğal gaz"]
+  ]
+}

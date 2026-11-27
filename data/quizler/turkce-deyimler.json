@@ -1,0 +1,14 @@
+{
+  "id": "turkce-deyimler",
+  "title": "Deyimler ve Atasözleri",
+  "subject": "Türkçe",
+  "difficulty": "medium",
+  "questions": [
+    ["'Ağzı kulaklarına varmak' deyimi ne anlama gelir?", "Çok sevinmek", "Çok kızmak", "Çok üzülmek", "Çok korkmak"],
+    ["'Göz atmak' deyimi ne anlama gelir?", "Kısaca bakmak", "Uyumak", "Ağlamak", "Kızmak"],
+    ["'Damlaya damlaya göl olur' atasözü neyi anlatır?", "Küçük birikimlerin büyük sonuç vermesini", "Suyun önemini", "Gölün oluşumunu", "Sabırsızlığı"],
+    ["'İşleyen demir ışıldar' atasözü neyi anlatır?", "Çalışmanın insanı geliştirdiğini", "Demirin parlaklığını", "Aletin önemini", "Tembelliği"],
+    ["'Etekleri zil çalmak' deyimi ne anlama gelir?", "Çok sevinmek", "Çok korkmak", "Çok yorulmak", "Çok üşümek"],
+    ["'Ayağını yorganına göre uzat' atasözü neyi öğütler?", "Harcamayı gelire göre yapmayı", "Rahat uyumayı", "Seyahat etmeyi", "Spor yapmayı"]
+  ]
+}

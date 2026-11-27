@@ -1,0 +1,13 @@
+{
+  "id": "turkce-cumle-bilgisi",
+  "title": "Cümle Bilgisi",
+  "subject": "Türkçe",
+  "difficulty": "medium",
+  "questions": [
+    ["Yüklemi sonda olan cümlelere ne denir?", "Kurallı cümle", "Devrik cümle", "Soru cümlesi", "Eksiltili cümle"],
+    ["Yüklemi sonda olmayan cümlelere ne denir?", "Devrik cümle", "Kurallı cümle", "Olumlu cümle", "Şart cümlesi"],
+    ["'Kitabı okudum.' cümlesinin öznesi nedir?", "Ben (gizli özne)", "Kitap", "Okudum", "Kitabı"],
+    ["Soru anlamı taşıyan cümle hangisidir?", "Nereye gidiyorsun?", "Okula gidiyorum.", "Hava güzel.", "Kitap masada."],
+    ["Eksiltili cümle nedir?", "Yüklemi olmayan cümle", "Öznesi olmayan cümle", "Nesnesi olmayan cümle", "Uzun cümle"]
+  ]
+}

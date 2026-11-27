@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-rekorlar",
+  "title": "Güneş Sistemi Rekorları",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["Güneş Sistemi'ndeki en yüksek dağ hangi gezegendedir?", "Mars", "Dünya", "Venüs", "Merkür"],
+    ["En büyük gezegen hangisidir?", "Jüpiter", "Satürn", "Neptün", "Dünya"],
+    ["En çok uyduya sahip gezegen hangisidir?", "Satürn", "Mars", "Dünya", "Venüs"],
+    ["En kısa gün uzunluğuna sahip gezegen hangisidir?", "Jüpiter", "Dünya", "Mars", "Venüs"],
+    ["Güneş Sistemi'ndeki en büyük asteroit hangisidir?", "Ceres", "Vesta", "Eros", "Pallas"]
+  ]
+}

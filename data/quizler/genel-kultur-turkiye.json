@@ -1,0 +1,14 @@
+{
+  "id": "genel-kultur-turkiye",
+  "title": "Türkiye Genel Kültür",
+  "subject": "Genel Kültür",
+  "difficulty": "easy",
+  "questions": [
+    ["Türkiye'nin para birimi nedir?", "Türk lirası", "Euro", "Dolar", "Dinar"],
+    ["Türkiye'nin resmî dili nedir?", "Türkçe", "Arapça", "Farsça", "İngilizce"],
+    ["Türkiye Cumhuriyeti'nin kurucusu kimdir?", "Mustafa Kemal Atatürk", "İsmet İnönü", "Celal Bayar", "Fevzi Çakmak"],
+    ["Türkiye'nin en kalabalık şehri hangisidir?", "İstanbul", "Ankara", "İzmir", "Bursa"],
+    ["Türkiye'nin millî marşı hangisidir?", "İstiklal Marşı", "Gençlik Marşı", "10. Yıl Marşı", "Bayrak Marşı"],
+    ["Türkiye'nin millî bayramı 29 Ekim hangi bayramdır?", "Cumhuriyet Bayramı", "Zafer Bayramı", "Gençlik ve Spor Bayramı", "Egemenlik Bayramı"]
+  ]
+}

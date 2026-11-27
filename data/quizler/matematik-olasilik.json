@@ -1,0 +1,14 @@
+{
+  "id": "matematik-olasilik",
+  "title": "Olasılık",
+  "subject": "Matematik",
+  "difficulty": "medium",
+  "questions": [
+    ["Hilesiz bir zar atıldığında 3 gelme olasılığı nedir?", "1/6", "1/3", "1/2", "3/6"],
+    ["Hilesiz bir madeni para atıldığında yazı gelme olasılığı nedir?", "1/2", "1/3", "1/4", "1"],
+    ["Bir torbada 3 kırmızı, 2 mavi top varsa kırmızı çekme olasılığı nedir?", "3/5", "2/5", "1/2", "3/2"],
+    ["Bir zar atıldığında çift sayı gelme olasılığı nedir?", "1/2", "1/3", "1/6", "2/3"],
+    ["Kesin olayın olasılığı nedir?", "1", "0", "1/2", "Sonsuz"],
+    ["Bir torbada yalnızca sarı top varsa mavi çekme olasılığı nedir?", "0", "1", "1/2", "Belirsiz"]
+  ]
+}

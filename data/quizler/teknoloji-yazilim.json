@@ -1,0 +1,14 @@
+{
+  "id": "teknoloji-yazilim",
+  "title": "Yazılım Temelleri",
+  "subject": "Teknoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Bilgisayarın anladığı en temel dil hangisidir?", "İkili sistem (0 ve 1)", "Türkçe", "İngilizce", "Matematik"],
+    ["Kaynak kodunu makine diline çeviren program hangisidir?", "Derleyici", "Tarayıcı", "Editör", "Sürücü"],
+    ["İşletim sistemi ne işe yarar?", "Donanım ve yazılım arasında köprü kurar", "İnternete bağlanır", "Oyun oynatır", "Yazı yazar"],
+    ["Hangisi bir işletim sistemidir?", "Windows", "Chrome", "Word", "Photoshop"],
+    ["Değişken neyi saklar?", "Bir değeri", "Bir dosyayı", "Bir ekranı", "Bir kabloyu"],
+    ["Algoritma nedir?", "Bir problemi çözmek için adım adım yöntem", "Bir programlama dili", "Bir donanım", "Bir ağ protokolü"]
+  ]
+}

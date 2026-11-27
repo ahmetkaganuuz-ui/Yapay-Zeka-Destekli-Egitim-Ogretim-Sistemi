@@ -1,0 +1,14 @@
+{
+  "id": "cografya-dogal-afetler",
+  "title": "Doğal Afetler",
+  "subject": "Coğrafya",
+  "difficulty": "easy",
+  "questions": [
+    ["Depremin büyüklüğünü ölçen alet nedir?", "Sismograf", "Barometre", "Anemometre", "Higrometre"],
+    ["Türkiye hangi nedenle deprem riski yüksek bir ülkedir?", "Aktif fay hatlarının bulunması", "Aşırı yağış", "Yüksek rakım", "Denize yakınlık"],
+    ["Sel afetinin en yaygın nedeni nedir?", "Aşırı yağış", "Deprem", "Kuraklık", "Rüzgâr"],
+    ["Orman yangınlarını önlemek için ne yapılmalıdır?", "Ateş yakmamak ve anız bırakmamak", "Ormanı kesmek", "Yağmur yağdırmak", "Toprağı sürmek"],
+    ["Toprak kaymasına ne ad verilir?", "Heyelan", "Sel", "Erozyon", "Deprem"],
+    ["Tsunami hangi olay sonucu oluşur?", "Denizaltı depremi", "Kasırga", "Kar yağışı", "Kuraklık"]
+  ]
+}

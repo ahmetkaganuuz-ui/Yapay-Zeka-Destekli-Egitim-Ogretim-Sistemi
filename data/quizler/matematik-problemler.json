@@ -1,0 +1,14 @@
+{
+  "id": "matematik-problemler",
+  "title": "Günlük Hayat Problemleri",
+  "subject": "Matematik",
+  "difficulty": "easy",
+  "questions": [
+    ["Bir kalem 12 lira, 4 kalem kaç liradır?", "48", "36", "44", "40"],
+    ["Ayşe 25 liraya defter, 15 liraya kalem aldı. Toplam kaç lira ödedi?", "40", "30", "35", "45"],
+    ["Bir otobüste 42 yolcu var, 17'si indi. Kaç yolcu kaldı?", "25", "27", "23", "29"],
+    ["3 kg portakal 36 lira ise 1 kg portakal kaç liradır?", "12", "10", "14", "9"],
+    ["Bir sınıfta 28 öğrenci 4 gruba eşit bölünürse her grupta kaç öğrenci olur?", "7", "8", "6", "9"],
+    ["Bir kitabın 120 sayfasından 45'ini okuyan biri kaç sayfa daha okumalıdır?", "75", "85", "70", "80"]
+  ]
+}

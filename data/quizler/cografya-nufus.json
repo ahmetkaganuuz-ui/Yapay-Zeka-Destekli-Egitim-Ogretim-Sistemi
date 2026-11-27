@@ -1,0 +1,14 @@
+{
+  "id": "cografya-nufus",
+  "title": "Nüfus ve Yerleşme",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Nüfus yoğunluğu nasıl hesaplanır?", "Nüfus / yüzölçümü", "Yüzölçümü / nüfus", "Nüfus × yüzölçümü", "Nüfus / okul sayısı"],
+    ["Kırdan kente göçün en yaygın nedeni nedir?", "İş imkânları", "İklim", "Tarım", "Deprem"],
+    ["Türkiye'de nüfusun en yoğun olduğu bölge hangisidir?", "Marmara", "Doğu Anadolu", "Karadeniz", "İç Anadolu"],
+    ["Nüfus artış hızının çok yüksek olması hangi soruna yol açar?", "Kaynakların yetersiz kalması", "İşsizliğin azalması", "Kirliliğin azalması", "Konut fazlası"],
+    ["Kentsel yerleşimlerin ortak özelliği nedir?", "Nüfus ve iş alanlarının yoğun olması", "Tarımın tek geçim kaynağı olması", "Nüfusun az olması", "Yalnızca hayvancılık"],
+    ["Türkiye'de nüfus sayımı hangi kurum tarafından yapılır?", "TÜİK", "MEB", "Sağlık Bakanlığı", "Valilik"]
+  ]
+}

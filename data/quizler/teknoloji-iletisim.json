@@ -1,0 +1,14 @@
+{
+  "id": "teknoloji-iletisim",
+  "title": "İletişim Teknolojileri",
+  "subject": "Teknoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["İnternet nedir?", "Birbirine bağlı bilgisayar ağlarının oluşturduğu ağ", "Bir telefon markası", "Bir program", "Bir kablo türü"],
+    ["IP adresi neyi ifade eder?", "Cihazın ağdaki adresini", "Kullanıcı adını", "Şifresini", "Markasını"],
+    ["Wi-Fi ne sağlar?", "Kablosuz ağ bağlantısı", "Kablolu bağlantı", "Pil şarjı", "Depolama"],
+    ["5G neyin teknolojisidir?", "Mobil iletişim", "Ekran kartı", "Yazıcı", "Depolama"],
+    ["E-posta ile gönderilen zararlı dosyalara ne denir?", "Ek (eklenti) yoluyla gelen zararlı yazılım", "Kısa mesaj", "Sohbet", "Arama"],
+    ["Bluetooth ne için kullanılır?", "Kısa mesafeli kablosuz veri aktarımı", "İnternete bağlanmak", "Yazıcı sürücüsü", "Ekran parlaklığı"]
+  ]
+}

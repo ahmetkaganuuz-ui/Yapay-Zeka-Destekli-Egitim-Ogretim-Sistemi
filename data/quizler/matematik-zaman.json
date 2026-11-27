@@ -1,0 +1,14 @@
+{
+  "id": "matematik-zaman",
+  "title": "Zaman Hesapları",
+  "subject": "Matematik",
+  "difficulty": "easy",
+  "questions": [
+    ["1 saat kaç dakikadır?", "60", "100", "30", "45"],
+    ["1 gün kaç saattir?", "24", "12", "20", "48"],
+    ["09:40'tan 40 dakika sonra saat kaç olur?", "10:20", "10:00", "09:80", "10:40"],
+    ["1 yıl kaç aydır?", "12", "10", "24", "52"],
+    ["45 dakika + 30 dakika toplam kaç dakikadır?", "75", "70", "85", "65"],
+    ["Bir hafta kaç gündür?", "7", "5", "10", "6"]
+  ]
+}

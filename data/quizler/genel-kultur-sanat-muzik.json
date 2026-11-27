@@ -1,0 +1,13 @@
+{
+  "id": "genel-kultur-sanat-muzik",
+  "title": "Sanat ve Müzik",
+  "subject": "Genel Kültür",
+  "difficulty": "easy",
+  "questions": [
+    ["Mona Lisa tablosunun ressamı kimdir?", "Leonardo da Vinci", "Michelangelo", "Picasso", "Van Gogh"],
+    ["'Ay Işığı Sonatı'nı besteleyen kimdir?", "Ludwig van Beethoven", "Mozart", "Bach", "Chopin"],
+    ["Türk sanat müziğinde kullanılan temel çalgılardan biri hangisidir?", "Kanun", "Gitar", "Keman", "Piyano"],
+    ["Heykel sanatında malzeme olarak hangisi kullanılabilir?", "Mermer", "Su", "Hava", "Işık"],
+    ["Sinema sanatında görüntüleri kaydeden cihaz nedir?", "Kamera", "Mikrofon", "Projektör", "Hoparlör"]
+  ]
+}

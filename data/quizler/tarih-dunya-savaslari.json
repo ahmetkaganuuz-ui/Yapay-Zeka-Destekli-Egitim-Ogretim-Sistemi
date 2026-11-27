@@ -1,0 +1,14 @@
+{
+  "id": "tarih-dunya-savaslari",
+  "title": "Dünya Savaşları",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Birinci Dünya Savaşı hangi yıllar arasında sürmüştür?", "1914-1918", "1939-1945", "1900-1905", "1920-1924"],
+    ["İkinci Dünya Savaşı hangi yıllar arasında sürmüştür?", "1939-1945", "1914-1918", "1929-1935", "1945-1950"],
+    ["Birinci Dünya Savaşı'nın çıkmasında tetikleyici olay hangisidir?", "Saraybosna suikastı", "Versay Antlaşması", "Münih Konferansı", "Pearl Harbor"],
+    ["İkinci Dünya Savaşı'nda Almanya'nın başında kim vardı?", "Adolf Hitler", "Mussolini", "Stalin", "Churchill"],
+    ["İkinci Dünya Savaşı hangi olayla Avrupa'da sona ermiştir?", "Almanya'nın teslim olması", "Pearl Harbor baskını", "Versay Antlaşması", "Berlin Duvarı'nın yıkılması"],
+    ["Milletler Cemiyeti hangi savaştan sonra kurulmuştur?", "Birinci Dünya Savaşı", "İkinci Dünya Savaşı", "Kırım Savaşı", "Soğuk Savaş"]
+  ]
+}

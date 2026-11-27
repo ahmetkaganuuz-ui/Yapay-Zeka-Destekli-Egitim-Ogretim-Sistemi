@@ -1,0 +1,13 @@
+{
+  "id": "turkce-yazim-kurallari",
+  "title": "Yazım Kuralları",
+  "subject": "Türkçe",
+  "difficulty": "medium",
+  "questions": [
+    ["Özel adlar cümle içinde nasıl yazılır?", "Büyük harfle başlar", "Tamamen küçük yazılır", "Tamamen büyük yazılır", "Kural yoktur"],
+    ["'de/da' bağlacı hangi durumda ayrı yazılır?", "Bulunma anlamı olmadığında", "Her zaman birleşik", "Yalnızca soru cümlelerinde", "Yalnızca özel adlarda"],
+    ["Hangi cümlede yazım yanlışı vardır?", "Bugün okula gittim.", "Yarın geleceğim.", "Herşey yolunda.", "Kitabı okudum."],
+    ["Kısaltmalar nasıl yazılır?", "Büyük harfle ve noktasız (TDK gibi)", "Küçük harfle", "Rastgele", "Her zaman noktalı"],
+    ["Sayılar cümle içinde genellikle nasıl yazılır?", "Rakamla veya yazıyla, tutarlı biçimde", "Yalnızca Roma rakamıyla", "Yalnızca yazıyla", "Kural yoktur"]
+  ]
+}

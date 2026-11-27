@@ -1,0 +1,14 @@
+{
+  "id": "tarih-selcuklu",
+  "title": "Büyük Selçuklu Devleti",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Malazgirt Savaşı hangi yıl yapılmıştır?", "1071", "1048", "1176", "1299"],
+    ["Malazgirt Savaşı'nda Selçuklu ordusunun başında kim vardı?", "Sultan Alparslan", "Tuğrul Bey", "Melikşah", "Sultan Sencer"],
+    ["Anadolu'nun kapıları Türklere hangi savaşla açılmıştır?", "Malazgirt", "Miryokefalon", "Yassıçemen", "Kösedağ"],
+    ["Büyük Selçuklu Devleti'nin kurucusu kimdir?", "Tuğrul Bey", "Alparslan", "Melikşah", "Çağrı Bey"],
+    ["Nizamiye Medreselerini kuran devlet adamı kimdir?", "Nizamülmülk", "İbn Sina", "Farabi", "Gazali"],
+    ["Anadolu Selçuklu Devleti'nin başkenti hangi şehirdir?", "Konya", "Bağdat", "İznik", "Sivas"]
+  ]
+}

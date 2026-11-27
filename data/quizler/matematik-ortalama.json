@@ -1,0 +1,13 @@
+{
+  "id": "matematik-ortalama",
+  "title": "Ortalama ve Veri",
+  "subject": "Matematik",
+  "difficulty": "easy",
+  "questions": [
+    ["5, 10, 15 sayılarının aritmetik ortalaması kaçtır?", "10", "15", "5", "20"],
+    ["4 sınavdan 70, 80, 90, 100 alan öğrencinin ortalaması kaçtır?", "85", "80", "90", "82"],
+    ["Bir veri grubunda en çok tekrar eden değere ne denir?", "Tepe değer (mod)", "Medyan", "Ortalama", "Açıklık"],
+    ["Sıralanmış verinin ortasındaki değere ne denir?", "Medyan", "Mod", "Ortalama", "Açıklık"],
+    ["En büyük ve en küçük değer arasındaki farka ne denir?", "Açıklık", "Mod", "Medyan", "Varyans"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "fizik-ses",
+  "title": "Ses ve Özellikleri",
+  "subject": "Fizik",
+  "difficulty": "easy",
+  "questions": [
+    ["Ses hangi ortamda yayılmaz?", "Boşluk", "Havada", "Su içinde", "Çelikte"],
+    ["Sesin yüksekliği neye bağlıdır?", "Frekansa", "Gürlüğe", "Ortama", "Renk"],
+    ["İnsan kulağının duyabildiği frekans aralığı yaklaşık nedir?", "20 Hz - 20 kHz", "1 Hz - 10 Hz", "20 kHz - 50 kHz", "0 - 100 Hz"],
+    ["Ses en hızlı hangi ortamda yayılır?", "Katı", "Sıvı", "Gaz", "Boşluk"],
+    ["Sesin şiddetinin birimi nedir?", "Desibel", "Hertz", "Newton", "Watt"],
+    ["Yankı nasıl oluşur?", "Sesin yüzeye çarpıp geri dönmesiyle", "Sesin yükselmesiyle", "Sesin soğumasıyla", "Sesin sönmesiyle"]
+  ]
+}

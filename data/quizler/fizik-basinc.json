@@ -1,0 +1,14 @@
+{
+  "id": "fizik-basinc",
+  "title": "Basınç ve Kaldırma Kuvveti",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    ["Basıncın birimi nedir?", "Pascal", "Newton", "Joule", "Watt"],
+    ["Basınç nasıl hesaplanır?", "Kuvvet / yüzey alanı", "Kuvvet × alan", "Kütle / hacim", "İş / zaman"],
+    ["Suyun derinliği arttıkça sıvı basıncı ne olur?", "Artar", "Azalır", "Değişmez", "Sıfırlanır"],
+    ["Sıvıya batan cisme etki eden yukarı yönlü kuvvete ne denir?", "Kaldırma kuvveti", "Sürtünme kuvveti", "Merkezcil kuvvet", "Tepki kuvveti"],
+    ["Kaldırma kuvvetini açıklayan bilim insanı kimdir?", "Arşimet", "Newton", "Pascal", "Einstein"],
+    ["Kar ayakkabılarının geniş olmasının nedeni nedir?", "Basıncı azaltmak", "Ağırlığı artırmak", "Sürtünmeyi sıfırlamak", "Isıyı korumak"]
+  ]
+}

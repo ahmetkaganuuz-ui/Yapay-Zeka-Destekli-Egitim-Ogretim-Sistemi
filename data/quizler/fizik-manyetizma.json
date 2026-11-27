@@ -1,0 +1,14 @@
+{
+  "id": "fizik-manyetizma",
+  "title": "Manyetizma ve Elektromıknatıs",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    ["Mıknatısın iki kutbu hangileridir?", "Kuzey ve güney", "Doğu ve batı", "Artı ve eksi", "Sıcak ve soğuk"],
+    ["Aynı kutuplar birbirine yaklaştırılınca ne olur?", "İter", "Çeker", "Etkileşmez", "Yapışır"],
+    ["Pusula iğnesi hangi kutba yönelir?", "Kuzey", "Güney", "Doğu", "Batı"],
+    ["Elektrik akımı geçen telin çevresinde ne oluşur?", "Manyetik alan", "Yerçekimi alanı", "Ses dalgası", "Işık"],
+    ["Elektromıknatısın gücü nasıl artırılır?", "Sarım sayısını ve akımı artırarak", "Teli kısaltarak", "Kabloyu bükmek", "Pili ters takarak"],
+    ["Dünya'nın manyetik alanının görünür kanıtı nedir?", "Kutup ışıkları", "Yıldız kayması", "Gökkuşağı", "Deprem"]
+  ]
+}

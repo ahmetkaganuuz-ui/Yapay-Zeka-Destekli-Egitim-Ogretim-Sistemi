@@ -1,0 +1,14 @@
+{
+  "id": "kimya-su-ozellikleri",
+  "title": "Suyun Kimyasal Özellikleri",
+  "subject": "Kimya",
+  "difficulty": "easy",
+  "questions": [
+    ["Suyun kimyasal formülü nedir?", "H₂O", "HO₂", "H₂O₂", "OH"],
+    ["Saf suyun pH değeri kaçtır?", "7", "5", "9", "1"],
+    ["Suyun kaynama noktası deniz seviyesinde kaç °C'dir?", "100", "90", "110", "80"],
+    ["Su molekülünde kaç hidrojen atomu vardır?", "2", "1", "3", "4"],
+    ["Su neden iyi bir çözücüdür?", "Kutup moleküllü olduğu için", "Ağır olduğu için", "Saydam olduğu için", "Soğuk olduğu için"],
+    ["Su donduğunda hacmi nasıl değişir?", "Artar", "Azalır", "Değişmez", "Yarıya iner"]
+  ]
+}

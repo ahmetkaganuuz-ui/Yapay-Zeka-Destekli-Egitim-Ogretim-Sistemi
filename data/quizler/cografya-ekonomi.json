@@ -1,0 +1,14 @@
+{
+  "id": "cografya-ekonomi",
+  "title": "Ekonomik Faaliyetler",
+  "subject": "Coğrafya",
+  "difficulty": "easy",
+  "questions": [
+    ["Tarım hangi ekonomik faaliyet grubuna girer?", "Birincil", "İkincil", "Üçüncül", "Dördüncül"],
+    ["Sanayi hangi ekonomik faaliyet grubuna girer?", "İkincil", "Birincil", "Üçüncül", "Dördüncül"],
+    ["Turizm hangi ekonomik faaliyet grubuna girer?", "Üçüncül", "Birincil", "İkincil", "Dördüncül"],
+    ["Türkiye'de en çok ihraç edilen ürün gruplarından biri hangisidir?", "Tekstil ve otomotiv", "Kakao", "Kahve", "Muz"],
+    ["Bir ülkenin dış ticaret dengesi neyi gösterir?", "İhracat ve ithalat farkını", "Nüfus artışını", "İklimi", "Yüzölçümünü"],
+    ["Hayvancılık hangi faaliyet grubundadır?", "Birincil", "İkincil", "Üçüncül", "Dördüncül"]
+  ]
+}

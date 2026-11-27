@@ -1,0 +1,13 @@
+{
+  "id": "tarih-sanayi-devrimi",
+  "title": "Sanayi Devrimi",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Sanayi Devrimi hangi ülkede başlamıştır?", "İngiltere", "Fransa", "Almanya", "ABD"],
+    ["Sanayi Devrimi'nin temel enerji kaynağı hangisidir?", "Kömür", "Petrol", "Doğal gaz", "Rüzgâr"],
+    ["Sanayi Devrimi hangi yüzyılda başlamıştır?", "18. yüzyıl", "16. yüzyıl", "20. yüzyıl", "12. yüzyıl"],
+    ["Buhar makinesini geliştiren kişi kimdir?", "James Watt", "Thomas Edison", "Nikola Tesla", "Alexander Graham Bell"],
+    ["Sanayi Devrimi'nin sosyal sonuçlarından biri nedir?", "Köyden kente göç", "Nüfusun azalması", "Tarımın bitmesi", "Köleliğin yaygınlaşması"]
+  ]
+}

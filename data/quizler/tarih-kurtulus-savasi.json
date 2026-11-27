@@ -1,0 +1,14 @@
+{
+  "id": "tarih-kurtulus-savasi",
+  "title": "Kurtuluş Savaşı",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Mustafa Kemal Samsun'a hangi tarihte çıkmıştır?", "19 Mayıs 1919", "23 Nisan 1920", "29 Ekim 1923", "30 Ağustos 1922"],
+    ["Kurtuluş Savaşı'nın dönüm noktası sayılan savaş hangisidir?", "Sakarya Savaşı", "Çanakkale Savaşı", "Büyük Taarruz", "I. İnönü"],
+    ["Büyük Taarruz hangi yıl başlamıştır?", "1922", "1920", "1921", "1923"],
+    ["Mudanya Ateşkes Antlaşması hangi yıl imzalanmıştır?", "1922", "1920", "1923", "1919"],
+    ["TBMM hangi tarihte açılmıştır?", "23 Nisan 1920", "19 Mayıs 1919", "29 Ekim 1923", "1 Kasım 1922"],
+    ["Kurtuluş Savaşı'nda Doğu Cephesi'nde Ermenilerle imzalanan antlaşma hangisidir?", "Gümrü Antlaşması", "Moskova Antlaşması", "Ankara Antlaşması", "Mudanya"]
+  ]
+}

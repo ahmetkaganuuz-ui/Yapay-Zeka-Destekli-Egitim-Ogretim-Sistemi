@@ -1,0 +1,14 @@
+{
+  "id": "tarih-orta-cag",
+  "title": "Orta Çağ",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Orta Çağ hangi olayla başlamıştır?", "Batı Roma İmparatorluğu'nun yıkılmasıyla", "İstanbul'un fethiyle", "Fransız Devrimi'yle", "Yazının bulunuşuyla"],
+    ["Avrupa'da Orta Çağ'da en yaygın toplumsal yapı hangisidir?", "Feodalizm", "Kapitalizm", "Kolektivizm", "Demokrasi"],
+    ["İslam dünyasında altın çağ olarak bilinen dönem hangi özellikle öne çıkar?", "Bilim ve çeviri çalışmaları", "Denizaşırı keşifler", "Sanayi üretimi", "Matbaa"],
+    ["Cengiz Han hangi imparatorluğun kurucusudur?", "Moğol İmparatorluğu", "Roma İmparatorluğu", "Bizans", "Osmanlı"],
+    ["Veba salgını Avrupa'yı hangi yüzyılda en çok etkilemiştir?", "14. yüzyıl", "10. yüzyıl", "18. yüzyıl", "20. yüzyıl"],
+    ["Yüz Yıl Savaşları hangi iki devlet arasında yaşanmıştır?", "İngiltere ve Fransa", "İspanya ve Portekiz", "Rusya ve Polonya", "Osmanlı ve Bizans"]
+  ]
+}

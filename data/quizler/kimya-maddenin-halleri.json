@@ -1,0 +1,14 @@
+{
+  "id": "kimya-maddenin-halleri",
+  "title": "Maddenin Halleri",
+  "subject": "Kimya",
+  "difficulty": "easy",
+  "questions": [
+    ["Maddenin kaç temel hâli vardır?", "3", "2", "4", "5"],
+    ["Katı hâlde tanecikler nasıl hareket eder?", "Titreşim hareketi yapar", "Serbestçe dolaşır", "Hiç hareket etmez", "Döner"],
+    ["Sıvıdan gaza geçişe ne denir?", "Buharlaşma", "Yoğuşma", "Erime", "Donma"],
+    ["Gazdan sıvıya geçişe ne denir?", "Yoğuşma", "Buharlaşma", "Süblimleşme", "Erime"],
+    ["Katının doğrudan gaza geçmesine ne denir?", "Süblimleşme", "Yoğuşma", "Erime", "Donma"],
+    ["Maddenin en düzensiz hâli hangisidir?", "Gaz", "Sıvı", "Katı", "Plazma"]
+  ]
+}

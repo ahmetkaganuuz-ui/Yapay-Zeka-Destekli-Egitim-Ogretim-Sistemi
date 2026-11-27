@@ -1,0 +1,14 @@
+{
+  "id": "cografya-turkiye-akarsular",
+  "title": "Türkiye'nin Akarsuları",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Türkiye'nin en uzun nehri hangisidir?", "Kızılırmak", "Fırat", "Dicle", "Sakarya"],
+    ["Kızılırmak hangi denize dökülür?", "Karadeniz", "Akdeniz", "Ege", "Marmara"],
+    ["Fırat ve Dicle nehirleri hangi körfeze dökülür?", "Basra Körfezi", "Meksika Körfezi", "Karadeniz", "Hazar Denizi"],
+    ["Sakarya Nehri hangi denize dökülür?", "Karadeniz", "Akdeniz", "Ege", "Marmara"],
+    ["Türkiye'de üzerinde baraj bulunan en büyük akarsu projelerinden biri hangisidir?", "GAP", "Çukurova", "Konya Ovası", "Trakya"],
+    ["Akarsuların taşıdığı alüvyonların birikmesiyle oluşan verimli ovalara ne denir?", "Delta ovası", "Plato", "Yayla", "Fay hattı"]
+  ]
+}

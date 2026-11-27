@@ -1,0 +1,14 @@
+{
+  "id": "fizik-kuvvet-hareket",
+  "title": "Kuvvet ve Hareket",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    ["Kuvvetin SI birimi nedir?", "Newton", "Joule", "Watt", "Pascal"],
+    ["Hız nasıl hesaplanır?", "Yol / zaman", "Zaman / yol", "Kütle × hız", "Kuvvet / alan"],
+    ["Hareketi zorlaştıran kuvvet hangisidir?", "Sürtünme", "Yerçekimi", "İtme", "Çekme"],
+    ["Cisimleri Dünya'ya doğru çeken kuvvet hangisidir?", "Yerçekimi", "Sürtünme", "Manyetik kuvvet", "Esneklik"],
+    ["Newton'un birinci yasası neyi ifade eder?", "Cisim dengelenmiş kuvvet etkisinde hareket durumunu korur", "Her etkiye eşit tepki vardır", "Kuvvet kütle çarpı ivmedir", "Enerji yok olmaz"],
+    ["Kütlenin SI birimi nedir?", "Kilogram", "Newton", "Joule", "Saniye"]
+  ]
+}

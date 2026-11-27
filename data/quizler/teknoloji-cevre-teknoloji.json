@@ -1,0 +1,14 @@
+{
+  "id": "teknoloji-cevre-teknoloji",
+  "title": "Çevre ve Enerji Teknolojileri",
+  "subject": "Teknoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Hangisi yenilenebilir enerji kaynağıdır?", "Güneş", "Kömür", "Petrol", "Doğal gaz"],
+    ["Güneş paneli hangi enerjiyi elektriğe çevirir?", "Güneş enerjisini", "Rüzgâr enerjisini", "Su enerjisini", "Isı enerjisini"],
+    ["Rüzgâr türbini ne üretir?", "Elektrik", "Su", "Gaz", "Kömür"],
+    ["Geri dönüşümün temel amacı nedir?", "Atıkları azaltıp kaynakları korumak", "Enerji tüketimini artırmak", "Maliyeti artırmak", "Üretimi durdurmak"],
+    ["LED ampullerin avantajı nedir?", "Daha az enerji tüketir", "Daha çok ısı üretir", "Daha kısa ömürlüdür", "Daha ağırdır"],
+    ["Elektrikli araçların çevresel avantajı nedir?", "Egzoz emisyonu yoktur", "Daha yüksek hız", "Daha çok yakıt", "Daha büyük motor"]
+  ]
+}

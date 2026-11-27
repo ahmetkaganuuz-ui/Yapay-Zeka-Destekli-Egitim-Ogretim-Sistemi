@@ -1,0 +1,14 @@
+{
+  "id": "teknoloji-internet-guvenlik",
+  "title": "İnternet ve Dijital Güvenlik",
+  "subject": "Teknoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Güçlü bir şifre nasıl olmalıdır?", "Uzun, karmaşık ve kişisel bilgi içermeyen", "Doğum tarihi", "Ad ve soyad", "123456"],
+    ["Şüpheli bir e-posta bağlantısına tıklandığında ne yapılmalı?", "Tıklanmamalı, silinmeli ve bildirilmeli", "Hemen açılmalı", "Başkasına iletilmeli", "Yanıtlanmalı"],
+    ["Aynı şifreyi birden çok hesapta kullanmak neden risklidir?", "Bir hesap ele geçirilirse hepsi etkilenir", "Şifre unutulur", "İnternet yavaşlar", "E-posta çalışmaz"],
+    ["HTTPS neyi gösterir?", "Bağlantının şifreli olduğunu", "Sitenin ücretsiz olduğunu", "Sitenin hızlı olduğunu", "Sitenin eski olduğunu"],
+    ["İki adımlı doğrulama ne sağlar?", "Şifre çalınsa bile hesaba girişi zorlaştırır", "Daha hızlı giriş", "Daha az şifre", "Reklam engeli"],
+    ["Kişisel bilgi paylaşırken neye dikkat edilmelidir?", "Paylaşımın gerekli ve güvenli olduğuna", "Herkese açık paylaşmaya", "Belgeyle paylaşmaya", "Hiçbir şeye"]
+  ]
+}

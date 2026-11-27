@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-mikroplar",
+  "title": "Mikroorganizmalar ve Hijyen",
+  "subject": "Biyoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Hangisi antibiyotikle tedavi edilebilir?", "Bakteriyel enfeksiyon", "Viral enfeksiyon", "Alerji", "Vitamin eksikliği"],
+    ["Elleri yıkamanın temel amacı nedir?", "Mikropları uzaklaştırmak", "Cildi soğutmak", "Tırnakları uzatmak", "Koku vermek"],
+    ["Yoğurt yapımında hangi mikroorganizma kullanılır?", "Bakteri", "Virüs", "Mantar", "Protozoa"],
+    ["Hangisi virüs kaynaklı hastalıktır?", "Grip", "Tetanos", "Verem", "Kolera"],
+    ["Besinlerin bozulmasının nedeni nedir?", "Mikroorganizmaların çoğalması", "Işığın azalması", "Tuzun artması", "Suyun donması"],
+    ["Aşı ne işe yarar?", "Bağışıklık kazandırır", "Mikropları öldürür", "Ağrıyı keser", "Ateşi düşürür"]
+  ]
+}

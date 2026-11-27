@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-sinir-sistemi",
+  "title": "Sinir Sistemi ve Duyular",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Sinir sisteminin merkezi hangi organdır?", "Beyin", "Kalp", "Mide", "Akciğer"],
+    ["Sinir hücrelerine ne ad verilir?", "Nöron", "Nefron", "Alveol", "Villus"],
+    ["Vücudun denge merkezi beyinde hangi bölgedir?", "Beyincik", "Omurilik soğanı", "Hipofiz", "Talamus"],
+    ["Reflekslerin merkezi hangisidir?", "Omurilik", "Beyincik", "Beyin zarı", "Hipotalamus"],
+    ["Gözün ışığa duyarlı tabakası hangisidir?", "Retina", "Kornea", "İris", "Mercek"],
+    ["Kulakta işitmeyi sağlayan yapı hangisidir?", "Koklea", "Retina", "İris", "Timpanik zar"]
+  ]
+}

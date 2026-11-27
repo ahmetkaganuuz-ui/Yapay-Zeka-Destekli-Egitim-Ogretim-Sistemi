@@ -1,0 +1,14 @@
+{
+  "id": "astronomi-uzay-araclari",
+  "title": "Uzay Araçları ve Görevleri",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["İlk yapay uydu hangisidir?", "Sputnik 1", "Apollo 11", "Voyager 1", "Hubble"],
+    ["Ay'a ilk ayak basan insan kimdir?", "Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "Alan Shepard"],
+    ["Uzaya çıkan ilk insan kimdir?", "Yuri Gagarin", "Neil Armstrong", "John Glenn", "Gagarin'in eşi"],
+    ["Mars'ta çalışan Türkiye yapımı olmayan ama Türk bilim insanlarının katkı verdiği araç türü nedir?", "Keşif aracı (rover)", "Uydu", "Roket", "Teleskop"],
+    ["James Webb Uzay Teleskobu hangi dalga boyunda gözlem yapar?", "Kızılötesi", "Radyo", "Morötesi", "X-ışını"],
+    ["Voyager 1 hangi bölgeye ulaşan ilk insan yapımı cisimdir?", "Yıldızlararası uzay", "Güneş'in yüzeyi", "Mars yörüngesi", "Ay yüzeyi"]
+  ]
+}

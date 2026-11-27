@@ -1,0 +1,14 @@
+{
+  "id": "kimya-karisimlar",
+  "title": "Karışımlar ve Çözeltiler",
+  "subject": "Kimya",
+  "difficulty": "medium",
+  "questions": [
+    ["Tuzlu su hangi tür karışımdır?", "Homojen karışım", "Heterojen karışım", "Bileşik", "Element"],
+    ["Kum ve su karışımı hangi türdendir?", "Heterojen karışım", "Homojen karışım", "Bileşik", "Çözelti"],
+    ["Bir maddenin başka bir madde içinde homojen dağılmasına ne denir?", "Çözünme", "Erime", "Buharlaşma", "Yoğuşma"],
+    ["Çözeltide çok miktarda bulunan bileşene ne denir?", "Çözücü", "Çözünen", "Karışım", "Bileşen"],
+    ["Şekerli suyu ayırmak için hangi yöntem kullanılır?", "Buharlaştırma", "Süzme", "Mıknatısla ayırma", "Damıtma"],
+    ["Talaş ve demir tozunu ayırmak için ne kullanılır?", "Mıknatıs", "Süzgeç", "Buharlaştırma", "Yoğunluk farkı"]
+  ]
+}

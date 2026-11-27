@@ -1,0 +1,14 @@
+{
+  "id": "kimya-kimyasal-tepkimeler",
+  "title": "Kimyasal Tepkimeler",
+  "subject": "Kimya",
+  "difficulty": "hard",
+  "questions": [
+    ["Kimyasal tepkimelerde kütlenin korunumu neyi ifade eder?", "Girenlerin kütlesi ürünlerin kütlesine eşittir", "Kütle azalır", "Kütle artar", "Kütle önemsizdir"],
+    ["Yanma tepkimesi için gerekli gaz hangisidir?", "Oksijen", "Azot", "Helyum", "Karbondioksit"],
+    ["Fotosentez hangi tür tepkimedir?", "Enerji soğuran (endotermik)", "Enerji veren", "Nötrleşme", "Yanma"],
+    ["Katalizör ne işe yarar?", "Tepkimeyi hızlandırır, kendisi değişmez", "Tepkimeyi durdurur", "Ürün oluşturur", "Sıcaklığı artırır"],
+    ["Bir maddenin oksijenle tepkimesine ne denir?", "Oksitlenme", "Nötrleşme", "Yoğuşma", "Buharlaşma"],
+    ["Paslanma hangi tür olaydır?", "Kimyasal değişim", "Fiziksel değişim", "Hâl değişimi", "Çözünme"]
+  ]
+}

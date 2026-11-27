@@ -1,0 +1,14 @@
+{
+  "id": "kimya-asitler-bazlar",
+  "title": "Asitler, Bazlar ve Tuzlar",
+  "subject": "Kimya",
+  "difficulty": "medium",
+  "questions": [
+    ["pH değeri 7'nin altında olan çözeltiler hangisidir?", "Asidik", "Bazik", "Nötr", "Tuzlu"],
+    ["Limonda hangi asit bulunur?", "Sitrik asit", "Sülfürik asit", "Nitrik asit", "Asetik asit"],
+    ["Sirkenin yapısındaki asit hangisidir?", "Asetik asit", "Sitrik asit", "Hidroklorik asit", "Fosforik asit"],
+    ["Asit ve baz tepkimesinden ne oluşur?", "Tuz ve su", "Oksijen ve su", "Hidrojen ve tuz", "Karbondioksit"],
+    ["Turnusol kâğıdı asitte hangi renge döner?", "Kırmızı", "Mavi", "Yeşil", "Renksiz"],
+    ["Mide özsuyunda hangi asit bulunur?", "Hidroklorik asit", "Sitrik asit", "Laktik asit", "Asetik asit"]
+  ]
+}

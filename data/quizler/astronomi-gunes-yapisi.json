@@ -1,0 +1,14 @@
+{
+  "id": "astronomi-gunes-yapisi",
+  "title": "Güneş'in Yapısı ve Enerjisi",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["Güneş'in merkezinde enerji hangi tepkimeyle üretilir?", "Çekirdek kaynaşması (füzyon)", "Kimyasal yanma", "Fisyon", "Sürtünme"],
+    ["Güneş'in yüzeyinde görülen geçici karanlık lekelerin adı nedir?", "Güneş lekesi", "Ay krateri", "Korona", "Nova"],
+    ["Güneş'in en dış atmosfer katmanına ne ad verilir?", "Korona", "Çekirdek", "Fotosfer", "Kromosfer"],
+    ["Güneş ışığı Dünya'ya yaklaşık ne kadar sürede ulaşır?", "8 dakika", "8 saniye", "8 saat", "8 gün"],
+    ["Güneş hangi tür gök cismidir?", "Yıldız", "Gezegen", "Uydu", "Asteroit"],
+    ["Güneş'in kütlesinin büyük bölümünü hangi element oluşturur?", "Hidrojen", "Oksijen", "Karbon", "Demir"]
+  ]
+}

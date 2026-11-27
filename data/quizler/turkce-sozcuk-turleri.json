@@ -1,0 +1,14 @@
+{
+  "id": "turkce-sozcuk-turleri",
+  "title": "Sözcük Türleri",
+  "subject": "Türkçe",
+  "difficulty": "medium",
+  "questions": [
+    ["'Güzel' kelimesi hangi sözcük türüdür?", "Sıfat", "İsim", "Fiil", "Zamir"],
+    ["'Koşmak' kelimesi hangi sözcük türüdür?", "Fiil", "İsim", "Sıfat", "Zarf"],
+    ["'Ben' kelimesi hangi sözcük türüdür?", "Zamir", "İsim", "Fiil", "Bağlaç"],
+    ["'ve' kelimesi hangi sözcük türüdür?", "Bağlaç", "Zamir", "Sıfat", "Fiil"],
+    ["'Hızlı' kelimesi cümlede genellikle hangi görevi üstlenir?", "Sıfat veya zarf", "Fiil", "Bağlaç", "Ünlem"],
+    ["'Ah!' kelimesi hangi sözcük türüdür?", "Ünlem", "İsim", "Fiil", "Zamir"]
+  ]
+}

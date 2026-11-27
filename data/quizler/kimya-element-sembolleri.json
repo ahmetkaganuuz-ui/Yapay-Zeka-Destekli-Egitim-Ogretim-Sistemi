@@ -1,0 +1,14 @@
+{
+  "id": "kimya-element-sembolleri",
+  "title": "Element Sembolleri",
+  "subject": "Kimya",
+  "difficulty": "easy",
+  "questions": [
+    ["Oksijenin sembolü nedir?", "O", "Ox", "Ok", "Og"],
+    ["Demirin sembolü nedir?", "Fe", "De", "Dm", "Fr"],
+    ["Altının sembolü nedir?", "Au", "Al", "Ag", "Ar"],
+    ["Sodyumun sembolü nedir?", "Na", "So", "Sd", "S"],
+    ["Kalsiyumun sembolü nedir?", "Ca", "K", "Kc", "Cl"],
+    ["Civa elementinin sembolü nedir?", "Hg", "Cv", "Cm", "Ci"]
+  ]
+}

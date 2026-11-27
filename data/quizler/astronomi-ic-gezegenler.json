@@ -1,0 +1,14 @@
+{
+  "id": "astronomi-ic-gezegenler",
+  "title": "İç Gezegenler: Merkür, Venüs, Dünya, Mars",
+  "subject": "Astronomi",
+  "difficulty": "easy",
+  "questions": [
+    ["Güneş'e en yakın gezegen hangisidir?", "Merkür", "Venüs", "Dünya", "Mars"],
+    ["Yüzey sıcaklığı en yüksek gezegen hangisidir?", "Venüs", "Merkür", "Mars", "Dünya"],
+    ["Dünya'nın doğal uydusu hangisidir?", "Ay", "Phobos", "Titan", "Europa"],
+    ["Mars'ın rengi hangi elementten kaynaklanır?", "Demir oksit", "Kükürt", "Bakır", "Gümüş"],
+    ["Mars'ın iki küçük uydusunun adı nedir?", "Phobos ve Deimos", "Io ve Europa", "Titan ve Rhea", "Charon ve Nix"],
+    ["Hangi gezegen kendi ekseni etrafında diğerlerinin tersi yönde döner?", "Venüs", "Merkür", "Mars", "Dünya"]
+  ]
+}

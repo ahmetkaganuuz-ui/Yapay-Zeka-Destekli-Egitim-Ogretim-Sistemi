@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-uzayda-yasam",
+  "title": "Uzayda Yaşam ve Ağırlıksızlık",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["Uluslararası Uzay İstasyonu'nda astronotlar neden ağırlıksız hisseder?", "Sürekli serbest düşme hâlinde oldukları için", "Yerçekimi olmadığı için", "İstasyon çok hafif olduğu için", "Uzay giysileri sayesinde"],
+    ["Uzayda kas ve kemik kaybını azaltmak için astronotlar ne yapar?", "Düzenli egzersiz", "Daha çok uyur", "Az su içer", "Sürekli oturur"],
+    ["Uzay giysisinin temel görevi nedir?", "Basınç, oksijen ve sıcaklık sağlamak", "Hız kazandırmak", "Işık yaymak", "Yerçekimi üretmek"],
+    ["Uzayda sıvılar nasıl davranır?", "Yüzey gerilimiyle küre şeklinde toplanır", "Hep aşağı akar", "Buharlaşmaz", "Donar"],
+    ["Uzun süreli uzay görevlerinde en büyük psikolojik zorluk nedir?", "Sosyal izolasyon", "Yerçekimi fazlalığı", "Ses kirliliği", "Hava kirliliği"]
+  ]
+}

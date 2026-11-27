@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-tutulmalar",
+  "title": "Güneş ve Ay Tutulmaları",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["Güneş tutulması hangi sıralamada gerçekleşir?", "Ay, Güneş ile Dünya arasına girer", "Dünya, Güneş ile Ay arasına girer", "Güneş, Ay ile Dünya arasına girer", "Ay, Dünya'nın arkasına geçer"],
+    ["Ay tutulması hangi evrede gerçekleşir?", "Dolunay", "Yeni ay", "İlk dördün", "Son dördün"],
+    ["Güneş tutulması neden her ay olmaz?", "Ay'ın yörüngesi Dünya'nın yörüngesine göre eğiktir", "Ay çok küçüktür", "Güneş çok uzaktır", "Dünya dönmez"],
+    ["Tam Güneş tutulmasında gökyüzünde hangi katman görünür hâle gelir?", "Korona", "Çekirdek", "Fotosfer", "Kromosfer"],
+    ["Tutulmayı çıplak gözle izlemek için ne kullanılmalıdır?", "Özel tutulma gözlüğü", "Normal güneş gözlüğü", "Cam parçası", "Hiçbiri"]
+  ]
+}

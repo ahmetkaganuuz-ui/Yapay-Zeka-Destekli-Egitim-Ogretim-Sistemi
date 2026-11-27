@@ -1,0 +1,14 @@
+{
+  "id": "kimya-karisim-ayirma",
+  "title": "Karışımları Ayırma Yöntemleri",
+  "subject": "Kimya",
+  "difficulty": "medium",
+  "questions": [
+    ["Tuzlu sudan tuz elde etmek için hangi yöntem kullanılır?", "Buharlaştırma", "Süzme", "Mıknatısla ayırma", "Elektriklenme"],
+    ["Katı-sıvı heterojen karışımı ayırmak için hangi yöntem kullanılır?", "Süzme", "Damıtma", "Buharlaştırma", "Yoğunluk farkı"],
+    ["Petrolü bileşenlerine ayırmak için hangi yöntem kullanılır?", "Damıtma", "Süzme", "Mıknatısla ayırma", "Elek"],
+    ["Demir tozunu kumdan ayırmak için ne kullanılır?", "Mıknatıs", "Süzgeç", "Su", "Isı"],
+    ["Zeytinyağı ve suyu ayırmak için hangi yöntem kullanılır?", "Ayırma hunisi", "Süzme", "Buharlaştırma", "Damıtma"],
+    ["Un ve kepeği ayırmak için hangi yöntem kullanılır?", "Elek ile eleme", "Damıtma", "Mıknatıs", "Buharlaştırma"]
+  ]
+}

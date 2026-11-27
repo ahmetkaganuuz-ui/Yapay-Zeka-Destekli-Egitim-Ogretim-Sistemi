@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-siniflandirma",
+  "title": "Canlıların Sınıflandırılması",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Balıklar hangi solunum organını kullanır?", "Solungaç", "Akciğer", "Deri", "Trake"],
+    ["Hangisi memelidir?", "Yunus", "Köpekbalığı", "Penguen", "Timsah"],
+    ["Kuşların vücut örtüsü nedir?", "Tüy", "Kıl", "Pul", "Kabuk"],
+    ["Hangisi omurgasız canlıdır?", "Ahtapot", "Balık", "Kurbağa", "Yılan"],
+    ["Sürüngenlerin vücut örtüsü nedir?", "Pul", "Tüy", "Kıl", "Kitin"],
+    ["Mantarlar hangi grupta yer alır?", "Ayrı bir canlılar grubu", "Bitkiler", "Hayvanlar", "Bakteriler"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cografya-turkiye-goller",
+  "title": "Türkiye'nin Gölleri ve Barajları",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Türkiye'nin en büyük gölü hangisidir?", "Van Gölü", "Tuz Gölü", "Beyşehir", "Eğirdir"],
+    ["Türkiye'nin en tuzlu göllerinden biri hangisidir?", "Tuz Gölü", "Van Gölü", "Beyşehir", "Sapanca"],
+    ["Van Gölü hangi bölgededir?", "Doğu Anadolu", "Ege", "Marmara", "Karadeniz"],
+    ["Türkiye'nin en derin gölü hangisidir?", "Van Gölü", "Tuz Gölü", "Beyşehir", "İznik"],
+    ["Sapanca Gölü hangi bölgede yer alır?", "Marmara", "Akdeniz", "Ege", "Karadeniz"],
+    ["Baraj nedir?", "Akarsu önünün kapatılarak su biriktirilmesi", "Doğal göl", "Yeraltı suyu", "Deniz koyu"]
+  ]
+}

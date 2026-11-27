@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-ay-evleri",
+  "title": "Ay ve Evreleri",
+  "subject": "Astronomi",
+  "difficulty": "easy",
+  "questions": [
+    ["Ay'ın evreleri yaklaşık kaç günde bir tekrarlanır?", "29,5 gün", "7 gün", "15 gün", "365 gün"],
+    ["Ay'ın tamamen karanlık göründüğü evre hangisidir?", "Yeni ay", "Dolunay", "İlk dördün", "Son dördün"],
+    ["Ay'ın Dünya'ya bakan yüzü neden hep aynıdır?", "Kendi ekseninde ve Dünya çevresinde aynı sürede döndüğü için", "Hiç dönmediği için", "Dünya Ay'ı durdurduğu için", "Ay ışık yaymadığı için"],
+    ["Ay yüzeyindeki çukurlara ne denir?", "Krater", "Vadi", "Delta", "Fay"],
+    ["Ay'da atmosfer olmadığı için ne olur?", "Gökyüzü gündüz de karanlık görünür", "Yağmur yağar", "Ses yankılanır", "Bitkiler yetişir"]
+  ]
+}

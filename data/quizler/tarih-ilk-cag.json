@@ -1,0 +1,14 @@
+{
+  "id": "tarih-ilk-cag",
+  "title": "İlk Çağ Uygarlıkları",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Yazının bulunması hangi dönemi başlatmıştır?", "Tarih devirlerini", "Prehistorik dönemi", "Orta Çağ'ı", "Yeni Çağ'ı"],
+    ["İlk yazı hangi uygarlık tarafından icat edilmiştir?", "Sümerler", "Mısırlılar", "Hititler", "Romalılar"],
+    ["Piramitler hangi uygarlığa aittir?", "Mısır", "Sümer", "Yunan", "Roma"],
+    ["Hammurabi Kanunları hangi uygarlığa aittir?", "Babil", "Mısır", "Hitit", "Asur"],
+    ["Demokrasinin ilk uygulamaları hangi şehirde görülmüştür?", "Atina", "Roma", "Babil", "İskenderiye"],
+    ["Anadolu'da kurulan ilk uygarlıklardan biri hangisidir?", "Hititler", "Aztekler", "Mayalar", "Vikingler"]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-karadelikler",
+  "title": "Kara Delikler ve Nötron Yıldızları",
+  "subject": "Astronomi",
+  "difficulty": "hard",
+  "questions": [
+    ["Kara deliğin sınırına ne ad verilir?", "Olay ufku", "Korona", "Fotosfer", "Yörünge"],
+    ["Kara delikler doğrudan nasıl gözlenebilir?", "Çevresindeki madde ve ışıma üzerinden", "Işık yayarak", "Ses dalgasıyla", "Radyo sinyali göndererek"],
+    ["Nötron yıldızlarının yoğunluğu hakkında hangisi doğrudur?", "Çok yüksektir, bir kaşık kadarı milyarlarca ton olabilir", "Sudan hafiftir", "Boşluktur", "Gazdan oluşur"],
+    ["Hızlı dönen nötron yıldızlarına ne denir?", "Pulsar", "Kuvazar", "Nova", "Nebula"],
+    ["Kara deliğin kütleçekimi ışığı nasıl etkiler?", "Işığın kaçmasını engeller", "Işığı hızlandırır", "Işığı yavaşlatır", "Etkilemez"]
+  ]
+}

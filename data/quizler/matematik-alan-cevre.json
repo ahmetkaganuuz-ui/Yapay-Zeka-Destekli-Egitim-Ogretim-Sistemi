@@ -1,0 +1,14 @@
+{
+  "id": "matematik-alan-cevre",
+  "title": "Alan ve Çevre Hesabı",
+  "subject": "Matematik",
+  "difficulty": "medium",
+  "questions": [
+    ["Kenar uzunluğu 5 cm olan karenin çevresi kaç cm'dir?", "20", "25", "10", "15"],
+    ["Kenar uzunluğu 5 cm olan karenin alanı kaç cm²'dir?", "25", "20", "10", "15"],
+    ["Kısa kenarı 4, uzun kenarı 6 cm olan dikdörtgenin alanı kaç cm²'dir?", "24", "20", "10", "12"],
+    ["Tabanı 8, yüksekliği 5 cm olan üçgenin alanı kaç cm²'dir?", "20", "40", "13", "16"],
+    ["Yarıçapı 3 cm olan dairenin çevresi yaklaşık kaç cm'dir? (π≈3,14)", "18,84", "9,42", "28,26", "6,28"],
+    ["Çevresi 36 cm olan karenin bir kenarı kaç cm'dir?", "9", "6", "12", "18"]
+  ]
+}

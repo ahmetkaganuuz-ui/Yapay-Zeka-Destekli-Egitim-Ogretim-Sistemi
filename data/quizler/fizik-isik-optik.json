@@ -1,0 +1,14 @@
+{
+  "id": "fizik-isik-optik",
+  "title": "Işık ve Optik",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    ["Işığın boşluktaki hızı yaklaşık nedir?", "300.000 km/s", "300 km/s", "1.000 km/s", "30.000 km/s"],
+    ["Beyaz ışığın prizmada renklere ayrılmasına ne denir?", "Dağılma", "Yansıma", "Kırılma", "Soğurma"],
+    ["Cisimlerin görünmesini sağlayan temel olay hangisidir?", "Işığın yansıması", "Işığın soğurulması", "Işığın kırılması", "Işığın dağılması"],
+    ["Işık hangi yüzeyde en iyi yansır?", "Parlak ve düz yüzeyde", "Pürüzlü yüzeyde", "Saydam yüzeyde", "Mat yüzeyde"],
+    ["Su içindeki kaşığın kırık görünmesinin nedeni nedir?", "Işığın kırılması", "Işığın yansıması", "Işığın dağılması", "Gölge"],
+    ["Güneş ışığıyla çamaşır kurutma hangi enerji dönüşümünü kullanır?", "Işık enerjisinden ısı enerjisine", "Isıdan ışığa", "Sesten ısıya", "Kimyasaldan hareket enerjisine"]
+  ]
+}

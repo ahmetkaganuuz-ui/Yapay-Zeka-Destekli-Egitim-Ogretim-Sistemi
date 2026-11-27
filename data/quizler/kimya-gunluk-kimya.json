@@ -1,0 +1,14 @@
+{
+  "id": "kimya-gunluk-kimya",
+  "title": "Günlük Hayatta Kimya",
+  "subject": "Kimya",
+  "difficulty": "easy",
+  "questions": [
+    ["Yemek sodasının kimyasal adı nedir?", "Sodyum bikarbonat", "Sodyum klorür", "Kalsiyum karbonat", "Potasyum nitrat"],
+    ["Yemek tuzunun kimyasal adı nedir?", "Sodyum klorür", "Sodyum bikarbonat", "Kalsiyum sülfat", "Potasyum klorür"],
+    ["Sabun neden kiri temizler?", "Yağı çözerek suyla uzaklaştırır", "Kiri yakar", "Kiri dondurur", "Kiri buharlaştırır"],
+    ["Diş macununda hangi element diş minesini güçlendirir?", "Flor", "Demir", "Bakır", "Kurşun"],
+    ["Kireç çözücüler hangi tür maddedir?", "Asidik", "Bazik", "Nötr", "Tuzlu"],
+    ["Doğal gazın ana bileşeni hangisidir?", "Metan", "Etan", "Propan", "Bütan"]
+  ]
+}

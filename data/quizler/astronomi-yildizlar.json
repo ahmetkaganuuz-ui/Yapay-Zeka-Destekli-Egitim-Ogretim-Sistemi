@@ -1,0 +1,14 @@
+{
+  "id": "astronomi-yildizlar",
+  "title": "Yıldızlar ve Yaşam Döngüleri",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["Yıldızların enerjisinin kaynağı nedir?", "Çekirdek füzyonu", "Kimyasal yanma", "Radyoaktif bozunma", "Sürtünme"],
+    ["Güneş'e en yakın yıldız hangisidir?", "Proxima Centauri", "Sirius", "Polaris", "Vega"],
+    ["Çok büyük kütleli bir yıldızın çökmesiyle oluşan yoğun kalıntıya ne denir?", "Kara delik", "Beyaz cüce", "Bulutsu", "Asteroit"],
+    ["Güneş gibi yıldızların yaşamının sonunda dönüşeceği cisim nedir?", "Beyaz cüce", "Kara delik", "Nötron yıldızı", "Kızıl dev"],
+    ["Yıldızların parlaklığını ölçen ölçek hangisidir?", "Kadir (magnitüd)", "Newton", "Lümen", "Watt"],
+    ["Yıldızların renkleri neyi gösterir?", "Yüzey sıcaklığını", "Kütlesini", "Yaşını", "Uzaklığını"]
+  ]
+}

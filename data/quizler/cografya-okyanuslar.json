@@ -1,0 +1,14 @@
+{
+  "id": "cografya-okyanuslar",
+  "title": "Okyanuslar ve Denizler",
+  "subject": "Coğrafya",
+  "difficulty": "easy",
+  "questions": [
+    ["Dünyanın en büyük okyanusu hangisidir?", "Pasifik", "Atlas", "Hint", "Arktik"],
+    ["En derin okyanus çukuru hangisidir?", "Mariana Çukuru", "Tonga Çukuru", "Java Çukuru", "Puerto Rico Çukuru"],
+    ["Türkiye'nin çevresindeki denizlerden biri hangisidir?", "Karadeniz", "Kızıldeniz", "Hazar", "Baltık"],
+    ["Atlas Okyanusu hangi kıtaların arasındadır?", "Amerika, Avrupa ve Afrika", "Asya ve Avustralya", "Antarktika ve Asya", "Avrupa ve Asya"],
+    ["Dünyadaki suların yaklaşık yüzde kaçı tuzludur?", "97", "50", "70", "30"],
+    ["Mercan resifleri nerede oluşur?", "Sıcak ve sığ sularda", "Soğuk ve derin sularda", "Kutup bölgelerinde", "Karada"]
+  ]
+}

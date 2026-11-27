@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-bitkiler",
+  "title": "Bitkiler ve Fotosentez",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Fotosentezde bitkiler hangi gazı kullanır?", "Karbondioksit", "Oksijen", "Azot", "Hidrojen"],
+    ["Fotosentez sonucunda hangi gaz açığa çıkar?", "Oksijen", "Karbondioksit", "Azot", "Metan"],
+    ["Bitkilere yeşil rengini veren pigment hangisidir?", "Klorofil", "Hemoglobin", "Keratin", "Melanin"],
+    ["Su ve mineralleri bitki hangi organıyla alır?", "Kök", "Yaprak", "Çiçek", "Meyve"],
+    ["Bitkilerde suyu taşıyan doku hangisidir?", "Ksilem", "Floem", "Kambiyum", "Epidermis"],
+    ["Tohumlu bitkilerde döllenme sonrası oluşan yapı hangisidir?", "Meyve", "Yaprak", "Kök", "Gövde"]
+  ]
+}

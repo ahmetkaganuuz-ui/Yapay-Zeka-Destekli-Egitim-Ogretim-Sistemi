@@ -1,0 +1,14 @@
+{
+  "id": "matematik-oran-oranti",
+  "title": "Oran ve Orantı",
+  "subject": "Matematik",
+  "difficulty": "medium",
+  "questions": [
+    ["3 kalem 15 lira ise 5 kalem kaç liradır?", "25", "20", "30", "18"],
+    ["Bir sınıfta 12 kız, 18 erkek varsa kızların erkeklere oranı nedir?", "2/3", "3/2", "1/2", "2/5"],
+    ["4 işçi bir işi 6 günde bitiriyorsa 8 işçi kaç günde bitirir?", "3", "6", "12", "2"],
+    ["2/5 kesrinin ondalık karşılığı nedir?", "0,4", "0,25", "0,5", "0,2"],
+    ["Bir haritada 1 cm 50 km'yi gösteriyorsa 4 cm kaç km'yi gösterir?", "200", "150", "250", "100"],
+    ["6 kg elma 48 lira ise 1 kg elma kaç liradır?", "8", "6", "10", "12"]
+  ]
+}

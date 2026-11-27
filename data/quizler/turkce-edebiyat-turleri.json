@@ -1,0 +1,14 @@
+{
+  "id": "turkce-edebiyat-turleri",
+  "title": "Edebiyat Türleri",
+  "subject": "Türkçe",
+  "difficulty": "medium",
+  "questions": [
+    ["Olayları yer ve zamana bağlı anlatan uzun düz yazı türü hangisidir?", "Roman", "Şiir", "Deneme", "Masal"],
+    ["Duyguların ölçülü ve etkili sözlerle anlatıldığı tür hangisidir?", "Şiir", "Roman", "Hikâye", "Tiyatro"],
+    ["Sahnede oynanmak üzere yazılan tür hangisidir?", "Tiyatro", "Roman", "Deneme", "Biyografi"],
+    ["Bir kişinin hayatını anlatan eser türü hangisidir?", "Biyografi", "Roman", "Şiir", "Masal"],
+    ["Yazarın kendi düşüncelerini kanıtlamaya çalışmadan anlattığı tür hangisidir?", "Deneme", "Roman", "Destan", "Tiyatro"],
+    ["Olağanüstü olayların anlatıldığı, genellikle çocuklara yönelik tür hangisidir?", "Masal", "Roman", "Biyografi", "Deneme"]
+  ]
+}

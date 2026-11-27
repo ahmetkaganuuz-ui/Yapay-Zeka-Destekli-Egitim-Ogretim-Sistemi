@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-iskelet-kas",
+  "title": "İskelet ve Kas Sistemi",
+  "subject": "Biyoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Yetişkin bir insanda kaç kemik bulunur?", "206", "300", "150", "100"],
+    ["İskeletin temel görevlerinden biri hangisidir?", "Vücudu desteklemek", "Kan üretmek", "Besin sindirmek", "Oksijen taşımak"],
+    ["Kasların kemiklere bağlandığı yapılar hangileridir?", "Tendonlar", "Kıkırdak", "Eklem", "Bağ doku"],
+    ["Kemiklerin birleşme noktalarına ne denir?", "Eklem", "Tendon", "Kas", "Kıkırdak"],
+    ["Kan hücreleri yetişkinde hangi yapıda üretilir?", "Kemik iliği", "Karaciğer", "Mide", "Beyin"],
+    ["Hangi kas türü istem dışı çalışır?", "Kalp kası", "Kol kası", "Bacak kası", "Çiğneme kası"]
+  ]
+}

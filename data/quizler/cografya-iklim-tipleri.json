@@ -1,0 +1,14 @@
+{
+  "id": "cografya-iklim-tipleri",
+  "title": "Dünyada İklim Tipleri",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Ekvator çevresinde görülen iklim tipi hangisidir?", "Tropikal iklim", "Kutup iklimi", "Ilıman okyanus iklimi", "Çöl iklimi"],
+    ["Çöl ikliminin temel özelliği nedir?", "Az yağış ve büyük sıcaklık farkı", "Her mevsim yağış", "Sürekli kar", "Yüksek nem"],
+    ["Muson iklimi en çok hangi bölgede görülür?", "Güney ve Güneydoğu Asya", "Kuzey Avrupa", "Sahara", "Amazon"],
+    ["Kutup ikliminde hangi bitki örtüsü yaygındır?", "Yok denecek kadar az", "Orman", "Çayır", "Savana"],
+    ["Akdeniz iklimi hangi kıtalarda görülür?", "Avrupa, Asya, Afrika ve Amerika", "Yalnızca Avrupa", "Yalnızca Asya", "Yalnızca Afrika"],
+    ["Yüksek dağlarda görülen iklime ne denir?", "Dağ iklimi", "Çöl iklimi", "Muson iklimi", "Tropikal iklim"]
+  ]
+}

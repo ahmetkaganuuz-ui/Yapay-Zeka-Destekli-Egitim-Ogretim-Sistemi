@@ -1,0 +1,14 @@
+{
+  "id": "tarih-osmanli-kurulus",
+  "title": "Osmanlı Devleti'nin Kuruluşu",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Osmanlı Devleti'nin kurucusu kimdir?", "Osman Bey", "Orhan Bey", "Ertuğrul Gazi", "I. Murat"],
+    ["İstanbul'u fetheden padişah kimdir?", "Fatih Sultan Mehmet", "Yavuz Sultan Selim", "Kanuni Sultan Süleyman", "II. Murat"],
+    ["İstanbul fethedildiğinde hangi devlet yıkılmıştır?", "Bizans İmparatorluğu", "Roma İmparatorluğu", "Selçuklu Devleti", "Memlük Devleti"],
+    ["Osmanlı Devleti'nin ilk başkenti hangi şehirdir?", "İznik", "İstanbul", "Bursa", "Edirne"],
+    ["Ankara Savaşı hangi yıl yapılmıştır?", "1402", "1389", "1453", "1514"],
+    ["Ankara Savaşı'nda Osmanlı padişahı kimdi?", "Yıldırım Bayezid", "I. Murat", "Çelebi Mehmet", "II. Murat"]
+  ]
+}

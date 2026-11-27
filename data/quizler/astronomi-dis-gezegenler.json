@@ -1,0 +1,14 @@
+{
+  "id": "astronomi-dis-gezegenler",
+  "title": "Dış Gezegenler ve Gaz Devleri",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["Güneş Sistemi'ndeki en büyük gezegen hangisidir?", "Jüpiter", "Satürn", "Neptün", "Uranüs"],
+    ["Belirgin halkalarıyla tanınan gezegen hangisidir?", "Satürn", "Jüpiter", "Mars", "Merkür"],
+    ["Jüpiter'in en büyük uydusu hangisidir?", "Ganymede", "Titan", "Europa", "Callisto"],
+    ["Güneş'ten en uzak gezegen hangisidir?", "Neptün", "Uranüs", "Satürn", "Plüton"],
+    ["Jüpiter'de yüzyıllardır süren dev fırtına hangisidir?", "Büyük Kırmızı Leke", "Korona Deliği", "Kuyruk", "Gölge"],
+    ["Hangi gezegen neredeyse yan yatmış şekilde, 98 derece eğik döner?", "Uranüs", "Neptün", "Satürn", "Jüpiter"]
+  ]
+}

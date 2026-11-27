@@ -1,0 +1,14 @@
+{
+  "id": "kimya-atom-yapisi",
+  "title": "Atomun Yapısı",
+  "subject": "Kimya",
+  "difficulty": "medium",
+  "questions": [
+    ["Atomun merkezinde bulunan yapıya ne denir?", "Çekirdek", "Elektron bulutu", "Yörünge", "Kabuk"],
+    ["Çekirdekte hangi tanecikler bulunur?", "Proton ve nötron", "Elektron ve proton", "Yalnızca elektron", "Yalnızca nötron"],
+    ["Pozitif yüklü tanecik hangisidir?", "Proton", "Elektron", "Nötron", "Foton"],
+    ["Nötr atomda hangi sayılar eşittir?", "Proton ve elektron sayısı", "Proton ve nötron sayısı", "Nötron ve elektron sayısı", "Kütle ve hacim"],
+    ["Atom numarası neyi gösterir?", "Proton sayısını", "Nötron sayısını", "Elektron sayısını", "Kütle numarasını"],
+    ["İzotop atomlar arasında hangi özellik farklıdır?", "Nötron sayısı", "Proton sayısı", "Elektron sayısı", "Kimyasal özellik"]
+  ]
+}

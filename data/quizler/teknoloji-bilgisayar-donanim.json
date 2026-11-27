@@ -1,0 +1,14 @@
+{
+  "id": "teknoloji-bilgisayar-donanim",
+  "title": "Bilgisayar Donanımı",
+  "subject": "Teknoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Bilgisayarın beyni sayılan birim hangisidir?", "İşlemci (CPU)", "RAM", "Ekran kartı", "Sabit disk"],
+    ["Bilgisayarın geçici belleği hangisidir?", "RAM", "SSD", "HDD", "CPU"],
+    ["Verilerin kalıcı olarak saklandığı birim hangisidir?", "Sabit disk (SSD/HDD)", "RAM", "CPU", "Anakart"],
+    ["Görüntüyü ekrana aktaran birim hangisidir?", "Ekran kartı", "Ses kartı", "Ağ kartı", "İşlemci"],
+    ["Giriş birimi hangisidir?", "Klavye", "Monitör", "Yazıcı", "Hoparlör"],
+    ["Çıkış birimi hangisidir?", "Monitör", "Klavye", "Fare", "Tarayıcı"]
+  ]
+}

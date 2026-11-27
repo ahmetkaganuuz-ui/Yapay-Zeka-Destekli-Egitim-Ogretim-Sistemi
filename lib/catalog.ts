@@ -1,4 +1,5 @@
 import type { Difficulty } from '@/lib/types';
+import { loadFileQuizzes } from '@/lib/catalogFiles';
 
 /**
  * Yerel oyun kütüphanesi.
@@ -13,6 +14,8 @@ export interface CatalogQuestion {
   options: string[];
   correctOptionIndex: number;
   timeLimit: number;
+  /** Görselli sorular için herkese açık yol (ör. /soru-gorselleri/…). */
+  imageUrl?: string;
 }
 
 export interface CatalogQuiz {
@@ -1665,6 +1668,8 @@ function elapsedTimeQuizzes(): CatalogQuiz[] {
 /* -------------------------------------------------------------------------- */
 
 export const CATALOG: CatalogQuiz[] = [
+  // data/quizler/*.json — elle yazılmış dosya tabanlı soru bankası.
+  ...loadFileQuizzes(),
   ...CURATED,
   ...EXTRA_CURATED_A,
   ...EXTRA_CURATED_B,
@@ -1742,6 +1747,29 @@ function keywords(text: string): string[] {
 }
 
 /**
+ * Sorgu başına tüm kütüphaneyi yeniden normalize etmemek için arama alanları
+ * modül yüklenirken bir kez hazırlanır (kütüphane büyüdükçe fark açılır).
+ */
+interface SearchEntry {
+  quiz: CatalogQuiz;
+  title: string;
+  haystack: string;
+  tokens: string[];
+  numbers: string[];
+}
+
+const SEARCH_INDEX: SearchEntry[] = CATALOG.map((quiz) => {
+  const tokens = keywords(quiz.title);
+  return {
+    quiz,
+    title: normalizeText(quiz.title),
+    haystack: normalizeText(`${quiz.title} ${quiz.subject}`),
+    tokens,
+    numbers: tokens.filter((token) => /^\d+$/.test(token)),
+  };
+});
+
+/**
  * Serbest metinle kütüphaneden test bulur.
  * "Güneş Sistemi Bilgi Yarışması" → Güneş Sistemi testi.
  */
@@ -1753,21 +1781,21 @@ export function findCatalogQuiz(query: string): CatalogQuiz | null {
   let bestScore = 0;
   let bestExact = false;
   const normalizedQuery = normalizeText(query);
+  const wantedNumbers = wanted.filter((word) => /^\d+$/.test(word));
 
-  for (const quiz of CATALOG) {
-    const tokens = keywords(quiz.title);
+  for (const entry of SEARCH_INDEX) {
+    const { tokens } = entry;
     if (tokens.length === 0) continue;
     // Sorguda sayı varsa (ör. "7'ler") yalnızca o sayıyı içeren testler eşleşir.
-    const wantedNumbers = wanted.filter((word) => /^\d+$/.test(word));
-    if (wantedNumbers.some((number) => !tokens.includes(number))) continue;
+    if (wantedNumbers.some((number) => !entry.numbers.includes(number))) continue;
     const hits = wanted.filter((word) =>
       tokens.some((token) => token === word || token.startsWith(word) || word.startsWith(token)),
     ).length;
     const score = hits / wanted.length;
-    const exact = normalizeText(quiz.title) === normalizedQuery;
+    const exact = entry.title === normalizedQuery;
     // Eşit puanda tam başlık eşleşmesi kazanır; aksi hâlde ilk bulunan kalır.
     if (score > bestScore + 1e-9 || (Math.abs(score - bestScore) < 1e-9 && exact && !bestExact)) {
-      best = quiz;
+      best = entry.quiz;
       bestScore = score;
       bestExact = exact;
     }
@@ -1780,7 +1808,7 @@ export function findCatalogQuiz(query: string): CatalogQuiz | null {
 export function searchCatalog(query: string): CatalogSummary[] {
   const normalized = normalizeText(query);
   const rows = normalized
-    ? CATALOG.filter((quiz) => normalizeText(`${quiz.title} ${quiz.subject}`).includes(normalized))
-    : CATALOG;
-  return rows.map(summarize);
+    ? SEARCH_INDEX.filter((entry) => entry.haystack.includes(normalized))
+    : SEARCH_INDEX;
+  return rows.map((entry) => summarize(entry.quiz));
 }

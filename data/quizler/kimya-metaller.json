@@ -1,0 +1,14 @@
+{
+  "id": "kimya-metaller",
+  "title": "Metaller ve Alaşımlar",
+  "subject": "Kimya",
+  "difficulty": "easy",
+  "questions": [
+    ["Hangisi bir alaşımdır?", "Çelik", "Altın", "Bakır", "Oksijen"],
+    ["Pirinç hangi metallerden oluşur?", "Bakır ve çinko", "Demir ve karbon", "Altın ve gümüş", "Alüminyum ve bakır"],
+    ["Çelik hangi elementlerden oluşur?", "Demir ve karbon", "Bakır ve çinko", "Alüminyum ve magnezyum", "Altın ve bakır"],
+    ["Hangisi elektriği en iyi ileten metaldir?", "Gümüş", "Demir", "Kurşun", "Civa"],
+    ["Metallerin ortak özelliği hangisidir?", "Parlak ve işlenebilir olmaları", "Saydam olmaları", "Gaz hâlde bulunmaları", "Yalıtkan olmaları"],
+    ["Altın neden paslanmaz?", "Kimyasal olarak çok kararlı olduğu için", "Çok sert olduğu için", "Hafif olduğu için", "Manyetik olduğu için"]
+  ]
+}

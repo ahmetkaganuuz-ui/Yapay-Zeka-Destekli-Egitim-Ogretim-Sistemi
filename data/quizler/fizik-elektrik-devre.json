@@ -1,0 +1,14 @@
+{
+  "id": "fizik-elektrik-devre",
+  "title": "Elektrik Devreleri",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    ["Elektrik akımının birimi nedir?", "Amper", "Volt", "Ohm", "Watt"],
+    ["Gerilimin birimi nedir?", "Volt", "Amper", "Ohm", "Joule"],
+    ["Direncin birimi nedir?", "Ohm", "Amper", "Volt", "Coulomb"],
+    ["Basit devrede enerji kaynağı hangisidir?", "Pil", "Anahtar", "Ampul", "Kablo"],
+    ["Hangisi elektriği iletir?", "Bakır tel", "Cam", "Plastik", "Kauçuk"],
+    ["Seri bağlı ampullerden biri patlarsa ne olur?", "Devre kesilir, hepsi söner", "Diğerleri yanmaya devam eder", "Parlaklık artar", "Kısa devre olur"]
+  ]
+}

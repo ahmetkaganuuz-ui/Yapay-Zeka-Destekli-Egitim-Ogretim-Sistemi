@@ -1,0 +1,14 @@
+{
+  "id": "cografya-kitalar",
+  "title": "Kıtalar ve Bölgeler",
+  "subject": "Coğrafya",
+  "difficulty": "easy",
+  "questions": [
+    ["Yüzölçümü en büyük kıta hangisidir?", "Asya", "Afrika", "Avrupa", "Kuzey Amerika"],
+    ["En fazla ülkeye ev sahipliği yapan kıta hangisidir?", "Afrika", "Asya", "Avrupa", "Güney Amerika"],
+    ["Türkiye hangi iki kıtada toprağa sahiptir?", "Asya ve Avrupa", "Asya ve Afrika", "Avrupa ve Afrika", "Asya ve Avustralya"],
+    ["Dünyanın en kalabalık kıtası hangisidir?", "Asya", "Afrika", "Avrupa", "Kuzey Amerika"],
+    ["Antarktika'da kalıcı yerleşim var mıdır?", "Yoktur, yalnızca araştırma istasyonları vardır", "Vardır", "Yalnızca şehir vardır", "Mevsimsel köyler vardır"],
+    ["Afrika'nın en büyük gölü hangisidir?", "Victoria Gölü", "Van Gölü", "Balkaş Gölü", "Baykal Gölü"]
+  ]
+}

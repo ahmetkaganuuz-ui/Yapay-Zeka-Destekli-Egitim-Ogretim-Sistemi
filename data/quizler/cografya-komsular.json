@@ -1,0 +1,14 @@
+{
+  "id": "cografya-komsular",
+  "title": "Türkiye'nin Komşuları",
+  "subject": "Coğrafya",
+  "difficulty": "easy",
+  "questions": [
+    ["Türkiye'nin kaç komşu ülkesi vardır?", "8", "6", "7", "9"],
+    ["Türkiye'nin batı komşusu hangisidir?", "Yunanistan", "Gürcistan", "İran", "Irak"],
+    ["Türkiye'nin doğu komşularından biri hangisidir?", "İran", "Bulgaristan", "Suriye", "Yunanistan"],
+    ["Türkiye'nin kuzeydoğu komşusu hangisidir?", "Gürcistan", "Ermenistan", "Irak", "Suriye"],
+    ["Türkiye ile Yunanistan arasındaki sınırı hangi nehir oluşturur?", "Meriç", "Kızılırmak", "Fırat", "Dicle"],
+    ["Türkiye'nin en uzun kara sınırı hangi ülke iledir?", "Suriye", "İran", "Irak", "Bulgaristan"]
+  ]
+}

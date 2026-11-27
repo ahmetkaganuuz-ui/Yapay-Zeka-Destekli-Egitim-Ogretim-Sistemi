@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-dolasim",
+  "title": "Dolaşım Sistemi",
+  "subject": "Biyoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Kanı vücuda pompalayan organ hangisidir?", "Kalp", "Akciğer", "Karaciğer", "Böbrek"],
+    ["Kalbin kaç odacığı vardır?", "4", "2", "3", "6"],
+    ["Oksijen taşıyan kan hücreleri hangileridir?", "Alyuvarlar", "Akyuvarlar", "Trombositler", "Plazma"],
+    ["Kanı pıhtılaştıran yapılar hangileridir?", "Trombositler", "Alyuvarlar", "Akyuvarlar", "Plazma"],
+    ["Vücudun savunmasında görev alan kan hücreleri hangileridir?", "Akyuvarlar", "Alyuvarlar", "Trombositler", "Kırmızı kan hücreleri"],
+    ["Atardamarlar kanı hangi yöne taşır?", "Kalpten vücuda", "Vücuttan kalbe", "Yalnızca akciğere", "Yalnızca beyne"]
+  ]
+}

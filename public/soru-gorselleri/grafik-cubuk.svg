@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-label="Sutun grafigi">
+  <rect width="480" height="320" fill="#ffffff"/>
+  <line x1="60" y1="260" x2="440" y2="260" stroke="#334155" stroke-width="2"/>
+  <line x1="60" y1="60" x2="60" y2="260" stroke="#334155" stroke-width="2"/>
+  <line x1="60" y1="60" x2="440" y2="60" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="60" y1="160" x2="440" y2="160" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="40" y="265" fill="#334155" font-family="Arial" font-size="14">0</text>
+  <text x="34" y="165" fill="#334155" font-family="Arial" font-size="14">10</text>
+  <text x="34" y="65" fill="#334155" font-family="Arial" font-size="14">20</text>
+  <rect x="110" y="185" width="60" height="75" fill="#38bdf8"/>
+  <rect x="220" y="110" width="60" height="150" fill="#f59e0b"/>
+  <rect x="330" y="160" width="60" height="100" fill="#22c55e"/>
+  <text x="132" y="285" fill="#334155" font-family="Arial" font-size="18">A</text>
+  <text x="242" y="285" fill="#334155" font-family="Arial" font-size="18">B</text>
+  <text x="352" y="285" fill="#334155" font-family="Arial" font-size="18">C</text>
+</svg>

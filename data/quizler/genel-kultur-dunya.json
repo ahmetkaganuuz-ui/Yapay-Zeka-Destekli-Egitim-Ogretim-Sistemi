@@ -1,0 +1,13 @@
+{
+  "id": "genel-kultur-dunya",
+  "title": "Dünya Genel Kültür",
+  "subject": "Genel Kültür",
+  "difficulty": "easy",
+  "questions": [
+    ["Birleşmiş Milletler'in merkezi hangi şehirdedir?", "New York", "Cenevre", "Paris", "Londra"],
+    ["Dünyanın en kalabalık ülkesi hangisidir?", "Hindistan", "Çin", "ABD", "Endonezya"],
+    ["Euro para birimini kullanan ülke hangisidir?", "Fransa", "İngiltere", "İsviçre", "Norveç"],
+    ["Olimpiyat Oyunları kaç yılda bir yapılır?", "4", "2", "3", "5"],
+    ["Dünyanın en büyük çölü hangisidir?", "Sahara", "Gobi", "Kalahari", "Atacama"]
+  ]
+}

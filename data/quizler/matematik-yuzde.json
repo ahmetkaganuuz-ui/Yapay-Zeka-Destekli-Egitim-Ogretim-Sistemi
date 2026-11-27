@@ -1,0 +1,14 @@
+{
+  "id": "matematik-yuzde",
+  "title": "Yüzde Problemleri",
+  "subject": "Matematik",
+  "difficulty": "medium",
+  "questions": [
+    ["200 sayısının %25'i kaçtır?", "50", "25", "75", "40"],
+    ["80 liralık ürüne %10 indirim yapılırsa yeni fiyat kaç lira olur?", "72", "70", "78", "88"],
+    ["50 sayısının %40'ı kaçtır?", "20", "25", "15", "30"],
+    ["150 sayısı 300'ün yüzde kaçıdır?", "50", "25", "75", "100"],
+    ["Bir sınıfın %60'ı 18 kişi ise sınıf kaç kişidir?", "30", "24", "36", "20"],
+    ["Fiyatı 120 lira olan ürün %25 zamlanırsa kaç lira olur?", "150", "145", "140", "160"]
+  ]
+}

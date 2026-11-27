@@ -1,0 +1,14 @@
+{
+  "id": "kimya-gazlar",
+  "title": "Gazlar ve Özellikleri",
+  "subject": "Kimya",
+  "difficulty": "medium",
+  "questions": [
+    ["Atmosferde en çok bulunan gaz hangisidir?", "Azot", "Oksijen", "Karbondioksit", "Argon"],
+    ["Atmosferdeki oksijen oranı yaklaşık yüzde kaçtır?", "21", "78", "50", "5"],
+    ["Soluduğumuz havada en çok bulunan ikinci gaz hangisidir?", "Oksijen", "Azot", "Karbondioksit", "Hidrojen"],
+    ["Gazların hacmi sıcaklık artınca nasıl değişir?", "Artar", "Azalır", "Değişmez", "Sıfırlanır"],
+    ["Sera etkisinde en çok rol oynayan gazlardan biri hangisidir?", "Karbondioksit", "Azot", "Oksijen", "Helyum"],
+    ["Hangi gaz yanıcıdır?", "Hidrojen", "Helyum", "Neon", "Argon"]
+  ]
+}

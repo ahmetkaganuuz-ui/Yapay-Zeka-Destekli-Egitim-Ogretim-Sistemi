@@ -1,0 +1,14 @@
+{
+  "id": "teknoloji-yapay-zeka",
+  "title": "Yapay Zekâ",
+  "subject": "Teknoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Yapay zekâ neyi amaçlar?", "Makinelerin insan benzeri öğrenme ve karar vermesini", "İnterneti hızlandırmayı", "Pil ömrünü artırmayı", "Ekran çözünürlüğünü artırmayı"],
+    ["Makine öğrenmesi neye dayanır?", "Veriden örüntü öğrenmeye", "Elle kodlanmış kurallara", "Rastgele tahminlere", "Donanım hızına"],
+    ["Yapay zekâ modelinin eğitildiği veriye ne denir?", "Eğitim verisi", "Test verisi", "Sonuç verisi", "Girdi kablosu"],
+    ["Büyük dil modelleri ne tür veriyle eğitilir?", "Metin", "Yalnızca ses", "Yalnızca görüntü", "Yalnızca sayı"],
+    ["Yapay zekâ çıktılarının doğrulanması neden önemlidir?", "Yanlış bilgi üretebildiği için", "Her zaman yavaş olduğu için", "İnternet gerektirdiği için", "Pahalı olduğu için"],
+    ["Hangisi yapay zekâ uygulamasıdır?", "Sesli asistan", "Kalem", "Defter", "Saat"]
+  ]
+}

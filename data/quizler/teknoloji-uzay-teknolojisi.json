@@ -1,0 +1,14 @@
+{
+  "id": "teknoloji-uzay-teknolojisi",
+  "title": "Uzay Teknolojileri",
+  "subject": "Teknoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Uyduları Dünya yörüngesine taşıyan araç nedir?", "Roket", "Uçak", "Balon", "Helikopter"],
+    ["Uzay araştırmalarında kullanılan insansız araçlara ne denir?", "Uydu ve sondalar", "Uçaklar", "Gemiler", "Dronlar"],
+    ["GPS hangi teknolojiye dayanır?", "Uydu konumlandırma", "Radyo dalgaları", "Ses dalgaları", "Lazer yazıcı"],
+    ["Uzayda çalışan robotlara ne denir?", "Rover", "Server", "Router", "Scanner"],
+    ["Mars'ta keşif yapan araçlara örnek hangisidir?", "Curiosity", "Hubble", "Voyager 2", "ISS"],
+    ["Yeniden kullanılabilir roketler neden önemlidir?", "Maliyeti düşürür", "Daha hızlıdır", "Daha büyüktür", "Daha sessizdir"]
+  ]
+}

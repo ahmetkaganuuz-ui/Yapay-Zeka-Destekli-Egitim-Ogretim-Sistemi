@@ -1,0 +1,14 @@
+{
+  "id": "turkce-dil-bilgisi",
+  "title": "Türkçe Dil Bilgisi",
+  "subject": "Türkçe",
+  "difficulty": "easy",
+  "questions": [
+    ["Türk alfabesinde kaç harf vardır?", "29", "26", "28", "32"],
+    ["Türkçede kaç ünlü (sesli) harf vardır?", "8", "6", "10", "12"],
+    ["Türkçede kaç ünsüz (sessiz) harf vardır?", "21", "8", "29", "19"],
+    ["'Kitap' kelimesinin çoğulu hangisidir?", "Kitaplar", "Kitablar", "Kitapçık", "Kitaplık"],
+    ["Aşağıdakilerden hangisi ünlü harftir?", "ı", "k", "s", "t"],
+    ["Türkçede büyük ünlü uyumuna göre 'evler' kelimesindeki ünlüler uyumlu mudur?", "Evet, ikisi de ince ünlüdür", "Hayır", "Kısmen", "Kural yoktur"]
+  ]
+}

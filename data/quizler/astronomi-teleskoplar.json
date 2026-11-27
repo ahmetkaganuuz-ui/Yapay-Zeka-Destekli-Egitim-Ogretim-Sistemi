@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-teleskoplar",
+  "title": "Teleskoplar ve Gözlem",
+  "subject": "Astronomi",
+  "difficulty": "easy",
+  "questions": [
+    ["Işığı merceklerle toplayan teleskop türü hangisidir?", "Kırılmalı teleskop", "Aynalı teleskop", "Radyo teleskobu", "Mikroskop"],
+    ["Işığı aynalarla toplayan teleskop türü hangisidir?", "Yansımalı teleskop", "Kırılmalı teleskop", "Tarayıcı", "Spektroskop"],
+    ["Teleskobun temel görevi nedir?", "Uzak cisimlerden gelen ışığı toplamak", "Sesi büyütmek", "Isıyı ölçmek", "Rüzgârı ölçmek"],
+    ["Atmosferin görüntü kalitesini bozmasını önlemek için teleskoplar nereye kurulur?", "Yüksek dağlara veya uzaya", "Şehir merkezine", "Deniz seviyesine", "Orman içine"],
+    ["Gök cisimlerinin ışığını renklerine ayıran alet nedir?", "Spektroskop", "Barometre", "Termometre", "Pusula"]
+  ]
+}

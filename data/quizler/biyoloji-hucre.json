@@ -1,0 +1,14 @@
+{
+  "id": "biyoloji-hucre",
+  "title": "Hücre ve Organeller",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Canlıların en küçük yapı birimi nedir?", "Hücre", "Doku", "Organ", "Molekül"],
+    ["Hücrenin enerji üretiminden sorumlu organeli hangisidir?", "Mitokondri", "Ribozom", "Çekirdek", "Golgi"],
+    ["Hücrenin yönetim merkezi hangisidir?", "Çekirdek", "Mitokondri", "Koful", "Zar"],
+    ["Protein sentezi hangi organelde yapılır?", "Ribozom", "Mitokondri", "Lizozom", "Golgi"],
+    ["Bitki hücresinde bulunup hayvan hücresinde bulunmayan yapı hangisidir?", "Kloroplast", "Mitokondri", "Çekirdek", "Ribozom"],
+    ["Hücre zarının temel görevi nedir?", "Madde giriş çıkışını denetlemek", "Enerji üretmek", "Protein üretmek", "Kalıtımı taşımak"]
+  ]
+}

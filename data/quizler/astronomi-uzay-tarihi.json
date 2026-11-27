@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-uzay-tarihi",
+  "title": "Uzay Çalışmaları Tarihi",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["İlk yapay uydu hangi yıl fırlatılmıştır?", "1957", "1961", "1969", "1945"],
+    ["Ay'a ilk insanlı uçuş hangi programla yapılmıştır?", "Apollo", "Sputnik", "Voyager", "Gemini"],
+    ["Apollo 11 hangi yıl Ay'a ulaşmıştır?", "1969", "1957", "1975", "1981"],
+    ["İlk uzay istasyonu hangisidir?", "Salyut 1", "ISS", "Mir", "Skylab"],
+    ["Türkiye'nin ilk astronotu kimdir?", "Alper Gezeravcı", "Neil Armstrong", "Yuri Gagarin", "Chris Hadfield"]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "gorsel-okuma",
+  "title": "Görsel Okuma ve Yorumlama",
+  "subject": "Görsel Beceriler",
+  "difficulty": "easy",
+  "questions": [
+    ["Aşağıdaki sütun grafiğinde en yüksek değere sahip sütun hangisidir?", "B", "A", "C", "Hepsi eşit", "/soru-gorselleri/grafik-cubuk.svg"],
+    ["Aşağıdaki dairede boyalı alan, dairenin kaçta kaçıdır?", "3/4", "1/4", "2/4", "1/3", "/soru-gorselleri/kesir-daire.svg"],
+    ["Aşağıdaki saat kaçı gösteriyor?", "03:00", "12:15", "09:00", "12:30", "/soru-gorselleri/saat-uc.svg"],
+    ["Aşağıdaki üçgende iki açı verilmiştir. Üçüncü açı kaç derecedir?", "70", "60", "75", "65", "/soru-gorselleri/ucgen-acilar.svg"],
+    ["Aşağıdaki şekilde boyalı kare sayısı kaçtır?", "7", "5", "6", "8", "/soru-gorselleri/kare-grid.svg"]
+  ]
+}

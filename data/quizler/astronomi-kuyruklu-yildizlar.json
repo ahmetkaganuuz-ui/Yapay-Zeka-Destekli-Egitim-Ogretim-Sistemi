@@ -1,0 +1,14 @@
+{
+  "id": "astronomi-kuyruklu-yildizlar",
+  "title": "Kuyruklu Yıldızlar ve Meteorlar",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["Kuyruklu yıldızların çekirdeği genellikle nelerden oluşur?", "Buz ve toz", "Demir ve nikel", "Sıvı su", "Gaz bulutu"],
+    ["Atmosfere giren gök taşının parlamasına ne denir?", "Meteor", "Meteorit", "Asteroit", "Kuyruklu yıldız"],
+    ["Dünya yüzeyine ulaşan gök taşı parçasına ne denir?", "Meteorit", "Meteor", "Kuyruk", "Koma"],
+    ["Kuyruklu yıldızın kuyruğu hangi yöne uzanır?", "Güneş'in tersi yöne", "Güneş'e doğru", "Hareket yönüne", "Rastgele"],
+    ["Halley Kuyruklu Yıldızı Dünya'dan yaklaşık kaç yılda bir görülür?", "76 yıl", "10 yıl", "1 yıl", "500 yıl"],
+    ["Meteor yağmurları ne zaman daha belirgin görülür?", "Gece ve karanlık gökyüzünde", "Öğlen", "Bulutlu havada", "Ay dolunayken"]
+  ]
+}

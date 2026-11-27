@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-gokyuzu",
+  "title": "Gökyüzünü Tanıyalım",
+  "subject": "Astronomi",
+  "difficulty": "easy",
+  "questions": [
+    ["Kuzey yönünü bulmak için kullanılan yıldız hangisidir?", "Kutup Yıldızı", "Sirius", "Vega", "Altair"],
+    ["Gökyüzünde yıldızlar neden gece görünür?", "Güneş ışığı olmadığı için", "Yıldızlar gündüz söndüğü için", "Atmosfer kaybolduğu için", "Ay onları yaktığı için"],
+    ["Yıldızların ışığı neden titreşiyor gibi görünür?", "Atmosferdeki ısı farklarından", "Yıldızlar söndüğünden", "Dünya döndüğünden", "Ay yansıttığından"],
+    ["Bir takımyıldız nedir?", "Gökyüzünde desen oluşturan yıldız grubu", "Bir gezegen türü", "Bir teleskop türü", "Bir meteor"],
+    ["Gökyüzünde en parlak yıldız olarak görünen hangisidir?", "Sirius", "Polaris", "Betelgeuse", "Rigel"]
+  ]
+}

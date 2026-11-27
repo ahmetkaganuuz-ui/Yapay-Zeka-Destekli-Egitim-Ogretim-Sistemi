@@ -1,0 +1,13 @@
+{
+  "id": "fizik-basit-makineler",
+  "title": "Basit Makineler",
+  "subject": "Fizik",
+  "difficulty": "easy",
+  "questions": [
+    ["Hangisi basit makine değildir?", "Elektrik motoru", "Kaldıraç", "Makara", "Eğik düzlem"],
+    ["Kaldıraçta destek noktasına yakın kuvvet uygulanırsa ne olur?", "Daha az kuvvetle iş yapılır", "Daha çok kuvvet gerekir", "İş yapılmaz", "Kaldıraç kırılır"],
+    ["Sabit makara ne sağlar?", "Kuvvetin yönünü değiştirir", "Kuvvetten kazanç sağlar", "Yoldan kazanç sağlar", "Enerji üretir"],
+    ["Hareketli makara ne sağlar?", "Kuvvetten kazanç", "Yoldan kazanç", "Enerji üretimi", "Hız artışı"],
+    ["Eğik düzlemde eğim azaldıkça ne olur?", "Daha az kuvvet gerekir, yol uzar", "Daha çok kuvvet gerekir", "İş azalır", "Enerji yok olur"]
+  ]
+}

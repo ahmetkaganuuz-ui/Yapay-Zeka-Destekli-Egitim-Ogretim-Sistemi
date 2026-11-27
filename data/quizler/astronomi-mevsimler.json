@@ -1,0 +1,13 @@
+{
+  "id": "astronomi-mevsimler",
+  "title": "Mevsimler ve Dünya'nın Hareketleri",
+  "subject": "Astronomi",
+  "difficulty": "easy",
+  "questions": [
+    ["Mevsimlerin oluşmasının temel nedeni nedir?", "Dünya'nın eksen eğikliği", "Dünya'nın Güneş'e uzaklığı", "Ay'ın evreleri", "Güneş'in dönüşü"],
+    ["Dünya kendi ekseni etrafındaki dönüşünü ne kadar sürede tamamlar?", "24 saat", "12 saat", "30 gün", "365 gün"],
+    ["Dünya'nın Güneş çevresindeki bir turu ne kadar sürer?", "365 gün 6 saat", "24 saat", "30 gün", "100 gün"],
+    ["21 Aralık'ta Kuzey Yarım Küre'de hangi mevsim başlar?", "Kış", "Yaz", "İlkbahar", "Sonbahar"],
+    ["Gece ve gündüzün oluşma nedeni nedir?", "Dünya'nın kendi ekseninde dönmesi", "Dünya'nın Güneş çevresinde dolanması", "Ay'ın dönmesi", "Güneş'in dönmesi"]
+  ]
+}
