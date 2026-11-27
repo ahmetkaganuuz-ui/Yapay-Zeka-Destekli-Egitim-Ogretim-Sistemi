@@ -43,7 +43,7 @@ export interface Player {
   correctCount: number;
   streak: number;
   bestStreak: number;
-  position3d: { progress: number; step: number };
+  position3d: { progress: number; step: number; energy?: number; energyAt?: number };
   answers: Record<string, number>;
   joinedAt: string;
 }
@@ -66,6 +66,10 @@ export interface PublicPlayer {
   streak: number;
   correctCount: number;
   progress: number;
+  /** Kuledeki basamak (0..summitSteps). */
+  step: number;
+  /** Zirveye ulaştı mı? */
+  summit: boolean;
 }
 
 export interface GameState {
@@ -91,6 +95,10 @@ export interface GameState {
   players: PublicPlayer[];
   me: PublicPlayer | null;
   reveal: { correctOptionIndex: number } | null;
+  /** Oyun bittiğinde zirveye en yakın (kazanan) oyuncu. */
+  winner: PublicPlayer | null;
+  /** Tırmanma oyununun kuralları — arayüz aynı sabitleri gösterir. */
+  play: { questionSeconds: number; summitSteps: number; maxEnergy: number };
 }
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {

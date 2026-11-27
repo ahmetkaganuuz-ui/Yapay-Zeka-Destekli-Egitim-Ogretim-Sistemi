@@ -7,6 +7,7 @@ import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { getSkin } from '@/lib/skins';
 import { readJson } from '@/lib/readJson';
+import { PLAY, refillEnergy } from '@/lib/gameplay';
 import { GAME_MODE_LABELS, type AnswerResult } from '@/lib/types';
 
 interface StoredPlayer {
@@ -24,6 +25,10 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   const [answerError, setAnswerError] = useState<string | null>(null);
   const [hostBusy, setHostBusy] = useState(false);
   const [hostError, setHostError] = useState<string | null>(null);
+  const [climb, setClimb] = useState<{ step: number; energy: number; energyAt: number } | null>(null);
+  const [hopBusy, setHopBusy] = useState(false);
+  const [hopNotice, setHopNotice] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
     const raw = window.sessionStorage.getItem(`tubitak:player:${pin}`);
@@ -48,6 +53,25 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     setChosenIndex(null);
     setAnswerError(null);
   }, [questionIndex, status]);
+
+  // Nefes göstergesi canlı kalsın.
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Sunucudan gelen basamak bilgisini yerel tırmanma durumuna aktar.
+  const myStep = state?.me?.step ?? 0;
+  useEffect(() => {
+    setClimb((previous) => {
+      if (previous && previous.step === myStep) return previous;
+      return {
+        step: myStep,
+        energy: previous?.energy ?? PLAY.maxEnergy,
+        energyAt: previous?.energyAt ?? Date.now(),
+      };
+    });
+  }, [myStep]);
 
   // Deneme modu: bağlantıda host token varsa oyunu bu ekrandan yönetebilirsin.
   const hostAction = useCallback(
@@ -78,8 +102,56 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   const question = state?.session.question ?? null;
   const remaining = useCountdown(
     status === 'active' ? state?.session.questionStartedAt ?? null : null,
-    question?.timeLimit ?? 20,
+    question?.timeLimit ?? PLAY.questionSeconds,
   );
+
+  const summitSteps = state?.play?.summitSteps ?? PLAY.summitSteps;
+  const maxEnergy = state?.play?.maxEnergy ?? PLAY.maxEnergy;
+  const energy = climb ? refillEnergy(climb, now).energy : maxEnergy;
+  const step = climb?.step ?? myStep;
+
+  // Parkur: zıpla — basamak kazan, nefes harca.
+  const hop = useCallback(async () => {
+    if (!stored || hopBusy || status !== 'active') return;
+    if (energy < 1) {
+      setHopNotice('Nefes doluyor… biraz bekle.');
+      return;
+    }
+    setHopBusy(true);
+    setHopNotice(null);
+    try {
+      const response = await fetch(`/api/games/${pin}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'hop', playerId: stored.playerId }),
+      });
+      const payload = await readJson<{ step?: number; energy?: number; error?: string }>(response);
+      if (!response.ok || !payload) {
+        setHopNotice(payload?.error ?? 'Zıplanamadı.');
+        return;
+      }
+      setClimb({
+        step: Number(payload.step ?? step),
+        energy: Number(payload.energy ?? 0),
+        energyAt: Date.now(),
+      });
+    } catch {
+      setHopNotice('Bağlantı kurulamadı, tekrar dene.');
+    } finally {
+      setHopBusy(false);
+    }
+  }, [pin, stored, hopBusy, status, energy, step]);
+
+  // Boşluk tuşu da zıplatır (telefonda büyük düğme).
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.code !== 'Space' || status !== 'active') return;
+      event.preventDefault();
+      void hop();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [hop, status]);
 
   const submitAnswer = useCallback(
     async (optionIndex: number) => {
@@ -161,9 +233,18 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             </p>
           </div>
         </div>
-        <div className="text-right">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Puan</p>
-          <p className="font-mono text-xl font-black text-neon-cyan">{state.me?.score ?? 0}</p>
+        <div className="flex items-center gap-4 text-right">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Basamak</p>
+            <p className="font-mono text-xl font-black text-neon-lime">
+              {state.me?.step ?? 0}
+              <span className="text-xs text-white/35">/{summitSteps}</span>
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Puan</p>
+            <p className="font-mono text-xl font-black text-neon-cyan">{state.me?.score ?? 0}</p>
+          </div>
         </div>
       </header>
 
@@ -233,6 +314,57 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
           </div>
 
           <div className="card">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-white/45">
+                🏔️ Parkur · Kule Tırmanışı
+              </p>
+              <p className="font-mono text-sm font-black text-neon-cyan">
+                {step} / {summitSteps} basamak
+              </p>
+            </div>
+            <div className="relative mt-2 h-3 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-neon-cyan via-neon-lime to-neon-amber transition-[width] duration-300"
+                style={{ width: `${Math.max(2, (step / summitSteps) * 100)}%` }}
+              />
+              <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[9px]" aria-hidden>
+                🚩
+              </span>
+            </div>
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Nefes</p>
+                <div className="mt-1 flex gap-1">
+                  {Array.from({ length: maxEnergy }, (_, index) => (
+                    <span
+                      key={index}
+                      className={`h-2.5 w-6 rounded-sm transition-colors ${
+                        index < energy ? 'bg-neon-lime' : 'bg-white/15'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn-primary px-5 py-2.5 text-sm"
+                disabled={hopBusy || energy < 1}
+                onClick={() => void hop()}
+              >
+                🦘 Zıpla {energy >= 1 ? '(Boşluk)' : ''}
+              </button>
+            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-white/40">
+              Doğru cevap <span className="font-bold text-neon-lime">+8 basamak</span>, yanlış cevap{' '}
+              <span className="font-bold text-neon-pink">−3</span>. Zıplamak nefes harcar. Zirveye ilk
+              ulaşan oyunu kazanır; yeni soru her {state.play.questionSeconds} saniyede gelir.
+            </p>
+            {hopNotice && (
+              <p className="mt-1 text-[11px] font-semibold text-neon-amber">{hopNotice}</p>
+            )}
+          </div>
+
+          <div className="card">
             <div className="flex items-center justify-between">
               <span className="badge">
                 Soru {question.index + 1} / {state.session.totalQuestions}
@@ -259,8 +391,8 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={question.imageUrl}
-                alt=""
-                className="mt-2 max-h-40 rounded-xl border border-white/10 object-cover"
+                alt="Soru görseli"
+                className="mx-auto mt-2 max-h-52 w-auto max-w-full rounded-xl border border-white/10 bg-white p-1 object-contain"
               />
             )}
 
@@ -337,6 +469,19 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             <GameScene mode={state.session.gameMode} status="finished" players={state.players} />
           </div>
           <div className="card">
+            {state.winner && (
+              <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
+                <p className="text-sm font-black text-neon-amber">
+                  🏆 {state.winner.nickname}{' '}
+                  {state.winner.summit
+                    ? 'zirveye ulaştı ve oyunu kazandı!'
+                    : 'kulede en yüksekte bitirip oyunu kazandı!'}
+                </p>
+                <p className="mt-0.5 text-[11px] text-white/50">
+                  {state.winner.step} basamak · {state.winner.score} puan
+                </p>
+              </div>
+            )}
             <p className="text-sm font-bold">
               Oyun bitti! {rank > 0 ? `Sıralaman: ${rank}. / ${state.players.length}` : ''}
             </p>
@@ -352,6 +497,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                     <span className="mr-2 text-white/40">{index + 1}.</span>
                     {player.nickname}
                   </span>
+                  <span className="text-[11px] text-white/40">{player.step} basamak · </span>
                   <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
                 </li>
               ))}

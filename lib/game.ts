@@ -1,5 +1,6 @@
-import type { GameState, Player, Question } from '@/lib/types';
-import { getStore } from '@/lib/store';
+import type { GameSession, GameState, Player, Question } from '@/lib/types';
+import { getStore, type DataStore } from '@/lib/store';
+import { PLAY, progressForStep, readClimb } from '@/lib/gameplay';
 
 export interface StateOptions {
   playerId?: string | null;
@@ -8,6 +9,7 @@ export interface StateOptions {
 
 /** Oyuncunun 3D sahnede kullanacağı ilerleme değeri (0..1). */
 export function toPublicPlayer(player: Player) {
+  const climb = readClimb(player.position3d);
   return {
     id: player.id,
     nickname: player.nickname,
@@ -15,8 +17,55 @@ export function toPublicPlayer(player: Player) {
     score: player.score,
     streak: player.streak,
     correctCount: player.correctCount,
-    progress: Math.max(0, Math.min(1, player.position3d.progress ?? 0)),
+    progress: progressForStep(climb.step),
+    step: climb.step,
+    summit: climb.step >= PLAY.summitSteps,
   };
+}
+
+/**
+ * Soruları zamanla otomatik ilerletir: her soru PLAY.questionSeconds saniye
+ * ekranda kalır, sonra sıradaki gelir. Hesaplama mutlak olduğu için aynı anda
+ * gelen istekler aynı sonucu üretir; çift ilerleme olmaz.
+ */
+async function advanceOnSchedule(
+  session: GameSession,
+  totalQuestions: number,
+  store: DataStore,
+): Promise<GameSession> {
+  if (session.status !== 'active' || !session.questionStartedAt || totalQuestions === 0) {
+    return session;
+  }
+
+  const started = new Date(session.questionStartedAt).getTime();
+  if (!Number.isFinite(started)) return session;
+
+  const perQuestionMs = PLAY.questionSeconds * 1000;
+  const due = Math.floor((Date.now() - started) / perQuestionMs);
+  if (due < 1) return session;
+
+  const target = session.currentQuestionIndex + due;
+  if (target >= totalQuestions) {
+    await store.updateSession(session.id, { status: 'finished' });
+    return { ...session, status: 'finished' };
+  }
+
+  const nextStartedAt = new Date(started + due * perQuestionMs).toISOString();
+  await store.updateSession(session.id, {
+    currentQuestionIndex: target,
+    questionStartedAt: nextStartedAt,
+  });
+  return { ...session, currentQuestionIndex: target, questionStartedAt: nextStartedAt };
+}
+
+/** Zirveye en yakın, eşitlikte en yüksek puanlı oyuncu. */
+function pickWinner(players: Player[]): Player | null {
+  if (players.length === 0) return null;
+  return [...players].sort((a, b) => {
+    const stepDiff = readClimb(b.position3d).step - readClimb(a.position3d).step;
+    if (stepDiff !== 0) return stepDiff;
+    return b.score - a.score;
+  })[0];
 }
 
 export async function buildGameState(
@@ -24,14 +73,16 @@ export async function buildGameState(
   options: StateOptions = {},
 ): Promise<{ state: GameState; hostToken: string } | null> {
   const store = getStore();
-  const session = await store.getSessionByPin(pin);
-  if (!session) return null;
+  const found = await store.getSessionByPin(pin);
+  if (!found) return null;
 
-  const [quiz, questions, players] = await Promise.all([
-    store.getQuiz(session.quizId),
-    store.getQuestions(session.quizId),
-    store.getPlayers(session.id),
+  const [quiz, questions] = await Promise.all([
+    store.getQuiz(found.quizId),
+    store.getQuestions(found.quizId),
   ]);
+
+  const session = await advanceOnSchedule(found, questions.length, store);
+  const players = await store.getPlayers(session.id);
 
   const isHost = Boolean(
     options.hostToken && session.hostToken && options.hostToken === session.hostToken,
@@ -43,6 +94,8 @@ export async function buildGameState(
   const me = options.playerId
     ? (players.find((p) => p.id === options.playerId) ?? null)
     : null;
+
+  const winnerPlayer = session.status === 'finished' ? pickWinner(players) : null;
 
   const state: GameState = {
     session: {
@@ -61,7 +114,8 @@ export async function buildGameState(
             text: question.questionText,
             imageUrl: question.imageUrl,
             options: question.options,
-            timeLimit: question.timeLimit,
+            // Soru süresi oyun kuralından gelir: her 15 saniyede yeni soru.
+            timeLimit: PLAY.questionSeconds,
           }
         : null,
     },
@@ -69,6 +123,12 @@ export async function buildGameState(
     me: me ? toPublicPlayer(me) : null,
     // Doğru cevap yalnızca öğretmen (host token) tarafından görülebilir.
     reveal: isHost && question ? { correctOptionIndex: question.correctOptionIndex } : null,
+    winner: winnerPlayer ? toPublicPlayer(winnerPlayer) : null,
+    play: {
+      questionSeconds: PLAY.questionSeconds,
+      summitSteps: PLAY.summitSteps,
+      maxEnergy: PLAY.maxEnergy,
+    },
   };
 
   return { state, hostToken: session.hostToken };

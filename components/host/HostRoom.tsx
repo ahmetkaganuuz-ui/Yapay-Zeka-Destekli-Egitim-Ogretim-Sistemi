@@ -71,7 +71,8 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
           </Link>
           <h1 className="mt-1 text-xl font-black">{session.title}</h1>
           <p className="text-xs text-white/50">
-            {session.subject} · {GAME_MODE_LABELS[session.gameMode]} · {session.totalQuestions} soru
+            {session.subject} · {GAME_MODE_LABELS[session.gameMode]} · {session.totalQuestions} soru ·{' '}
+            her {state.play.questionSeconds} sn yeni soru
           </p>
         </div>
 
@@ -102,6 +103,10 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
               </p>
               <p className="mt-3 text-2xl font-black text-white">
                 {players.length} <span className="text-sm font-semibold text-white/40">oyuncu</span>
+              </p>
+              <p className="mt-2 rounded-lg bg-white/5 px-3 py-2 text-[11px] text-white/50">
+                Her {state.play.questionSeconds} saniyede yeni soru gelir. Doğru cevap oyuncuyu{' '}
+                {state.play.summitSteps} basamaklı kulede yukarı sıçratır; zirveye ilk ulaşan kazanır.
               </p>
               <button
                 type="button"
@@ -159,8 +164,8 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={question.imageUrl}
-                  alt=""
-                  className="mt-3 max-h-52 rounded-xl border border-white/10 object-cover"
+                  alt="Soru görseli"
+                  className="mx-auto mt-3 max-h-64 w-auto max-w-full rounded-xl border border-white/10 bg-white p-1 object-contain"
                 />
               )}
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -215,14 +220,20 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                     <span className="font-semibold text-white/90">
                       <span className="mr-1.5 text-[11px] text-white/40">{index + 1}.</span>
                       {player.nickname}
+                      {player.summit && <span className="ml-1.5 text-[11px]">🏆 zirve</span>}
                     </span>
                     <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
                   </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-lime transition-all"
-                      style={{ width: `${Math.max(2, player.progress * 100)}%` }}
-                    />
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-lime transition-all"
+                        style={{ width: `${Math.max(2, player.progress * 100)}%` }}
+                      />
+                    </div>
+                    <span className="font-mono text-[10px] text-white/40">
+                      {player.step}/{state.play.summitSteps}
+                    </span>
                   </div>
                 </li>
               ))}
@@ -237,6 +248,21 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
             <GameScene mode={session.gameMode} status="finished" players={players} />
           </div>
           <div className="card">
+            {state.winner && (
+              <div className="mb-4 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-4">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-neon-amber">
+                  🏆 Zirve kazananı
+                </p>
+                <p className="mt-0.5 text-lg font-black text-white">{state.winner.nickname}</p>
+                <p className="text-[11px] font-semibold text-neon-amber">
+                  {state.winner.summit ? '🚩 Zirveye ulaştı!' : 'Kulede en yüksekte bitirdi.'}
+                </p>
+                <p className="text-[11px] text-white/55">
+                  {state.winner.step}/{state.play.summitSteps} basamak · {state.winner.score} puan ·{' '}
+                  {state.winner.correctCount} doğru
+                </p>
+              </div>
+            )}
             <p className="text-xs font-bold uppercase tracking-widest text-white/45">Sonuçlar</p>
             <ul className="mt-3 space-y-2">
               {players.map((player, index) => (
@@ -249,7 +275,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                     {player.nickname}
                   </span>
                   <span className="text-white/50">
-                    {player.correctCount} doğru ·{' '}
+                    {player.step} basamak · {player.correctCount} doğru ·{' '}
                     <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
                   </span>
                 </li>

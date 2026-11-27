@@ -81,8 +81,9 @@ export function useGameState(pin: string, options: Options = {}) {
     };
   }, [refresh]);
 
-  // Realtime yedeklemesi: abonelik aktifken seyrek, değilken sık yoklama.
-  const interval = pollMs ?? (realtime === 'subscribed' ? 10000 : 1500);
+  // Realtime yedeklemesi. Sorular 15 sn'de bir otomatik ilerlediği için
+  // yoklama aralığı kısa tutulur; aksi halde süresi dolmuş soru ekranda kalır.
+  const interval = pollMs ?? (realtime === 'subscribed' ? 2500 : 1500);
   useEffect(() => {
     const timer = setInterval(() => void refresh(), interval);
     return () => clearInterval(timer);

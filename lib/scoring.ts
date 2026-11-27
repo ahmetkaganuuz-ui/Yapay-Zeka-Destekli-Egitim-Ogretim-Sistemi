@@ -40,13 +40,6 @@ export function calculateScore(params: {
   };
 }
 
-/** 3D sahnedeki ilerleme adımı — puana doğrusal bağlıdır. */
-export function progressForScore(score: number, totalQuestions: number): { progress: number; step: number } {
-  const maxScore = Math.max(1, totalQuestions * (SCORING.baseCorrect + SCORING.maxSpeedBonus + SCORING.streakBonusPerStep * SCORING.maxStreakSteps));
-  const progress = Math.min(1, score / maxScore);
-  return { progress, step: Math.round(progress * 20) };
-}
-
 /** Supabase satırlarını uygulama tiplerine çevirir. */
 export function mapQuestionRow(row: {
   id: string;
@@ -81,7 +74,12 @@ export function mapPlayerRow(row: {
   answers: unknown;
   joined_at: string;
 }): Player {
-  const pos = (row.position_3d ?? {}) as { progress?: number; step?: number };
+  const pos = (row.position_3d ?? {}) as {
+    progress?: number;
+    step?: number;
+    energy?: number;
+    energyAt?: number;
+  };
   return {
     id: row.id,
     sessionId: row.session_id,
@@ -91,7 +89,12 @@ export function mapPlayerRow(row: {
     correctCount: row.correct_count,
     streak: row.streak,
     bestStreak: row.best_streak,
-    position3d: { progress: Number(pos.progress ?? 0), step: Number(pos.step ?? 0) },
+    position3d: {
+      progress: Number(pos.progress ?? 0),
+      step: Number(pos.step ?? 0),
+      ...(Number.isFinite(Number(pos.energy)) ? { energy: Number(pos.energy) } : {}),
+      ...(Number.isFinite(Number(pos.energyAt)) ? { energyAt: Number(pos.energyAt) } : {}),
+    },
     answers: (row.answers ?? {}) as Record<string, number>,
     joinedAt: row.joined_at,
   };

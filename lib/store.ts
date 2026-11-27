@@ -1,6 +1,7 @@
 import postgres from 'postgres';
 import type { Difficulty, GameMode, GameSession, Player, Question, Quiz, SessionStatus } from '@/lib/types';
 import { mapPlayerRow, mapQuestionRow } from '@/lib/scoring';
+import { PLAY } from '@/lib/gameplay';
 
 export interface CreateQuizInput {
   teacherEmail: string;
@@ -158,7 +159,7 @@ const memoryStore: DataStore = {
       correctCount: 0,
       streak: 0,
       bestStreak: 0,
-      position3d: { progress: 0, step: 0 },
+      position3d: { progress: 0, step: 0, energy: PLAY.maxEnergy, energyAt: Date.now() },
       answers: {},
       joinedAt: new Date().toISOString(),
     };
