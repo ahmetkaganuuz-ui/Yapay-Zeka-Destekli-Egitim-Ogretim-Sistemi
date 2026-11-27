@@ -34,8 +34,50 @@ function aiConfig() {
   const apiKey = process.env.AI_API_KEY;
   const baseUrl = (process.env.AI_BASE_URL ?? 'https://api.openai.com/v1').replace(/\/$/, '');
   const textModel = process.env.AI_TEXT_MODEL ?? 'gpt-4o-mini';
-  const imageModel = process.env.AI_IMAGE_MODEL ?? 'gpt-image-1';
-  return { apiKey, baseUrl, textModel, imageModel };
+  return { apiKey, baseUrl, textModel };
+}
+
+type ImageProvider = 'gemini' | 'openai';
+
+/**
+ * Görsel üretimi ayrı yapılandırılabilir: metin ve görsel farklı sağlayıcılardan
+ * gelebilir (ör. metin Groq, görsel Gemini). AI_IMAGE_* tanımlı değilse AI_*
+ * değerlerine düşer.
+ */
+function imageConfig() {
+  const baseUrl = (
+    process.env.AI_IMAGE_BASE_URL ??
+    process.env.AI_BASE_URL ??
+    'https://api.openai.com/v1'
+  ).replace(/\/$/, '');
+  const apiKey = process.env.AI_IMAGE_API_KEY ?? process.env.AI_API_KEY;
+  const explicit = (process.env.AI_IMAGE_PROVIDER ?? '').trim().toLowerCase();
+  const provider: ImageProvider =
+    explicit === 'gemini' || baseUrl.includes('generativelanguage.googleapis.com')
+      ? 'gemini'
+      : 'openai';
+  const model =
+    process.env.AI_IMAGE_MODEL ?? (provider === 'gemini' ? 'gemini-2.5-flash-image' : 'gpt-image-1');
+  return { provider, baseUrl, apiKey, model };
+}
+
+/**
+ * Görsel üretiminin neden yapılamadığını söyler; yapılabiliyorsa null döner.
+ * Metin sağlayıcısı görsel desteklemiyorsa (Groq gibi) sessizce 404 almak
+ * yerine anlaşılır bir mesaj dönmek için kullanılır.
+ */
+export function imageConfigIssue(): string | null {
+  const { provider, baseUrl, apiKey } = imageConfig();
+  if (!apiKey) {
+    return 'Görsel üretimi için AI_IMAGE_API_KEY (veya AI_API_KEY) tanımlı değil.';
+  }
+  if (provider === 'openai' && /groq\.com/i.test(baseUrl) && !process.env.AI_IMAGE_BASE_URL) {
+    return (
+      'Groq görsel üretmiyor. Görsel için AI_IMAGE_PROVIDER=gemini ve Google AI Studio ' +
+      'anahtarı (AI_IMAGE_API_KEY) ekleyin veya görsel destekli bir sağlayıcı seçin.'
+    );
+  }
+  return null;
 }
 
 export function isAiConfigured(): boolean {
@@ -161,10 +203,42 @@ export interface GeneratedImage {
  * Supabase Storage'a yükleyebilir (base64 data URL veritabanına yazılmaz).
  */
 export async function generateImage(prompt: string): Promise<GeneratedImage> {
-  const { imageModel } = aiConfig();
+  const { provider, baseUrl, apiKey, model } = imageConfig();
+  const fullPrompt = `${prompt}. Eğitim materyali için temiz, renkli, düşük detaylı illüstrasyon; metin içermesin.`;
+
+  if (!apiKey) throw new AiNotConfiguredError();
+
+  if (provider === 'gemini') {
+    const root = baseUrl.replace(/\/(v1beta|v1|openai)\/?$/i, '');
+    const url = `${root}/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
+        generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },
+      }),
+    });
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      throw new Error(`AI sağlayıcı hatası (${response.status}): ${detail.slice(0, 400)}`);
+    }
+    const payload = (await response.json()) as {
+      candidates?: Array<{
+        content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> };
+      }>;
+    };
+    const part = payload.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+    if (!part?.inlineData?.data) throw new Error('Görsel modeli görsel döndürmedi.');
+    return {
+      bytes: new Uint8Array(Buffer.from(part.inlineData.data, 'base64')),
+      contentType: part.inlineData.mimeType || 'image/png',
+    };
+  }
+
   const payload = (await callAi('/images/generations', {
-    model: imageModel,
-    prompt: `${prompt}. Eğitim materyali için temiz, renkli, düşük detaylı illüstrasyon; metin içermesin.`,
+    model,
+    prompt: fullPrompt,
     size: '1024x1024',
     n: 1,
   })) as { data?: Array<{ url?: string; b64_json?: string }> };

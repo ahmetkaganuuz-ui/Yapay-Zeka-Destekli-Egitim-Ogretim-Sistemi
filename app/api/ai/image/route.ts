@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { errorJson, json, preflight } from '@/lib/api';
-import { AiNotConfiguredError, generateImage, isAiConfigured } from '@/lib/ai';
+import { AiNotConfiguredError, generateImage, imageConfigIssue } from '@/lib/ai';
 import { getStore } from '@/lib/store';
 import { IMAGE_CONTENT_TYPES, isStorageConfigured, uploadQuizAsset } from '@/lib/storage';
 import { consumeQuota, quotaIdentities, quotaLimitFromEnv } from '@/lib/quota';
@@ -39,8 +39,9 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // Anahtar yoksa kotadan düşmeden yapılandırma uyarısı dön.
-  if (!isAiConfigured()) return errorJson(new AiNotConfiguredError().message, 501);
+  // Görsel sağlayıcı yoksa kotadan düşmeden yapılandırma uyarısı dön.
+  const imageIssue = imageConfigIssue();
+  if (imageIssue) return errorJson(imageIssue, 501);
 
   if (!isStorageConfigured()) {
     return errorJson('Görsel deposu yapılandırılmamış. Supabase anahtarlarını .env dosyasına ekleyin.', 501);
