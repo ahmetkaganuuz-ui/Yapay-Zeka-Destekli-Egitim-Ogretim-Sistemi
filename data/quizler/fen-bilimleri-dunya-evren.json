@@ -1,0 +1,14 @@
+{
+  "id": "fen-bilimleri-dunya-evren",
+  "title": "Dünya ve Evren",
+  "subject": "Fen Bilimleri",
+  "difficulty": "medium",
+  "questions": [
+    ["Dünya'nın Güneş çevresindeki dolanımı ne kadar sürer?", "365 gün 6 saat", "24 saat", "29,5 gün", "7 gün"],
+    ["Dünya'nın kendi ekseni etrafında dönmesi sonucu ne oluşur?", "Gece ve gündüz", "Mevsimler", "Ay evreleri", "Tutulmalar"],
+    ["Güneş Sistemi'nde gezegenlerin çoğunun uydusu olan gök cismi hangisidir?", "Ay", "Mars", "Venüs", "Merkür"],
+    ["Ay tutulması nasıl oluşur?", "Dünya'nın gölgesinin Ay'ın üzerine düşmesiyle", "Ay'ın Güneş'in önüne geçmesiyle", "Güneş'in sönmesiyle", "Dünya'nın Güneş'e yaklaşmasıyla"],
+    ["Mevsimlerin oluşmasının temel nedeni hangisidir?", "Dünya'nın eksen eğikliği ve Güneş çevresinde dolanması", "Dünya'nın kendi ekseninde dönmesi", "Ay'ın evreleri", "Güneş'in hareketi"],
+    ["Güneş Sistemi'nin merkezinde hangi gök cismi bulunur?", "Güneş", "Dünya", "Jüpiter", "Ay"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sosyal-bilgiler-vatandaslik",
+  "title": "Vatandaşlık ve Haklar",
+  "subject": "Sosyal Bilgiler",
+  "difficulty": "medium",
+  "questions": [
+    ["Türkiye Cumhuriyeti'nin yönetim biçimi nedir?", "Cumhuriyet", "Monarşi", "Teokrasi", "Oligarşi"],
+    ["TBMM'de milletvekilleri nasıl seçilir?", "Seçimle", "Atamayla", "Kura ile", "Mirasla"],
+    ["Çocukların eğitim hakkı hangi kuruluşun sözleşmesiyle korunur?", "Birleşmiş Milletler Çocuk Hakları Sözleşmesi", "Paris Antlaşması", "Mondros Ateşkesi", "Lozan Antlaşması"],
+    ["Bir toplumda kural ve yasaların hazırlanmasında halkın söz sahibi olmasına ne denir?", "Demokrasi", "Saltanat", "Diktatörlük", "Ayrımcılık"],
+    ["Türkiye Cumhuriyeti'nin ilk anayasası hangisidir?", "Teşkilât-ı Esasiye", "Kanun-i Esasi", "1961 Anayasası", "1982 Anayasası"],
+    ["Vergi ödemek vatandaş için ne tür bir görevdir?", "Anayasal bir görev", "İsteğe bağlı bir hobi", "Sadece zenginlerin görevi", "Belediyenin görevi"]
+  ]
+}

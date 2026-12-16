@@ -1,0 +1,14 @@
+{
+  "id": "cevre-iklim-degisikligi",
+  "title": "Çevre ve İklim Değişikliği",
+  "subject": "Çevre ve Afet",
+  "difficulty": "medium",
+  "questions": [
+    ["İklim değişikliğinin en önemli nedenlerinden biri hangisidir?", "Sera gazlarının artması", "Güneş'in sönmesi", "Ay'ın uzaklaşması", "Okyanusların ısınması"],
+    ["Aşağıdakilerden hangisi sera gazlarından biridir?", "Karbondioksit", "Oksijen", "Azot", "Helyum"],
+    ["Atıkları ayrı toplayıp yeniden kullanmaya ne denir?", "Geri dönüşüm", "İsraf", "Kirlilik", "Erozyon"],
+    ["Ozon tabakasına zarar veren maddelerden biri hangisidir?", "Kloroflorokarbonlar (CFC)", "Su buharı", "Oksijen", "Azot"],
+    ["Dünya'nın ortalama sıcaklığının artmasına ne denir?", "Küresel ısınma", "Küresel soğuma", "Mevsim değişimi", "Sis oluşumu"],
+    ["Ağaç dikmek iklim değişikliğiyle mücadelede neden önemlidir?", "Karbondioksit emerek havayı temizler", "Rüzgârı durdurur", "Yağmuru engeller", "Güneş'i kapatır"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hayat-bilgisi-iletisim",
+  "title": "İletişim ve Sosyal İlişkiler",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    ["Bir konuşmayı dinlerken karşımızdakine ne yapmalıyız?", "Sözünü kesmeden dinlemeliyiz", "Sürekli sözünü kesmeliyiz", "Başka işlerle ilgilenmeliyiz", "Bağırmalıyız"],
+    ["Bir yanlış yaptığımızda hangi ifadeyi kullanmalıyız?", "Özür dilerim", "Teşekkür ederim", "Hoşça kal", "Günaydın"],
+    ["Birine yardım ettiğimizde ona ne söyleriz?", "Teşekkür ederim", "Özür dilerim", "Hoşça kal", "Afiyet olsun"],
+    ["Aile içinde iletişimi güçlendiren davranış hangisidir?", "Birlikte vakit geçirmek", "Sürekli telefonla oynamak", "Bağırarak konuşmak", "Sessiz kalmak"],
+    ["Sırada beklerken nasıl davranmalıyız?", "Sırayı bozmadan beklemeliyiz", "Öne geçmeliyiz", "İtişmeliyiz", "Bağırmalıyız"],
+    ["Farklı fikirlere saygı göstermek hangi değerle ilgilidir?", "Hoşgörü", "Kıskançlık", "Kibir", "Tembellik"]
+  ]
+}

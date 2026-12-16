@@ -1,0 +1,14 @@
+{
+  "id": "ingilizce-gunluk-ifadeler",
+  "title": "İngilizce Günlük İfadeler",
+  "subject": "İngilizce",
+  "difficulty": "easy",
+  "questions": [
+    ["'How are you?' sorusuna verilebilecek doğru yanıt hangisidir?", "I am fine, thank you", "See you later", "Good night", "You are welcome"],
+    ["'Thank you' ifadesine verilen uygun yanıt hangisidir?", "You are welcome", "Good morning", "Excuse me", "How old are you"],
+    ["Birine adını sormak için hangi soru kullanılır?", "What is your name?", "How old are you?", "Where are you from?", "What time is it?"],
+    ["'Good morning' ne anlama gelir?", "Günaydın", "İyi geceler", "İyi akşamlar", "Hoşça kal"],
+    ["'I am twelve years old' cümlesinde kişi kaç yaşındadır?", "12", "10", "20", "2"],
+    ["'See you tomorrow' hangi anlama gelir?", "Yarın görüşürüz", "Bugün görüşürüz", "İyi şanslar", "Geçmiş olsun"]
+  ]
+}

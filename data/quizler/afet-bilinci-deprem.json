@@ -1,0 +1,14 @@
+{
+  "id": "afet-bilinci-deprem",
+  "title": "Afet Bilinci ve Deprem",
+  "subject": "Çevre ve Afet",
+  "difficulty": "easy",
+  "questions": [
+    ["Deprem sırasında kapalı bir yerdeysen ne yapmalısın?", "Sağlam bir eşyanın yanında çök-kapan-tutun yapmalısın", "Pencereye koşmalısın", "Asansöre binmelisin", "Bağırarak dışarı kaçmalısın"],
+    ["Depremden sonra ilk yapılması gereken hangisidir?", "Sarsıntı bitince binayı güvenli şekilde terk etmek", "Asansöre binmek", "Işıkları yakmak", "Pencereyi açmak"],
+    ["Deprem çantasında bulunması gerekenlerden biri hangisidir?", "El feneri", "Saksı", "Halı", "Kitap rafı"],
+    ["Depremin büyüklüğünü ölçen alete ne denir?", "Sismograf", "Barometre", "Termometre", "Teleskop"],
+    ["Deprem anında evde en güvenli yer hangisidir?", "Sağlam bir masa veya koltuk yanı", "Balkon", "Pencere önü", "Asansör"],
+    ["Deprem tatbikatı neden yapılır?", "Afet anında doğru davranışı öğrenmek için", "Eğlence için", "İşimizi yavaşlatmak için", "Okulu kapatmak için"]
+  ]
+}

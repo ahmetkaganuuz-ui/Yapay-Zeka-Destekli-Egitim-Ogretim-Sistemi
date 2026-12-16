@@ -1,0 +1,14 @@
+{
+  "id": "fen-bilimleri-enerji",
+  "title": "Enerji ve Dönüşümleri",
+  "subject": "Fen Bilimleri",
+  "difficulty": "medium",
+  "questions": [
+    ["Güneş panelleri güneş enerjisini hangi enerjiye dönüştürür?", "Elektrik enerjisine", "Ses enerjisine", "Nükleer enerjiye", "Kimyasal enerjiye"],
+    ["Bir cismin hareketi nedeniyle sahip olduğu enerji hangisidir?", "Kinetik enerji", "Potansiyel enerji", "Isı enerjisi", "Şimşek enerjisi"],
+    ["Ampulde elektrik enerjisi öncelikle hangi enerjiye dönüşür?", "Işık ve ısı enerjisine", "Ses enerjisine", "Kimyasal enerjiye", "Hareket enerjisine"],
+    ["Yüksekte duran bir cismin sahip olduğu enerji hangisidir?", "Çekim potansiyel enerjisi", "Kinetik enerji", "Ses enerjisi", "Işık enerjisi"],
+    ["Sürtünme kuvveti hareket enerjisinin bir kısmını hangi enerjiye dönüştürür?", "Isı enerjisine", "Nükleer enerjiye", "Kimyasal enerjiye", "Işık enerjisine"],
+    ["Enerji tasarrufu için aşağıdakilerden hangisi yapılmalıdır?", "Gereksiz ışıkları kapatmak", "Muslukları açık bırakmak", "Klimayı sürekli açık tutmak", "Pil atıklarını doğaya atmak"]
+  ]
+}

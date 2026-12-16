@@ -1,0 +1,14 @@
+{
+  "id": "muzik-nota-bilgisi",
+  "title": "Müzik ve Nota Bilgisi",
+  "subject": "Müzik",
+  "difficulty": "easy",
+  "questions": [
+    ["Türk müziğinde kullanılan nota isimlerinden biri hangisidir?", "Do", "Dört", "Düz", "Dost"],
+    ["Batı müziğinde kaç temel nota vardır?", "7", "5", "12", "3"],
+    ["Bir sesin incelik veya kalınlık derecesine ne denir?", "Perde", "Ritim", "Melodi", "Armoni"],
+    ["İstiklal Marşı'nın bestecisi kimdir?", "Osman Zeki Üngör", "Mehmet Akif Ersoy", "Zeki Müren", "Itri"],
+    ["Seslerin düzenli ve uyumlu bir şekilde art arda gelmesine ne denir?", "Melodi", "Gürültü", "Ritim", "Sessizlik"],
+    ["Şarkı sözlerini yazan kişiye ne denir?", "Söz yazarı", "Besteci", "Orkestra şefi", "Solist"]
+  ]
+}

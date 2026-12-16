@@ -1,0 +1,14 @@
+{
+  "id": "ingilizce-temel-kelimeler",
+  "title": "İngilizce Temel Kelimeler",
+  "subject": "İngilizce",
+  "difficulty": "easy",
+  "questions": [
+    ["'Kitap' kelimesinin İngilizcesi hangisidir?", "Book", "Table", "Chair", "Window"],
+    ["'Apple' kelimesinin Türkçesi hangisidir?", "Elma", "Armut", "Muz", "Çilek"],
+    ["'Öğretmen' kelimesinin İngilizcesi hangisidir?", "Teacher", "Student", "Doctor", "Farmer"],
+    ["'Su' kelimesinin İngilizcesi hangisidir?", "Water", "Fire", "Earth", "Air"],
+    ["'Monday' hangi gündür?", "Pazartesi", "Salı", "Pazar", "Cuma"],
+    ["'Renk' kelimesinin İngilizcesi hangisidir?", "Colour", "Number", "Shape", "Size"]
+  ]
+}

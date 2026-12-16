@@ -1,0 +1,14 @@
+{
+  "id": "sosyal-bilgiler-cografya-insan",
+  "title": "İnsan, Yer ve Çevre",
+  "subject": "Sosyal Bilgiler",
+  "difficulty": "easy",
+  "questions": [
+    ["Bir yerin deniz seviyesinden yüksekliğine ne denir?", "Yükselti", "İklim", "Nüfus", "Ölçek"],
+    ["Haritada renkler çoğunlukla neyi göstermek için kullanılır?", "Yükselti ve yer şekillerini", "Nüfusun yaşını", "Ekonomiyi", "Saat dilimini"],
+    ["Türkiye'nin en kalabalık ili hangisidir?", "İstanbul", "Ankara", "İzmir", "Bursa"],
+    ["Akarsuların denize döküldüğü yerde oluşan verimli topraklara ne denir?", "Delta", "Plato", "Vadi", "Ova"],
+    ["Bir yerde uzun yıllar boyunca görülen ortalama hava durumuna ne denir?", "İklim", "Hava durumu", "Meteoroloji", "Sıcaklık"],
+    ["İnsanların bir yerden başka bir yere kalıcı olarak taşınmasına ne denir?", "Göç", "Seyahat", "Tatil", "Gezi"]
+  ]
+}

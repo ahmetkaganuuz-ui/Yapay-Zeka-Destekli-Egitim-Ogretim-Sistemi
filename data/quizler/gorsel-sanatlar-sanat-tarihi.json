@@ -1,0 +1,14 @@
+{
+  "id": "gorsel-sanatlar-sanat-tarihi",
+  "title": "Sanat Tarihi ve Akımlar",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "medium",
+  "questions": [
+    ["'Ayçiçekleri' tablosuyla tanınan ressam kimdir?", "Vincent van Gogh", "Leonardo da Vinci", "Michelangelo", "Pablo Picasso"],
+    ["Kübizm akımının öncülerinden biri kimdir?", "Pablo Picasso", "Claude Monet", "Salvador Dali", "Andy Warhol"],
+    ["Rönesans dönemi sanatçılarından biri hangisidir?", "Michelangelo", "Van Gogh", "Picasso", "Dali"],
+    ["Mozaik sanatı hangi malzemeyle yapılır?", "Küçük renkli taş veya cam parçaları", "Yağlı boya", "Ahşap oyma", "Kil"],
+    ["Heykel sanatında malzeme olarak hangisi kullanılabilir?", "Mermer", "Tuval", "Ses", "Nota"],
+    ["İzlenimcilik (empresyonizm) akımında öne çıkan özellik hangisidir?", "Işık ve renklerin anlık etkisini yansıtmak", "Yalnızca siyah-beyaz kullanmak", "Geometrik küplerle resim yapmak", "Gerçeküstü hayaller çizmek"]
+  ]
+}

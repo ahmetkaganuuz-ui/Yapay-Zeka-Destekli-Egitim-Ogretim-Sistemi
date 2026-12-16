@@ -1,0 +1,14 @@
+{
+  "id": "afet-bilinci-ilk-yardim",
+  "title": "İlk Yardım ve Güvenlik",
+  "subject": "Çevre ve Afet",
+  "difficulty": "medium",
+  "questions": [
+    ["Yangın çıktığında hangi numara aranır?", "110", "112", "155", "156"],
+    ["Acil yardım gerektiren bir durumda hangi numara aranır?", "112", "110", "155", "156"],
+    ["Küçük bir yanıkta ilk yapılması gereken nedir?", "Soğuk suyun altında tutmak", "Diş macunu sürmek", "Buz basmak", "Yağ sürmek"],
+    ["Kanama olan bir durumda ne yapılmalıdır?", "Temiz bir bezle bastırarak baskı uygulamak", "Yarayı ovmak", "Su dökmek", "Hiçbir şey yapmamak"],
+    ["Trafik kazası yerinde ilk yapılması gereken nedir?", "Çevreyi güvenli hâle getirip 112'yi aramak", "Araçları hareket ettirmek", "Fotoğraf çekmek", "Beklemek"],
+    ["Boğulma tehlikesi geçiren birine ne yapılmalıdır?", "Hemen 112'yi arayıp ilk yardım bilen biriyle müdahale etmek", "Su içirmek", "Ters çevirmek", "Yalnız bırakmak"]
+  ]
+}

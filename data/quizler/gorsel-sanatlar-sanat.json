@@ -1,0 +1,14 @@
+{
+  "id": "gorsel-sanatlar-sanat",
+  "title": "Sanat ve Renkler",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Sarı ve mavi karıştırıldığında hangi renk elde edilir?", "Yeşil", "Mor", "Kahverengi", "Siyah"],
+    ["Kırmızı ve sarı karıştırıldığında hangi renk elde edilir?", "Turuncu", "Yeşil", "Mavi", "Beyaz"],
+    ["Ana renkler hangi seçenekte tam verilmiştir?", "Kırmızı, sarı, mavi", "Yeşil, mor, turuncu", "Siyah, beyaz, gri", "Kahverengi, pembe, lila"],
+    ["Mona Lisa tablosunun ressamı kimdir?", "Leonardo da Vinci", "Pablo Picasso", "Vincent van Gogh", "Claude Monet"],
+    ["Kalem veya fırça ile yapılan sanat dalı hangisidir?", "Resim", "Heykel", "Mimarlık", "Müzik"],
+    ["Bir resimde kullanılan renklerin genel etkisine ne denir?", "Renk uyumu", "Ölçek", "Perspektif", "Doku"]
+  ]
+}

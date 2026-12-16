@@ -1,0 +1,14 @@
+{
+  "id": "din-kulturu-kultur-medeniyet",
+  "title": "İslam Kültürü ve Medeniyeti",
+  "subject": "Din Kültürü",
+  "difficulty": "medium",
+  "questions": [
+    ["Hz. Muhammed'in Medine'ye hicretinden sonra inşa ettirdiği mescit hangisidir?", "Mescid-i Nebevi", "Ayasofya", "Kubbetü's-Sahra", "Süleymaniye Camii"],
+    ["Hz. Muhammed'in doğduğu şehir hangisidir?", "Mekke", "Medine", "Kudüs", "Taif"],
+    ["Hicret, Hz. Muhammed'in hangi şehirden hangi şehre göç etmesidir?", "Mekke'den Medine'ye", "Medine'den Mekke'ye", "Mekke'den Taif'e", "Medine'den Kudüs'e"],
+    ["Kur'an'ı Kerim'in ilk vahyi hangi kandil gecesinde indirilmiştir?", "Kadir Gecesi", "Miraç Kandili", "Berat Kandili", "Regaib Kandili"],
+    ["Müslümanların ilk kıblesi hangisidir?", "Mescid-i Aksa", "Kâbe", "Mescid-i Nebevi", "Kuba Mescidi"],
+    ["İslam'da sosyal yardımlaşmayı teşvik eden kurumlardan biri hangisidir?", "Vakıf", "Kervansaray", "Medrese", "Divan"]
+  ]
+}

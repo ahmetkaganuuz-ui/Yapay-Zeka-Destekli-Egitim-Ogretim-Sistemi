@@ -1,0 +1,14 @@
+{
+  "id": "ingilizce-zamanlar",
+  "title": "İngilizce Zamanlar",
+  "subject": "İngilizce",
+  "difficulty": "medium",
+  "questions": [
+    ["'She ___ to school every day.' cümlesinde boşluğa hangisi gelir?", "goes", "go", "going", "gone"],
+    ["'They ___ football yesterday.' cümlesinde boşluğa hangisi gelir?", "played", "play", "plays", "playing"],
+    ["Şimdiki zamanı anlatan doğru cümle hangisidir?", "I am reading a book now", "I read a book yesterday", "I will read a book", "I read a book every day"],
+    ["'He ___ his homework now.' cümlesinde boşluğa hangisi gelir?", "is doing", "does", "did", "do"],
+    ["Gelecek zamanı anlatan cümle hangisidir?", "We will visit the museum tomorrow", "We visited the museum yesterday", "We are visiting the museum now", "We visit the museum every week"],
+    ["'Did you ___ the film last night?' cümlesinde boşluğa hangisi gelir?", "watch", "watched", "watching", "watches"]
+  ]
+}

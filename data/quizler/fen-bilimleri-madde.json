@@ -1,0 +1,14 @@
+{
+  "id": "fen-bilimleri-madde",
+  "title": "Madde ve Değişim",
+  "subject": "Fen Bilimleri",
+  "difficulty": "easy",
+  "questions": [
+    ["Maddelerin belirli bir şekli olmayan ve bulunduğu kabın şeklini alan hâli hangisidir?", "Sıvı", "Katı", "Gaz", "Plazma"],
+    ["Su kaç derecede donar?", "0 °C", "10 °C", "100 °C", "-10 °C"],
+    ["Bir maddenin katı hâlden sıvı hâle geçmesine ne denir?", "Erime", "Donma", "Buharlaşma", "Yoğuşma"],
+    ["Aşağıdakilerden hangisi saf maddeye örnektir?", "Saf su", "Hava", "Süt", "Toprak"],
+    ["Maddelerin sıvı hâlden gaz hâle geçmesi için gereken enerji hangisidir?", "Isı", "Işık", "Ses", "Basınç"],
+    ["Tuzlu suyun buharlaştırılarak tuzun geri elde edilmesi hangi yöntemdir?", "Buharlaştırma", "Mıknatısla ayırma", "Süzme", "Çöktürme"]
+  ]
+}

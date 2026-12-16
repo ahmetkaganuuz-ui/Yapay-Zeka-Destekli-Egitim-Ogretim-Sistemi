@@ -1,0 +1,14 @@
+{
+  "id": "din-kulturu-ahlak",
+  "title": "Ahlak ve Değerler",
+  "subject": "Din Kültürü",
+  "difficulty": "medium",
+  "questions": [
+    ["Doğru sözlü olmak ve verdiği sözü tutmak hangi değerle ilgilidir?", "Dürüstlük", "Cimrilik", "Kıskançlık", "Öfke"],
+    ["Bir iyiliğe karşılık beklemeden yardım etmeye ne denir?", "İyilikseverlik", "Tembellik", "Bencillik", "Kibir"],
+    ["Hz. Muhammed'in ahlakıyla tanınan lakabı hangisidir?", "Muhammedü'l-Emin", "İskender", "Zülkarneyn", "Lokman"],
+    ["Komşularımızın haklarına saygı göstermek hangi davranışa örnektir?", "Komşuluk hakkını gözetmek", "Gıybet etmek", "Haset etmek", "İsraf etmek"],
+    ["Bir toplumda herkesin hakkını alabilmesi için gerekli olan duygu hangisidir?", "Adalet", "Kayıtsızlık", "Taraflılık", "Kıskançlık"],
+    ["Kaynakları gereksiz harcamadan kullanmaya ne denir?", "Tasarruf", "İsraf", "Cömertlik", "Tembellik"]
+  ]
+}

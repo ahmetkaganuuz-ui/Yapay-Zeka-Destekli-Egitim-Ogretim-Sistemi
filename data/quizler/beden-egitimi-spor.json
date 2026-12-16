@@ -1,0 +1,14 @@
+{
+  "id": "beden-egitimi-spor",
+  "title": "Beden Eğitimi ve Spor",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    ["Futbolda her takım sahada kaç oyuncuyla oynar?", "11", "9", "7", "12"],
+    ["Basketbolda top hangi elle sürülür veya atılır?", "Elle", "Ayakla", "Kafayla", "Raketle"],
+    ["Voleybolda top kaç oyuncuyla oynanır?", "6", "5", "7", "11"],
+    ["Spor yapmadan önce ne yapmak gerekir?", "Isınma hareketleri", "Ağır yemek yemek", "Su içmemek", "Direkt koşuya başlamak"],
+    ["Olimpiyat Oyunları kaç yılda bir düzenlenir?", "4", "2", "1", "5"],
+    ["Yüzme sporu hangi ortamda yapılır?", "Havuz veya denizde", "Sahada", "Salonda", "Pistte"]
+  ]
+}

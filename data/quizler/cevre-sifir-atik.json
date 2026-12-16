@@ -1,0 +1,14 @@
+{
+  "id": "cevre-sifir-atik",
+  "title": "Sıfır Atık ve Çevre Bilinci",
+  "subject": "Çevre ve Afet",
+  "difficulty": "easy",
+  "questions": [
+    ["Gereksiz kullanımlardan kaçınarak atık miktarını azaltmaya ne denir?", "Sıfır atık", "İsraf", "Kirlilik", "Tüketim"],
+    ["Plastik atıkların doğada yok olması yaklaşık ne kadar sürer?", "Yüzlerce yıl", "Birkaç gün", "Birkaç hafta", "Birkaç saat"],
+    ["Kullanılmış kâğıtların yeniden işlenmesine ne denir?", "Geri dönüşüm", "Yakma", "Gömme", "Denize atma"],
+    ["Su tasarrufu için hangisi doğru bir davranıştır?", "Diş fırçalarken musluğu kapatmak", "Musluğu açık bırakmak", "Suyu oyun için kullanmak", "Yağmuru beklemek"],
+    ["Pil atıklarını nereye atmalıyız?", "Atık pil kutusuna", "Çöpe", "Lavaboya", "Toprağa"],
+    ["Ormanları korumak neden önemlidir?", "Canlılara yaşam alanı sağlar ve havayı temizler", "Toprağı kurutur", "Yağmuru artırır", "Ses yapar"]
+  ]
+}

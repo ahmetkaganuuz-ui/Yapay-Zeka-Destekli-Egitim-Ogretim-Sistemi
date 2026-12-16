@@ -1,0 +1,14 @@
+{
+  "id": "din-kulturu-inanc",
+  "title": "İnanç ve İbadet",
+  "subject": "Din Kültürü",
+  "difficulty": "easy",
+  "questions": [
+    ["İslam dininin kutsal kitabı hangisidir?", "Kur'an-ı Kerim", "İncil", "Tevrat", "Zebur"],
+    ["İslam'ın şartlarından biri olan günde beş vakit yapılan ibadet hangisidir?", "Namaz", "Oruç", "Hac", "Zekât"],
+    ["Ramazan ayında oruç tutmak hangi ibadettir?", "Oruç", "Namaz", "Zekât", "Hac"],
+    ["Müslümanların yılda bir kez Mekke'de Kâbe'yi ziyaret ettiği ibadet hangisidir?", "Hac", "Umre", "Kurban", "Zekât"],
+    ["Müslümanların namaz kılmadan önce yaptığı temizlik nedir?", "Abdest", "Gusül", "Teyemmüm", "İhram"],
+    ["Allah inancını ifade eden iman esaslarından ilki hangisidir?", "Allah'a iman", "Meleklere iman", "Kitaplara iman", "Ahirete iman"]
+  ]
+}

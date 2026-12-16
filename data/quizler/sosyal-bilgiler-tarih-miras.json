@@ -1,0 +1,14 @@
+{
+  "id": "sosyal-bilgiler-tarih-miras",
+  "title": "Tarih ve Kültürel Miras",
+  "subject": "Sosyal Bilgiler",
+  "difficulty": "easy",
+  "questions": [
+    ["Anadolu'da yapılan ilk yerleşik yerleşmelerden biri olan ve duvar resimleriyle ünlü antik yerleşme hangisidir?", "Çatalhöyük", "Efes", "Truva", "Göbeklitepe"],
+    ["1923'te Türkiye Cumhuriyeti'nin başkenti ilan edilen şehir hangisidir?", "Ankara", "İstanbul", "Bursa", "Edirne"],
+    ["Göbeklitepe hangi ilimiz sınırları içindedir?", "Şanlıurfa", "Gaziantep", "Konya", "Van"],
+    ["Kültür varlıklarını korumak için kullanılan, korunması gereken doğal ve tarihi alanlara ne denir?", "Sit alanı", "Park alanı", "Otopark", "Sanayi bölgesi"],
+    ["Atatürk'ün çocuklara armağan ettiği ulusal bayram hangisidir?", "23 Nisan", "19 Mayıs", "30 Ağustos", "29 Ekim"],
+    ["Tarihi bir yapıya zarar vermek hangi sonuca yol açar?", "Kültürel mirasın kaybolmasına", "Ekonomiyi güçlendirmeye", "Doğanın çoğalmasına", "Nüfusun artmasına"]
+  ]
+}

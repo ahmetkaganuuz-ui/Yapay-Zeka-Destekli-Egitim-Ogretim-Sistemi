@@ -1,0 +1,14 @@
+{
+  "id": "felsefe-dusunme",
+  "title": "Felsefe ve Düşünme",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    ["Felsefe en çok hangi soruyla ilgilenir?", "Neden ve nasıl?", "Saat kaç?", "Ne yedin?", "Nerede oturuyorsun?"],
+    ["'Düşünüyorum, öyleyse varım' sözü kimindir?", "Descartes", "Sokrates", "Platon", "Aristoteles"],
+    ["Bilgi edinme sürecini inceleyen felsefe dalı hangisidir?", "Epistemoloji (bilgi felsefesi)", "Estetik", "Ahlak felsefesi", "Metafizik"],
+    ["Doğru ve yanlışı, iyi ve kötüyü inceleyen felsefe dalı hangisidir?", "Ahlak felsefesi (etik)", "Mantık", "Estetik", "Bilgi felsefesi"],
+    ["Bir düşüncenin doğruluğunu akıl yoluyla denetlemeye ne denir?", "Mantık", "Duygu", "Hayal", "Taklit"],
+    ["Antik Yunan filozoflarından biri hangisidir?", "Sokrates", "Newton", "Einstein", "Edison"]
+  ]
+}

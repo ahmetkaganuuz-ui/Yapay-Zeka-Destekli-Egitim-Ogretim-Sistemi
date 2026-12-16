@@ -1,0 +1,14 @@
+{
+  "id": "demokrasi-insan-haklari",
+  "title": "Demokrasi ve İnsan Hakları",
+  "subject": "Demokrasi",
+  "difficulty": "medium",
+  "questions": [
+    ["İnsan Hakları Evrensel Beyannamesi hangi yıl kabul edilmiştir?", "1948", "1923", "1789", "2000"],
+    ["Demokraside egemenlik kime aittir?", "Millete", "Tek kişiye", "Orduya", "Belirli bir aileye"],
+    ["Aşağıdakilerden hangisi temel insan haklarından biridir?", "Yaşama hakkı", "Çalışmama hakkı", "Başkasına zarar verme hakkı", "Kuralları çiğneme hakkı"],
+    ["Seçme ve seçilme hakkı hangi haktır?", "Siyasi hak", "Ekonomik hak", "Sosyal hak", "Kültürel hak"],
+    ["Bir ülkede yasaların üstünlüğüne ne denir?", "Hukuk devleti", "Monarşi", "Oligarşi", "Diktatörlük"],
+    ["Çocuk Hakları Sözleşmesi'ni hangi kuruluş kabul etmiştir?", "Birleşmiş Milletler", "NATO", "UNESCO", "Avrupa Birliği"]
+  ]
+}

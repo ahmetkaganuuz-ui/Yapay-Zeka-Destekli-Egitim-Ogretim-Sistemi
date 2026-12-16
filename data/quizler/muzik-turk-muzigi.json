@@ -1,0 +1,14 @@
+{
+  "id": "muzik-turk-muzigi",
+  "title": "Türk Müziği ve Çalgılar",
+  "subject": "Müzik",
+  "difficulty": "medium",
+  "questions": [
+    ["Aşağıdakilerden hangisi Türk halk müziği çalgısıdır?", "Bağlama", "Piyano", "Keman", "Flüt"],
+    ["Ney üflemeli bir çalgıdır ve hangi malzemeden yapılır?", "Kamış", "Metal", "Cam", "Tahta"],
+    ["Türk müziğinde makam neyi ifade eder?", "Ses dizisi ve melodik yapıyı", "Nota süresini", "Enstrümanın boyunu", "Şarkının hızını"],
+    ["Davul, zurna ve klarnetin öne çıktığı geleneksel Türk müziği türü hangisidir?", "Mehter müziği", "Caz", "Rap", "Opera"],
+    ["İstiklal Marşı'nın güftesini (sözlerini) kim yazmıştır?", "Mehmet Akif Ersoy", "Osman Zeki Üngör", "Yahya Kemal Beyatlı", "Ziya Gökalp"],
+    ["Keman hangi çalgı ailesine girer?", "Yaylı çalgılar", "Üflemeli çalgılar", "Vurmalı çalgılar", "Tuşlu çalgılar"]
+  ]
+}

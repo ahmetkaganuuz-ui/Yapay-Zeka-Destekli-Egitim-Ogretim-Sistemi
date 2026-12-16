@@ -1,0 +1,14 @@
+{
+  "id": "hayat-bilgisi-duygular",
+  "title": "Duygularımı Tanıyorum",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    ["Aşağıdakilerden hangisi temel duygulardan biri değildir?", "Üzüm", "Öfke", "Korku", "Şaşkınlık"],
+    ["Bir hediye aldığımızda hissettiğimiz duygu genellikle hangisidir?", "Mutluluk", "Korku", "Öfke", "Tiksinme"],
+    ["Bir arkadaşımız üzüldüğünde nasıl davranmalıyız?", "Onu dinlemeli ve destek olmalıyız", "Onunla alay etmeliyiz", "Görmezden gelmeliyiz", "Kavga etmeliyiz"],
+    ["Kızgın olduğumuzda sakinleşmek için hangisi iyi bir yöntemdir?", "Derin nefes almak", "Bağırmak", "Birine vurmak", "Eşya kırmak"],
+    ["Karşımızdaki kişinin duygularını anlamaya ne denir?", "Empati", "Tehlike", "Yarış", "Şaka"],
+    ["Sınavdan önce heyecanlanmak hangi duyguyla ilgilidir?", "Endişe", "Sevinç", "Öfke", "Tiksinme"]
+  ]
+}

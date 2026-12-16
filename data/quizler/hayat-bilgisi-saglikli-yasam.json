@@ -1,0 +1,14 @@
+{
+  "id": "hayat-bilgisi-saglikli-yasam",
+  "title": "Sağlıklı Yaşam",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    ["Günde kaç saat uyumak sağlıklı bir yaşam için uygundur?", "8-10 saat", "2-3 saat", "4-5 saat", "12-14 saat"],
+    ["Yemekten önce ve sonra ne yapmalıyız?", "Ellerimizi sabunla yıkamalıyız", "Dişlerimizi fırçalamalıyız", "Spor yapmalıyız", "Su içmeliyiz"],
+    ["Aşağıdakilerden hangisi sağlıklı besindir?", "Sebze ve meyve", "Cips", "Kola", "Şekerleme"],
+    ["Egzersiz yapmak hangi sonucu sağlar?", "Kasların güçlenmesini", "Uykusuzluğu", "İştahsızlığı", "Nefes darlığını"],
+    ["Hasta olduğumuzda ilk yapmamız gereken hangisidir?", "Gerekirse doktora başvurmak", "Kendi kendimize ilaç içmek", "Okula gitmeye devam etmek", "Spor yapmak"],
+    ["Dengeli ve düzenli beslenmeye ne denir?", "Sağlıklı beslenme", "Fast food", "Abur cubur", "Aç kalmak"]
+  ]
+}
