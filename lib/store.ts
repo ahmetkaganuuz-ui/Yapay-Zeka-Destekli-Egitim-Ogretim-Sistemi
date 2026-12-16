@@ -205,11 +205,15 @@ export function sqlClient(): SqlClient {
   if (globalForSql.__tubitakSql) return globalForSql.__tubitakSql;
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL tanımlı değil.');
+  // Supabase transaction pooler (6543) prepared statement kabul etmez; Vercel gibi
+  // sunucusuz ortamlarda her istek için tek bağlantı yeterlidir.
+  const pooled = /:6543(\/|\?|$)/.test(url) || /[?&]pgbouncer=true/.test(url);
   globalForSql.__tubitakSql = postgres(url, {
     ssl: 'require',
-    max: 5,
+    max: pooled ? 1 : 5,
     idle_timeout: 20,
     connect_timeout: 15,
+    prepare: !pooled,
     onnotice: () => {},
   });
   return globalForSql.__tubitakSql;

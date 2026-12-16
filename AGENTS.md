@@ -9,7 +9,8 @@ Oyun durumu Supabase Postgres (`DATABASE_URL`) üzerinde tutulur; değişken yok
 - `bun run typecheck` — TypeScript denetimi
 - `bun run build` — üretim derlemesi
 - `bun run validate:quizzes` — `data/quizler/*.json` soru dosyalarını doğrular
-- `bun run public` / `bun run public -- --rebuild` — üretim sunucusu + genel URL (çalışan sunucuyu yeniler, URL değişmez)
+- Yayın: GitHub `main` → Vercel (otomatik), veri: Supabase Postgres (`DATABASE_URL`). Bulut tüneli kullanılmaz.
+- `bash scripts/pages.sh <vercel-adresi>` — GitHub Pages iniş sayfasını yayındaki adrese yönlendirir
 
 ## Kayıt kuralı (önemli)
 

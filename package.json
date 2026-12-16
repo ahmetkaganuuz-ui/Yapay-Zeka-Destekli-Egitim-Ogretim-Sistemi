@@ -8,7 +8,6 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "validate:quizzes": "bun scripts/validate-quizzes.mjs",
-    "public": "bash scripts/public.sh",
     "pages": "bash scripts/pages.sh"
 
   },

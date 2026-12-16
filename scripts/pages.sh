@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # GitHub Pages iniş sayfası: gh-pages dalına küçük bir yönlendirme sayfası yazar.
-# Sayfa açılınca güncel genel adrese (tünel URL'si) gider.
+# Sayfa açılınca yayındaki adrese (Vercel) gider.
 #
-#   bash scripts/pages.sh                # adresi .tools/tunnel.log'dan okur
-#   bash scripts/pages.sh <URL>          # adresi elle ver
+#   bash scripts/pages.sh https://<proje>.vercel.app
 #
 # Not: GitHub'da Settings → Pages → Source "Deploy from a branch" → gh-pages / (root)
 # bir kez seçilmelidir.
@@ -14,10 +13,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
 
 URL="${1:-}"
-if [ -z "$URL" ]; then
-  URL="$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' .tools/tunnel.log 2>/dev/null | tail -1)"
-fi
-[ -n "$URL" ] || { echo "Genel adres bulunamadı; önce 'bun run public' çalıştır." >&2; exit 1; }
+[ -n "$URL" ] || { echo "Kullanım: bash scripts/pages.sh https://<proje>.vercel.app" >&2; exit 1; }
 case "$URL" in https://*) ;; *) echo "Geçersiz adres: $URL" >&2; exit 1 ;; esac
 
 TMP="$(mktemp -d)"

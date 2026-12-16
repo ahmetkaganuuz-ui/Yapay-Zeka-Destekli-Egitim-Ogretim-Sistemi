@@ -80,76 +80,47 @@ sağlayıcı çalışır (OpenAI, Gemini OpenAI-compat uç noktası, Z.ai/GLM, O
 
 Yanlış cevap seriyi sıfırlar; rastgele sandık, puan çalma veya yer değiştirme yoktur.
 
-## Dışarıdan erişim (genel URL)
+## Yayın — Vercel + Supabase (bilgisayar kapalıyken de çalışır)
 
-Tek komut sunucuyu (üretim modu) ve Cloudflare tünelini ayağa kaldırır, genel adresi yazar:
+Site GitHub deposuna bağlı **Vercel** üzerinde çalışır; her `main` push'unda otomatik yeniden yayınlanır.
+Oyun verileri **Supabase Postgres**'te tutulur (bellek deposu sunucusuz ortamda kalıcı değildir).
+
+### 1. Supabase (yeni proje)
+
+1. <https://supabase.com/dashboard> → **New project** (ücretsiz plan yeterli).
+2. **SQL Editor** içinde `supabase/schema.sql` dosyasının tamamını çalıştır.
+3. **Connect** (veya Project Settings → Database) ekranından **Transaction pooler** bağlantı dizesini al
+   (port `6543`, sunucusuz ortam için önerilir). **Project Settings → API** ekranından
+   `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` değerlerini al.
+
+### 2. Vercel
+
+1. <https://vercel.com/signup> ile GitHub hesabıyla giriş yap.
+2. **Add New → Project** → `ahmetkaganuuz-ui/Yapay-Zeka-Destekli-Egitim-Ogretim-Sistemi` deposunu içe aktar
+   (Framework: Next.js, ek ayar gerekmez; `vercel.json` bölgeyi `fra1` yapar).
+3. **Environment Variables** bölümüne şunları ekle:
+
+| Değişken | Değer |
+| --- | --- |
+| `DATABASE_URL` | Supabase Transaction pooler bağlantı dizesi (port 6543) |
+| `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `SUPABASE_ANON_KEY` | anon anahtar |
+| `SUPABASE_SERVICE_ROLE_KEY` | service_role anahtarı (gizli) |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon anahtar |
+| `SUPABASE_STORAGE_BUCKET` | `quiz-assets` |
+| `AI_API_KEY`, `AI_BASE_URL`, `AI_TEXT_MODEL` | isteğe bağlı (AI soru üretimi) |
+
+`DATA_BACKEND` değişkenini Vercel'e ekleme; eklenirse veritabanı yerine geçici bellek kullanılır.
+4. **Deploy** → yayın adresi `https://<proje>.vercel.app` olur.
+5. GitHub Pages adresi bu adrese yönlensin diye bir kez:
 
 ```bash
-bun run public
+bash scripts/pages.sh https://<proje>.vercel.app
 ```
-
-```
-════════════════════════════════════════════════════════════
-  GENEL URL : https://<rastgele-ad>.trycloudflare.com
-  Yerel     : http://127.0.0.1:3000
-  Süreçler  : sunucu PID …  •  tünel PID …
-════════════════════════════════════════════════════════════
-```
-
-Bu adresi giren herkes (telefon, başka bilgisayar) aynı PIN ile lobiye katılıp oynayabilir.
-
-| Komut | Ne yapar |
-| --- | --- |
-| `bun run public` | Gerekirse derler; sunucu + tünel açar. Zaten çalışıyorsa yeniden kullanır, aynı URL'yi yazar. |
-| `bun run public -- --rebuild` | Kodu değiştirdikten sonra: çalışan sunucuyu durdurur, yeniden derler, aynı URL'de yayına alır (tünel kapanmaz, adres değişmez). |
-| `bun run public -- stop` | Scriptin başlattığı sunucu ve tüneli durdurur. |
-| `APP_PORT=3001 bun run public` | Farklı portta çalıştırır. |
-| `bun scripts/e2e-public.mjs <URL>` | Genel URL üzerinden iki istemcili uçtan uca oyun testi (katılma → cevap → sıralama). |
-| `bun run pages` | GitHub Pages iniş sayfasını güncel genel adrese yönlendirecek şekilde `gh-pages` dalına yazar. `public` bunu kendisi de dener. |
-
-GitHub Pages adresi (ayarlarda Source = `gh-pages` / root seçiliyken):
-`https://ahmetkaganuuz-ui.github.io/Yapay-Zeka-Destekli-Egitim-Ogretim-Sistemi/`
 
 Notlar:
-- `PORT` ortam değişkeni bilerek yok sayılır (bazı geliştirme araçları onu kendisi için ayarlıyor); port `APP_PORT` ile seçilir.
-- İlk çalıştırmada `cloudflared.exe` yoksa `.tools/` içine indirilir; ikili ve günlükler depoya eklenmez.
-- Hızlı tünel ücretsizdir ve **her yeniden başlatmada adres değişir**; kalıcı adres için Cloudflare
-  hesabıyla adlandırılmış tünel veya bir sunucu gerekir.
-- Site yalnızca bu bilgisayar açıkken ve süreçler çalışırken erişilebilir.
-- Günlükler: `.tools/server.log`, `.tools/tunnel.log`, `.tools/build.log`.
-
-### Kalıcı adres — ngrok (alan adı gerektirmez)
-
-Cloudflare hesabında alan adı yoksa ücretsiz ngrok statik alan adı kullanılabilir:
-
-1. <https://dashboard.ngrok.com/signup> ile ücretsiz hesap aç.
-2. **Your Authtoken** sayfasındaki token'ı `.tools/ngrok-token` dosyasına yaz (chat'e/repoya koyma).
-3. **Domains → New Domain** ile ücretsiz statik adresi al (örn. `ad-soyad-tr.ngrok-free.app`).
-4. Bağla ve başlat:
-
-```bash
-bun run public -- setup-ngrok ad-soyad-tr.ngrok-free.app
-bun run public          # → KALICI URL : https://ad-soyad-tr.ngrok-free.app
-```
-
-Ücretsiz planda tarayıcıda bir kez "Visit Site" uyarı sayfası çıkar ve aylık trafik sınırı vardır;
-uygulamanın kendi API çağrıları çerez alındıktan sonra bu sayfaya takılmaz.
-Seçimi bırakmak için `.tools/ngrok.json` dosyasını sil — hızlı tünele döner.
-
-### Kalıcı adres (Cloudflare adlandırılmış tünel, alan adı gerekir)
-
-Hızlı tünel adresi her başlatmada değişir. Sabit bir alan adı için bir kez Cloudflare hesabı bağlanır:
-
-```bash
-bun run public -- login                        # tarayıcıda hesabı yetkilendir (tek sefer)
-bun run public -- setup oyun.alanadin.com      # tünel + DNS kaydı oluşturur
-bun run public                                 # artık KALICI URL yazılır
-```
-
-- Alan adı Cloudflare hesabında bir **zone** olarak ekli olmalı (nameserver'lar Cloudflare'e yönlendirilmiş).
-- `setup`, `tubitak` adlı tüneli oluşturur, `oyun.alanadin.com` için CNAME kaydı ekler ve
-  seçimi `.tools/named-tunnel.json` dosyasına yazar (gitignore'da, kimlik bilgisi içermez).
-- Cloudflare giriş sertifikası `%USERPROFILE%\.cloudflared\cert.pem` altında durur; depoya girmez.
-- Sabit adresi bırakmak için: `rm .tools/named-tunnel.json` → tekrar hızlı tünel kullanılır.
-- Aynı tüneli başka bir makinede kullanmak için `cloudflared tunnel token tubitak` çıktısını
-  `TUNNEL_TOKEN` ortam değişkeni olarak vermek yeterlidir.
+- Vercel'de bir istek geldiğinde sunucu fonksiyonu çalışır; senin bilgisayarın açık olması gerekmez.
+- Ücretsiz Vercel planı kişisel kullanım ve demo için yeterlidir; Supabase ücretsiz projesi bir süre
+  kullanılmazsa duraklatılabilir, panelden **Restore** edilir.
+- Yerel geliştirme: `.env` doldurulmadan da bellek deposu ile `bun run dev` çalışır.

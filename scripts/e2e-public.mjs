@@ -1,9 +1,9 @@
 // Genel URL üzerinden uçtan uca oyun testi: iki ayrı istemci (telefon + bilgisayar)
 // aynı PIN ile katılır, oyun başlatılır, sorular cevaplanır, sıralama doğrulanır.
 //
-//   bun scripts/e2e-public.mjs https://<ad>.trycloudflare.com
+//   bun scripts/e2e-public.mjs https://<proje>.vercel.app
 //
-const base = (process.argv[2] ?? 'https://democrat-repository-stylish-suzuki.trycloudflare.com').replace(/\/$/, '');
+const base = (process.argv[2] ?? 'https://yorunge.vercel.app').replace(/\/$/, '');
 
 const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const PC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
