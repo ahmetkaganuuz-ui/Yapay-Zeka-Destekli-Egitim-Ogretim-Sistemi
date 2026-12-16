@@ -82,6 +82,7 @@ Yanlış cevap seriyi sıfırlar; rastgele sandık, puan çalma veya yer değiş
 
 ## Yayın — Vercel + Supabase (bilgisayar kapalıyken de çalışır)
 
+Canlı adres: <https://yorunge-mu.vercel.app> — GitHub Pages adresi buraya yönlendirir.
 Site GitHub deposuna bağlı **Vercel** üzerinde çalışır; her `main` push'unda otomatik yeniden yayınlanır.
 Oyun verileri **Supabase Postgres**'te tutulur (bellek deposu sunucusuz ortamda kalıcı değildir).
 
