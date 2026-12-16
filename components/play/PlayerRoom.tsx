@@ -7,7 +7,7 @@ import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { getSkin } from '@/lib/skins';
 import { readJson } from '@/lib/readJson';
-import { PLAY, refillEnergy } from '@/lib/gameplay';
+import { PLAY } from '@/lib/gameplay';
 import { GAME_MODE_LABELS, type AnswerResult } from '@/lib/types';
 
 interface StoredPlayer {
@@ -25,10 +25,6 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   const [answerError, setAnswerError] = useState<string | null>(null);
   const [hostBusy, setHostBusy] = useState(false);
   const [hostError, setHostError] = useState<string | null>(null);
-  const [climb, setClimb] = useState<{ step: number; energy: number; energyAt: number } | null>(null);
-  const [hopBusy, setHopBusy] = useState(false);
-  const [hopNotice, setHopNotice] = useState<string | null>(null);
-  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
     const raw = window.sessionStorage.getItem(`tubitak:player:${pin}`);
@@ -53,22 +49,6 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     setChosenIndex(null);
     setAnswerError(null);
   }, [questionIndex, status]);
-
-  // Nefes göstergesi yalnızca dolarken canlı tutulur; doluyken gereksiz
-  // yeniden çizim yapılmaz.
-
-  // Sunucudan gelen basamak bilgisini yerel tırmanma durumuna aktar.
-  const myStep = state?.me?.step ?? 0;
-  useEffect(() => {
-    setClimb((previous) => {
-      if (previous && previous.step === myStep) return previous;
-      return {
-        step: myStep,
-        energy: previous?.energy ?? PLAY.maxEnergy,
-        energyAt: previous?.energyAt ?? Date.now(),
-      };
-    });
-  }, [myStep]);
 
   // Deneme modu: bağlantıda host token varsa oyunu bu ekrandan yönetebilirsin.
   const hostAction = useCallback(
@@ -103,60 +83,9 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   );
 
   const summitSteps = state?.play?.summitSteps ?? PLAY.summitSteps;
-  const maxEnergy = state?.play?.maxEnergy ?? PLAY.maxEnergy;
-  const energy = climb ? refillEnergy(climb, now).energy : maxEnergy;
-  const step = climb?.step ?? myStep;
-
-  // Nefes dolarken 500 ms'de bir sayaç çalışır; dolunca zamanlayıcı durur.
-  useEffect(() => {
-    if (status !== 'active' || !climb) return;
-    if (refillEnergy(climb, Date.now()).energy >= maxEnergy) return;
-    const timer = setInterval(() => setNow(Date.now()), 500);
-    return () => clearInterval(timer);
-  }, [status, climb, maxEnergy]);
-
-  // Parkur: zıpla — basamak kazan, nefes harca.
-  const hop = useCallback(async () => {
-    if (!stored || hopBusy || status !== 'active') return;
-    if (energy < 1) {
-      setHopNotice('Nefes doluyor… biraz bekle.');
-      return;
-    }
-    setHopBusy(true);
-    setHopNotice(null);
-    try {
-      const response = await fetch(`/api/games/${pin}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'hop', playerId: stored.playerId }),
-      });
-      const payload = await readJson<{ step?: number; energy?: number; error?: string }>(response);
-      if (!response.ok || !payload) {
-        setHopNotice(payload?.error ?? 'Zıplanamadı.');
-        return;
-      }
-      setClimb({
-        step: Number(payload.step ?? step),
-        energy: Number(payload.energy ?? 0),
-        energyAt: Date.now(),
-      });
-    } catch {
-      setHopNotice('Bağlantı kurulamadı, tekrar dene.');
-    } finally {
-      setHopBusy(false);
-    }
-  }, [pin, stored, hopBusy, status, energy, step]);
-
-  // Boşluk tuşu da zıplatır (telefonda büyük düğme).
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.code !== 'Space' || status !== 'active') return;
-      event.preventDefault();
-      void hop();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [hop, status]);
+  const step = state?.me?.step ?? 0;
+  const stepsPerCorrect = state?.play?.stepsPerCorrect ?? PLAY.stepsPerCorrect;
+  const fastStepBonus = state?.play?.fastStepBonus ?? PLAY.fastStepBonus;
 
   const submitAnswer = useCallback(
     async (optionIndex: number) => {
@@ -336,37 +265,14 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                 🚩
               </span>
             </div>
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Nefes</p>
-                <div className="mt-1 flex gap-1">
-                  {Array.from({ length: maxEnergy }, (_, index) => (
-                    <span
-                      key={index}
-                      className={`h-2.5 w-6 rounded-sm transition-colors ${
-                        index < energy ? 'bg-neon-lime' : 'bg-white/15'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-              <button
-                type="button"
-                className="btn-primary px-5 py-2.5 text-sm"
-                disabled={hopBusy || energy < 1}
-                onClick={() => void hop()}
-              >
-                🦘 Zıpla {energy >= 1 ? '(Boşluk)' : ''}
-              </button>
-            </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-white/40">
-              Doğru cevap <span className="font-bold text-neon-lime">+8 basamak</span>, yanlış cevap{' '}
-              <span className="font-bold text-neon-pink">−3</span>. Zıplamak nefes harcar. Zirveye ilk
-              ulaşan oyunu kazanır; yeni soru her {state.play.questionSeconds} saniyede gelir.
+            <p className="mt-3 text-[11px] leading-relaxed text-white/40">
+              İlerleme yalnızca doğru cevapla olur. Hızlı doğru cevap{' '}
+              <span className="font-bold text-neon-lime">
+                +{stepsPerCorrect} ile +{stepsPerCorrect + fastStepBonus} basamak
+              </span>{' '}
+              kazandırır; yanlış cevap basamak kaybettirmez. Zirveye ilk ulaşan oyunu kazanır;
+              yeni soru her {state.play.questionSeconds} saniyede gelir.
             </p>
-            {hopNotice && (
-              <p className="mt-1 text-[11px] font-semibold text-neon-amber">{hopNotice}</p>
-            )}
           </div>
 
           <div className="card">

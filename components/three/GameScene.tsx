@@ -17,7 +17,7 @@ interface GameSceneProps {
 /**
  * Aktif oyun moduna göre doğru 3D sahneyi seçer.
  * Lobide karakter seçimi, sonuçta podyum gösterilir.
- * memo: oyuncu listesi değişmedikçe (ör. nefes sayacı tikleri) sahne yeniden çizilmez.
+ * memo: oyuncu listesi değişmedikçe sahne yeniden çizilmez.
  */
 export const GameScene = memo(function GameScene({ mode, status, players }: GameSceneProps) {
   if (status === 'waiting') return <LobbyScene players={players} />;

@@ -58,9 +58,9 @@ export function PodiumScene({ players }: { players: PublicPlayer[] }) {
         <meshStandardMaterial color="#0d1330" roughness={0.8} />
       </mesh>
 
-      <Sparkles count={160} scale={[12, 10, 8]} position={[0, 5, 0]} size={5} speed={1.6} color="#ffb020" opacity={0.9} />
-      <Sparkles count={120} scale={[14, 12, 9]} position={[0, 6, 0]} size={4} speed={2.2} color="#ff2d92" />
-      <Sparkles count={120} scale={[10, 8, 8]} position={[0, 4, 0]} size={4} speed={1.2} color="#2de2ff" />
+      <Sparkles count={80} scale={[12, 10, 8]} position={[0, 5, 0]} size={5} speed={1.6} color="#ffb020" opacity={0.9} />
+      <Sparkles count={60} scale={[14, 12, 9]} position={[0, 6, 0]} size={4} speed={2.2} color="#ff2d92" />
+      <Sparkles count={60} scale={[10, 8, 8]} position={[0, 4, 0]} size={4} speed={1.2} color="#2de2ff" />
     </SceneCanvas>
   );
 }

@@ -5,13 +5,7 @@ import { currentAccountId } from '@/lib/auth';
 import { buildGameState } from '@/lib/game';
 import { calculateScore } from '@/lib/scoring';
 import { clearSessionCache, getQuizBundle } from '@/lib/gameCache';
-import {
-  PLAY,
-  climbPosition,
-  progressForStep,
-  readClimb,
-  refillEnergy,
-} from '@/lib/gameplay';
+import { PLAY, progressForStep, readStep, rewardForCorrect, stepPosition } from '@/lib/gameplay';
 import type { SessionStatus } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -161,15 +155,13 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         currentStreak: player.streak,
       });
 
-      // Doğru cevap büyük sıçrama, yanlış cevap basamak kaybı.
-      const climb = refillEnergy(readClimb(player.position3d), now);
-      const reward = PLAY.stepsPerCorrect + (elapsedMs <= (limitSec * 1000) / 2 ? PLAY.fastStepBonus : 0);
+      // İlerleme yalnızca doğru cevapla olur; hızlı doğru cevap daha çok basamak kazandırır.
+      // Yanlış cevap basamak kaybettirmez, oyuncu yerinde kalır.
+      const currentStep = readStep(player.position3d);
+      const reward = rewardForCorrect(elapsedMs, limitSec);
       const nextStep = correct
-        ? Math.min(PLAY.summitSteps, climb.step + reward)
-        : Math.max(0, climb.step - PLAY.fallSteps);
-      const nextEnergy = correct
-        ? Math.min(PLAY.maxEnergy, climb.energy + PLAY.energyPerCorrect)
-        : climb.energy;
+        ? Math.min(PLAY.summitSteps, currentStep + reward)
+        : currentStep;
 
       const score = player.score + gained;
       const answers = { ...player.answers, [questionKey]: optionIndex };
@@ -180,7 +172,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         streak: nextStreak,
         bestStreak: Math.max(player.bestStreak, nextStreak),
         answers,
-        position3d: climbPosition({ step: nextStep, energy: nextEnergy, energyAt: now }),
+        position3d: stepPosition(nextStep),
       });
 
       const summit = nextStep >= PLAY.summitSteps;
@@ -197,46 +189,9 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         streak: nextStreak,
         speedMs: elapsedMs,
         step: nextStep,
+        reward,
         progress: progressForStep(nextStep),
-        energy: nextEnergy,
         summit,
-      });
-    }
-
-    /* --------------------------- Parkur: zıplama ---------------------------- */
-    case 'hop': {
-      if (session.status !== 'active') return errorJson('Oyun aktif değil.', 409);
-
-      const player = body.playerId ? await store.getPlayer(body.playerId) : null;
-      if (!player || player.sessionId !== session.id) {
-        return errorJson('Oyuncu bulunamadı.', 404);
-      }
-
-      const now = Date.now();
-      const climb = refillEnergy(readClimb(player.position3d), now);
-      if (climb.energy < 1) {
-        return errorJson('Nefesin yetmedi, biraz bekle.', 429);
-      }
-
-      const nextStep = Math.min(PLAY.summitSteps, climb.step + PLAY.hopSteps);
-      const energy = climb.energy - 1;
-
-      await store.updatePlayer(player.id, {
-        position3d: climbPosition({ step: nextStep, energy, energyAt: now }),
-      });
-
-      const summit = nextStep >= PLAY.summitSteps;
-      if (summit) {
-        await store.updateSession(session.id, { status: 'finished' as SessionStatus });
-      }
-      clearSessionCache(session.id);
-
-      return json({
-        step: nextStep,
-        progress: progressForStep(nextStep),
-        energy,
-        summit,
-        summitSteps: PLAY.summitSteps,
       });
     }
 

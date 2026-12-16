@@ -77,8 +77,6 @@ export function mapPlayerRow(row: {
   const pos = (row.position_3d ?? {}) as {
     progress?: number;
     step?: number;
-    energy?: number;
-    energyAt?: number;
   };
   return {
     id: row.id,
@@ -92,8 +90,6 @@ export function mapPlayerRow(row: {
     position3d: {
       progress: Number(pos.progress ?? 0),
       step: Number(pos.step ?? 0),
-      ...(Number.isFinite(Number(pos.energy)) ? { energy: Number(pos.energy) } : {}),
-      ...(Number.isFinite(Number(pos.energyAt)) ? { energyAt: Number(pos.energyAt) } : {}),
     },
     answers: (row.answers ?? {}) as Record<string, number>,
     joinedAt: row.joined_at,

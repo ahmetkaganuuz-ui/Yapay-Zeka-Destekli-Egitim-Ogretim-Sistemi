@@ -1,6 +1,6 @@
 import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
-import { PLAY, progressForStep, readClimb } from '@/lib/gameplay';
+import { PLAY, progressForStep, readStep } from '@/lib/gameplay';
 import { clearSessionCache, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
 
 export interface StateOptions {
@@ -10,7 +10,7 @@ export interface StateOptions {
 
 /** Oyuncunun 3D sahnede kullanacağı ilerleme değeri (0..1). */
 export function toPublicPlayer(player: Player) {
-  const climb = readClimb(player.position3d);
+  const step = readStep(player.position3d);
   return {
     id: player.id,
     nickname: player.nickname,
@@ -18,9 +18,9 @@ export function toPublicPlayer(player: Player) {
     score: player.score,
     streak: player.streak,
     correctCount: player.correctCount,
-    progress: progressForStep(climb.step),
-    step: climb.step,
-    summit: climb.step >= PLAY.summitSteps,
+    progress: progressForStep(step),
+    step,
+    summit: step >= PLAY.summitSteps,
   };
 }
 
@@ -65,7 +65,7 @@ async function advanceOnSchedule(
 function pickWinner(players: Player[]): Player | null {
   if (players.length === 0) return null;
   return [...players].sort((a, b) => {
-    const stepDiff = readClimb(b.position3d).step - readClimb(a.position3d).step;
+    const stepDiff = readStep(b.position3d) - readStep(a.position3d);
     if (stepDiff !== 0) return stepDiff;
     return b.score - a.score;
   })[0];
@@ -127,7 +127,8 @@ export async function buildGameState(
     play: {
       questionSeconds: PLAY.questionSeconds,
       summitSteps: PLAY.summitSteps,
-      maxEnergy: PLAY.maxEnergy,
+      stepsPerCorrect: PLAY.stepsPerCorrect,
+      fastStepBonus: PLAY.fastStepBonus,
     },
   };
 

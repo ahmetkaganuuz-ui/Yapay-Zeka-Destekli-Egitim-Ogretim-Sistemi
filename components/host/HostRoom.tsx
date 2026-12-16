@@ -105,8 +105,10 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                 {players.length} <span className="text-sm font-semibold text-white/40">oyuncu</span>
               </p>
               <p className="mt-2 rounded-lg bg-white/5 px-3 py-2 text-[11px] text-white/50">
-                Her {state.play.questionSeconds} saniyede yeni soru gelir. Doğru cevap oyuncuyu{' '}
-                {state.play.summitSteps} basamaklı kulede yukarı sıçratır; zirveye ilk ulaşan kazanır.
+                Her {state.play.questionSeconds} saniyede yeni soru gelir. İlerleme yalnızca doğru
+                cevapla olur: hızlı doğru cevap +{state.play.stepsPerCorrect} ile +
+                {state.play.stepsPerCorrect + state.play.fastStepBonus} basamak kazandırır. Zirveye ilk
+                ulaşan kazanır.
               </p>
               <button
                 type="button"

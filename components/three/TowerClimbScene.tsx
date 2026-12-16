@@ -56,7 +56,7 @@ export function TowerClimbScene({ players }: { players: PublicPlayer[] }) {
         <coneGeometry args={[0.35, 0.7, 4]} />
         <meshStandardMaterial color="#ff2d92" emissive="#ff2d92" emissiveIntensity={0.35} />
       </mesh>
-      <Sparkles count={45} scale={[9, 12, 9]} position={[0, 4.5, 0]} size={3} speed={0.6} color="#a3ff12" />
+      <Sparkles count={24} scale={[9, 12, 9]} position={[0, 4.5, 0]} size={3} speed={0.6} color="#a3ff12" />
 
       {/* Karakterler */}
       {sorted.map((player, i) => {
