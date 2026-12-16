@@ -10,3 +10,5 @@ next-env.d.ts
 dev.log
 *.log
 .tools/
+
+.vercel
