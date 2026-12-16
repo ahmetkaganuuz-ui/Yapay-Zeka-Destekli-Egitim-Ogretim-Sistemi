@@ -5,9 +5,10 @@
 --  Kullanım:
 --    Supabase Dashboard -> SQL Editor -> bu dosyanın tamamını çalıştır.
 --    veya: psql "$DATABASE_URL" -f supabase/schema.sql
+--    Ardından accounts.sql ve custom-games.sql dosyalarını da çalıştır.
 --
---  Not: Bağlantı şifresi "tübitak2627" olarak ayarlanmıştır; bağlantı
---  dizelerinde percent-encoded hâli (t%C3%BCbitak2627) kullanılır.
+--  Not: Veritabanı şifresi proje oluşturulurken belirlenir; bağlantı
+--  dizelerinde özel karakterler percent-encoded kullanılır.
 -- ============================================================================
 
 create extension if not exists "pgcrypto";

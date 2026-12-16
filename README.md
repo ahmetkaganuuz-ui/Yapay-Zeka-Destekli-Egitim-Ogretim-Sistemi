@@ -26,7 +26,7 @@ lib/
   store.ts                      Supabase / bellek içi demo deposu
   game.ts useGameState.ts       Durum üretimi ve canlı yenileme
   ai.ts extractText.ts          AI istemcisi, PDF/DOCX/TXT metin çıkarma
-supabase/schema.sql             Tablolar, RLS, Realtime, Storage bucket
+supabase/schema.sql             Tablolar, RLS, Realtime, Storage bucket\nsupabase/accounts.sql           Hesaplar ve kazanılan oyunlar tablosu\nsupabase/custom-games.sql       Özel HTML oyunları tablosu
 .env.example                    Ortam değişkenleri şablonu
 ```
 
@@ -42,20 +42,20 @@ bun run dev               # http://localhost:3000
 yeniden başlayınca oyun verileri sıfırlanır. Veritabanı dolu olsa bile demo için
 `.env` içine `DATA_BACKEND=memory` yazmak yeterlidir (bağlantı hiç denenmez).
 
-### 1. Supabase (proje: Tübitak)
+### 1. Supabase
 
-1. Supabase panelinde `Tübitak` projesini aç, **Database → Settings → Database password**
-   alanına `tübitak2627` yaz (mevcut şifreyi değiştir veya sıfırla).
-2. **SQL Editor** içinde `supabase/schema.sql` dosyasının tamamını çalıştır. Bu betik:
+1. Supabase panelinde projeyi aç; **Project Settings → API Keys** ekranından
+   `SUPABASE_URL`, `SUPABASE_ANON_KEY` (publishable), `SUPABASE_SERVICE_ROLE_KEY` (secret)
+   değerlerini `.env` dosyasına yaz.
+2. **Connect** ekranından **Transaction pooler** (port `6543`) bağlantı dizesini kopyalayıp
+   şifrenizi ekleyerek `.env` içindeki `DATABASE_URL` satırına yaz. Şifredeki özel karakterler
+   (virgül, `/`, `@` gibi) yüzde-kodlanmalıdır (`%2C`, `%2F`, `%40`).
+3. **SQL Editor** içinde sırayla `supabase/schema.sql`, `supabase/accounts.sql`,
+   `supabase/custom-games.sql` dosyalarının tamamını çalıştır. `schema.sql` şunları oluşturur:
    - `users`, `quizzes`, `questions`, `game_sessions`, `players` tablolarını,
    - RLS politikalarını (anon yalnızca lobi/skor okur ve cevap gönderemez — puanlama sunucuda),
    - `players` + `game_sessions` için Realtime yayınını,
-   - `quiz-assets` Storage bucket'ını (10 MB, public okuma) oluşturur.
-3. **Project Settings → API** ekranından `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
-   `SUPABASE_SERVICE_ROLE_KEY` değerlerini `.env` dosyasına yaz.
-4. Doğrudan bağlantı için `.env` içindeki `DATABASE_URL` satırındaki `<project-ref>`
-   kısmını proje referansınla değiştir. Şifre Türkçe karakter içerdiği için bağlantı
-   dizelerinde yüzde-kodlanmış hâli (`t%C3%BCbitak2627`) kullanılır.
+   - `quiz-assets` Storage bucket'ını (10 MB, public okuma).
 
 ### 2. Yapay zekâ
 
@@ -88,7 +88,8 @@ Oyun verileri **Supabase Postgres**'te tutulur (bellek deposu sunucusuz ortamda 
 ### 1. Supabase (yeni proje)
 
 1. <https://supabase.com/dashboard> → **New project** (ücretsiz plan yeterli).
-2. **SQL Editor** içinde `supabase/schema.sql` dosyasının tamamını çalıştır.
+2. **SQL Editor** içinde sırayla `supabase/schema.sql`, `supabase/accounts.sql` ve
+   `supabase/custom-games.sql` dosyalarının tamamını çalıştır.
 3. **Connect** (veya Project Settings → Database) ekranından **Transaction pooler** bağlantı dizesini al
    (port `6543`, sunucusuz ortam için önerilir). **Project Settings → API** ekranından
    `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` değerlerini al.

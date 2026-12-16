@@ -30,7 +30,7 @@ const started = Date.now();
 
 // 0) Site ve katalog erişilebilir mi?
 const home = await call('/');
-check('Ana sayfa erişilebilir (genel URL)', home.status === 200 && /bitak/i.test(home.text), `HTTP ${home.status}`);
+check('Ana sayfa erişilebilir (genel URL)', home.status === 200 && /yörünge|tübitak/i.test(home.text), `HTTP ${home.status}`);
 
 const catalog = await call('/api/catalog?id=gunes-sistemi');
 check('Katalog oyunu okundu', catalog.status === 200 && Boolean(catalog.data?.questions?.length), `${catalog.data?.questions?.length} soru`);
