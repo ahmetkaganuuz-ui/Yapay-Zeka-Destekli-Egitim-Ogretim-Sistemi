@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Tübitak — 3D Eğitim Yarışması',
+  title: 'Yörünge — 3D Güneş Sistemi Bilgi Yarışması',
   description:
     'Öğretmenlerin yapay zekâ ile saniyeler içinde yarışma hazırladığı, öğrencilerin 3D karakterlerle yarıştığı bilgi platformu.',
 };

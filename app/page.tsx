@@ -32,11 +32,11 @@ export default function HomePage() {
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-neon-cyan to-neon-lime text-lg font-black text-space-900">
-            T
+            Y
           </span>
           <div>
-            <p className="text-sm font-black tracking-widest text-white">TÜBİTAK</p>
-            <p className="text-[11px] text-white/50">3D Eğitim Yarışması</p>
+            <p className="text-sm font-black tracking-widest text-white">YÖRÜNGE</p>
+            <p className="text-[11px] text-white/50">TÜBİTAK · 3D Bilgi Yarışması</p>
           </div>
         </div>
         <nav className="flex items-center gap-2">
@@ -113,7 +113,7 @@ export default function HomePage() {
       </section>
 
       <footer className="mt-12 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-5 text-xs text-white/35">
-        <span>Tübitak · Next.js + React Three Fiber + Supabase</span>
+        <span>Yörünge · Next.js + React Three Fiber + Supabase</span>
         <span>Öğretmen paneli · Öğrenci lobisi · 3D podyum</span>
       </footer>
     </main>

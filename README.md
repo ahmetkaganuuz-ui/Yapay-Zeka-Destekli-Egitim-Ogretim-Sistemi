@@ -1,4 +1,4 @@
-# Tübitak — 3D Eğitim Yarışması Platformu
+# Yörünge — 3D Güneş Sistemi Bilgi Yarışması
 
 Öğretmenlerin yapay zekâ ile Soru ürettiği, öğrencilerin 6 haneli PIN ile lobiye girip
 Blooket tarzı karakterlerle **3D Kule Tırmanışı / Uzay Yarışı / Kale Savunması** modlarında
@@ -39,7 +39,8 @@ bun run dev               # http://localhost:3000
 ```
 
 `.env` doldurulmazsa uygulama **demo modunda** (bellek içi depo) tamamen çalışır; sunucu
-yeniden başlayınca oyun verileri sıfırlanır.
+yeniden başlayınca oyun verileri sıfırlanır. Veritabanı dolu olsa bile demo için
+`.env` içine `DATA_BACKEND=memory` yazmak yeterlidir (bağlantı hiç denenmez).
 
 ### 1. Supabase (proje: Tübitak)
 
@@ -104,6 +105,10 @@ Bu adresi giren herkes (telefon, başka bilgisayar) aynı PIN ile lobiye katıl�
 | `bun run public -- stop` | Scriptin başlattığı sunucu ve tüneli durdurur. |
 | `APP_PORT=3001 bun run public` | Farklı portta çalıştırır. |
 | `bun scripts/e2e-public.mjs <URL>` | Genel URL üzerinden iki istemcili uçtan uca oyun testi (katılma → cevap → sıralama). |
+| `bun run pages` | GitHub Pages iniş sayfasını güncel genel adrese yönlendirecek şekilde `gh-pages` dalına yazar. `public` bunu kendisi de dener. |
+
+GitHub Pages adresi (ayarlarda Source = `gh-pages` / root seçiliyken):
+`https://ahmetkaganuuz-ui.github.io/Yapay-Zeka-Destekli-Egitim-Ogretim-Sistemi/`
 
 Notlar:
 - `PORT` ortam değişkeni bilerek yok sayılır (bazı geliştirme araçları onu kendisi için ayarlıyor); port `APP_PORT` ile seçilir.

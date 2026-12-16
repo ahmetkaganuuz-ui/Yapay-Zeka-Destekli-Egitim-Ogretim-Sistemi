@@ -215,9 +215,21 @@ export function sqlClient(): SqlClient {
   return globalForSql.__tubitakSql;
 }
 
+/**
+ * Veri nereye yazılsın? "memory" seçilirse veritabanı hiç denenmez; demo
+ * sunucusu dış bağımlılık olmadan çalışır (jüri provası için).
+ */
+export function dataBackend(): 'supabase' | 'memory' {
+  const choice = (process.env.DATA_BACKEND ?? '').trim().toLowerCase();
+  if (choice === 'memory') return 'memory';
+  return process.env.DATABASE_URL && process.env.DATABASE_URL.startsWith('postgres')
+    ? 'supabase'
+    : 'memory';
+}
+
 /** Supabase Postgres'e bağlanacak bağlantı dizesi var mı? */
 export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.startsWith('postgres'));
+  return dataBackend() === 'supabase';
 }
 
 interface SessionRow {
@@ -449,6 +461,13 @@ const postgresStore: DataStore = {
   },
 };
 
+const globalForStoreLog = globalThis as unknown as { __tubitakStoreLogged?: boolean };
+
 export function getStore(): DataStore {
-  return isDatabaseConfigured() ? postgresStore : memoryStore;
+  const store = isDatabaseConfigured() ? postgresStore : memoryStore;
+  if (!globalForStoreLog.__tubitakStoreLogged) {
+    globalForStoreLog.__tubitakStoreLogged = true;
+    console.log(`[store] veri deposu: ${store.kind}`);
+  }
+  return store;
 }

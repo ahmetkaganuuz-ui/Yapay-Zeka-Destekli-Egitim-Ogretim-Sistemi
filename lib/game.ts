@@ -101,7 +101,7 @@ export async function buildGameState(
     session: {
       id: session.id,
       pinCode: session.pinCode,
-      title: quiz?.title ?? 'Tübitak Yarışması',
+      title: quiz?.title ?? 'Yörünge Yarışması',
       subject: quiz?.subject ?? 'Genel',
       gameMode: session.gameMode,
       status: session.status,

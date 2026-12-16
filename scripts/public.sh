@@ -146,7 +146,7 @@ wait_http() {
 # Portun bizim uygulama olduğunu doğrula (başka bir araç portu tutmasın).
 is_our_app() { curl -s --max-time 8 "$1" 2>/dev/null | grep -qi 'bitak'; }
 
-tunnel_url() { grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' "$LOG_TUNNEL" 2>/dev/null | tail -1; }
+tunnel_url() { grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' "$LOG_TUNNEL" 2>/dev/null | grep -v '//api\.' | tail -1; }
 
 # Sunucuyu durdurur (tünel açık kalır).
 stop_server() {
@@ -331,6 +331,15 @@ fi
 printf "\n${DIM}Adres yanıt verene kadar bekleniyor…${RST}\n"
 if ! wait_http "$URL/" 90; then
   warn "Adres henüz 200 dönmedi (log: .tools/tunnel.log). Birkaç saniye sonra tekrar dene."
+fi
+
+# --- 2b) GitHub Pages iniş sayfası (adres değiştiyse orayı da güncelle) ----
+if [ -f "$ROOT/scripts/pages.sh" ]; then
+  if bash "$ROOT/scripts/pages.sh" "$URL" >/dev/null 2>&1; then
+    ok "GitHub Pages sayfası güncellendi ($URL)"
+  else
+    warn "GitHub Pages sayfası güncellenemedi (internet/izin yoksa önemsiz; tekrar: bun run pages)"
+  fi
 fi
 
 # --- 3) özet (URL'yi tek satırda tekrar yaz: betikten okumak için) -----------
