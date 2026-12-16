@@ -1,8 +1,12 @@
 # Yörünge — 3D Güneş Sistemi Bilgi Yarışması
 
+## 🚀 Siteyi kullan: <https://yorunge-mu.vercel.app>
+
+Site herkese açıktır. Öğretmen paneli: <https://yorunge-mu.vercel.app/teacher> · Öğrenci katılımı: <https://yorunge-mu.vercel.app/play>
+
 Öğretmenlerin yapay zekâ ile Soru ürettiği, öğrencilerin 6 haneli PIN ile lobiye girip
 Blooket tarzı karakterlerle **3D Kule Tırmanışı / Uzay Yarışı / Kale Savunması** modlarında
-yarıştığı web platformu. Puanlama tamamen **bilgi + hız + seri** odaklıdır; şans faktörü yoktur.
+yarıştığı web platformu. Puanlama tamamen **bilgi + hız + seri** odaklıdır; şans faktörü yoktur. İlerleme yalnızca doğru cevapla olur: hızlı doğru cevap daha çok basamak kazandırır, yanlış cevap basamak kaybettirmez.
 
 ## Klasör yapısı
 
@@ -77,6 +81,7 @@ sağlayıcı çalışır (OpenAI, Gemini OpenAI-compat uç noktası, Z.ai/GLM, O
 | Doğru cevap | 100 |
 | Hız bonusu | 0–100 (kalan süre oranı) |
 | Seri bonusu | Her ardışık doğru için +20 (en fazla 5 seri) |
+| Kule basamağı | Doğru cevap: hıza göre +6 ile +12 basamak; yanlış cevap: değişmez |
 
 Yanlış cevap seriyi sıfırlar; rastgele sandık, puan çalma veya yer değiştirme yoktur.
 
