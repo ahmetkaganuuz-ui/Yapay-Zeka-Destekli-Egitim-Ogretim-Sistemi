@@ -62,7 +62,8 @@ export async function POST(request: NextRequest) {
   });
 
   const store = getStore();
-  const teacherEmail = String(body.teacherEmail ?? 'ogretmen@tubitak.local').trim().toLowerCase();
+  const teacherEmail =
+    String(body.teacherEmail ?? '').trim().toLowerCase() || 'ogretmen@tubitak.local';
 
   try {
     const created = await store.createQuizWithSession({

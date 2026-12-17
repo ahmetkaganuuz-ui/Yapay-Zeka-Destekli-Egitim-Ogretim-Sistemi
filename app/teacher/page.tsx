@@ -55,7 +55,7 @@ function emptyQuestion(): Draft {
 export default function TeacherPage() {
   const router = useRouter();
 
-  const [teacherEmail, setTeacherEmail] = useState('ogretmen@tubitak.local');
+  const [teacherEmail, setTeacherEmail] = useState('');
   const [title, setTitle] = useState('');
   const [subject, setSubject] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
@@ -84,7 +84,8 @@ export default function TeacherPage() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem('tubitak:teacherEmail');
-    if (stored) setTeacherEmail(stored);
+    // Eski varsayılan adres kayıtlıysa göstermeyelim.
+    if (stored && stored !== 'ogretmen@tubitak.local') setTeacherEmail(stored);
   }, []);
 
   useEffect(() => {
@@ -431,7 +432,7 @@ export default function TeacherPage() {
             className="input"
             value={teacherEmail}
             onChange={(event) => setTeacherEmail(event.target.value)}
-            placeholder="ogretmen@okul.k12.tr"
+            placeholder="example@gmail.com"
           />
         </div>
       </header>
