@@ -1,0 +1,13 @@
+{
+  "id": "almanca-aile",
+  "title": "Almanca: Aile ve İnsanlar",
+  "subject": "Almanca",
+  "difficulty": "easy",
+  "questions": [
+    ["Almancada 'Mutter' ne demektir?", "Anne", "Baba", "Kardeş", "Teyze"],
+    ["Almancada 'Vater' ne demektir?", "Baba", "Anne", "Dede", "Amca"],
+    ["Almancada 'Bruder' ne demektir?", "Erkek kardeş", "Kız kardeş", "Kuzen", "Oğul"],
+    ["Almancada 'Schwester' ne demektir?", "Kız kardeş", "Erkek kardeş", "Anne", "Kız evlat"],
+    ["Almancada 'Kind' ne demektir?", "Çocuk", "Bebek bezi", "Aile", "Arkadaş"]
+  ]
+}

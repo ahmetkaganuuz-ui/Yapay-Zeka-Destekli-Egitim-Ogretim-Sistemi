@@ -77,7 +77,7 @@ export function SceneCanvas({
     <div ref={containerRef} className={`relative ${className}`}>
       <Canvas
         camera={firstPerson ? { fov: 70 } : { position: cameraPosition, fov: 48 }}
-        dpr={fps ? [0.7, 1] : [1, 1.5]}
+        dpr={fps ? [0.6, 0.9] : [1, 1.25]}
         gl={GL_OPTIONS}
       >
         <color attach="background" args={['#070b1d']} />

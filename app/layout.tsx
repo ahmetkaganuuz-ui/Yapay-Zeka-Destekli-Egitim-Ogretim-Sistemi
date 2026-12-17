@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 };
 
 /** Tema ve dil tercihini ilk boyamadan önce uygular (yanıp sönmeyi önler). */
-const PREFS_SCRIPT = `(function(){try{var t=localStorage.getItem('yorunge:theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}else{document.documentElement.dataset.theme='dark';}var l=localStorage.getItem('yorunge:lang');if(l==='tr'||l==='en'||l==='de'){document.documentElement.lang=l;}document.documentElement.dataset.contrast=localStorage.getItem('yorunge:contrast')==='1'?'high':'normal';document.documentElement.dataset.fps=localStorage.getItem('yorunge:fps')==='1'?'1':'0';}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+const PREFS_SCRIPT = `(function(){try{var t=localStorage.getItem('yorunge:theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}else{document.documentElement.dataset.theme='dark';}var l=localStorage.getItem('yorunge:lang');if(l==='tr'||l==='en'||l==='de'){document.documentElement.lang=l;}document.documentElement.dataset.contrast=localStorage.getItem('yorunge:contrast')==='1'?'high':'normal';var f=localStorage.getItem('yorunge:fps');var weak=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=2);document.documentElement.dataset.fps=f===null?(weak?'1':'0'):(f==='1'?'1':'0');}catch(e){document.documentElement.dataset.theme='dark';}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

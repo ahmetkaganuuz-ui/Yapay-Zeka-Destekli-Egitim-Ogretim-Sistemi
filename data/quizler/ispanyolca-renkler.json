@@ -1,0 +1,13 @@
+{
+  "id": "ispanyolca-renkler",
+  "title": "İspanyolca: Renkler",
+  "subject": "İspanyolca",
+  "difficulty": "easy",
+  "questions": [
+    ["İspanyolcada 'rojo' hangi renktir?", "Kırmızı", "Mavi", "Yeşil", "Sarı"],
+    ["İspanyolcada 'azul' hangi renktir?", "Mavi", "Siyah", "Beyaz", "Kırmızı"],
+    ["İspanyolcada 'verde' hangi renktir?", "Yeşil", "Sarı", "Turuncu", "Mor"],
+    ["İspanyolcada 'amarillo' hangi renktir?", "Sarı", "Kahverengi", "Pembe", "Gri"],
+    ["İspanyolcada 'negro' hangi renktir?", "Siyah", "Beyaz", "Mavi", "Kırmızı"]
+  ]
+}

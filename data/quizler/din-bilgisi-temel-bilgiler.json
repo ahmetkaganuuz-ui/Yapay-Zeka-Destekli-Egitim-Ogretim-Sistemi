@@ -1,0 +1,13 @@
+{
+  "id": "din-bilgisi-temel-bilgiler",
+  "title": "Din Bilgisi: Temel Bilgiler",
+  "subject": "Din Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    ["İslam'da ibadet edilen tek varlık hangisidir?", "Allah", "Güneş", "Ay", "Yıldızlar"],
+    ["Müslümanların ibadetlerinde yöneldiği kutsal yapı hangisidir?", "Kâbe", "Süleymaniye Camii", "Ayasofya", "Mescid-i Nebevi"],
+    ["Kur'an-ı Kerim toplam kaç sureden oluşur?", "114", "100", "120", "99"],
+    ["Kur'an-ı Kerim'in ilk suresi hangisidir?", "Fatiha", "Bakara", "İhlas", "Nas"],
+    ["Kur'an-ı Kerim'in en uzun suresi hangisidir?", "Bakara", "Fatiha", "Yasin", "İhlas"]
+  ]
+}

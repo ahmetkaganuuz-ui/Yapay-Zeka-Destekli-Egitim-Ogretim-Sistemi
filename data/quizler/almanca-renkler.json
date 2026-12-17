@@ -1,0 +1,13 @@
+{
+  "id": "almanca-renkler",
+  "title": "Almanca: Renkler",
+  "subject": "Almanca",
+  "difficulty": "easy",
+  "questions": [
+    ["Almancada 'rot' hangi renktir?", "Kırmızı", "Mavi", "Yeşil", "Sarı"],
+    ["Almancada 'blau' hangi renktir?", "Mavi", "Siyah", "Beyaz", "Kırmızı"],
+    ["Almancada 'grün' hangi renktir?", "Yeşil", "Sarı", "Turuncu", "Mor"],
+    ["Almancada 'gelb' hangi renktir?", "Sarı", "Kahverengi", "Pembe", "Gri"],
+    ["Almancada 'schwarz' hangi renktir?", "Siyah", "Beyaz", "Mavi", "Kırmızı"]
+  ]
+}

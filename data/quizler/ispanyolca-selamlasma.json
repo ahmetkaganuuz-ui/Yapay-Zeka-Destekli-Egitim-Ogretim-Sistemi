@@ -1,0 +1,13 @@
+{
+  "id": "ispanyolca-selamlasma",
+  "title": "İspanyolca: Selamlaşma ve Temel İfadeler",
+  "subject": "İspanyolca",
+  "difficulty": "easy",
+  "questions": [
+    ["İspanyolcada 'Hola' ne demektir?", "Merhaba", "Hoşça kal", "İyi geceler", "Teşekkürler"],
+    ["İspanyolcada 'Gracias' ne demektir?", "Teşekkürler", "Lütfen", "Merhaba", "Evet"],
+    ["İspanyolcada 'Adiós' ne demektir?", "Hoşça kal", "Günaydın", "Nasılsın", "Hayır"],
+    ["İspanyolcada 'Buenos días' ne demektir?", "Günaydın", "İyi geceler", "İyi akşamlar", "Hoşça kal"],
+    ["'¿Cómo estás?' sorusunun Türkçesi nedir?", "Nasılsın?", "Adın ne?", "Kaç yaşındasın?", "Nerelisin?"]
+  ]
+}

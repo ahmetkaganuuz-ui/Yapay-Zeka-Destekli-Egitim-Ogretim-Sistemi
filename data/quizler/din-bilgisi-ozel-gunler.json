@@ -1,0 +1,13 @@
+{
+  "id": "din-bilgisi-ozel-gunler",
+  "title": "Din Bilgisi: Özel Günler ve Aylar",
+  "subject": "Din Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    ["Ramazan Bayramı hangi ayın sonunda kutlanır?", "Ramazan", "Şevval", "Recep", "Muharrem"],
+    ["Kurban Bayramı hangi ayda kutlanır?", "Zilhicce", "Ramazan", "Recep", "Şaban"],
+    ["Müslümanlar için haftanın ibadet günü hangisidir?", "Cuma", "Pazar", "Cumartesi", "Pazartesi"],
+    ["Aşure Günü hangi ayda yer alır?", "Muharrem", "Ramazan", "Şevval", "Recep"],
+    ["Kandillerden biri olan Mevlid Kandili'nde ne kutlanır?", "Hz. Muhammed'in doğumu", "Ramazan'ın başlangıcı", "Hicret", "Kurban Bayramı"]
+  ]
+}

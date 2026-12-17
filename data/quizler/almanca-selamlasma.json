@@ -1,0 +1,13 @@
+{
+  "id": "almanca-selamlasma",
+  "title": "Almanca: Selamlaşma ve Temel İfadeler",
+  "subject": "Almanca",
+  "difficulty": "easy",
+  "questions": [
+    ["Almancada 'Guten Morgen' ne demektir?", "Günaydın", "İyi geceler", "Hoşça kal", "Teşekkürler"],
+    ["Almancada 'Danke' ne demektir?", "Teşekkürler", "Merhaba", "Lütfen değil", "Güle güle"],
+    ["Almancada 'Tschüss' ne demektir?", "Hoşça kal", "Günaydın", "Nasılsın", "Evet"],
+    ["'Wie heißt du?' sorusunun Türkçesi nedir?", "Adın ne?", "Nasılsın?", "Kaç yaşındasın?", "Nerelisin?"],
+    ["Almancada 'Evet' hangisidir?", "Ja", "Nein", "Danke", "Bitte"]
+  ]
+}

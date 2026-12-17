@@ -1,0 +1,13 @@
+{
+  "id": "fransizca-renkler",
+  "title": "Fransızca: Renkler",
+  "subject": "Fransızca",
+  "difficulty": "easy",
+  "questions": [
+    ["Fransızcada 'rouge' hangi renktir?", "Kırmızı", "Mavi", "Yeşil", "Sarı"],
+    ["Fransızcada 'bleu' hangi renktir?", "Mavi", "Siyah", "Beyaz", "Kırmızı"],
+    ["Fransızcada 'vert' hangi renktir?", "Yeşil", "Sarı", "Turuncu", "Mor"],
+    ["Fransızcada 'jaune' hangi renktir?", "Sarı", "Kahverengi", "Pembe", "Gri"],
+    ["Fransızcada 'noir' hangi renktir?", "Siyah", "Beyaz", "Mavi", "Kırmızı"]
+  ]
+}

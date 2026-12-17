@@ -23,7 +23,7 @@ function Sun() {
   return (
     <group>
       <mesh ref={mesh}>
-        <sphereGeometry args={[1.1, 32, 32]} />
+                  <sphereGeometry args={[1.1, 24, 24]} />
         <meshBasicMaterial color="#ffb020" />
       </mesh>
       <pointLight intensity={60} color="#ffb020" distance={30} />
@@ -78,7 +78,7 @@ function Planet({
             document.body.style.cursor = '';
           }}
         >
-          <sphereGeometry args={[planet.radius, 24, 24]} />
+          <sphereGeometry args={[planet.radius, 16, 16]} />
           <meshStandardMaterial
             color={planet.color}
             emissive={planet.color}

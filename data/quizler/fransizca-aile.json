@@ -1,0 +1,13 @@
+{
+  "id": "fransizca-aile",
+  "title": "Fransızca: Aile ve İnsanlar",
+  "subject": "Fransızca",
+  "difficulty": "easy",
+  "questions": [
+    ["Fransızcada 'mère' ne demektir?", "Anne", "Baba", "Kardeş", "Teyze"],
+    ["Fransızcada 'père' ne demektir?", "Baba", "Anne", "Dede", "Amca"],
+    ["Fransızcada 'frère' ne demektir?", "Erkek kardeş", "Kız kardeş", "Kuzen", "Oğul"],
+    ["Fransızcada 'sœur' ne demektir?", "Kız kardeş", "Erkek kardeş", "Anne", "Kız evlat"],
+    ["Fransızcada 'enfant' ne demektir?", "Çocuk", "Aile", "Arkadaş", "Öğretmen"]
+  ]
+}

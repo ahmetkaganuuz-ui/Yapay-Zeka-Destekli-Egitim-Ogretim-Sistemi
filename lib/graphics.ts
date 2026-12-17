@@ -13,15 +13,25 @@ const CONTRAST_KEY = 'yorunge:contrast';
 const FPS_KEY = 'yorunge:fps';
 const EVENT = 'yorunge:graphics';
 
+/** Zayıf cihaz sezgisi: az çekirdek veya az bellek varsa FPS modu varsayılan açılır. */
+export function isWeakDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const cores = navigator.hardwareConcurrency ?? 0;
+  const memory = (navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 0;
+  return (cores > 0 && cores <= 2) || (memory > 0 && memory <= 2);
+}
+
 export function readGraphicsPrefs(): GraphicsPrefs {
   if (typeof window === 'undefined') return { highContrast: false, fpsMode: false };
   try {
+    const storedFps = window.localStorage.getItem(FPS_KEY);
     return {
       highContrast: window.localStorage.getItem(CONTRAST_KEY) === '1',
-      fpsMode: window.localStorage.getItem(FPS_KEY) === '1',
+      // Kullanıcı açıkça kapatmadıysa zayıf cihazlarda FPS modu açık başlar.
+      fpsMode: storedFps === null ? isWeakDevice() : storedFps === '1',
     };
   } catch {
-    return { highContrast: false, fpsMode: false };
+    return { highContrast: false, fpsMode: isWeakDevice() };
   }
 }
 

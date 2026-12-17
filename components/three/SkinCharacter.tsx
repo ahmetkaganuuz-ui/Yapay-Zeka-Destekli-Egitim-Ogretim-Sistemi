@@ -48,7 +48,7 @@ export function SkinCharacter({
       {/* Gövde */}
       {def.shape === 'capsule' && (
         <mesh position={[0, 0.55, 0]} castShadow>
-          <capsuleGeometry args={[0.3, 0.45, 8, 16]} />
+          <capsuleGeometry args={[0.3, 0.45, 6, 12]} />
           <meshStandardMaterial
             map={bodyTexture ?? undefined}
             color={bodyTexture ? '#ffffff' : def.color}
@@ -59,7 +59,7 @@ export function SkinCharacter({
       )}
       {def.shape === 'orb' && (
         <mesh position={[0, 0.55, 0]} castShadow>
-          <sphereGeometry args={[0.42, 24, 24]} />
+          <sphereGeometry args={[0.42, 16, 16]} />
           <meshStandardMaterial
             map={bodyTexture ?? undefined}
             color={bodyTexture ? '#ffffff' : def.color}
@@ -82,7 +82,7 @@ export function SkinCharacter({
       )}
       {def.shape === 'blob' && (
         <mesh position={[0, 0.52, 0]} scale={[1, 0.92, 1]} castShadow>
-          <sphereGeometry args={[0.44, 20, 20]} />
+          <sphereGeometry args={[0.44, 14, 14]} />
           <meshStandardMaterial
             map={bodyTexture ?? undefined}
             color={bodyTexture ? '#ffffff' : def.color}

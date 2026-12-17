@@ -1,0 +1,13 @@
+{
+  "id": "fransizca-selamlasma",
+  "title": "Fransızca: Selamlaşma ve Temel İfadeler",
+  "subject": "Fransızca",
+  "difficulty": "easy",
+  "questions": [
+    ["Fransızcada 'Bonjour' ne demektir?", "Merhaba", "İyi geceler", "Hoşça kal", "Teşekkürler"],
+    ["Fransızcada 'Merci' ne demektir?", "Teşekkürler", "Lütfen", "Merhaba", "Evet"],
+    ["Fransızcada 'Au revoir' ne demektir?", "Hoşça kal", "Günaydın", "Nasılsın", "Hayır"],
+    ["Fransızcada 'Oui' hangisidir?", "Evet", "Hayır", "Belki", "Teşekkürler"],
+    ["'Comment ça va?' sorusunun Türkçesi nedir?", "Nasılsın?", "Adın ne?", "Kaç yaşındasın?", "Nerede oturuyorsun?"]
+  ]
+}

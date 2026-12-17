@@ -1,0 +1,13 @@
+{
+  "id": "din-bilgisi-ibadetler",
+  "title": "Din Bilgisi: Temel İbadetler",
+  "subject": "Din Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    ["İslam'da günde beş vakit yapılan ibadet hangisidir?", "Namaz", "Oruç", "Hac", "Zekât"],
+    ["Ramazan ayında imsaktan akşama kadar yapılan ibadet hangisidir?", "Oruç", "Namaz", "Hac", "Sadaka"],
+    ["Müslümanların ömründe bir kez Kâbe'yi ziyaret etmesine ne denir?", "Hac", "Umre", "Zekât", "İtikâf"],
+    ["Malın belli bir kısmının ihtiyaç sahiplerine verilmesi ibadeti hangisidir?", "Zekât", "Fitre", "Adak", "Kurban"],
+    ["İslam'ın şartlarından ilki hangisidir?", "Kelime-i şehadet getirmek", "Namaz kılmak", "Oruç tutmak", "Hacca gitmek"]
+  ]
+}

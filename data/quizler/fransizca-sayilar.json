@@ -1,0 +1,13 @@
+{
+  "id": "fransizca-sayilar",
+  "title": "Fransızca: Sayılar",
+  "subject": "Fransızca",
+  "difficulty": "easy",
+  "questions": [
+    ["Fransızcada 'un' hangi sayıdır?", "1", "2", "3", "5"],
+    ["Fransızcada 'cinq' hangi sayıdır?", "5", "4", "15", "50"],
+    ["Fransızcada 'dix' hangi sayıdır?", "10", "2", "12", "20"],
+    ["Fransızcada 'trois' hangi sayıdır?", "3", "13", "30", "8"],
+    ["Fransızcada 'vingt' hangi sayıdır?", "20", "12", "2", "30"]
+  ]
+}

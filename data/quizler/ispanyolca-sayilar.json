@@ -1,0 +1,13 @@
+{
+  "id": "ispanyolca-sayilar",
+  "title": "İspanyolca: Sayılar",
+  "subject": "İspanyolca",
+  "difficulty": "easy",
+  "questions": [
+    ["İspanyolcada 'uno' hangi sayıdır?", "1", "2", "3", "5"],
+    ["İspanyolcada 'cinco' hangi sayıdır?", "5", "4", "15", "50"],
+    ["İspanyolcada 'diez' hangi sayıdır?", "10", "2", "12", "20"],
+    ["İspanyolcada 'tres' hangi sayıdır?", "3", "13", "30", "8"],
+    ["İspanyolcada 'veinte' hangi sayıdır?", "20", "12", "2", "30"]
+  ]
+}

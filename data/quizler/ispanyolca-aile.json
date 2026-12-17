@@ -1,0 +1,13 @@
+{
+  "id": "ispanyolca-aile",
+  "title": "İspanyolca: Aile ve İnsanlar",
+  "subject": "İspanyolca",
+  "difficulty": "easy",
+  "questions": [
+    ["İspanyolcada 'madre' ne demektir?", "Anne", "Baba", "Kardeş", "Teyze"],
+    ["İspanyolcada 'padre' ne demektir?", "Baba", "Anne", "Dede", "Amca"],
+    ["İspanyolcada 'hermano' ne demektir?", "Erkek kardeş", "Kız kardeş", "Kuzen", "Oğul"],
+    ["İspanyolcada 'hermana' ne demektir?", "Kız kardeş", "Erkek kardeş", "Anne", "Kız evlat"],
+    ["İspanyolcada 'niño' ne demektir?", "Çocuk", "Aile", "Arkadaş", "Öğretmen"]
+  ]
+}

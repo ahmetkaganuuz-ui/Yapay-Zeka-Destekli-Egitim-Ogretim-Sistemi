@@ -1,0 +1,13 @@
+{
+  "id": "din-bilgisi-ahlak",
+  "title": "Din Bilgisi: Güzel Ahlak ve Değerler",
+  "subject": "Din Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    ["Sözünde durmak, doğru konuşmak hangi ahlaki değerdir?", "Doğruluk", "Cimrilik", "Kıskançlık", "Tembellik"],
+    ["Bir şeyi sahibine eksiksiz teslim etmek hangi değerdir?", "Emaneti korumak", "Kibirlenmek", "Gıybet etmek", "Yalan söylemek"],
+    ["Zorluklar karşısında dayanma gücü göstermeye ne denir?", "Sabır", "Öfke", "Kibir", "Hasım"],
+    ["İhtiyaç sahiplerine karşılık beklemeden yardım etmeye ne denir?", "Sadaka", "Faiz", "Kumar", "İsraf"],
+    ["Herkese hakkı olanı vermek hangi değerdir?", "Adalet", "Zulüm", "Haksızlık", "Kayırmacılık"]
+  ]
+}

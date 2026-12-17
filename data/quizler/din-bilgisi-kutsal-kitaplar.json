@@ -1,0 +1,13 @@
+{
+  "id": "din-bilgisi-kutsal-kitaplar",
+  "title": "Din Bilgisi: Kutsal Kitaplar ve Peygamberler",
+  "subject": "Din Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    ["İslam'ın kutsal kitabı hangisidir?", "Kur'an-ı Kerim", "Tevrat", "Zebur", "İncil"],
+    ["Hz. Musa'ya gönderilen kutsal kitap hangisidir?", "Tevrat", "Kur'an-ı Kerim", "Zebur", "İncil"],
+    ["Hz. Davut'a gönderilen kutsal kitap hangisidir?", "Zebur", "Tevrat", "İncil", "Kur'an-ı Kerim"],
+    ["Hz. İsa'ya gönderilen kutsal kitap hangisidir?", "İncil", "Tevrat", "Zebur", "Kur'an-ı Kerim"],
+    ["İslam'ın son peygamberi kimdir?", "Hz. Muhammed", "Hz. İsa", "Hz. Musa", "Hz. İbrahim"]
+  ]
+}

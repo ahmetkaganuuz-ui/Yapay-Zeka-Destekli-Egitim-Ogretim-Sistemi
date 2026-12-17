@@ -1,0 +1,13 @@
+{
+  "id": "almanca-sayilar",
+  "title": "Almanca: Sayılar",
+  "subject": "Almanca",
+  "difficulty": "easy",
+  "questions": [
+    ["Almancada 'eins' hangi sayıdır?", "1", "2", "3", "10"],
+    ["Almancada 'fünf' hangi sayıdır?", "5", "4", "15", "50"],
+    ["Almancada 'zehn' hangi sayıdır?", "10", "2", "12", "20"],
+    ["Almancada 'zwanzig' hangi sayıdır?", "20", "12", "2", "30"],
+    ["Almancada 'drei' hangi sayıdır?", "3", "13", "30", "8"]
+  ]
+}
