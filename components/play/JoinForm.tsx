@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CUSTOM_SKIN_STORAGE_KEY, SKINS, getSkin } from '@/lib/skins';
 import { readJson } from '@/lib/readJson';
+import { hasOffensiveName } from '@/lib/nameFilter';
 import { useI18n } from '@/lib/i18n';
 
 export function JoinForm({ initialPin }: { initialPin: string }) {
@@ -38,6 +39,10 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
     }
     if (nickname.trim().length < 1) {
       setError(t('play.errNick'));
+      return;
+    }
+    if (hasOffensiveName(nickname)) {
+      setError(t('play.errNickBad'));
       return;
     }
 

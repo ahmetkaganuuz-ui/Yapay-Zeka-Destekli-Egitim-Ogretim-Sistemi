@@ -5,6 +5,7 @@ import { currentAccountId } from '@/lib/auth';
 import { buildGameState } from '@/lib/game';
 import { calculateScore } from '@/lib/scoring';
 import { clearSessionCache, getQuizBundle } from '@/lib/gameCache';
+import { hasOffensiveName } from '@/lib/nameFilter';
 import { PLAY, progressForStep, readStep, rewardForCorrect, stepPosition } from '@/lib/gameplay';
 import type { SessionStatus } from '@/lib/types';
 
@@ -57,6 +58,9 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       const nickname = String(body.nickname ?? '').trim();
       if (nickname.length < 1 || nickname.length > 24) {
         return errorJson('Takma ad 1-24 karakter olmalı.');
+      }
+      if (hasOffensiveName(nickname)) {
+        return errorJson('Bu takma ad uygun değil. Lütfen başka bir ad seç.');
       }
 
       const players = await store.getPlayers(session.id);

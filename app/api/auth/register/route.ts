@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { errorJson, json, preflight } from '@/lib/api';
 import { createAccount, getAccountStats } from '@/lib/accountStore';
 import { sessionCookie, signSession } from '@/lib/auth';
+import { hasOffensiveName } from '@/lib/nameFilter';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +31,9 @@ export async function POST(request: NextRequest) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return errorJson('Geçerli bir e-posta gir.');
   if (displayName.length < 2 || displayName.length > 24) {
     return errorJson('Görünen ad 2-24 karakter olmalı.');
+  }
+  if (hasOffensiveName(displayName)) {
+    return errorJson('Bu görünen ad uygun değil. Lütfen başka bir ad seç.');
   }
   if (password.length < 6) return errorJson('Şifre en az 6 karakter olmalı.');
 
