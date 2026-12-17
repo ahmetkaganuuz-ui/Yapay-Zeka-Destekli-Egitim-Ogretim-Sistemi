@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { GameScene } from '@/components/three/GameScene';
-import { DemoPlaygroundScene } from '@/components/three/DemoPlaygroundScene';
+import { GameScene, DemoPlaygroundScene } from '@/components/three/LazyScenes';
 import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { getSkin } from '@/lib/skins';

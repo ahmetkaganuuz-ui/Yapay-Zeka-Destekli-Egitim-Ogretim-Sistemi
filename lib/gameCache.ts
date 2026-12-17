@@ -8,7 +8,7 @@ import type { DataStore } from '@/lib/store';
  * gitmek yerine 5 dakika bellekte tutulur. Oturum + oyuncular ise çok kısa ömürlü
  * (800 ms) bir anlık görüntü olarak tutulur: aynı anda yoklayan onlarca istemci tek
  * okuma yapar, her yazma işleminden sonra önbellek temizlendiği için bayat veri
- * dönmez.
+ * dönmez. Aynı anda gelen ilk istekler de tek sorguda birleştirilir (single-flight).
  */
 
 const QUIZ_TTL_MS = 5 * 60_000;
@@ -28,9 +28,14 @@ interface SessionSnapshot {
 
 const quizCache = new Map<string, QuizBundle>();
 const snapshotCache = new Map<string, SessionSnapshot>();
+const pendingQuizzes = new Map<string, Promise<{ quiz: Quiz | null; questions: Question[] }>>();
+const pendingSnapshots = new Map<string, Promise<{ session: GameSession; players: Player[] } | null>>();
+/** Her önbellek temizliğinde artar; uçuşta olan eski okuma önbelleğe yazılmaz. */
+let snapshotGeneration = 0;
 
 /** Yazma işleminden sonra çağrılır; o oturumun anlık görüntüsünü geçersiz kılar. */
 export function clearSessionCache(sessionId?: string): void {
+  snapshotGeneration += 1;
   if (!sessionId) {
     snapshotCache.clear();
     return;
@@ -57,10 +62,18 @@ export async function getQuizBundle(
     return { quiz: hit.quiz, questions: hit.questions };
   }
 
-  const [quiz, questions] = await Promise.all([store.getQuiz(quizId), store.getQuestions(quizId)]);
-  if (quizCache.size > 300) quizCache.clear();
-  quizCache.set(quizId, { quiz, questions, at: Date.now() });
-  return { quiz, questions };
+  const pending = pendingQuizzes.get(quizId);
+  if (pending) return pending;
+
+  const request = (async () => {
+    const [quiz, questions] = await Promise.all([store.getQuiz(quizId), store.getQuestions(quizId)]);
+    if (quizCache.size > 300) quizCache.clear();
+    quizCache.set(quizId, { quiz, questions, at: Date.now() });
+    return { quiz, questions };
+  })().finally(() => pendingQuizzes.delete(quizId));
+
+  pendingQuizzes.set(quizId, request);
+  return request;
 }
 
 export async function getSessionSnapshot(
@@ -72,10 +85,22 @@ export async function getSessionSnapshot(
     return { session: hit.session, players: hit.players };
   }
 
-  const snapshot = await store.getSessionSnapshot(pin);
-  if (!snapshot) return null;
+  // Aynı PIN için uçuşta bir okuma varsa ona katıl (30 eşzamanlı yoklama = 1 sorgu).
+  const pending = pendingSnapshots.get(pin);
+  if (pending) return pending;
 
-  if (snapshotCache.size > 300) snapshotCache.clear();
-  snapshotCache.set(pin, { session: snapshot.session, players: snapshot.players, at: Date.now() });
-  return snapshot;
+  const generation = snapshotGeneration;
+  const request = (async () => {
+    const snapshot = await store.getSessionSnapshot(pin);
+    if (!snapshot) return null;
+    // Bu okuma sürerken bir yazma olduysa eski veriyi önbelleğe koyma.
+    if (generation === snapshotGeneration) {
+      if (snapshotCache.size > 300) snapshotCache.clear();
+      snapshotCache.set(pin, { session: snapshot.session, players: snapshot.players, at: Date.now() });
+    }
+    return snapshot;
+  })().finally(() => pendingSnapshots.delete(pin));
+
+  pendingSnapshots.set(pin, request);
+  return request;
 }

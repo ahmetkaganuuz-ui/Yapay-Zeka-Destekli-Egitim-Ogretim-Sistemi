@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { GameScene } from '@/components/three/GameScene';
+import { GameScene } from '@/components/three/LazyScenes';
 import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { readJson } from '@/lib/readJson';

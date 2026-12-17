@@ -31,6 +31,22 @@ export function toPublicPlayer(player: Player) {
  * ekranda kalır, sonra sıradaki gelir. Hesaplama mutlak olduğu için aynı anda
  * gelen istekler aynı sonucu üretir; çift ilerleme olmaz.
  */
+/** Aynı ilerletmenin eşzamanlı isteklerde birden fazla kez yazılmasını engeller. */
+const recentAdvances = new Map<string, number>();
+const ADVANCE_DEDUPE_MS = 5000;
+
+function claimAdvance(key: string): boolean {
+  const now = Date.now();
+  if (recentAdvances.size > 200) {
+    for (const [item, at] of recentAdvances) {
+      if (now - at > ADVANCE_DEDUPE_MS) recentAdvances.delete(item);
+    }
+  }
+  if (recentAdvances.has(key)) return false;
+  recentAdvances.set(key, now);
+  return true;
+}
+
 async function advanceOnSchedule(
   session: GameSession,
   totalQuestions: number,
@@ -48,18 +64,23 @@ async function advanceOnSchedule(
   if (due < 1) return session;
 
   const target = session.currentQuestionIndex + due;
+  const advanceKey = `${session.id}:${session.questionStartedAt}:${due}`;
   if (target >= totalQuestions) {
-    await store.updateSession(session.id, { status: 'finished' });
-    clearSessionCache(session.id);
+    if (claimAdvance(advanceKey)) {
+      await store.updateSession(session.id, { status: 'finished' });
+      clearSessionCache(session.id);
+    }
     return { ...session, status: 'finished' };
   }
 
   const nextStartedAt = new Date(started + due * perQuestionMs).toISOString();
-  await store.updateSession(session.id, {
-    currentQuestionIndex: target,
-    questionStartedAt: nextStartedAt,
-  });
-  clearSessionCache(session.id);
+  if (claimAdvance(advanceKey)) {
+    await store.updateSession(session.id, {
+      currentQuestionIndex: target,
+      questionStartedAt: nextStartedAt,
+    });
+    clearSessionCache(session.id);
+  }
   return { ...session, currentQuestionIndex: target, questionStartedAt: nextStartedAt };
 }
 
