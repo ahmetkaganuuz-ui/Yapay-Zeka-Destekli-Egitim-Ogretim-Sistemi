@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-brawl-stars-karakterler",
+  "title": "Brawl Stars: Brawler'lar",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Oyuna başlayan her oyuncuya verilen ilk brawler hangisidir?", "Shelly", "Colt", "El Primo", "Nita"],
+    ["Takım arkadaşlarını iyileştiren brawler hangisidir?", "Poco", "Bull", "Rico", "Piper"],
+    ["Duvarların arkasına sekererek ateş eden brawler hangisidir?", "Rico", "Shelly", "Nita", "El Primo"],
+    ["Ayı çağıran brawler hangisidir?", "Nita", "Jessie", "Rosa", "Edgar"],
+    ["Süper gücüyle görünmez olan brawler hangisidir?", "Leon", "Colt", "Poco", "Piper"]
+  ]
+}

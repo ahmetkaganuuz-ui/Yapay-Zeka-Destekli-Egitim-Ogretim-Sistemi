@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-among-us",
+  "title": "Among Us",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Among Us'ta mürettebatın (Crewmate) görevi nedir?", "Görevleri tamamlamak", "Diğer oyuncuları öldürmek", "Gemiye sabotaj yapmak", "Hazine toplamak"],
+    ["Hain (Impostor) ne yapabilir?", "Mürettebatları öldürüp sabotaj yapabilir", "Sadece görev yapabilir", "Sadece oy verebilir", "Sadece haritayı gezebilir"],
+    ["Acil durum toplantısı nasıl başlatılır?", "Acil toplantı butonuna basarak", "Görev yaparak", "Havalandırmaya girerek", "Sabotaj yaparak"],
+    ["Bir maçta kaç oyuncu olabilir?", "4-15 oyuncu", "2-4 oyuncu", "20-30 oyuncu", "30-50 oyuncu"],
+    ["Havalandırmaları (vent) kimler kullanabilir?", "Hainler (Impostor)", "Bütün mürettebat", "Sadece hayaletler", "Sadece kaptan"]
+  ]
+}

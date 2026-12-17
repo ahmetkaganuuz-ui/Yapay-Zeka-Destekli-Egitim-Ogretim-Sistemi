@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-roblox-populer",
+  "title": "Roblox: Popüler Oyunlar",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Adopt Me! oyununda oyuncular ne yapar?", "Evcil hayvanlarla ilgilenip takas yapar", "Kule tırmanır", "Kaçarak kapılardan geçer", "Kasaları yıkar"],
+    ["Doors oyununun amacı nedir?", "Oteldeki kapılardan geçerek kaçmaya çalışmak", "Ev inşa etmek", "Balık tutmak", "Araba yarışı yapmak"],
+    ["Blox Fruits oyununda oyuncular ne arar?", "Şeytan meyveleri", "Hazine sandıkları", "Elmas kazmalar", "Uzay gemileri"],
+    ["Brookhaven RP nasıl bir oyundur?", "Rol yapma oyunu", "Yarış oyunu", "Savaş oyunu", "Spor oyunu"],
+    ["Tower of Hell oyununda amaç nedir?", "Kuleyi tırmanmak", "Mağarada hayatta kalmak", "Kale savunmak", "Hazine toplamak"]
+  ]
+}

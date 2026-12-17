@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-fortnite",
+  "title": "Fortnite",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Fortnite Battle Royale'de bir maçta yaklaşık kaç oyuncu olur?", "100", "50", "16", "250"],
+    ["Fırtına (Storm) ne yapar?", "Haritayı küçültür ve dışarıda kalanlara hasar verir", "Oyuncuları iyileştirir", "Yeni silahlar verir", "Maçı bitirir"],
+    ["Yapı inşa etmek için hangi kaynaklar kullanılır?", "Tahta, taş ve metal", "Sadece tahta", "Sadece tuğla", "Su ve kum"],
+    ["Maçı kazanınca ekranda çıkan yazı nedir?", "Victory Royale", "Game Over", "Final Round", "Treasure Hunter"],
+    ["Fortnite'ı yapan şirket hangisidir?", "Epic Games", "Mojang", "Riot Games", "Roblox Corporation"]
+  ]
+}

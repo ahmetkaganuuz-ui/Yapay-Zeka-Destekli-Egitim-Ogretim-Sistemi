@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-minecraft-bloklar",
+  "title": "Minecraft: Bloklar ve Hayatta Kalma",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Minecraft'ta ilk gün hayatta kalmak için ilk olarak ne yapmak gerekir?", "Ağaç kesip tahta toplamak", "Kum kazmak", "Elmas aramak", "Yün toplamak"],
+    ["Taşı kazmak için gereken en basit kazma hangisidir?", "Tahta kazma", "Kürek", "Çapa", "Demir balta"],
+    ["Fırında demir cevheri eritilince ne elde edilir?", "Demir külçesi", "Demir kazma", "Elmas", "Kömür"],
+    ["Yatakla uyuyabilmek için hangi koşul gerekir?", "Gece olması", "Sabah olması", "Yağmur yağması", "Mağarada olmak"],
+    ["Elmas cevheri en çok hangi yükseklikte bulunur?", "Y=-58 civarı", "Y=64 civarı", "Y=200 civarı", "Y=320 civarı"]
+  ]
+}

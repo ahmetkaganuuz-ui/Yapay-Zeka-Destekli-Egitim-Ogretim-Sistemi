@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-mario",
+  "title": "Mario: Klasik Macera",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Mario'nun kardeşi kimdir?", "Luigi", "Bowser", "Toad", "Yoshi"],
+    ["Mario'nun en bilinen düşmanı kimdir?", "Bowser", "Luigi", "Peach", "Toad"],
+    ["Mantarı yiyen Mario'ya ne olur?", "Büyür", "Küçülür", "Uçmaya başlar", "Görünmez olur"],
+    ["Mario'nun kurtardığı prensesin adı nedir?", "Peach", "Daisy", "Rosalina", "Zelda"],
+    ["Mario oyunlarını yapan şirket hangisidir?", "Nintendo", "Sega", "Sony", "Microsoft"]
+  ]
+}

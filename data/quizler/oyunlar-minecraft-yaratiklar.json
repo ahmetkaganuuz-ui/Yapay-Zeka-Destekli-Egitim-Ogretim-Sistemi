@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-minecraft-yaratiklar",
+  "title": "Minecraft: Yaratıklar",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Creeper'ın en bilinen özelliği nedir?", "Yaklaşınca patlaması", "Uçabilmesi", "Su içinde yaşaması", "Elmas çalması"],
+    ["Zombiler gündüz olunca ne olur?", "Güneşte yanarlar", "Uçmaya başlarlar", "Taşa dönüşürler", "Kaybolmazlar, güçlenirler"],
+    ["Enderman'a doğrudan bakınca ne olur?", "Sana saldırır", "Sana hediye verir", "Kaçıp gider", "Uykuya dalar"],
+    ["Sualtında daha uzun nefes almak için hangi iksir içilir?", "Su Altı Nefesi iksiri", "Hız iksiri", "Güç iksiri", "Zıplama iksiri"],
+    ["Köylülerle takas yaparken kullanılan ana para birimi hangisidir?", "Zümrüt", "Elmas", "Altın", "Demir"]
+  ]
+}

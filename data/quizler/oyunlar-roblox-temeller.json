@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-roblox-temeller",
+  "title": "Roblox: Temeller",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Roblox'ta kendi oyununu yapmak için hangi araç kullanılır?", "Roblox Studio", "Unity", "Blender", "Photoshop"],
+    ["Roblox'un para birimi nedir?", "Robux", "Zümrüt", "V-Bucks", "Coin"],
+    ["Roblox'ta oyuncuların görünümünü belirleyen karaktere ne denir?", "Avatar", "Skin", "Pet", "NPC"],
+    ["Roblox'un kurucusu kimdir?", "David Baszucki", "Mark Zuckerberg", "Elon Musk", "Markus Persson"],
+    ["Roblox'ta bir oyunu hazırlayan kişiye ne denir?", "Geliştirici", "Yayıncı", "Moderatör", "Oyuncu"]
+  ]
+}

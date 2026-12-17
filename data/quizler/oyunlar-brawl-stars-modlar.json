@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-brawl-stars-modlar",
+  "title": "Brawl Stars: Oyun Modları",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Showdown modunda kazanmak için ne gerekir?", "Son ayakta kalan oyuncu olmak", "En çok kasayı yıkmak", "Topu kaleye sokmak", "En çok mücevheri toplamak"],
+    ["Gem Grab modunda takım nasıl kazanır?", "10 mücevheri toplayıp geri sayımı bitirmek", "Rakip kaleye top atmak", "Bütün kuleleri yıkmak", "Son ayakta kalmak"],
+    ["Brawl Ball modunda asıl hedef nedir?", "Topu rakip kaleye sokmak", "Rakip kasayı yıkmak", "Mücevher toplamak", "Haritadaki kutuları kırmak"],
+    ["Heist modunda ne yok edilmeye çalışılır?", "Rakibin kasası", "Rakibin kalesi", "Rakibin kulesi", "Rakibin mücevherleri"],
+    ["Brawler'ları güçlendirmek için hangi kaynak kullanılır?", "Güç Puanları", "Zümrüt", "Kredi kartı", "Yıldız tozu"]
+  ]
+}

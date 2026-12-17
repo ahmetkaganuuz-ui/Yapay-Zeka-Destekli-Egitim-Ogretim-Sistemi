@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-minecraft-redstone",
+  "title": "Minecraft: Redstone ve Mekanizmalar",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Redstone tozunun görevi nedir?", "Elektrik sinyali taşımak", "Işık vermek", "Suyu toplamak", "Bloğu patlatmak"],
+    ["Piston ne yapar?", "Blokları iter", "Blokları yakar", "Blokları büyütür", "Blokları uçurur"],
+    ["Redstone meşalesi sinyale ne yapar?", "Sinyali tersine çevirir", "Sinyali ikiye katlar", "Sinyali durdurur", "Sinyali ışığa çevirir"],
+    ["Gözlemci (Observer) bloğu ne işe yarar?", "Karşısındaki bloğun değişimini algılar", "Işık yayar", "Yaratıkları korkutur", "Suyu dondurur"],
+    ["Bir kapıyı redstone ile açmak için hangi blok kullanılabilir?", "Demir kapı", "Cam", "Yün", "Kitap rafı"]
+  ]
+}
