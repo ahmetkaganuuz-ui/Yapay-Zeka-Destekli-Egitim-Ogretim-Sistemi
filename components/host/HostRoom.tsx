@@ -9,6 +9,7 @@ import { readJson } from '@/lib/readJson';
 import { useI18n } from '@/lib/i18n';
 import { PLAY } from '@/lib/gameplay';
 import { TeacherReport } from '@/components/host/TeacherReport';
+import { playWin } from '@/lib/sounds';
 
 export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
   const { t } = useI18n();
@@ -21,6 +22,12 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
   useEffect(() => {
     setJoinUrl(`${window.location.origin}/play?pin=${pin}`);
   }, [pin]);
+
+  // Oyun bitince zafer sesi bir kez çalınır.
+  const status = state?.session.status;
+  useEffect(() => {
+    if (status === 'finished') playWin();
+  }, [status]);
 
   const question = state?.session.question ?? null;
   const remaining = useCountdown(

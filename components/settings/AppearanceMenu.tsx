@@ -3,12 +3,14 @@
 import { LANG_LABELS, setStoredLang, useI18n, type Lang } from '@/lib/i18n';
 import { useTheme } from '@/lib/theme';
 import { useGraphics } from '@/lib/graphics';
+import { useSoundEnabled } from '@/lib/sounds';
 
 /** Tema (karanlık/parlak) ve dil (TR/EN/DE) seçicileri. */
 export function AppearanceMenu({ compact = false }: { compact?: boolean }) {
   const { theme, setTheme } = useTheme();
   const { highContrast, fpsMode, setHighContrast, setFpsMode } = useGraphics();
   const { lang, t } = useI18n();
+  const { enabled: soundOn, setEnabled: setSoundOn } = useSoundEnabled();
 
   if (compact) {
     return (
@@ -118,6 +120,21 @@ export function AppearanceMenu({ compact = false }: { compact?: boolean }) {
               </button>
             </div>
             <p className="mt-1.5 text-[11px] text-white/50">{t('settings.fpsSub')}</p>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-space-900/40 p-3 sm:col-span-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold">🔊 {t('settings.sound')}</span>
+              <button
+                type="button"
+                aria-pressed={soundOn}
+                className={soundOn ? 'btn-primary px-3 py-1 text-xs' : 'btn-secondary px-3 py-1 text-xs'}
+                onClick={() => setSoundOn(!soundOn)}
+              >
+                {soundOn ? t('settings.on') : t('settings.off')}
+              </button>
+            </div>
+            <p className="mt-1.5 text-[11px] text-white/50">{t('settings.soundSub')}</p>
           </div>
         </div>
       </div>

@@ -10,6 +10,7 @@ import { getSkin } from '@/lib/skins';
 import { readJson } from '@/lib/readJson';
 import { PLAY } from '@/lib/gameplay';
 import { useI18n } from '@/lib/i18n';
+import { playCorrect, playWrong, playWin } from '@/lib/sounds';
 import type { AnswerResult } from '@/lib/types';
 
 interface StoredPlayer {
@@ -52,6 +53,11 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     setChosenIndex(null);
     setAnswerError(null);
   }, [questionIndex, status]);
+
+  // Oyun bitince zafer sesi bir kez çalınır.
+  useEffect(() => {
+    if (status === 'finished') playWin();
+  }, [status]);
 
   // Deneme modu: bağlantıda host token varsa oyunu bu ekrandan yönetebilirsin.
   const hostAction = useCallback(
@@ -111,6 +117,8 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
           throw new Error(payload?.error ?? `Cevap gönderilemedi (HTTP ${response.status}).`);
         }
         setAnswer(payload);
+        if (payload.correct) playCorrect();
+        else playWrong();
       } catch (err) {
         setChosenIndex(null);
         setAnswerError(err instanceof Error ? err.message : 'Cevap gönderilemedi.');
