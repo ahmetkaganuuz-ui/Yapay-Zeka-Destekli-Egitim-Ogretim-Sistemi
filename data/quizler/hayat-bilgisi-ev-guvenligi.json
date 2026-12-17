@@ -1,0 +1,43 @@
+{
+  "id": "hayat-bilgisi-ev-guvenligi",
+  "title": "Evde Güvenlik",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Keskin bıçak ve makaslarla çalışırken ne yapılmalıdır?",
+      "Dikkatli kullanılmalı ve sapından tutulmalıdır",
+      "Koşarak kullanılmalıdır",
+      "Havaya fırlatılmalıdır",
+      "İzinsiz kullanılmalıdır"
+    ],
+    [
+      "Evde prizlerle oynamak neden tehlikelidir?",
+      "Elektrik çarpabilir",
+      "Elektrik üretir",
+      "Oda ısınır",
+      "Priz bozulmaz"
+    ],
+    [
+      "Sıcak tencereye dokunmak neye yol açar?",
+      "Yanıklara",
+      "Soğumaya",
+      "Buhar oluşmamasına",
+      "Yemeğin bozulmasına"
+    ],
+    [
+      "Küçük çocuklar ilaçları nasıl kullanmalıdır?",
+      "Kesinlikle kendi başına kullanmamalı, yetişkinden yardım almalıdır",
+      "Kendi başına içmeli",
+      "Oyun amaçlı kullanmalı",
+      "Arkadaşlarına vermeli"
+    ],
+    [
+      "Evden çıkarken güvenlik için ne yapılmalıdır?",
+      "Ocak ve elektrikli aletlerin kapalı olduğu kontrol edilmelidir",
+      "Işıklar açık bırakılmalıdır",
+      "Kapı kilidi açık bırakılmalıdır",
+      "Su musluğu açık bırakılmalıdır"
+    ]
+  ]
+}

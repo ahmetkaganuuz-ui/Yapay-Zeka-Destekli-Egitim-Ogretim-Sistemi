@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-karikatur",
+  "title": "Karikatür Okuma",
+  "subject": "Görsel Beceriler",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Karikatürde abartma neden kullanılır?",
+      "Mesajı mizahi biçimde vurgulamak",
+      "Çizimi zorlaştırmak",
+      "Yazıyı silmek",
+      "Sayfayı doldurmak"
+    ],
+    [
+      "Bir karikatürde konuşma balonu neyi gösterir?",
+      "Karakterin söylediklerini",
+      "Hava durumunu",
+      "Yönü",
+      "Fiyatı"
+    ],
+    [
+      "Karikatürün iletmek istediği temel mesaja ne denir?",
+      "Karikatürün ana fikri",
+      "Başlık",
+      "İmza",
+      "Çerçeve"
+    ],
+    [
+      "Karikatürde semboller ne için kullanılır?",
+      "Kısa yoldan mesaj vermek için",
+      "Sayfayı süslemek için",
+      "Yazıyı çoğaltmak için",
+      "Renk azaltmak için"
+    ],
+    [
+      "Bir karikatürü yorumlarken ilk ne yapılmalıdır?",
+      "Çizimde verilen ipuçları incelenmelidir",
+      "Sadece imza okunmalıdır",
+      "Renk sayısı sayılmalıdır",
+      "Kağıt boyutu ölçülmelidir"
+    ]
+  ]
+}

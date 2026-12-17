@@ -1,0 +1,43 @@
+{
+  "id": "demokrasi-cocuk-haklari",
+  "title": "Çocuk Hakları",
+  "subject": "Demokrasi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Çocuk Haklarına Dair Sözleşme’ne göre çocuk kimdir?",
+      "18 yaşını doldurmamış kişi",
+      "Sadece okula giden kişi",
+      "Sadece 10 yaşından küçükler",
+      "Herkes"
+    ],
+    [
+      "Aşağıdakilerden hangisi çocuk haklarından biridir?",
+      "Oyun oynama hakkı",
+      "Çalıştırılma hakkı",
+      "Şiddet görme hakkı",
+      "Okula gitmeme zorunluluğu"
+    ],
+    [
+      "Çocukların eğitim hakkı neden önemlidir?",
+      "Gelişimleri ve gelecekleri için",
+      "Zaman geçirmek için",
+      "Sadece ödev için",
+      "Yetişkinler rahat etsin diye"
+    ],
+    [
+      "Bir çocuk şiddete maruz kalırsa kime başvurmalıdır?",
+      "Güvendiği bir yetişkine veya 183’e",
+      "Kimseye",
+      "Sadece arkadaşına",
+      "Yabancı birine"
+    ],
+    [
+      "Çocuk hakları hangi ilkeye dayanır?",
+      "Çocuğun yararı önceliklidir",
+      "Çocuk her şeyi kendi karar verir",
+      "Yetişkinler her şeye karar verir",
+      "Kurallar çocuklar için geçersizdir"
+    ]
+  ]
+}

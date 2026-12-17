@@ -1,0 +1,43 @@
+{
+  "id": "din-kulturu-kuran",
+  "title": "Kur’an-ı Kerim",
+  "subject": "Din Kültürü",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Kur’an-ı Kerim kaç sureden oluşur?",
+      "114",
+      "100",
+      "120",
+      "99"
+    ],
+    [
+      "Kur’an’ın ilk suresi hangisidir?",
+      "Fatiha",
+      "Bakara",
+      "Nas",
+      "İhlas"
+    ],
+    [
+      "Kur’an-ı Kerim hangi dilde indirilmiştir?",
+      "Arapça",
+      "Türkçe",
+      "Farsça",
+      "İbranice"
+    ],
+    [
+      "Kur’an’ı ezberleyen kişiye ne denir?",
+      "Hafız",
+      "İmam",
+      "Müezzin",
+      "Vaiz"
+    ],
+    [
+      "Kur’an’ın en kısa surelerinden biri hangisidir?",
+      "İhlas",
+      "Bakara",
+      "Nisa",
+      "Maide"
+    ]
+  ]
+}

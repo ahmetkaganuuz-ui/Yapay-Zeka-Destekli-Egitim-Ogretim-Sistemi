@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-sanatlar-mimari",
+  "title": "Mimari",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Mimarlıkta yapının sağlamlığını belirleyen temel unsur nedir?",
+      "Taşıyıcı sistem",
+      "Süslemeler",
+      "Renk seçimi",
+      "Kapı sayısı"
+    ],
+    [
+      "Aşağıdakilerden hangisi Türkiye’nin önemli mimari eserlerindendir?",
+      "Selimiye Camii",
+      "Eyfel Kulesi",
+      "Pisa Kulesi",
+      "Kolezyum"
+    ],
+    [
+      "Mimar Sinan hangi alanda ünlü sanatçıdır?",
+      "Mimarlık",
+      "Müzik",
+      "Resim",
+      "Edebiyat"
+    ],
+    [
+      "Kubbe hangi yapı türünde yaygın görülür?",
+      "Cami ve saraylar",
+      "Köprüler",
+      "Pergolalar",
+      "Seralar"
+    ],
+    [
+      "Eski yerleşimlerde evlerin yapı malzemesi genellikle neye göre seçilir?",
+      "Çevrede bulunan malzemeye göre",
+      "Sadece renge göre",
+      "Modaya göre",
+      "Rastgele"
+    ]
+  ]
+}

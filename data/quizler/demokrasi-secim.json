@@ -1,0 +1,43 @@
+{
+  "id": "demokrasi-secim",
+  "title": "Seçim ve Oy Kullanma",
+  "subject": "Demokrasi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Türkiye’de seçme hakkı kaç yaşında kazanılır?",
+      "18",
+      "16",
+      "20",
+      "21"
+    ],
+    [
+      "Seçimlerde oy kullanmak nasıl bir davranıştır?",
+      "Hem hak hem sorumluluktur",
+      "Yalnızca zorunluluktur",
+      "Sadece zenginler içindir",
+      "Gereksizdir"
+    ],
+    [
+      "Seçimlerde oylar nasıl kullanılır?",
+      "Gizli oy, açık sayım ilkesiyle",
+      "Açık oy, gizli sayımla",
+      "Yüksek sesle söylenerek",
+      "Rastgele"
+    ],
+    [
+      "Seçim sonuçlarına itiraz nereye yapılır?",
+      "Yetkili seçim kuruluna",
+      "Öğretmene",
+      "Belediyeye",
+      "Komşuya"
+    ],
+    [
+      "Seçimlerde adaylar arasında nasıl bir yarış olmalıdır?",
+      "Eşit koşullarda ve demokratik bir yarış",
+      "Şiddet içeren bir yarış",
+      "Gizli anlaşmalı bir yarış",
+      "Tek adaylı bir yarış"
+    ]
+  ]
+}

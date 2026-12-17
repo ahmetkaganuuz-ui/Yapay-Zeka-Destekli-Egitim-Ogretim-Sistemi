@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-tablolar",
+  "title": "Tablo ve Çizelge Okuma",
+  "subject": "Görsel Beceriler",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir tabloda satır ve sütunların kesiştiği yere ne denir?",
+      "Hücre",
+      "Başlık",
+      "Kenar",
+      "Grafik"
+    ],
+    [
+      "Bir tablonun en üst satırında genellikle ne bulunur?",
+      "Sütun başlıkları",
+      "Sonuçlar",
+      "Notlar",
+      "Kaynakça"
+    ],
+    [
+      "Bir tabloda toplam değer nasıl bulunur?",
+      "İlgili sayılar toplanır",
+      "Rastgele seçilir",
+      "En büyük sayı alınır",
+      "Başlığa bakılır"
+    ],
+    [
+      "Tablodaki en büyük değeri bulmak için ne yapılır?",
+      "Sayılar karşılaştırılır",
+      "İlk sayı alınır",
+      "Son sütun okunur",
+      "Başlık okunur"
+    ],
+    [
+      "Bir tabloda birimler neden önemlidir?",
+      "Sayıların neyi ifade ettiğini gösterir",
+      "Tabloyu süsler",
+      "Sayıları azaltır",
+      "Başlığı değiştirir"
+    ]
+  ]
+}

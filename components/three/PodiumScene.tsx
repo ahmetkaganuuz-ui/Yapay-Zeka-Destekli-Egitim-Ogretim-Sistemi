@@ -1,11 +1,12 @@
 'use client';
 
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html, Sparkles } from '@react-three/drei';
 import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
+import { gridTexture } from '@/lib/textures';
 import type { PublicPlayer } from '@/lib/types';
 
 /** Podyumun üzerinde dönen ışık halkaları. */
@@ -46,6 +47,7 @@ const TIERS = [
 /** Oyun sonu — ilk 3 karakter konfeti eşliğinde 3D podyumda. */
 export function PodiumScene({ players }: { players: PublicPlayer[] }) {
   const top = [...players].sort((a, b) => b.score - a.score).slice(0, 3);
+  const floor = useMemo(() => gridTexture('#0d1330', '#ffb020', 5), []);
 
   return (
     <SceneCanvas cameraPosition={[0, 4.2, 9]} className="h-[340px] w-full sm:h-[440px]">
@@ -87,7 +89,12 @@ export function PodiumScene({ players }: { players: PublicPlayer[] }) {
       {/* Podyum zemini */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
         <circleGeometry args={[7, 48]} />
-        <meshStandardMaterial color="#0d1330" roughness={0.8} />
+        <meshStandardMaterial
+          map={floor ?? undefined}
+          color={floor ? '#ffffff' : '#0d1330'}
+          roughness={0.7}
+          metalness={0.3}
+        />
       </mesh>
 
       <PodiumRings />

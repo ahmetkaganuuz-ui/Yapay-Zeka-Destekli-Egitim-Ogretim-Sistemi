@@ -1,0 +1,43 @@
+{
+  "id": "demokrasi-medya",
+  "title": "Demokrasi ve Medya",
+  "subject": "Demokrasi",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Medyanın demokrasideki görevi nedir?",
+      "Doğru bilgiyi halka ulaştırmak",
+      "Yalnızca eğlendirmek",
+      "Sadece reklam yapmak",
+      "Sansür uygulamak"
+    ],
+    [
+      "Haberlerde doğru bilgiyle yanlış bilgiyi ayırmak için ne yapılır?",
+      "Farklı kaynaklardan doğrulanır",
+      "İlk duyulan doğru sayılır",
+      "Paylaşan kişiye güvenilir",
+      "Başlığa bakılır"
+    ],
+    [
+      "Basın özgürlüğü neden önemlidir?",
+      "Halkın bilgiye erişebilmesi için",
+      "Haberlerin sansürlenmesi için",
+      "Gazetecilerin ayrıcalık alması için",
+      "Reklamların artması için"
+    ],
+    [
+      "Sosyal medyada bir iddiayı paylaşmadan önce ne yapılmalıdır?",
+      "Kaynağı kontrol edilmelidir",
+      "Hemen paylaşılmalıdır",
+      "Başlığı büyütülmelidir",
+      "Herkes etiketlenmelidir"
+    ],
+    [
+      "Kamuoyu ne demektir?",
+      "Toplumun ortak görüşü",
+      "Hükümetin kararı",
+      "Medya şirketinin reklamı",
+      "Seçim sonucu"
+    ]
+  ]
+}

@@ -1,11 +1,12 @@
 'use client';
 
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html, Sparkles } from '@react-three/drei';
 import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
+import { gridTexture, panelTexture } from '@/lib/textures';
 import { PLAY } from '@/lib/gameplay';
 import type { PublicPlayer } from '@/lib/types';
 
@@ -52,6 +53,8 @@ function SummitHalo() {
  */
 export function TowerClimbScene({ players }: { players: PublicPlayer[] }) {
   const sorted = [...players].sort((a, b) => b.progress - a.progress);
+  const tower = useMemo(() => panelTexture('#141d45', '#2de2ff', 2), []);
+  const ground = useMemo(() => gridTexture('#0b1230', '#a3ff12', 6), []);
 
   return (
     <SceneCanvas
@@ -59,10 +62,26 @@ export function TowerClimbScene({ players }: { players: PublicPlayer[] }) {
       firstPerson={{ spawn: [5.2, 2.4, 6.4], lookAt: [0, 3.2, 0] }}
       className="h-[300px] w-full sm:h-[380px]"
     >
+      {/* Zemin */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
+        <circleGeometry args={[7, 48]} />
+        <meshStandardMaterial
+          map={ground ?? undefined}
+          color={ground ? '#ffffff' : '#0b1230'}
+          roughness={0.85}
+          metalness={0.2}
+        />
+      </mesh>
+
       {/* Kule gövdesi */}
       <mesh position={[0, (STEPS * STEP_HEIGHT) / 2, 0]}>
         <cylinderGeometry args={[1.3, 1.8, STEPS * STEP_HEIGHT + 0.4, 12]} />
-        <meshStandardMaterial color="#141d45" roughness={0.9} />
+        <meshStandardMaterial
+          map={tower ?? undefined}
+          color={tower ? '#ffffff' : '#141d45'}
+          roughness={0.75}
+          metalness={0.25}
+        />
       </mesh>
 
       {/* Basamaklar */}

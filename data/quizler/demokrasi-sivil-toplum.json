@@ -1,0 +1,43 @@
+{
+  "id": "demokrasi-sivil-toplum",
+  "title": "Sivil Toplum ve Katılım",
+  "subject": "Demokrasi",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Sivil toplum kuruluşları hangi amaçla kurulur?",
+      "Toplumsal yarar için ortak çalışmak",
+      "Kâr elde etmek için",
+      "Seçim kazanmak için",
+      "Vergi toplamak için"
+    ],
+    [
+      "Aşağıdakilerden hangisi bir sivil toplum kuruluşudur?",
+      "Dernek",
+      "Bakanlık",
+      "Mahkeme",
+      "Belediye"
+    ],
+    [
+      "Sivil toplum kuruluşları nasıl çalışır?",
+      "Gönüllü üyelerle",
+      "Zorunlu askerlikle",
+      "Sadece resmî görevlilerle",
+      "Tek kişinin emriyle"
+    ],
+    [
+      "Bir sorunun çözümü için topluma dilekçe vermek hangi haktır?",
+      "Dilekçe hakkı",
+      "Seçme hakkı",
+      "Seyahat hakkı",
+      "Konut hakkı"
+    ],
+    [
+      "Gönüllü çalışmak ne kazandırır?",
+      "Dayanışma ve toplumsal sorumluluk",
+      "Para kazanma",
+      "Yetki sahibi olma",
+      "Kural koyma"
+    ]
+  ]
+}

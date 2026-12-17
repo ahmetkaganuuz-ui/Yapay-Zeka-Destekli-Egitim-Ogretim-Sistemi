@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { GameScene } from '@/components/three/GameScene';
+import { DemoPlaygroundScene } from '@/components/three/DemoPlaygroundScene';
 import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { getSkin } from '@/lib/skins';
@@ -188,7 +189,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
         <section className="mt-4 rounded-xl border border-neon-cyan/35 bg-neon-cyan/10 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] font-bold uppercase tracking-widest text-neon-cyan">
-              {t('room.demo')}
+              {t('room.demo')} · WASD ile yürü
             </p>
             {status === 'waiting' ? (
               <button
@@ -247,7 +248,11 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       {status === 'active' && question && (
         <section className="mt-4 space-y-3">
           <div className="card overflow-hidden p-0">
-            <GameScene mode={state.session.gameMode} status="active" players={state.players} />
+            {hostToken ? (
+              <DemoPlaygroundScene skin={stored.skin} />
+            ) : (
+              <GameScene mode={state.session.gameMode} status="active" players={state.players} />
+            )}
           </div>
 
           <div className="card">

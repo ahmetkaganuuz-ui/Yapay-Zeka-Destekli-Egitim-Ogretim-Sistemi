@@ -1,0 +1,43 @@
+{
+  "id": "teknoloji-enerji-teknolojileri",
+  "title": "Enerji Teknolojileri",
+  "subject": "Teknoloji",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Güneş panelleri hangi enerjiyi elektriğe çevirir?",
+      "Güneş enerjisi",
+      "Rüzgâr enerjisi",
+      "Kömür enerjisi",
+      "Ses enerjisi"
+    ],
+    [
+      "Rüzgâr türbinleri neyle çalışır?",
+      "Rüzgârın hareketiyle",
+      "Kömürle",
+      "Pil ile",
+      "Su buharıyla"
+    ],
+    [
+      "Elektrikli araçlarda yakıt yerine ne kullanılır?",
+      "Şarj edilebilir batarya",
+      "Benzin",
+      "Mazot",
+      "Kömür"
+    ],
+    [
+      "Enerji tasarruflu ampuller hangi özelliğe sahiptir?",
+      "Aynı ışık için daha az elektrik harcar",
+      "Daha çok elektrik harcar",
+      "Işık vermez",
+      "Hepsi aynıdır"
+    ],
+    [
+      "Akıllı şebeke (smart grid) ne sağlar?",
+      "Enerjinin verimli dağıtılmasını",
+      "Elektriğin ücretsiz olmasını",
+      "Suyun kirlenmesini",
+      "İnternetin yavaşlamasını"
+    ]
+  ]
+}

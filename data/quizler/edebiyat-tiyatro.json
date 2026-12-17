@@ -1,0 +1,43 @@
+{
+  "id": "edebiyat-tiyatro",
+  "title": "Tiyatro",
+  "subject": "Edebiyat",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Sahnede oynanmak için yazılmış eserlere ne denir?",
+      "Tiyatro oyunu",
+      "Roman",
+      "Şiir",
+      "Deneme"
+    ],
+    [
+      "Tiyatroda sahne düzenine ve dekoruna ne denir?",
+      "Dekor",
+      "Kostüm",
+      "Sahne yönetimi",
+      "Perde"
+    ],
+    [
+      "Tiyatroda oyuncunun yüzünü ve bedenini kullanarak duyguyu yansıtmasına ne denir?",
+      "Oyunculuk",
+      "Replik",
+      "Tirat",
+      "Sahneleme"
+    ],
+    [
+      "Bir oyunun metninde konuşma sıralarını gösteren bölümlere ne denir?",
+      "Replik",
+      "Perde",
+      "Dekor",
+      "Suflör"
+    ],
+    [
+      "Tiyatroda seyircilerin oturduğu yere ne denir?",
+      "Salon",
+      "Kulis",
+      "Sahne",
+      "Perde"
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "hayat-bilgisi-milli-gunler",
+  "title": "Millî Günler ve Bayramlar",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Cumhuriyet Bayramı hangi tarihte kutlanır?",
+      "29 Ekim",
+      "23 Nisan",
+      "19 Mayıs",
+      "30 Ağustos"
+    ],
+    [
+      "Ulusal Egemenlik ve Çocuk Bayramı hangi tarihtir?",
+      "23 Nisan",
+      "29 Ekim",
+      "19 Mayıs",
+      "10 Kasım"
+    ],
+    [
+      "Atatürk’ü Anma, Gençlik ve Spor Bayramı hangi tarihtir?",
+      "19 Mayıs",
+      "23 Nisan",
+      "30 Ağustos",
+      "29 Ekim"
+    ],
+    [
+      "Zafer Bayramı hangi tarihte kutlanır?",
+      "30 Ağustos",
+      "19 Mayıs",
+      "29 Ekim",
+      "23 Nisan"
+    ],
+    [
+      "10 Kasım’da ne anılır?",
+      "Atatürk’ün vefatı",
+      "Cumhuriyet’in ilanı",
+      "Çocuk Bayramı",
+      "Zafer Bayramı"
+    ]
+  ]
+}

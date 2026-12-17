@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-sanatlar-geleneksel",
+  "title": "Geleneksel Türk Sanatları",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Su yüzeyine boya atılıp kâğıda aktarılan geleneksel sanat hangisidir?",
+      "Ebru",
+      "Hat",
+      "Tezhip",
+      "Çini"
+    ],
+    [
+      "Güzel yazı sanatına ne denir?",
+      "Hat",
+      "Ebru",
+      "Mineli",
+      "Nakış"
+    ],
+    [
+      "Kâğıt oyma sanatı hangisidir?",
+      "Katı’",
+      "Çini",
+      "Halı",
+      "Ebru"
+    ],
+    [
+      "İznik ile özdeşleşmiş seramik sanatı hangisidir?",
+      "Çini",
+      "Ahşap oyma",
+      "Cam üfleme",
+      "Dokuma"
+    ],
+    [
+      "Kitap sayfalarını altın ve boyayla süsleme sanatı hangisidir?",
+      "Tezhip",
+      "Hat",
+      "Ebru",
+      "Minyatür"
+    ]
+  ]
+}

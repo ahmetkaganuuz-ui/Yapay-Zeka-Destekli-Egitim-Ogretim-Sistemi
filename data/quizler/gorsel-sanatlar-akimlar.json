@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-sanatlar-akimlar",
+  "title": "Sanat Akımları",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "İzlenimcilik (empresyonizm) hangi özelliğiyle bilinir?",
+      "Işığın ve anlık izlenimin renklerle yansıtılması",
+      "Yalnızca siyah kullanmasıyla",
+      "Gerçeküstü rüyalarla",
+      "Kesin geometrik biçimlerle"
+    ],
+    [
+      "Kübizm hangi özelliğiyle bilinir?",
+      "Nesneleri geometrik biçimlere ayırmasıyla",
+      "Yalnızca doğa manzarasıyla",
+      "Işık efektiyle",
+      "Süslemeyle"
+    ],
+    [
+      "Sürrealizm (gerçeküstücülük) neyi öne çıkarır?",
+      "Bilinçaltı ve hayal gücünü",
+      "Katı kuralları",
+      "Yalnızca gerçeği",
+      "Ölçüyü"
+    ],
+    [
+      "Rönesans sanatında en ünlü isimlerden biri kimdir?",
+      "Leonardo da Vinci",
+      "Picasso",
+      "Van Gogh",
+      "Dali"
+    ],
+    [
+      "“Yıldızlı Gece” tablosunun ressamı kimdir?",
+      "Vincent van Gogh",
+      "Leonardo da Vinci",
+      "Pablo Picasso",
+      "Claude Monet"
+    ]
+  ]
+}

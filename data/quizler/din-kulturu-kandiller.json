@@ -1,0 +1,13 @@
+{
+  "id": "din-kulturu-kandiller",
+  "title": "Din Kültürü: Kandiller ve Özel Günler",
+  "subject": "Din Kültürü",
+  "difficulty": "easy",
+  "questions": [
+    ["Mevlid Kandili'nde ne kutlanır?", "Hz. Muhammed'in doğumu", "Ramazan'ın başlangıcı", "Kurban Bayramı", "Hicret"],
+    ["Regaip Kandili hangi ayda yer alır?", "Recep", "Ramazan", "Şevval", "Zilhicce"],
+    ["Kadir Gecesi hangi ay içinde yer alır?", "Ramazan", "Recep", "Şaban", "Muharrem"],
+    ["Berat Kandili hangi ayda yer alır?", "Şaban", "Ramazan", "Recep", "Zilhicce"],
+    ["Miraç Kandili hangi ayda yer alır?", "Recep", "Şaban", "Ramazan", "Şevval"]
+  ]
+}

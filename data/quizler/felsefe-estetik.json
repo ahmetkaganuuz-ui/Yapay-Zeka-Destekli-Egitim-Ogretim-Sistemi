@@ -1,0 +1,43 @@
+{
+  "id": "felsefe-estetik",
+  "title": "Estetik",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Güzelliği ve sanatı inceleyen felsefe dalı hangisidir?",
+      "Estetik",
+      "Etik",
+      "Mantık",
+      "Ontoloji"
+    ],
+    [
+      "Bir sanat eserinin sanatçının duygularını yansıtması hangi görüşle ilgilidir?",
+      "Anlatımcılık",
+      "Biçimcilik",
+      "İşlevselcilik",
+      "Faydacılık"
+    ],
+    [
+      "Aşağıdakilerden hangisi sanat dalı değildir?",
+      "Matematik",
+      "Müzik",
+      "Resim",
+      "Heykel"
+    ],
+    [
+      "Sanat eserini güzel kılan şeyin izleyicide uyandırdığı haz olduğunu savunan görüş hangisidir?",
+      "Hedonist (hazcı) estetik",
+      "Ödev ahlakı",
+      "Pozitivizm",
+      "Septisizm"
+    ],
+    [
+      "Bir eserin özgün olması ne demektir?",
+      "Sanatçının kendine özgü bir yorum kattığını göstermesi",
+      "Başka eseri kopyalaması",
+      "Herkesle aynı olması",
+      "Yalnızca pahalı olması"
+    ]
+  ]
+}

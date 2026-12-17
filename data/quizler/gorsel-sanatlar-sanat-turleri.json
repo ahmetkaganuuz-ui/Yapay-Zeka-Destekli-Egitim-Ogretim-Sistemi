@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-sanatlar-sanat-turleri",
+  "title": "Sanat Türleri",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Aşağıdakilerden hangisi görsel sanat dalıdır?",
+      "Resim",
+      "Müzik",
+      "Edebiyat",
+      "Tiyatro"
+    ],
+    [
+      "Aşağıdakilerden hangisi sahne sanatıdır?",
+      "Tiyatro",
+      "Heykel",
+      "Mimari",
+      "Seramik"
+    ],
+    [
+      "Mekânları estetik ve işlevsel tasarlayan sanat dalı hangisidir?",
+      "Mimari",
+      "Müzik",
+      "Dans",
+      "Edebiyat"
+    ],
+    [
+      "Kil ile üç boyutlu eser yapma sanatı hangisidir?",
+      "Heykel",
+      "Resim",
+      "Gravür",
+      "Ebru"
+    ],
+    [
+      "Aşağıdakilerden hangisi el sanatlarına örnektir?",
+      "Dokuma",
+      "Roman",
+      "Şiir",
+      "Tiyatro"
+    ]
+  ]
+}

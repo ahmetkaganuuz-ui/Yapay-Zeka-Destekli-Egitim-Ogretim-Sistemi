@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-sanatlar-heykel",
+  "title": "Heykel ve Seramik",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Heykel sanatında yaygın kullanılan malzeme hangisidir?",
+      "Kil",
+      "Kâğıt hamuru",
+      "Kumaş boyası",
+      "Tebeşir tozu"
+    ],
+    [
+      "Üç boyutlu sanat eserine ne denir?",
+      "Heykel",
+      "Resim",
+      "Fotoğraf",
+      "Afiş"
+    ],
+    [
+      "Seramiğin sertleşmesi için ne yapılır?",
+      "Fırında pişirilir",
+      "Dondurulur",
+      "Suda bekletilir",
+      "Rüzgârda kurutulur"
+    ],
+    [
+      "Seramik yüzeyini renklendirmek ve parlatmak için ne kullanılır?",
+      "Sır",
+      "Tebeşir",
+      "Kum",
+      "Tuz"
+    ],
+    [
+      "Heykel yaparken malzemeden parça çıkarma yöntemine ne denir?",
+      "Yontma (oyma)",
+      "Boyama",
+      "Kesme yapıştırma",
+      "Baskı"
+    ]
+  ]
+}

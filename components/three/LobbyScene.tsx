@@ -1,11 +1,13 @@
 'use client';
 
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html, OrbitControls, Sparkles } from '@react-three/drei';
+import * as THREE from 'three';
 import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
+import { gridTexture, starTexture } from '@/lib/textures';
 import type { PublicPlayer } from '@/lib/types';
 
 /** Sahnenin üzerinde dönen gezegen yörüngeleri. */
@@ -67,6 +69,9 @@ function LobbyRing({ players }: { players: PublicPlayer[] }) {
 }
 
 export function LobbyScene({ players }: { players: PublicPlayer[] }) {
+  const ground = useMemo(() => gridTexture('#0d1330', '#2de2ff', 6), []);
+  const stars = useMemo(() => starTexture(), []);
+
   return (
     <SceneCanvas cameraPosition={[0, 4.2, 8.5]} className="h-[340px] w-full sm:h-[420px]">
       <OrbitControls
@@ -79,10 +84,22 @@ export function LobbyScene({ players }: { players: PublicPlayer[] }) {
         maxDistance={14}
       />
 
+      {stars && (
+        <mesh>
+          <sphereGeometry args={[40, 24, 24]} />
+          <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} />
+        </mesh>
+      )}
+
       {/* Zemin */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
         <circleGeometry args={[9, 64]} />
-        <meshStandardMaterial color="#0d1330" roughness={0.85} metalness={0.2} />
+        <meshStandardMaterial
+          map={ground ?? undefined}
+          color={ground ? '#ffffff' : '#0d1330'}
+          roughness={0.8}
+          metalness={0.25}
+        />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
         <ringGeometry args={[2.6, 6.4, 64]} />

@@ -1,0 +1,43 @@
+{
+  "id": "muzik-ritim",
+  "title": "Ritim ve Tempo",
+  "subject": "Müzik",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Müzikte düzenli tekrarlanan vuruşlara ne denir?",
+      "Ritim",
+      "Melodi",
+      "Armoni",
+      "Tını"
+    ],
+    [
+      "Müziğin hız derecesine ne denir?",
+      "Tempo",
+      "Ritim",
+      "Melodi",
+      "Perde"
+    ],
+    [
+      "“Allegro” hangi hızı ifade eder?",
+      "Hızlı",
+      "Çok yavaş",
+      "Orta",
+      "Sessiz"
+    ],
+    [
+      "“Adagio” hangi hızı ifade eder?",
+      "Yavaş",
+      "Çok hızlı",
+      "Orta",
+      "Yüksek"
+    ],
+    [
+      "Müzikte vurgu kime veya neye göre düzenlenir?",
+      "Ölçüye (vuruş düzenine)",
+      "Renklere",
+      "Notaların yazı boyutuna",
+      "Sahne ışığına"
+    ]
+  ]
+}

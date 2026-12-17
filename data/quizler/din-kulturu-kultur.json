@@ -1,0 +1,43 @@
+{
+  "id": "din-kulturu-kultur",
+  "title": "Din ve Kültür",
+  "subject": "Din Kültürü",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Dinî bayramlarda büyükleri ziyaret etmek hangi değeri yansıtır?",
+      "Saygı ve dayanışma",
+      "Bencillik",
+      "Kıskançlık",
+      "Öfke"
+    ],
+    [
+      "Mevlid Kandili’nde yapılan etkinliklerden biri hangisidir?",
+      "Mevlit okumak",
+      "Hac yapmak",
+      "Kurban kesmek",
+      "Oruç tutmak"
+    ],
+    [
+      "Cami gibi ibadet yerlerinde nasıl davranılmalıdır?",
+      "Sessiz ve saygılı olunmalıdır",
+      "Yüksek sesle konuşulmalıdır",
+      "Koşulmalıdır",
+      "Yiyecek yenmelidir"
+    ],
+    [
+      "Ebru, hat ve tezhip gibi sanatlar hangi kültürün mirasıdır?",
+      "İslam kültürü ve Türk sanatları",
+      "Yalnızca Batı kültürü",
+      "Yalnızca Uzak Doğu kültürü",
+      "Yalnızca Afrika kültürü"
+    ],
+    [
+      "Komşuluk hakkı hangi değerle en iyi açıklanır?",
+      "Yakınlık ve yardımlaşma",
+      "Uzak durma",
+      "Rekabet",
+      "Tartışma"
+    ]
+  ]
+}

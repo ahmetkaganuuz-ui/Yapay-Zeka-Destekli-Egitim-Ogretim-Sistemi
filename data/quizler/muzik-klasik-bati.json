@@ -1,0 +1,43 @@
+{
+  "id": "muzik-klasik-bati",
+  "title": "Klasik Batı Müziği",
+  "subject": "Müzik",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "“Dokuzuncu Senfoni” kimin eseridir?",
+      "Beethoven",
+      "Mozart",
+      "Bach",
+      "Chopin"
+    ],
+    [
+      "“Küçük Bir Gece Müziği” kimin eseridir?",
+      "Mozart",
+      "Beethoven",
+      "Bach",
+      "Vivaldi"
+    ],
+    [
+      "Dört çalgıdan oluşan topluluğa ne denir?",
+      "Dörtlü (kuartet)",
+      "Orkestra",
+      "Koro",
+      "Bando"
+    ],
+    [
+      "Birçok çalgının birlikte çaldığı büyük topluluğa ne denir?",
+      "Orkestra",
+      "Koro",
+      "İkili",
+      "Trio"
+    ],
+    [
+      "“Dört Mevsim” kimin eseridir?",
+      "Vivaldi",
+      "Mozart",
+      "Beethoven",
+      "Bach"
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "teknoloji-akilli-sehirler",
+  "title": "Akıllı Şehirler ve Ulaşım",
+  "subject": "Teknoloji",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Akıllı şehir uygulamaları neye dayanır?",
+      "Sensörler ve veri paylaşımına",
+      "Yalnızca elle ölçüme",
+      "Kâğıt haritalara",
+      "Tahmine"
+    ],
+    [
+      "Akıllı trafik ışıkları ne yapabilir?",
+      "Yoğunluğa göre bekleme süresini ayarlamak",
+      "Araçları uçurmak",
+      "Trafiği tamamen kaldırmak",
+      "Yakıt üretmek"
+    ],
+    [
+      "Aşağıdakilerden hangisi akıllı ulaşım örneğidir?",
+      "Toplu taşıma için canlı konum uygulaması",
+      "Kâğıt bilet",
+      "At arabası",
+      "Tren düdüğü"
+    ],
+    [
+      "Akıllı evlerde sıcaklığı uzaktan ayarlamak için ne kullanılır?",
+      "Mobil uygulama ve sensörler",
+      "Pusula",
+      "Termometre kâğıdı",
+      "Cetvel"
+    ],
+    [
+      "Şehirlerde bisiklet yollarının artırılması neye katkı sağlar?",
+      "Daha az trafik ve daha temiz hava",
+      "Daha çok kaza",
+      "Daha çok hava kirliliği",
+      "Daha az yaya yolu"
+    ]
+  ]
+}

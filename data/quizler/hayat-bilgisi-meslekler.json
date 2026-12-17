@@ -1,0 +1,43 @@
+{
+  "id": "hayat-bilgisi-meslekler",
+  "title": "Meslekler",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Hastalıkların teşhis ve tedavisiyle ilgilenen meslek hangisidir?",
+      "Doktor",
+      "Öğretmen",
+      "İtfaiyeci",
+      "Mimar"
+    ],
+    [
+      "Binaların planlarını çizen meslek hangisidir?",
+      "Mimar",
+      "Aşçı",
+      "Terzi",
+      "Şoför"
+    ],
+    [
+      "Yangın söndürme işini yapan meslek hangisidir?",
+      "İtfaiyeci",
+      "Polis",
+      "Hemşire",
+      "Veteriner"
+    ],
+    [
+      "Hayvanların sağlığıyla ilgilenen meslek hangisidir?",
+      "Veteriner",
+      "Doktor",
+      "Eczacı",
+      "Avukat"
+    ],
+    [
+      "Bir mesleği seçerken ilk neye dikkat edilmeli?",
+      "İlgi ve yeteneklerimize",
+      "Sadece maaşına",
+      "Arkadaşlarımıza",
+      "Kıyafetine"
+    ]
+  ]
+}

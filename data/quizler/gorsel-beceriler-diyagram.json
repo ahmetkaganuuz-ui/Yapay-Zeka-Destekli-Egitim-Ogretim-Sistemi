@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-diyagram",
+  "title": "Diyagram ve Şema Okuma",
+  "subject": "Görsel Beceriler",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Bir şemada oklar genellikle neyi gösterir?",
+      "Yönü ve ilişkiyi",
+      "Renkleri",
+      "Sayfa numarasını",
+      "Başlığı"
+    ],
+    [
+      "Bir diyagramda kutular arasındaki bağlantı çizgileri neyi ifade eder?",
+      "Parçalar arasındaki ilişkiyi",
+      "Kutuların boyutunu",
+      "Yazı tipini",
+      "Sıralamayı değil"
+    ],
+    [
+      "Bir süreç şeması neyi gösterir?",
+      "Bir işin adım adım nasıl ilerlediğini",
+      "Yalnızca sonucu",
+      "Yalnızca başlığı",
+      "Haritayı"
+    ],
+    [
+      "Bir zihin haritasında merkezde ne bulunur?",
+      "Ana konu",
+      "En küçük ayrıntı",
+      "Kaynakça",
+      "Sonuç"
+    ],
+    [
+      "Bir diyagramı okumak için hangisi en faydalıdır?",
+      "Önce başlığı, sonra bağlantıları incelemek",
+      "Sadece en büyük kutuya bakmak",
+      "Renkleri saymak",
+      "Yazıları atlamak"
+    ]
+  ]
+}

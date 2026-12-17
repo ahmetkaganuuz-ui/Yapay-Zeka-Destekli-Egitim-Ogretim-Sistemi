@@ -1,0 +1,43 @@
+{
+  "id": "muzik-temel-notalar",
+  "title": "Nota ve Ölçü",
+  "subject": "Müzik",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Müziği yazmaya yarayan işaretlere ne denir?",
+      "Nota",
+      "Ritim",
+      "Ölçü",
+      "Tempo"
+    ],
+    [
+      "Bugün kullanılan notaları düzenleyen kişi kimdir?",
+      "Guido d’Arezzo",
+      "Beethoven",
+      "Mozart",
+      "Bach"
+    ],
+    [
+      "Bir dörtlük nota ne kadar süreyle eşdeğerdir?",
+      "İki sekizlik nota",
+      "Dört sekizlik nota",
+      "Yarım dörtlük nota",
+      "Sekiz sekizlik nota"
+    ],
+    [
+      "Notaların yazıldığı beş çizgili zemine ne denir?",
+      "Porte",
+      "Ölçü",
+      "Anahtar",
+      "Nota defteri"
+    ],
+    [
+      "Portenin başında bulunan ve notaların yerini belirleyen işarete ne denir?",
+      "Anahtar (clef)",
+      "Ölçü çizgisi",
+      "Sus işareti",
+      "Kuyruk"
+    ]
+  ]
+}

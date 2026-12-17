@@ -1,10 +1,12 @@
 'use client';
 
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html, Sparkles } from '@react-three/drei';
+import * as THREE from 'three';
 import type { Group } from 'three';
 import { SceneCanvas } from './SceneCanvas';
+import { gridTexture, starTexture } from '@/lib/textures';
 import type { PublicPlayer } from '@/lib/types';
 
 const TRACK_LENGTH = 26;
@@ -83,6 +85,8 @@ function Rocket({
 export function RaceScene({ players }: { players: PublicPlayer[] }) {
   const laneWidth = 1.5;
   const totalWidth = Math.max(4, players.length * laneWidth);
+  const track = useMemo(() => gridTexture('#0d1330', '#2de2ff', 8), []);
+  const stars = useMemo(() => starTexture(), []);
 
   return (
     <SceneCanvas
@@ -90,10 +94,22 @@ export function RaceScene({ players }: { players: PublicPlayer[] }) {
       firstPerson={{ spawn: [0, 2.4, 7.5], lookAt: [0, 1.4, -8] }}
       className="h-[300px] w-full sm:h-[380px]"
     >
+      {stars && (
+        <mesh>
+          <sphereGeometry args={[40, 24, 24]} />
+          <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} />
+        </mesh>
+      )}
+
       {/* Pist */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -TRACK_LENGTH / 2]}>
         <planeGeometry args={[totalWidth + 3, TRACK_LENGTH + 8]} />
-        <meshStandardMaterial color="#0d1330" roughness={0.95} />
+        <meshStandardMaterial
+          map={track ?? undefined}
+          color={track ? '#ffffff' : '#0d1330'}
+          roughness={0.85}
+          metalness={0.2}
+        />
       </mesh>
 
       {/* Şeritler */}

@@ -1,0 +1,43 @@
+{
+  "id": "felsefe-ahlak",
+  "title": "Ahlak Felsefesi",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Ahlaki değerleri inceleyen felsefe dalı hangisidir?",
+      "Etik",
+      "Estetik",
+      "Mantık",
+      "Ontoloji"
+    ],
+    [
+      "Bir davranışın sonucuna göre değerlendirilmesi hangi yaklaşımdır?",
+      "Sonuçsalcılık (faydacılık)",
+      "Ödev ahlakı",
+      "Erdem ahlakı",
+      "Septisizm"
+    ],
+    [
+      "“İnsan her durumda doğru olanı yapmalıdır.” anlayışı hangi yaklaşıma yakındır?",
+      "Ödev ahlakı",
+      "Faydacılık",
+      "Hazcılık",
+      "Pragmatizm"
+    ],
+    [
+      "Ahlaki özgürlük neyi ifade eder?",
+      "Kişinin seçimlerinin sorumluluğunu alabilmesini",
+      "Kurallardan bağımsız yaşamayı",
+      "Başkalarına zarar vermeyi",
+      "Her istediğini yapmayı"
+    ],
+    [
+      "İyi ahlaklı davranış yalnızca ceza korkusuyla yapılıyorsa bu nasıl değerlendirilir?",
+      "Gerçek ahlaki davranış sayılmaz",
+      "En yüksek ahlaktır",
+      "Adalet örneğidir",
+      "Erdemli davranıştır"
+    ]
+  ]
+}

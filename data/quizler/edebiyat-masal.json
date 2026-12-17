@@ -1,0 +1,43 @@
+{
+  "id": "edebiyat-masal",
+  "title": "Masal ve Efsane",
+  "subject": "Edebiyat",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Masalların başında sık kullanılan kalıp ifade hangisidir?",
+      "“Bir varmış, bir yokmuş”",
+      "“Bir zamanlar bilim”",
+      "“İlk olarak”",
+      "“Sonuç olarak”"
+    ],
+    [
+      "Masallarda olağanüstü olaylar nasıl karşılanır?",
+      "Doğal bir biçimde anlatılır",
+      "Açıklanır ve reddedilir",
+      "Bilimsel deneyle sınanır",
+      "Tarihe dayandırılır"
+    ],
+    [
+      "Anonim halk anlatmalarından, olağanüstü olaylarla süslenmiş tür hangisidir?",
+      "Masal",
+      "Roman",
+      "Deneme",
+      "Makale"
+    ],
+    [
+      "Efsaneler genellikle neye dayanır?",
+      "Gerçek olduğuna inanılan bir olaya",
+      "Tamamen hayal ürünü olaya",
+      "Bilimsel deneye",
+      "İstatistiğe"
+    ],
+    [
+      "Keloğlan hangi türün kahramanıdır?",
+      "Masal",
+      "Roman",
+      "Tiyatro",
+      "Efsane"
+    ]
+  ]
+}

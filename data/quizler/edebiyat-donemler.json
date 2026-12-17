@@ -1,0 +1,43 @@
+{
+  "id": "edebiyat-donemler",
+  "title": "Edebiyat Dönemleri",
+  "subject": "Edebiyat",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Tanzimat edebiyatı hangi dönemde başlamıştır?",
+      "19. yüzyıl",
+      "17. yüzyıl",
+      "21. yüzyıl",
+      "15. yüzyıl"
+    ],
+    [
+      "Halk edebiyatı ürünleri kim tarafından oluşturulur?",
+      "Sözlü gelenekte halk tarafından",
+      "Yalnızca saray çevresinde",
+      "Yalnızca yabancı yazarlar tarafından",
+      "Sadece öğrenciler tarafından"
+    ],
+    [
+      "“Millî Edebiyat” dönemi hangi konuyu öne çıkarır?",
+      "Millî bilinci ve Türkçeyi",
+      "Fransızca yazmayı",
+      "Yalnızca bireysel aşkı",
+      "Yabancı destanları"
+    ],
+    [
+      "Divan edebiyatında kullanılan dil daha çok nasıldır?",
+      "Arapça ve Farsça kelimelerle yüklü",
+      "Halk dili",
+      "Günlük konuşma dili",
+      "Yabancı modern dil"
+    ],
+    [
+      "“Dede Korkut Hikâyeleri” hangi döneme aittir?",
+      "Anonim Türk halk anlatıları",
+      "Tanzimat edebiyatı",
+      "Cumhuriyet romanı",
+      "Divan nesri"
+    ]
+  ]
+}

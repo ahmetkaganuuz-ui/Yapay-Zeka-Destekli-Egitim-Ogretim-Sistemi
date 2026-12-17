@@ -1,0 +1,43 @@
+{
+  "id": "hayat-bilgisi-okul",
+  "title": "Okul ve Kurallar",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Okulda sınıf arkadaşlarına nasıl davranılmalıdır?",
+      "Saygılı ve nazik",
+      "Kaba",
+      "İlgisiz",
+      "Alay ederek"
+    ],
+    [
+      "Okula neden zamanında gidilmelidir?",
+      "Ders düzenini bozmamak ve sorumluluk bilinci için",
+      "Sadece öğretmen kızmasın diye",
+      "Kimse beklemesin diye",
+      "Gerekmez"
+    ],
+    [
+      "Sınıfta söz almak için ne yapılmalıdır?",
+      "El kaldırıp izin istemek",
+      "Bağırarak konuşmak",
+      "Araya girmek",
+      "Sıranın altından konuşmak"
+    ],
+    [
+      "Okul eşyalarını özenle kullanmak neden önemlidir?",
+      "İsrafı önler ve düzeni sağlar",
+      "Sadece pahalı olduğu için",
+      "Para kazanmak için",
+      "Gösteriş için"
+    ],
+    [
+      "Okulda bir sorun yaşandığında ilk kime başvurulur?",
+      "Öğretmene veya okul yönetimine",
+      "Yabancı birine",
+      "Kimseye",
+      "Sadece sosyal medyaya"
+    ]
+  ]
+}

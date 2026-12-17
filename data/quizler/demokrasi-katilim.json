@@ -1,0 +1,43 @@
+{
+  "id": "demokrasi-katilim",
+  "title": "Demokrasiye Katılım",
+  "subject": "Demokrasi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Demokraside görüşler nasıl ifade edilir?",
+      "Özgürce ve barışçıl yollarla",
+      "Şiddetle",
+      "Yasaklanarak",
+      "Sadece mektupla"
+    ],
+    [
+      "Toplumla ilgili bir kararda farklı görüşler ne yapılır?",
+      "Saygıyla dinlenir ve tartışılır",
+      "Yok sayılır",
+      "Cezalandırılır",
+      "Gizlenir"
+    ],
+    [
+      "Okulda sınıf başkanı seçimi hangi ilkeye örnektir?",
+      "Demokrasi ve seçim",
+      "Monarşi",
+      "Diktatörlük",
+      "Kura sistemi"
+    ],
+    [
+      "Bir öğrenci okulunda haksızlık görürse ne yapabilir?",
+      "Okul yönetimine dilekçeyle başvurabilir",
+      "Kimseye söylememelidir",
+      "Duvarları boyayabilir",
+      "Dersleri boykot etmelidir"
+    ],
+    [
+      "Oy kullanmamak neye yol açar?",
+      "Temsil edilme gücünün azalmasına",
+      "Demokrasinin güçlenmesine",
+      "Seçimlerin iptaline",
+      "Daha fazla özgürlüğe"
+    ]
+  ]
+}

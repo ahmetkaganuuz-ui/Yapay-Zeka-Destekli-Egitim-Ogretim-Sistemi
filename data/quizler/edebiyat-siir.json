@@ -1,0 +1,43 @@
+{
+  "id": "edebiyat-siir",
+  "title": "Şiir",
+  "subject": "Edebiyat",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Şiirde satırların ve dörtlüklerin sonunda yapılan ses benzerliğine ne denir?",
+      "Uyak (kafiye)",
+      "Redif",
+      "Ölçü",
+      "İmge"
+    ],
+    [
+      "Şiirde dize sonlarındaki anlamı aynı olan ek veya kelime tekrarına ne denir?",
+      "Redif",
+      "Uyak",
+      "Durak",
+      "Vezin"
+    ],
+    [
+      "“Benzetme” sanatının diğer adı nedir?",
+      "Teşbih",
+      "İstiare",
+      "Kinaye",
+      "Abartma"
+    ],
+    [
+      "Bir şeyi olduğundan çok büyük veya küçük göstermeye ne denir?",
+      "Mübalağa (abartma)",
+      "Teşhis",
+      "Tezat",
+      "Tecahül"
+    ],
+    [
+      "Manzum eserlere ne denir?",
+      "Şiir",
+      "Roman",
+      "Hikâye",
+      "Deneme"
+    ]
+  ]
+}

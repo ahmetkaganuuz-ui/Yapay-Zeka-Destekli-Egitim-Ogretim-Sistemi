@@ -1,0 +1,43 @@
+{
+  "id": "muzik-ses-ozellikleri",
+  "title": "Sesin Özellikleri",
+  "subject": "Müzik",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Sesin inceliğini ve kalınlığını belirleyen özellik hangisidir?",
+      "Frekans",
+      "Şiddet",
+      "Süre",
+      "Tını"
+    ],
+    [
+      "Sesin gürlüğünü belirleyen özellik hangisidir?",
+      "Şiddet (genlik)",
+      "Frekans",
+      "Süre",
+      "Tempo"
+    ],
+    [
+      "Aynı notayı farklı çalgılardan ayırt etmemizi sağlayan özellik hangisidir?",
+      "Tını",
+      "Frekans",
+      "Süre",
+      "Ritim"
+    ],
+    [
+      "İnsan kulağının duyabildiği ses frekansı aralığı yaklaşık nedir?",
+      "20 Hz – 20.000 Hz",
+      "1 Hz – 10 Hz",
+      "20.000 Hz – 50.000 Hz",
+      "0 – 5 Hz"
+    ],
+    [
+      "Sesin bir ortamda yayılması için ne gerekir?",
+      "Ortamda tanecik bulunması",
+      "Işık",
+      "Sıcaklık farkı",
+      "Mıknatıs"
+    ]
+  ]
+}

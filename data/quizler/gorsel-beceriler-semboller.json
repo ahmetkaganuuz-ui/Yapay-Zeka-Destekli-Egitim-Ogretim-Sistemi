@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-semboller",
+  "title": "Sembol ve İşaretler",
+  "subject": "Görsel Beceriler",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Trafikte kırmızı ışık neyi ifade eder?",
+      "Durmayı",
+      "Gitmeyi",
+      "Hızlanmayı",
+      "Dönmeyi"
+    ],
+    [
+      "Yeşil ışık neyi ifade eder?",
+      "Geçiş hakkını",
+      "Durmayı",
+      "Park etmeyi",
+      "Beklemeyi"
+    ],
+    [
+      "Yaya geçidi işareti neyi gösterir?",
+      "Yayaların güvenle geçebileceği yeri",
+      "Araç park yerini",
+      "Hastaneyi",
+      "Benzin istasyonunu"
+    ],
+    [
+      "Bir acil çıkış sembolü genellikle nasıl gösterilir?",
+      "Koşan insan ve yön okuyla",
+      "Çiçek resmiyle",
+      "Güneşle",
+      "Bulutla"
+    ],
+    [
+      "Haritalarda pusula gülü hangi bilgiyi verir?",
+      "Yönleri",
+      "Yüksekliği",
+      "Nüfusu",
+      "Hava durumunu"
+    ]
+  ]
+}

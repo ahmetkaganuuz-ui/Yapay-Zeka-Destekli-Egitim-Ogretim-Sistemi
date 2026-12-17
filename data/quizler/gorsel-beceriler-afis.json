@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-afis",
+  "title": "Afiş Okuma",
+  "subject": "Görsel Beceriler",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir afişte en dikkat çekici unsur genellikle nedir?",
+      "Kısa ve büyük slogan",
+      "Uzun paragraflar",
+      "Küçük dipnotlar",
+      "Sayfa numarası"
+    ],
+    [
+      "Afişin amacı nedir?",
+      "Bir mesajı hızlıca duyurmak",
+      "Kitap yazmak",
+      "Hesap yapmak",
+      "Haber sunmak"
+    ],
+    [
+      "Bir afişte görsel ile yazı arasındaki ilişki nasıl olmalıdır?",
+      "Birbirini desteklemeli",
+      "Birbirinden kopuk olmalı",
+      "Yalnızca yazı olmalı",
+      "Yalnızca görsel olmalı"
+    ],
+    [
+      "Tanıtım afişinde iletişim bilgileri neden yer alır?",
+      "Ulaşmak ve katılmak için",
+      "Süslemek için",
+      "Afişi büyütmek için",
+      "Renk katmak için"
+    ],
+    [
+      "Bir afişte renk uyumu neye yardım eder?",
+      "Mesajın anlaşılır olmasına",
+      "Sayfayı karıştırmaya",
+      "Yazıyı gizlemeye",
+      "Fiyatı artırmaya"
+    ]
+  ]
+}

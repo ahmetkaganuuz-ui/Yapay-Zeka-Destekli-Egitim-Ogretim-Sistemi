@@ -1,0 +1,43 @@
+{
+  "id": "felsefe-egitim",
+  "title": "Eğitim Felsefesi",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Eğitimin amaçlarını inceleyen felsefe dalı hangisidir?",
+      "Eğitim felsefesi",
+      "Estetik",
+      "Ontoloji",
+      "Mantık"
+    ],
+    [
+      "Sorgulayan ve deneyerek öğrenen birey yetiştirmeyi savunan yaklaşım hangisidir?",
+      "İlerlemecilik",
+      "Ezbercilik",
+      "Baskıcı eğitim",
+      "Dogmatik öğretim"
+    ],
+    [
+      "Eğitimde öğrencinin yaparak yaşayarak öğrenmesini savunan eğitimci kimdir?",
+      "John Dewey",
+      "Thales",
+      "Mozart",
+      "Newton"
+    ],
+    [
+      "Eleştirel düşünme neyi ifade eder?",
+      "Bilgiyi sorgulayıp gerekçeleriyle değerlendirmeyi",
+      "Her şeyi kabul etmeyi",
+      "Ezberlemeyi",
+      "Soru sormamayı"
+    ],
+    [
+      "Eğitimin temel amacı aşağıdakilerden hangisi olabilir?",
+      "Bireyin gelişimini ve düşünme becerilerini desteklemek",
+      "Yalnızca sınav kazandırmak",
+      "Bilgiyi yasaklamak",
+      "Ezberi artırmak"
+    ]
+  ]
+}

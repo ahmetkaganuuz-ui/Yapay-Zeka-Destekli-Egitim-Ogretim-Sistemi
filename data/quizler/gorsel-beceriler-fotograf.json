@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-fotograf",
+  "title": "Fotoğraf Okuma",
+  "subject": "Görsel Beceriler",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Bir fotoğrafta bakış açısı neyi etkiler?",
+      "Öznenin nasıl göründüğünü",
+      "Fotoğrafın fiyatını",
+      "Kâğıdın rengini",
+      "Kameranın markasını"
+    ],
+    [
+      "Fotoğrafta en önemli unsur genellikle ne olur?",
+      "Ana konu",
+      "Arka planın rengi",
+      "Çerçevenin kalınlığı",
+      "Tarih damgası"
+    ],
+    [
+      "Bir fotoğrafta ışık kaynağının yönü neyi belirler?",
+      "Gölgelerin yönünü",
+      "Fotoğrafın adını",
+      "Baskı boyutunu",
+      "Lens sayısını"
+    ],
+    [
+      "Fotoğrafın altına yazılan açıklamaya ne denir?",
+      "Alt yazı (başlık)",
+      "İmza",
+      "Çerçeve",
+      "Filtre"
+    ],
+    [
+      "Aynı karedeki nesnelerin birbirine göre büyüklüğü neyi gösterir?",
+      "Uzaklık ve oran bilgisini",
+      "Renk sıcaklığını",
+      "Çözünürlüğü",
+      "Dosya boyutunu"
+    ]
+  ]
+}

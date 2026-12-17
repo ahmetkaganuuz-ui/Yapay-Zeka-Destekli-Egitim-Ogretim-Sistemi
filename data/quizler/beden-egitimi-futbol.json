@@ -1,0 +1,43 @@
+{
+  "id": "beden-egitimi-futbol",
+  "title": "Futbol",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir futbol takımı sahada kaç oyuncuyla oynar?",
+      "11",
+      "9",
+      "10",
+      "12"
+    ],
+    [
+      "Futbolda gol nereden atılır?",
+      "Kale çizgisinden",
+      "Orta sahadan",
+      "Kornerden",
+      "Taç çizgisinden"
+    ],
+    [
+      "Futbolda elle topa dokunmasına izin verilen oyuncu kimdir?",
+      "Kaleci",
+      "Forvet",
+      "Defans",
+      "Orta saha"
+    ],
+    [
+      "Futbolda bir devre kaç dakikadır?",
+      "45",
+      "30",
+      "40",
+      "60"
+    ],
+    [
+      "Futbolda topu yan çizgiden dışarı çıktığında nasıl devam eder?",
+      "Taç atışıyla",
+      "Kornerle",
+      "Penaltıyla",
+      "Serbest vuruşla"
+    ]
+  ]
+}

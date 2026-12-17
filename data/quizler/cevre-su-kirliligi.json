@@ -1,0 +1,43 @@
+{
+  "id": "cevre-su-kirliligi",
+  "title": "Su Kirliliği",
+  "subject": "Çevre ve Afet",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Suyun kirlenmesinin başlıca nedeni hangisidir?",
+      "Atıkların sulara bırakılması",
+      "Yağmur yağması",
+      "Bulut oluşması",
+      "Güneşin parlaması"
+    ],
+    [
+      "Sanayi atıklarının suya karışması neye yol açar?",
+      "Su canlılarının zarar görmesine",
+      "Suyun daha temiz olmasına",
+      "Balıkların çoğalmasına",
+      "Yağmurun artmasına"
+    ],
+    [
+      "Su tasarrufu için hangisi doğrudur?",
+      "Kullanılmayan muslukları kapatmak",
+      "Musluğu açık bırakmak",
+      "Suyu çok akıtmak",
+      "Yağmur suyunu kirletmek"
+    ],
+    [
+      "Deterjanların suya karışması neden zararlıdır?",
+      "Suyu kirletir ve canlılara zarar verir",
+      "Suyu içilebilir yapar",
+      "Suyu ısıtır",
+      "Suyu elektrik üretir"
+    ],
+    [
+      "Aşağıdakilerden hangisi su kirliliğini azaltır?",
+      "Atık yağları geri dönüşüme vermek",
+      "Çöpleri dereye atmak",
+      "Atık suyu denize boşaltmak",
+      "Kimyasalı toprağa dökmek"
+    ]
+  ]
+}

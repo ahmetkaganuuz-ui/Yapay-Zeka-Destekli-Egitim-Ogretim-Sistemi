@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-sanatlar-muze",
+  "title": "Müze ve Sanat Galerisi",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Tarihî eserlerin sergilendiği ve korunduğu yer hangisidir?",
+      "Müze",
+      "Kütüphane",
+      "Tiyatro",
+      "Stadyum"
+    ],
+    [
+      "Müzede eserler nasıl korunur?",
+      "Uygun ışık, ısı ve güvenlik önlemleriyle",
+      "Açık havada bırakılarak",
+      "Rastgele kutulara konarak",
+      "İlgi görmeden bırakılarak"
+    ],
+    [
+      "Müzede uyulması gereken kural hangisidir?",
+      "Eserlere dokunmamak",
+      "Yüksek sesle konuşmak",
+      "Eserlerin önünde koşmak",
+      "Yiyecek içmek"
+    ],
+    [
+      "Bir sergiyi gezerken eserler hakkında bilgi veren yazıya ne denir?",
+      "Sergi etiketi",
+      "Bilet",
+      "Katalog değil",
+      "Afiş"
+    ],
+    [
+      "Sanat galerisi genellikle ne sergiler?",
+      "Sanatçıların eserlerini",
+      "Market ürünlerini",
+      "Spor malzemelerini",
+      "Tıbbi araçları"
+    ]
+  ]
+}

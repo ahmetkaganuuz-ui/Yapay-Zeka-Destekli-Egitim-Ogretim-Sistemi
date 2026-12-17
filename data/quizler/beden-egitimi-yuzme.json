@@ -1,0 +1,43 @@
+{
+  "id": "beden-egitimi-yuzme",
+  "title": "Yüzme",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Yüzme havuzuna girmeden önce neden duş alınır?",
+      "Hijyen ve sağlık için",
+      "Zaman geçirmek için",
+      "Havuzu ısıtmak için",
+      "Suda yorulmamak için"
+    ],
+    [
+      "Yüzme stillerinden biri hangisidir?",
+      "Serbest stil",
+      "Koşu stili",
+      "Şut stili",
+      "Servis stili"
+    ],
+    [
+      "Yüzmede ayak vuruşu hangi stilde vardır?",
+      "Tüm stillerde",
+      "Sadece kurbağalamada",
+      "Sadece sırtüstünde",
+      "Hiçbirinde"
+    ],
+    [
+      "Suda güvenlik için ne yapılmalıdır?",
+      "Yüzme bilmeden derin suya girilmemelidir",
+      "Tek başına derin suya atlanılır",
+      "Can yeleği giyilmez",
+      "Boğulma tehlikesi görmezden gelinir"
+    ],
+    [
+      "Yüzme yarışlarında hangi mesafe en kısadır?",
+      "50 metre",
+      "400 metre",
+      "800 metre",
+      "1500 metre"
+    ]
+  ]
+}

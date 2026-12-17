@@ -4,6 +4,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import type { Group } from 'three';
 import { getSkin } from '@/lib/skins';
+import { characterTexture } from '@/lib/textures';
 
 interface SkinCharacterProps {
   skin: string;
@@ -33,6 +34,7 @@ export function SkinCharacter({
   const baseY = position[1];
 
   const eyes = useMemo(() => [-0.14, 0.14], []);
+  const bodyTexture = useMemo(() => characterTexture(def.color, def.accent), [def.color, def.accent]);
 
   useFrame((state) => {
     if (!group.current) return;
@@ -47,13 +49,23 @@ export function SkinCharacter({
       {def.shape === 'capsule' && (
         <mesh position={[0, 0.55, 0]} castShadow>
           <capsuleGeometry args={[0.3, 0.45, 8, 16]} />
-          <meshStandardMaterial color={def.color} roughness={0.45} metalness={0.15} />
+          <meshStandardMaterial
+            map={bodyTexture ?? undefined}
+            color={bodyTexture ? '#ffffff' : def.color}
+            roughness={0.4}
+            metalness={0.2}
+          />
         </mesh>
       )}
       {def.shape === 'orb' && (
         <mesh position={[0, 0.55, 0]} castShadow>
           <sphereGeometry args={[0.42, 24, 24]} />
-          <meshStandardMaterial color={def.color} roughness={0.3} metalness={0.35} />
+          <meshStandardMaterial
+            map={bodyTexture ?? undefined}
+            color={bodyTexture ? '#ffffff' : def.color}
+            roughness={0.28}
+            metalness={0.4}
+          />
         </mesh>
       )}
       {def.shape === 'crystal' && (
@@ -71,7 +83,11 @@ export function SkinCharacter({
       {def.shape === 'blob' && (
         <mesh position={[0, 0.52, 0]} scale={[1, 0.92, 1]} castShadow>
           <sphereGeometry args={[0.44, 20, 20]} />
-          <meshStandardMaterial color={def.color} roughness={0.6} />
+          <meshStandardMaterial
+            map={bodyTexture ?? undefined}
+            color={bodyTexture ? '#ffffff' : def.color}
+            roughness={0.55}
+          />
         </mesh>
       )}
 

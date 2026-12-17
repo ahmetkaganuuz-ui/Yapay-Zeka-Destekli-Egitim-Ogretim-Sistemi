@@ -1,0 +1,43 @@
+{
+  "id": "beden-egitimi-voleybol",
+  "title": "Voleybol",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir voleybol takımı sahada kaç oyuncuyla oynar?",
+      "6",
+      "5",
+      "7",
+      "8"
+    ],
+    [
+      "Voleybolda top kaç kez dokunularak karşı sahaya gönderilir?",
+      "En fazla 3",
+      "En fazla 5",
+      "En fazla 2",
+      "Sınırsız"
+    ],
+    [
+      "Voleybolda set kaç sayıya kadar oynanır?",
+      "25",
+      "15",
+      "20",
+      "30"
+    ],
+    [
+      "Voleybolda alan içinde topa ayakla dokunmak yasak mıdır?",
+      "Hayır, serbesttir",
+      "Evet, yasaktır",
+      "Sadece fileye yakınken yasaktır",
+      "Sadece serviste serbesttir"
+    ],
+    [
+      "Voleybolda oyuna topu göndererek başlamaya ne denir?",
+      "Servis",
+      "Smaç",
+      "Blok",
+      "Pas"
+    ]
+  ]
+}

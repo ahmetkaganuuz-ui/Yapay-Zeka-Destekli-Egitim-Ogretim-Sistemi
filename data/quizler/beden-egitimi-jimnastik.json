@@ -1,0 +1,43 @@
+{
+  "id": "beden-egitimi-jimnastik",
+  "title": "Jimnastik",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Jimnastikte denge aleti olarak kullanılan araç hangisidir?",
+      "Denge kirişi",
+      "Kale direği",
+      "Basketbol potası",
+      "Tenis raketi"
+    ],
+    [
+      "Jimnastikte esneklik neden önemlidir?",
+      "Hareketlerin daha güvenli yapılmasını sağlar",
+      "Sadece görüntü için",
+      "Süreyi uzatmak için",
+      "Gereksizdir"
+    ],
+    [
+      "Jimnastik yapmadan önce ne yapılmalıdır?",
+      "Isınma hareketleri",
+      "Ağır yemek",
+      "Soğuk duş",
+      "Uyku"
+    ],
+    [
+      "Yerde yapılan jimnastik hareketlerinde güvenlik için ne kullanılır?",
+      "Jimnastik matı",
+      "Cam yüzey",
+      "Kaygan zemin",
+      "Sert beton"
+    ],
+    [
+      "Jimnastik aletlerinden biri hangisidir?",
+      "Paralel bar",
+      "Kürek",
+      "Bisiklet",
+      "Kaykay"
+    ]
+  ]
+}

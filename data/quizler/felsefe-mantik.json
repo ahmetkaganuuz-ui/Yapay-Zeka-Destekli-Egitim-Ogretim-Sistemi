@@ -1,0 +1,43 @@
+{
+  "id": "felsefe-mantik",
+  "title": "Mantık",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Mantıkta doğru olması gereken çıkarım biçimine ne denir?",
+      "Geçerli çıkarım",
+      "Gözlem",
+      "Deney",
+      "Anket"
+    ],
+    [
+      "“Bütün insanlar ölümlüdür. Sokrates insandır. O halde Sokrates ölümlüdür.” çıkarımı hangisidir?",
+      "Tümdengelim",
+      "Tümevarım",
+      "Analoji",
+      "Gözlem"
+    ],
+    [
+      "Özel durumlardan genel sonuca ulaşan çıkarım hangisidir?",
+      "Tümevarım",
+      "Tümdengelim",
+      "Kıyas",
+      "Safsata"
+    ],
+    [
+      "Mantıkta bir önermenin doğru veya yanlış olmasına ne denir?",
+      "Doğruluk değeri",
+      "Görüş",
+      "İnanç",
+      "Tahmin"
+    ],
+    [
+      "“Çelişki” mantıkta neyi ifade eder?",
+      "Aynı şeyin hem doğru hem yanlış olması durumunu",
+      "Uyumlu önermeleri",
+      "Gözlemi",
+      "Tanımı"
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "edebiyat-roman",
+  "title": "Roman",
+  "subject": "Edebiyat",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Romanlarda olayların geçtiği yer ve zaman nasıl adlandırılır?",
+      "Mekân ve zaman",
+      "Başlık",
+      "Bölüm",
+      "Dipnot"
+    ],
+    [
+      "Bir romanın ana karakterine ne denir?",
+      "Kahraman (başkişi)",
+      "Yazar",
+      "Anlatıcı",
+      "Editör"
+    ],
+    [
+      "Roman türünün en belirgin özelliği nedir?",
+      "Uzun ve ayrıntılı anlatım",
+      "Kısa ve özlü olması",
+      "Yalnızca ölçülü olması",
+      "Sadece sahnede oynanması"
+    ],
+    [
+      "“Sefiller” romanının yazarı kimdir?",
+      "Victor Hugo",
+      "Tolstoy",
+      "Cervantes",
+      "Kafka"
+    ],
+    [
+      "“Kürk Mantolu Madonna” romanının yazarı kimdir?",
+      "Sabahattin Ali",
+      "Yaşar Kemal",
+      "Orhan Pamuk",
+      "Reşat Nuri Güntekin"
+    ]
+  ]
+}

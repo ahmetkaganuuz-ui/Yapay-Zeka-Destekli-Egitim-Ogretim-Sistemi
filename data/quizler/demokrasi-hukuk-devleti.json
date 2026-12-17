@@ -1,0 +1,43 @@
+{
+  "id": "demokrasi-hukuk-devleti",
+  "title": "Hukuk Devleti",
+  "subject": "Demokrasi",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Hukuk devleti ne demektir?",
+      "Devletin her işleminin hukuk kurallarına uygun olması",
+      "Devletin hukuku yok sayması",
+      "Yargının hükümete bağlı olması",
+      "Kuralsız yönetim"
+    ],
+    [
+      "Aşağıdakilerden hangisi hukuk devletinin özelliğidir?",
+      "Yargı bağımsızlığı",
+      "Keyfî cezalar",
+      "Sansür",
+      "Gizli yargılamalar"
+    ],
+    [
+      "Kanunlar önünde herkes nasıldır?",
+      "Eşittir",
+      "Ayrıcalıklıdır",
+      "Güçlüler önceliklidir",
+      "Kurallar kişiye göre değişir"
+    ],
+    [
+      "Hukuk kurallarına uymak neden önemlidir?",
+      "Toplum düzeni ve adalet için",
+      "Sadece ceza almamak için",
+      "Kimse uymadığı için",
+      "Gerekli değildir"
+    ],
+    [
+      "Bir kişi haksızlığa uğradığını düşünürse ne yapmalıdır?",
+      "Mahkemeye başvurmalıdır",
+      "Kendisi cezalandırmalıdır",
+      "Kimseye söylememelidir",
+      "Kuralları yok saymalıdır"
+    ]
+  ]
+}

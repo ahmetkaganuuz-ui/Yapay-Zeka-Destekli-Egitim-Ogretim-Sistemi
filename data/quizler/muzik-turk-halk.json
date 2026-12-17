@@ -1,0 +1,43 @@
+{
+  "id": "muzik-turk-halk",
+  "title": "Türk Halk Müziği",
+  "subject": "Müzik",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Türk halk müziğinde en yaygın saz hangisidir?",
+      "Bağlama",
+      "Piyano",
+      "Klarnet",
+      "Keman"
+    ],
+    [
+      "Halk şarkılarında kullanılan halk şiiri biçimlerinden biri hangisidir?",
+      "Koşma",
+      "Sone",
+      "Gazel",
+      "Rubai"
+    ],
+    [
+      "Aşık Veysel hangi alanda ünlü sanatçıdır?",
+      "Türk halk müziği",
+      "Klasik batı müziği",
+      "Resim",
+      "Mimarlık"
+    ],
+    [
+      "“Uzun hava” nasıl bir türdür?",
+      "Serbest ritimli, uzun ezgiler",
+      "Çok hızlı dans havası",
+      "Yalnızca marş",
+      "Yabancı pop"
+    ],
+    [
+      "Türk halk müziği genellikle neyi anlatır?",
+      "Toplumun yaşamını, duygularını ve hikâyelerini",
+      "Yalnızca savaşları",
+      "Yalnızca bilimi",
+      "Yalnızca denizleri"
+    ]
+  ]
+}

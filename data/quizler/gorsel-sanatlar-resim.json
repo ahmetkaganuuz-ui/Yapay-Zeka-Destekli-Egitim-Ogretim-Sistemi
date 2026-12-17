@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-sanatlar-resim",
+  "title": "Resim Sanatı",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Resimde boyanın uygulandığı yüzeye ne denir?",
+      "Tuval veya kâğıt",
+      "Rakam",
+      "Nota",
+      "Sahne"
+    ],
+    [
+      "Suluboya resimde boya hangi maddeyle inceltilir?",
+      "Su",
+      "Yağ",
+      "Tiner",
+      "Tuz"
+    ],
+    [
+      "Yağlı boya resimde boya hangi maddeyle inceltilir?",
+      "Yağ veya tiner",
+      "Su",
+      "Süt",
+      "Limon suyu"
+    ],
+    [
+      "Resimde ışık ve gölge neyi sağlar?",
+      "Derinlik ve hacim hissini",
+      "Sadece rengi",
+      "Ses çıkışını",
+      "Hareketi"
+    ],
+    [
+      "Bir resmin ön planındaki nesneler genellikle nasıl görünür?",
+      "Daha büyük ve ayrıntılı",
+      "Daha küçük",
+      "Daha soluk",
+      "Görünmez"
+    ]
+  ]
+}

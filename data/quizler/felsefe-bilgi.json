@@ -1,0 +1,43 @@
+{
+  "id": "felsefe-bilgi",
+  "title": "Bilgi Felsefesi",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Bilginin kaynağını ve sınırlarını inceleyen dal hangisidir?",
+      "Epistemoloji",
+      "Ontoloji",
+      "Estetik",
+      "Etik"
+    ],
+    [
+      "Bilginin duyusal deneyimden geldiğini savunan görüş hangisidir?",
+      "Empirizm (deneycilik)",
+      "Rasyonalizm",
+      "Septisizm",
+      "Dogmatizm"
+    ],
+    [
+      "Bilginin akıldan geldiğini savunan görüş hangisidir?",
+      "Rasyonalizm (akılcılık)",
+      "Empirizm",
+      "Kritisizm",
+      "Pozitivizm"
+    ],
+    [
+      "Bilginin kesin olarak kazanılamayacağını savunan görüş hangisidir?",
+      "Şüphecilik (septisizm)",
+      "Doğmatizm",
+      "Rasyonalizm",
+      "Empirizm"
+    ],
+    [
+      "Bir bilginin doğru sayılabilmesi için ne gerekir?",
+      "Kanıt ve gerekçelendirme",
+      "Güçlü hissetme",
+      "Çok kişinin inanması",
+      "Tekrar etme"
+    ]
+  ]
+}

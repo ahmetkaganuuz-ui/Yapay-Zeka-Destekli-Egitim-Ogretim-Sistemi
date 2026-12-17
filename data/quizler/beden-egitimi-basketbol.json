@@ -1,0 +1,43 @@
+{
+  "id": "beden-egitimi-basketbol",
+  "title": "Basketbol",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir basketbol takımı sahada kaç oyuncuyla oynar?",
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    [
+      "Basketbolda sayı yapılan hedef nedir?",
+      "Çember ve file",
+      "Kale",
+      "Ağ",
+      "Masa"
+    ],
+    [
+      "Basketbolda top sürerken yapılmaması gereken hareket hangisidir?",
+      "Topu tutup sürekli yürümek",
+      "Pas vermek",
+      "Şut atmak",
+      "Ribaund almak"
+    ],
+    [
+      "Üç sayılık atış hangi çizginin gerisinden yapılır?",
+      "Üç sayı çizgisi",
+      "Faúl çizgisi",
+      "Orta saha çizgisi",
+      "Yan çizgi"
+    ],
+    [
+      "Basketbolda serbest atış nereden kullanılır?",
+      "Serbest atış çizgisinden",
+      "Orta sahadan",
+      "Pota altından",
+      "Kornerden"
+    ]
+  ]
+}

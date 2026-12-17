@@ -1,11 +1,12 @@
 'use client';
 
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html, Sparkles } from '@react-three/drei';
 import type { Mesh } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
+import { grassTexture, panelTexture, waveTexture } from '@/lib/textures';
 import type { PublicPlayer } from '@/lib/types';
 
 const MAX_BLOCKS = 12;
@@ -36,6 +37,9 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
   const columns = Math.min(4, Math.max(1, players.length));
   const spacingX = 3.2;
   const spacingZ = 3.4;
+  const sea = useMemo(() => waveTexture('#0a1a3a', '#2de2ff', 8), []);
+  const grass = useMemo(() => grassTexture(), []);
+  const block = useMemo(() => panelTexture('#1d2a5c', '#2de2ff', 1), []);
 
   return (
     <SceneCanvas
@@ -46,7 +50,12 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
       {/* Ortak deniz */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.4, 0]}>
         <planeGeometry args={[40, 40]} />
-        <meshStandardMaterial color="#0a1a3a" roughness={0.6} metalness={0.4} />
+        <meshStandardMaterial
+          map={sea ?? undefined}
+          color={sea ? '#ffffff' : '#0a1a3a'}
+          roughness={0.45}
+          metalness={0.5}
+        />
       </mesh>
 
       {players.map((player, i) => {
@@ -61,7 +70,11 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
             {/* Ada */}
             <mesh position={[0, -0.15, 0]}>
               <cylinderGeometry args={[1.4, 1.6, 0.4, 8]} />
-              <meshStandardMaterial color="#123a2a" roughness={0.9} />
+              <meshStandardMaterial
+                map={grass ?? undefined}
+                color={grass ? '#ffffff' : '#123a2a'}
+                roughness={0.85}
+              />
             </mesh>
             <ShieldRing index={i} />
 
@@ -70,11 +83,12 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
               <mesh key={b} position={[0, 0.35 + b * 0.32, 0]} rotation={[0, b * 0.22, 0]}>
                 <boxGeometry args={[1.0 - b * 0.03, 0.3, 1.0 - b * 0.03]} />
                 <meshStandardMaterial
-                  color={b >= MAX_BLOCKS - 2 ? '#ffb020' : '#2de2ff'}
+                  map={block ?? undefined}
+                  color={block ? '#ffffff' : b >= MAX_BLOCKS - 2 ? '#ffb020' : '#2de2ff'}
                   emissive={b >= MAX_BLOCKS - 2 ? '#ffb020' : '#2de2ff'}
-                  emissiveIntensity={0.2}
+                  emissiveIntensity={0.25}
                   roughness={0.4}
-                  metalness={0.3}
+                  metalness={0.35}
                 />
               </mesh>
             ))}

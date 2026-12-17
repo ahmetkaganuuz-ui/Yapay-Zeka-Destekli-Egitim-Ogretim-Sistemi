@@ -1,0 +1,43 @@
+{
+  "id": "beden-egitimi-atletizm",
+  "title": "Atletizm",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Atletizmde kısa mesafe koşularına ne denir?",
+      "Sprint",
+      "Maraton",
+      "Cross",
+      "Engelli yürüyüş"
+    ],
+    [
+      "Maraton koşusu kaç kilometredir?",
+      "42,195 km",
+      "21 km",
+      "10 km",
+      "100 km"
+    ],
+    [
+      "Aşağıdakilerden hangisi atletizm dalıdır?",
+      "Uzun atlama",
+      "Yüzme",
+      "Basketbol",
+      "Güreş"
+    ],
+    [
+      "Bayrak yarışında ne taşınır?",
+      "Bayrak (sopa)",
+      "Top",
+      "Kale",
+      "Halat"
+    ],
+    [
+      "Koşuda çıkışta hat çizgisi ne için vardır?",
+      "Kurallı ve adil başlangıç için",
+      "Çizimi güzelleştirmek için",
+      "Ayakkabı ölçmek için",
+      "Zaman tutmak için"
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "muzik-calgilar",
+  "title": "Müzik Aletleri",
+  "subject": "Müzik",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Aşağıdakilerden hangisi telli çalgıdır?",
+      "Gitar",
+      "Flüt",
+      "Davul",
+      "Zurna"
+    ],
+    [
+      "Aşağıdakilerden hangisi üflemeli çalgıdır?",
+      "Kaval",
+      "Bağlama",
+      "Kemençe",
+      "Darbuka"
+    ],
+    [
+      "Aşağıdakilerden hangisi vurmalı çalgıdır?",
+      "Darbuka",
+      "Ud",
+      "Ney",
+      "Keman"
+    ],
+    [
+      "Klasik batı müziğinde yaylı çalgı hangisidir?",
+      "Keman",
+      "Trompet",
+      "Flüt",
+      "Davul"
+    ],
+    [
+      "Piyanoda ses nasıl elde edilir?",
+      "Tuşlara basılarak çekiçlerin tellere vurmasıyla",
+      "Üflenerek",
+      "Yayla",
+      "Vurularak"
+    ]
+  ]
+}

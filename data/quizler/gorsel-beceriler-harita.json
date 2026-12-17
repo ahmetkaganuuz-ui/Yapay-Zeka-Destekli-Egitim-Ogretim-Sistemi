@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-harita",
+  "title": "Görsel Harita Okuma",
+  "subject": "Görsel Beceriler",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Haritada kuzeyi gösteren işaret hangisidir?",
+      "Kuzey oku",
+      "Ölçek",
+      "Lejant",
+      "İzohips"
+    ],
+    [
+      "Haritada deniz seviyesinden aynı yükseklikteki noktaları birleştiren çizgiler hangisidir?",
+      "Eş yükselti eğrileri (izohips)",
+      "Meridyenler",
+      "Yollar",
+      "Sınırlar"
+    ],
+    [
+      "Bir haritanın ölçeği neyi gösterir?",
+      "Küçültme oranını",
+      "Yönleri",
+      "Renkleri",
+      "Başlığı"
+    ],
+    [
+      "Haritada kahverengi tonlar genellikle neyi gösterir?",
+      "Yükseltiyi",
+      "Denizi",
+      "Ormanı",
+      "Şehri"
+    ],
+    [
+      "Bir haritada mavi renk genellikle neyi gösterir?",
+      "Su ve denizleri",
+      "Dağları",
+      "Yolları",
+      "Sınırları"
+    ]
+  ]
+}

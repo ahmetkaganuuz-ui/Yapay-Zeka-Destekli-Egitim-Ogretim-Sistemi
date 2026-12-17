@@ -1,0 +1,43 @@
+{
+  "id": "felsefe-tarihi",
+  "title": "Felsefe Tarihi",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Antik Yunan’da felsefenin ilk temsilcilerinden biri kimdir?",
+      "Sokrates",
+      "Newton",
+      "Einstein",
+      "Gutenberg"
+    ],
+    [
+      "“Düşünüyorum, öyleyse varım.” sözü kime aittir?",
+      "René Descartes",
+      "Platon",
+      "Aristoteles",
+      "Kant"
+    ],
+    [
+      "Mağara alegorisi hangi filozofa aittir?",
+      "Platon",
+      "Aristoteles",
+      "Sokrates",
+      "Epikür"
+    ],
+    [
+      "Aydınlanma döneminin önemli düşünürlerinden biri kimdir?",
+      "Immanuel Kant",
+      "Thales",
+      "Mimar Sinan",
+      "Farabi"
+    ],
+    [
+      "İslam dünyasının önemli filozoflarından biri kimdir?",
+      "Farabi",
+      "Newton",
+      "Galileo",
+      "Edison"
+    ]
+  ]
+}

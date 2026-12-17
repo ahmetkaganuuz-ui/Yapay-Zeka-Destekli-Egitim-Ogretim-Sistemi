@@ -1,0 +1,43 @@
+{
+  "id": "afet-yangin-guvenligi",
+  "title": "Yangın Güvenliği",
+  "subject": "Çevre ve Afet",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Yangın çıktığında önce ne yapılmalıdır?",
+      "Güvenli alana çıkıp 112 aranmalıdır",
+      "Eşyalar toplanmalıdır",
+      "Pencereler açılmalıdır",
+      "Asansöre binilmelidir"
+    ],
+    [
+      "Yangın söndürme tüpünün ilk adımı nedir?",
+      "Pimi çekmek",
+      "Tüpü sallamak",
+      "Su eklemek",
+      "Tüpü ters çevirmek"
+    ],
+    [
+      "Evde yangın çıkmasını önlemek için hangisi doğrudur?",
+      "Elektrikli aletleri kullanmadığında fişten çekmek",
+      "Prizlere fazla cihaz takmak",
+      "Mumları karşısında bırakmak",
+      "Kabloları hasarlı kullanmak"
+    ],
+    [
+      "Ateşin üzerine hangisiyle müdahale edilmemelidir?",
+      "Su",
+      "Yangın söndürücü",
+      "Kum",
+      "Yangın battaniyesi"
+    ],
+    [
+      "Orman yangınlarını önlemek için hangisi doğrudur?",
+      "Piknik ateşini tamamen söndürmek",
+      "Cam şişe bırakmak",
+      "Sigara izmariti atmak",
+      "Anız yakmak"
+    ]
+  ]
+}

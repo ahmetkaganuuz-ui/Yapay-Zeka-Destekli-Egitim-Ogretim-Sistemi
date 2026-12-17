@@ -1,0 +1,43 @@
+{
+  "id": "teknoloji-3d-yazicilar",
+  "title": "3D Yazıcılar ve Üretim",
+  "subject": "Teknoloji",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "3D yazıcıda ürün nasıl oluşturulur?",
+      "Katman katman malzeme eklenerek",
+      "Taş bloklar oyularak",
+      "Kâğıt kesilerek",
+      "Cam eritilerek"
+    ],
+    [
+      "3D yazıcılarda en yaygın kullanılan malzeme hangisidir?",
+      "Plastik filament",
+      "Çelik levha",
+      "Tuğla",
+      "Kâğıt hamuru"
+    ],
+    [
+      "3D yazıcı ile üretim yapmadan önce ne gerekir?",
+      "Sayısal 3D model",
+      "Sadece kâğıt",
+      "Sadece cetvel",
+      "Ses kaydı"
+    ],
+    [
+      "3D baskı teknolojisinin bir avantajı nedir?",
+      "Kişiye özel parçalar hızlı üretilebilir",
+      "Her zaman en ucuz yöntemdir",
+      "Atık hiç oluşmaz",
+      "Enerji hiç harcanmaz"
+    ],
+    [
+      "Aşağıdakilerden hangisi 3D baskı ile üretilebilir?",
+      "Protez el parçası",
+      "Bir elma",
+      "Bir bulut",
+      "Bir ses"
+    ]
+  ]
+}

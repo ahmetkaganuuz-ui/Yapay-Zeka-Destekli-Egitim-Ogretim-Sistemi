@@ -1,0 +1,43 @@
+{
+  "id": "hayat-bilgisi-doga",
+  "title": "Doğa ve Canlılar",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bitkilerin büyümesi için neye ihtiyaç vardır?",
+      "Su, güneş ışığı ve toprak",
+      "Yalnızca karanlık",
+      "Yalnızca kum",
+      "Ses"
+    ],
+    [
+      "Ağaçlar çevreye nasıl katkı sağlar?",
+      "Temiz hava sağlar ve canlılara barınak olur",
+      "Havayı kirletir",
+      "Suyu tüketir",
+      "Toprağı bozar"
+    ],
+    [
+      "Hayvanlara nasıl davranılmalıdır?",
+      "Şefkatle ve ihtiyaçlarını karşılayarak",
+      "İlgisizce",
+      "Zarar vererek",
+      "Korkutarak"
+    ],
+    [
+      "Doğada gezerken yabani hayvanlara yaklaşmak neden tehlikelidir?",
+      "Saldırabilirler ve zarar verebilirler",
+      "Çok sevimli olurlar",
+      "Zararsızdırlar",
+      "Kaçamazlar"
+    ],
+    [
+      "Çevreyi temiz tutmak için piknikte ne yapılmalıdır?",
+      "Çöpleri toplayıp geri dönüşüm kutusuna atmak",
+      "Çöpleri bırakmak",
+      "Ateş yakıp söndürmemek",
+      "Ağaçları kesmek"
+    ]
+  ]
+}

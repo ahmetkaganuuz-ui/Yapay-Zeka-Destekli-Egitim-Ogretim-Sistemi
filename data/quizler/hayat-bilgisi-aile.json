@@ -1,0 +1,43 @@
+{
+  "id": "hayat-bilgisi-aile",
+  "title": "Aile ve Dayanışma",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Ailede dayanışma ne demektir?",
+      "Birbirine yardım etmek ve işleri paylaşmak",
+      "Herkesin kendi işini yapması",
+      "Kimsenin konuşmaması",
+      "Tartışmak"
+    ],
+    [
+      "Evde aile büyüklerine nasıl davranılmalıdır?",
+      "Saygılı ve anlayışlı",
+      "İlgisiz",
+      "Kaba",
+      "Sürekli karşı çıkarak"
+    ],
+    [
+      "Aile bireylerinin görevlerini paylaşması ne sağlar?",
+      "Ev işlerinin daha hızlı bitmesini ve uyumu",
+      "Kavga çıkmasını",
+      "İşlerin artmasını",
+      "Düzensizliği"
+    ],
+    [
+      "Bayramlarda aile büyüklerini ziyaret etmek neyi güçlendirir?",
+      "Aile bağlarını",
+      "Uzlaşmazlığı",
+      "Kırgınlığı",
+      "Uzaklığı"
+    ],
+    [
+      "Kardeşler arasında anlaşmazlık çıktığında ne yapılmalıdır?",
+      "Konuşarak ve uzlaşarak çözmek",
+      "Bağırmak",
+      "Şikâyet etmeden küsmek",
+      "Eşyaları kırmak"
+    ]
+  ]
+}

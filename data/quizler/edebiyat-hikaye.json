@@ -1,0 +1,43 @@
+{
+  "id": "edebiyat-hikaye",
+  "title": "Hikâye (Öykü)",
+  "subject": "Edebiyat",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Hikâyede olayların kısa ve yoğun anlatılması hangi özelliğidir?",
+      "Kısalık ve yoğunluk",
+      "Uzunluk",
+      "Ölçülü yazım",
+      "Sahne gösterimi"
+    ],
+    [
+      "Hikâyede sonu beklenmedik biçimde biten türe ne denir?",
+      "Mauppassant tarzı (olay hikâyesi)",
+      "Durum hikâyesi",
+      "Deneme",
+      "Fıkra"
+    ],
+    [
+      "“Durum hikâyesi” hangi özelliğiyle bilinir?",
+      "Bir anı ve izlenimi yansıtması",
+      "Olayları çok ayrıntılı anlatması",
+      "Yalnızca hayvanları anlatması",
+      "Ölçülü olması"
+    ],
+    [
+      "“Kaşağı” hikâyesinin yazarı kimdir?",
+      "Ömer Seyfettin",
+      "Sait Faik Abasıyanık",
+      "Memduh Şevket Esendal",
+      "Refik Halit Karay"
+    ],
+    [
+      "Hikâyede anlatan kişiye ne denir?",
+      "Anlatıcı",
+      "Yazar",
+      "Okur",
+      "Yayıncı"
+    ]
+  ]
+}

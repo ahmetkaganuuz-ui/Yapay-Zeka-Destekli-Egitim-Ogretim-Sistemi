@@ -1,0 +1,43 @@
+{
+  "id": "afet-heyelan",
+  "title": "Heyelan (Toprak Kayması)",
+  "subject": "Çevre ve Afet",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Heyelan nedir?",
+      "Toprak ve kaya kütlesinin yerinden kayması",
+      "Denizin yükselmesi",
+      "Rüzgârın esmesi",
+      "Güneş tutulması"
+    ],
+    [
+      "Aşağıdakilerden hangisi heyelanı kolaylaştırır?",
+      "Bitki örtüsünün yok edilmesi",
+      "Ağaç dikilmesi",
+      "Düzenli yağış",
+      "Düz arazi"
+    ],
+    [
+      "Heyelan riski yüksek yamaçlara ev yapmak neden tehlikelidir?",
+      "Toprak kayarak evi yıkabilir",
+      "Ev daha ucuz olur",
+      "Manzara güzel olur",
+      "Ulaşım kolaylaşır"
+    ],
+    [
+      "Heyelanı önlemek için hangisi yapılmalıdır?",
+      "Yamaçlara ağaç dikmek ve istinat duvarı yapmak",
+      "Yamaçları kazmak",
+      "Ağaçları kesmek",
+      "Suyu yamaca bırakmak"
+    ],
+    [
+      "Heyelan başladığında ne yapılmalıdır?",
+      "Güvenli yüksek bir alana uzaklaşmak",
+      "Kaymanın önüne geçmek",
+      "Evin içinde beklemek",
+      "Dere yatağına inmek"
+    ]
+  ]
+}

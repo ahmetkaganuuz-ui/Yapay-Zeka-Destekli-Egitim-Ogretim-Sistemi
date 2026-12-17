@@ -1,0 +1,43 @@
+{
+  "id": "felsefe-varlik",
+  "title": "Varlık Felsefesi",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Varlığın ne olduğunu inceleyen felsefe dalı hangisidir?",
+      "Ontoloji (varlık felsefesi)",
+      "Epistemoloji",
+      "Etik",
+      "Estetik"
+    ],
+    [
+      "Varlığın ana madde olarak su olduğunu savunan filozof kimdir?",
+      "Thales",
+      "Sokrates",
+      "Platon",
+      "Aristoteles"
+    ],
+    [
+      "“Varlık vardır, yokluk yoktur.” görüşü hangi alanla ilgilidir?",
+      "Varlık felsefesi",
+      "Mantık",
+      "Estetik",
+      "Siyaset felsefesi"
+    ],
+    [
+      "Varlığın özünün değişmediğini savunan görüş hangisidir?",
+      "İdealizm",
+      "Materyalizm",
+      "Septisizm",
+      "Empirizm"
+    ],
+    [
+      "Varlığı yalnızca maddeden oluştuğunu savunan görüş hangisidir?",
+      "Materyalizm",
+      "İdealizm",
+      "Düalizm",
+      "Septisizm"
+    ]
+  ]
+}

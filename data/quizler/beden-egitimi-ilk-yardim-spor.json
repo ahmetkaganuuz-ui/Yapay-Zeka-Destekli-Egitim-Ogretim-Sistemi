@@ -1,0 +1,43 @@
+{
+  "id": "beden-egitimi-ilk-yardim-spor",
+  "title": "Sporda İlk Yardım",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Spor sırasında burkulma olan bölgeye ilk ne yapılır?",
+      "Dinlendirilir ve soğuk uygulanır",
+      "Sıcak suya sokulur",
+      "Masaj yapılır",
+      "Koşuya devam edilir"
+    ],
+    [
+      "Sporcu bayıldığında ilk ne yapılmalıdır?",
+      "Bilinç ve solunum kontrol edilir, 112 aranır",
+      "Su içirilir",
+      "Ayakta tutulur",
+      "Yalnız bırakılır"
+    ],
+    [
+      "Egzersiz sonrası kas ağrısını azaltmak için ne yapılır?",
+      "Soğuma ve hafif germe hareketleri",
+      "Hemen ağır spor",
+      "Uzun süre hareketsizlik",
+      "Ağrı kesiciyi kendi kendine almak"
+    ],
+    [
+      "Kramp giren kas için ne yapılmalıdır?",
+      "Kas nazikçe gerilir ve dinlendirilir",
+      "Şiddetle çekilir",
+      "Sert vurulur",
+      "Hemen koşulur"
+    ],
+    [
+      "Spor sakatlıklarını azaltmak için en etkili yöntem nedir?",
+      "Doğru ısınma ve uygun ekipman",
+      "Isınmadan oynamak",
+      "Uygunsuz ayakkabı",
+      "Yorgunlukta ağır antrenman"
+    ]
+  ]
+}

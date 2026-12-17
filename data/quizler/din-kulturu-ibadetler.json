@@ -1,0 +1,43 @@
+{
+  "id": "din-kulturu-ibadetler",
+  "title": "İbadetler",
+  "subject": "Din Kültürü",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Namaz kılınmadan önce yapılan temizliğe ne denir?",
+      "Abdest",
+      "Gusül",
+      "Teyemmüm",
+      "İhram"
+    ],
+    [
+      "Hac ibadeti hangi ayda yapılır?",
+      "Zilhicce",
+      "Ramazan",
+      "Şevval",
+      "Muharrem"
+    ],
+    [
+      "Ramazan ayından sonra kutlanan bayram hangisidir?",
+      "Ramazan Bayramı",
+      "Kurban Bayramı",
+      "Mevlid Kandili",
+      "Regaip Kandili"
+    ],
+    [
+      "Kurban Bayramı’nda yapılan ibadet hangisidir?",
+      "Kurban kesmek",
+      "Oruç tutmak",
+      "Hacca gitmek",
+      "Sadaka vermek"
+    ],
+    [
+      "İslam’ın şartlarından biri olan “Kelime-i şehadet” neyi ifade eder?",
+      "Allah’tan başka ilah olmadığını ve Hz. Muhammed’in peygamber olduğunu kabul etmeyi",
+      "Namaz kılmayı",
+      "Hacca gitmeyi",
+      "Oruç tutmayı"
+    ]
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-grafikler",
+  "title": "Grafik Okuma",
+  "subject": "Görsel Beceriler",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir sütun grafiğinde en yüksek çubuk neyi gösterir?",
+      "En büyük değeri",
+      "En küçük değeri",
+      "Zamanı",
+      "Başlığı"
+    ],
+    [
+      "Bir çizgi grafik en çok neyi göstermek için kullanılır?",
+      "Zamanla değişimi",
+      "Yalnızca renkleri",
+      "Haritayı",
+      "Sembolü"
+    ],
+    [
+      "Pasta grafiğinde dilimler neyi gösterir?",
+      "Bir bütünün parçalarını",
+      "Zamanı",
+      "Yönleri",
+      "Uzaklığı"
+    ],
+    [
+      "Bir grafiği okurken önce neye bakılır?",
+      "Başlık ve eksenlere",
+      "Renk parlaklığına",
+      "Yazı tipine",
+      "Sayfa numarasına"
+    ],
+    [
+      "Grafikte yatay eksene ne denir?",
+      "X ekseni",
+      "Y ekseni",
+      "Başlık",
+      "Ölçek"
+    ]
+  ]
+}

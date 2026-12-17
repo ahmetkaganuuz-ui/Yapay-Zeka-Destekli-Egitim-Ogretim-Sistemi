@@ -1,0 +1,43 @@
+{
+  "id": "demokrasi-kuvvetler-ayriligi",
+  "title": "Kuvvetler Ayrılığı",
+  "subject": "Demokrasi",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Devletin temel organları hangileridir?",
+      "Yasama, yürütme, yargı",
+      "Ordu, polis, belediye",
+      "Okul, hastane, market",
+      "Köy, mahalle, il"
+    ],
+    [
+      "Kanunları yapan organ hangisidir?",
+      "Yasama (TBMM)",
+      "Yürütme",
+      "Yargı",
+      "Belediye"
+    ],
+    [
+      "Kanunları uygulayan organ hangisidir?",
+      "Yürütme",
+      "Yasama",
+      "Yargı",
+      "Meclis"
+    ],
+    [
+      "Bağımsız mahkemelerden oluşan organ hangisidir?",
+      "Yargı",
+      "Yasama",
+      "Yürütme",
+      "Hükümet"
+    ],
+    [
+      "Kuvvetler ayrılığı neden önemlidir?",
+      "Güç yoğunlaşmasını önler ve hakları korur",
+      "Kararları yavaşlatmamak için",
+      "Tek kişi yönetsin diye",
+      "Seçimleri iptal etmek için"
+    ]
+  ]
+}

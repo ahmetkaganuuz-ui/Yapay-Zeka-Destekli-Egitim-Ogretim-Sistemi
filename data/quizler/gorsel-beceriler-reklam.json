@@ -1,0 +1,43 @@
+{
+  "id": "gorsel-beceriler-reklam",
+  "title": "Reklam Okuma",
+  "subject": "Görsel Beceriler",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Bir reklamın amacı nedir?",
+      "Bir ürün veya hizmeti tanıtmak",
+      "Bilgi yarışması düzenlemek",
+      "Haber vermek",
+      "Ders anlatmak"
+    ],
+    [
+      "Reklamlarda ünlü kişilerin kullanılması ney amaçlar?",
+      "İlgi ve güven oluşturmak",
+      "Maliyeti düşürmek",
+      "Mesajı gizlemek",
+      "Reklamı kısaltmak"
+    ],
+    [
+      "Bir reklamdaki “en iyi” ifadesini görünce ne yapılmalıdır?",
+      "Kanıt ve karşılaştırma aranmalıdır",
+      "Hemen inanılmalıdır",
+      "Görmezden gelinmemelidir",
+      "Paylaşılmalıdır"
+    ],
+    [
+      "Reklamlarda abartılı ifadeler neye yol açabilir?",
+      "Yanıltıcı beklentilere",
+      "Daha doğru bilgiye",
+      "Daha ucuz ürüne",
+      "Daha az tüketime"
+    ],
+    [
+      "Bir reklamda hedef kitle nasıl anlaşılır?",
+      "Kullanılan dil, görsel ve müzikten",
+      "Reklamın süresinden",
+      "Kanalın numarasından",
+      "Sloganın uzunluğundan"
+    ]
+  ]
+}

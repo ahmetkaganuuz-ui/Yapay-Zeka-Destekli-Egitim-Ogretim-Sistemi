@@ -1,0 +1,43 @@
+{
+  "id": "muzik-sanatcilar",
+  "title": "Türk Müziği Sanatçıları",
+  "subject": "Müzik",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "“Sarı Gelin” türküsü hangi yöreyle ilişkilidir?",
+      "Erzurum yöresi",
+      "Ege yöresi",
+      "Karadeniz yöresi",
+      "Akdeniz yöresi"
+    ],
+    [
+      "İstiklal Marşı’nın bestecisi kimdir?",
+      "Zeki Üngör",
+      "Mehmet Akif Ersoy",
+      "Itrî",
+      "Dede Efendi"
+    ],
+    [
+      "“Türk Beşleri” hangi alanda eser veren sanatçılardır?",
+      "Klasik batı müziği bestecileri",
+      "Halk ozanları",
+      "Ressamlar",
+      "Şairler"
+    ],
+    [
+      "Türk Beşleri’nden biri kimdir?",
+      "Ulvi Cemal Erkin",
+      "Aşık Veysel",
+      "Neşet Ertaş",
+      "Barış Manço"
+    ],
+    [
+      "“Nihavend” ve “Hicaz” neyi ifade eder?",
+      "Türk müziğinde makamları",
+      "Çalgı türlerini",
+      "Hız terimlerini",
+      "Sahne ışıklarını"
+    ]
+  ]
+}

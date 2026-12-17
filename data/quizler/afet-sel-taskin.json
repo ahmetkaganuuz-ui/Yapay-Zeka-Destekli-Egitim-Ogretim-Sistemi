@@ -1,0 +1,43 @@
+{
+  "id": "afet-sel-taskin",
+  "title": "Sel ve Taşkın",
+  "subject": "Çevre ve Afet",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Sellerin başlıca nedenlerinden biri hangisidir?",
+      "Şiddetli yağış ve dere yataklarının kapatılması",
+      "Güneşli hava",
+      "Kar yağmaması",
+      "Rüzgârın durması"
+    ],
+    [
+      "Sel sırasında güvenli davranış hangisidir?",
+      "Yüksek bir yere çıkmak",
+      "Suya girmek",
+      "Köprüden geçmek",
+      "Bodruma inmek"
+    ],
+    [
+      "Evlerin dere yatağına yapılması neden tehlikelidir?",
+      "Sel suları evleri basabilir",
+      "Ev daha güzel olur",
+      "Ulaşım kolaylaşır",
+      "Su tasarrufu sağlanır"
+    ],
+    [
+      "Sel sonrası su birikintilerinden uzak durmak neden önemlidir?",
+      "Enfeksiyon ve elektrik tehlikesi olabilir",
+      "Su çok soğuk olur",
+      "Gürültü yapar",
+      "Rengi değişir"
+    ],
+    [
+      "Selleri önlemek için hangisi yapılmalıdır?",
+      "Yeşil alanları korumak ve drenajları açık tutmak",
+      "Dereleri betonla kapatmak",
+      "Ağaçları kesmek",
+      "Çöpleri dereye atmak"
+    ]
+  ]
+}

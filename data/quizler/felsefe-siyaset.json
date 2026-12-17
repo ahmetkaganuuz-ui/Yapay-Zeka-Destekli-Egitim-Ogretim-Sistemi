@@ -1,0 +1,43 @@
+{
+  "id": "felsefe-siyaset",
+  "title": "Siyaset Felsefesi",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Devletin ve siyasal iktidarın temelini inceleyen felsefe dalı hangisidir?",
+      "Siyaset felsefesi",
+      "Estetik",
+      "Epistemoloji",
+      "Mantık"
+    ],
+    [
+      "Toplum sözleşmesi görüşünü savunan filozoflardan biri kimdir?",
+      "John Locke",
+      "Thales",
+      "Mimar Sinan",
+      "Pasteur"
+    ],
+    [
+      "Adalet kavramını inceleyen felsefe dalı hangisidir?",
+      "Siyaset felsefesi ve etik",
+      "Estetik",
+      "Ontoloji",
+      "Dil felsefesi"
+    ],
+    [
+      "Meşru iktidarın kaynağı olarak halkı gösteren görüş hangisidir?",
+      "Demokrasi",
+      "Monarşi",
+      "Teokrasi",
+      "Oligarşi"
+    ],
+    [
+      "İnsanın doğuştan özgür ve eşit olduğunu savunan düşünce hangisidir?",
+      "Doğal haklar anlayışı",
+      "Mutlak kraliyet",
+      "Kölelik",
+      "Kast sistemi"
+    ]
+  ]
+}

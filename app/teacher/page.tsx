@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { DIFFICULTY_LABELS, GAME_MODE_LABELS } from '@/lib/types';
 import type { Difficulty, GameMode } from '@/lib/types';
 import { ACCEPTED_DOCUMENT_TYPES, extractDocumentText } from '@/lib/extractText';
+import { AutocompleteInput, type AutocompleteSuggestion } from '@/components/teacher/TopicAutocomplete';
 
 interface Draft {
   id: string;
@@ -374,6 +375,46 @@ export default function TeacherPage() {
     });
   }, [catalog, catalogQuery, catalogSubject]);
 
+  // Konu başlığı için kütüphaneden otomatik tamamlama önerileri.
+  const topicSuggestions = useMemo<AutocompleteSuggestion[]>(() => {
+    const needle = normalizeSearch(topic.trim());
+    if (!needle) return [];
+    const seen = new Set<string>();
+    const out: AutocompleteSuggestion[] = [];
+    for (const entry of catalog) {
+      if (out.length >= 7) break;
+      if (seen.has(entry.title)) continue;
+      if (normalizeSearch(entry.title).includes(needle)) {
+        seen.add(entry.title);
+        out.push({ label: entry.title, hint: entry.subject });
+      }
+    }
+    for (const subject of catalogSubjects) {
+      if (out.length >= 9) break;
+      if (seen.has(subject)) continue;
+      if (normalizeSearch(subject).includes(needle)) {
+        seen.add(subject);
+        out.push({ label: subject, hint: 'Ders' });
+      }
+    }
+    return out;
+  }, [catalog, catalogSubjects, topic]);
+
+  // Kütüphane arama kutusu için oyun adı önerileri.
+  const catalogSuggestions = useMemo<AutocompleteSuggestion[]>(() => {
+    const needle = normalizeSearch(catalogQuery.trim());
+    if (!needle) return [];
+    const out: AutocompleteSuggestion[] = [];
+    for (const entry of catalog) {
+      if (out.length >= 8) break;
+      if (catalogSubject !== 'all' && entry.subject !== catalogSubject) continue;
+      if (normalizeSearch(`${entry.title} ${entry.subject}`).includes(needle)) {
+        out.push({ label: entry.title, hint: entry.subject });
+      }
+    }
+    return out;
+  }, [catalog, catalogQuery, catalogSubject]);
+
   return (
     <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
@@ -478,11 +519,12 @@ export default function TeacherPage() {
             </p>
             <div>
               <label className="label">Konu başlığı</label>
-              <input
-                className="input"
+              <AutocompleteInput
                 value={topic}
-                onChange={(event) => setTopic(event.target.value)}
+                onChange={setTopic}
+                suggestions={topicSuggestions}
                 placeholder="Güneş Sistemi ve Gezegenler"
+                ariaLabel="Konu başlığı"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -583,12 +625,16 @@ export default function TeacherPage() {
                     </option>
                   ))}
                 </select>
-                <input
-                  className="input h-9 max-w-[220px] py-1 text-xs"
-                  value={catalogQuery}
-                  onChange={(event) => setCatalogQuery(event.target.value)}
-                  placeholder="Oyun ara: güneş, çarpım…"
-                />
+                <div className="w-[220px]">
+                  <AutocompleteInput
+                    className="input h-9 w-full py-1 text-xs"
+                    value={catalogQuery}
+                    onChange={setCatalogQuery}
+                    suggestions={catalogSuggestions}
+                    placeholder="Oyun ara: güneş, çarpım…"
+                    ariaLabel="Oyun ara"
+                  />
+                </div>
                 <span className="text-[11px] text-white/40">{filteredCatalog.length} oyun</span>
               </div>
             </div>

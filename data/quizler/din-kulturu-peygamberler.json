@@ -1,0 +1,43 @@
+{
+  "id": "din-kulturu-peygamberler",
+  "title": "Peygamberler",
+  "subject": "Din Kültürü",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "İslam’a göre ilk peygamber kimdir?",
+      "Hz. Âdem",
+      "Hz. Muhammed",
+      "Hz. Musa",
+      "Hz. İsa"
+    ],
+    [
+      "İslam’a göre son peygamber kimdir?",
+      "Hz. Muhammed",
+      "Hz. Âdem",
+      "Hz. Nuh",
+      "Hz. İbrahim"
+    ],
+    [
+      "Hz. Muhammed hangi şehirde doğmuştur?",
+      "Mekke",
+      "Medine",
+      "Kudüs",
+      "Taif"
+    ],
+    [
+      "Kur’an-ı Kerim hangi peygambere indirilmiştir?",
+      "Hz. Muhammed",
+      "Hz. Musa",
+      "Hz. İsa",
+      "Hz. Davut"
+    ],
+    [
+      "Peygamberlerin ortak özelliği hangisidir?",
+      "Doğru sözlü ve güvenilir olmaları",
+      "Zengin olmaları",
+      "Hükümdar olmaları",
+      "Yalnızca bir topluma gönderilmeleri"
+    ]
+  ]
+}

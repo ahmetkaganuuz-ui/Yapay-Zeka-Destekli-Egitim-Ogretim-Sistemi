@@ -1,0 +1,43 @@
+{
+  "id": "cevre-hava-kirliligi",
+  "title": "Hava Kirliliği",
+  "subject": "Çevre ve Afet",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Hava kirliliği hangi organımızı en çok etkiler?",
+      "Akciğerler",
+      "Mide",
+      "Böbrek",
+      "Deri"
+    ],
+    [
+      "Hava kirliliğini azaltmak için hangisi yapılmalıdır?",
+      "Toplu taşıma ve bisiklet kullanmak",
+      "Her gün ayrı araba kullanmak",
+      "Ormanları yakmak",
+      "Kömürle ev ısıtmak"
+    ],
+    [
+      "Ağaçlar hava kalitesine nasıl katkı sağlar?",
+      "Havadaki karbondioksiti alıp oksijen verir",
+      "Havayı kirletir",
+      "Oksijeni yok eder",
+      "Karbon salar"
+    ],
+    [
+      "Ozon tabakasının incelmesinin temel nedeni nedir?",
+      "Zararlı gazların salınması",
+      "Yağmurların artması",
+      "Rüzgârın esmesi",
+      "Bitkilerin fotosentezi"
+    ],
+    [
+      "Aşağıdakilerden hangisi yenilenebilir ve temiz bir enerjidir?",
+      "Rüzgâr enerjisi",
+      "Kömür",
+      "Petrol",
+      "Doğal gaz"
+    ]
+  ]
+}
