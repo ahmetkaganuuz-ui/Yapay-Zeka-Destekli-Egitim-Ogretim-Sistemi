@@ -1,6 +1,6 @@
 import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
-import { PLAY, progressForStep, readStep } from '@/lib/gameplay';
+import { PLAY, progressForStep, questionSecondsFor, readStep } from '@/lib/gameplay';
 import { clearSessionCache, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
 import { buildTeams, pickWinnerTeam } from '@/lib/teams';
 import { buildTeacherReport } from '@/lib/report';
@@ -27,30 +27,48 @@ export function toPublicPlayer(player: Player) {
 }
 
 /**
- * Soruları zamanla otomatik ilerletir: her soru PLAY.questionSeconds saniye
- * ekranda kalır, sonra sıradaki gelir. Hesaplama mutlak olduğu için aynı anda
- * gelen istekler aynı sonucu üretir; çift ilerleme olmaz.
+ * Soruları zamanla otomatik ilerletir: her soru, testin zorluğuna göre belirlenen
+ * süre kadar ekranda kalır (kolay 20, orta 15, zor 12 sn), sonra sıradaki gelir.
+ * Hesaplama mutlak olduğu için aynı anda gelen istekler aynı sonucu üretir.
+ *
+ * Eşzamanlı istekler aynı ilerletmeyi tetiklediğinde yazma bir kez yapılır ve
+ * diğer istekler bu yazmanın bitmesini bekler. Böylece istemci yeni soruyu
+ * görürken veritabanında hâlâ eski soru kalmaz ("Bu soruya zaten cevap verdin" hatası).
  */
-/** Aynı ilerletmenin eşzamanlı isteklerde birden fazla kez yazılmasını engeller. */
-const recentAdvances = new Map<string, number>();
+interface AdvanceEntry {
+  at: number;
+  promise: Promise<void>;
+}
+const recentAdvances = new Map<string, AdvanceEntry>();
 const ADVANCE_DEDUPE_MS = 5000;
 
-function claimAdvance(key: string): boolean {
+async function runAdvanceOnce(key: string, work: () => Promise<void>): Promise<void> {
   const now = Date.now();
   if (recentAdvances.size > 200) {
-    for (const [item, at] of recentAdvances) {
-      if (now - at > ADVANCE_DEDUPE_MS) recentAdvances.delete(item);
+    for (const [item, entry] of recentAdvances) {
+      if (now - entry.at > ADVANCE_DEDUPE_MS) recentAdvances.delete(item);
     }
   }
-  if (recentAdvances.has(key)) return false;
-  recentAdvances.set(key, now);
-  return true;
+  const existing = recentAdvances.get(key);
+  if (existing) {
+    await existing.promise;
+    return;
+  }
+  const promise = work();
+  recentAdvances.set(key, { at: now, promise });
+  try {
+    await promise;
+  } catch (error) {
+    recentAdvances.delete(key);
+    throw error;
+  }
 }
 
 async function advanceOnSchedule(
   session: GameSession,
   totalQuestions: number,
   store: DataStore,
+  seconds: number,
 ): Promise<GameSession> {
   if (session.status !== 'active' || !session.questionStartedAt || totalQuestions === 0) {
     return session;
@@ -59,28 +77,28 @@ async function advanceOnSchedule(
   const started = new Date(session.questionStartedAt).getTime();
   if (!Number.isFinite(started)) return session;
 
-  const perQuestionMs = PLAY.questionSeconds * 1000;
+  const perQuestionMs = seconds * 1000;
   const due = Math.floor((Date.now() - started) / perQuestionMs);
   if (due < 1) return session;
 
   const target = session.currentQuestionIndex + due;
-  const advanceKey = `${session.id}:${session.questionStartedAt}:${due}`;
+  const advanceKey = `${session.id}:${session.questionStartedAt}:${due}:${seconds}`;
   if (target >= totalQuestions) {
-    if (claimAdvance(advanceKey)) {
+    await runAdvanceOnce(advanceKey, async () => {
       await store.updateSession(session.id, { status: 'finished' });
       clearSessionCache(session.id);
-    }
+    });
     return { ...session, status: 'finished' };
   }
 
   const nextStartedAt = new Date(started + due * perQuestionMs).toISOString();
-  if (claimAdvance(advanceKey)) {
+  await runAdvanceOnce(advanceKey, async () => {
     await store.updateSession(session.id, {
       currentQuestionIndex: target,
       questionStartedAt: nextStartedAt,
     });
     clearSessionCache(session.id);
-  }
+  });
   return { ...session, currentQuestionIndex: target, questionStartedAt: nextStartedAt };
 }
 
@@ -103,7 +121,9 @@ export async function buildGameState(
   if (!snapshot) return null;
 
   const { quiz, questions } = await getQuizBundle(store, snapshot.session.quizId);
-  const session = await advanceOnSchedule(snapshot.session, questions.length, store);
+  // Soru süresi testin zorluğuna göre belirlenir.
+  const questionSeconds = questionSecondsFor(quiz?.difficulty);
+  const session = await advanceOnSchedule(snapshot.session, questions.length, store, questionSeconds);
   // Soru ilerlese de oyuncu listesi değişmez; önbellekteki listeyi kullanabiliriz.
   const players = snapshot.players;
 
@@ -146,7 +166,7 @@ export async function buildGameState(
             imageUrl: question.imageUrl,
             options: question.options,
             // Soru süresi oyun kuralından gelir: her 15 saniyede yeni soru.
-            timeLimit: PLAY.questionSeconds,
+            timeLimit: questionSeconds,
           }
         : null,
     },
@@ -156,7 +176,7 @@ export async function buildGameState(
     reveal: isHost && question ? { correctOptionIndex: question.correctOptionIndex } : null,
     winner: winnerPlayer ? toPublicPlayer(winnerPlayer) : null,
     play: {
-      questionSeconds: PLAY.questionSeconds,
+      questionSeconds,
       summitSteps: PLAY.summitSteps,
       stepsPerCorrect: PLAY.stepsPerCorrect,
       fastStepBonus: PLAY.fastStepBonus,

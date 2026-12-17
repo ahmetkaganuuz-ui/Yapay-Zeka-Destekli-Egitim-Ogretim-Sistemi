@@ -6,7 +6,7 @@ import { buildGameState } from '@/lib/game';
 import { calculateScore } from '@/lib/scoring';
 import { clearSessionCache, getQuizBundle } from '@/lib/gameCache';
 import { hasOffensiveName } from '@/lib/nameFilter';
-import { PLAY, progressForStep, readStep, rewardForCorrect, stepPosition } from '@/lib/gameplay';
+import { PLAY, progressForStep, questionSecondsFor, readStep, rewardForCorrect, stepPosition } from '@/lib/gameplay';
 import type { SessionStatus } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
   const session = await store.getSessionByPin(params.pin);
   if (!session) return errorJson('Bu PIN ile aktif bir oyun bulunamadı.', 404);
 
-  const { questions } = await getQuizBundle(store, session.quizId);
+  const { quiz, questions } = await getQuizBundle(store, session.quizId);
   const isHost = Boolean(body.hostToken && body.hostToken === session.hostToken);
 
   switch (body.action) {
@@ -153,7 +153,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       }
 
       const now = Date.now();
-      const limitSec = PLAY.questionSeconds;
+      const limitSec = questionSecondsFor(quiz?.difficulty);
       const startedAt = session.questionStartedAt ? new Date(session.questionStartedAt).getTime() : now;
       const elapsedMs = Math.max(0, now - startedAt);
       const graceMs = 1200;

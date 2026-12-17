@@ -19,6 +19,19 @@ export const PLAY = {
   fastStepBonus: 6,
 } as const;
 
+/** Soru süresi testin zorluğuna göre değişir (saniye). */
+export const QUESTION_SECONDS_BY_DIFFICULTY = {
+  easy: 20,
+  medium: 15,
+  hard: 12,
+} as const;
+
+export function questionSecondsFor(difficulty: string | null | undefined): number {
+  if (difficulty === 'easy') return QUESTION_SECONDS_BY_DIFFICULTY.easy;
+  if (difficulty === 'hard') return QUESTION_SECONDS_BY_DIFFICULTY.hard;
+  return QUESTION_SECONDS_BY_DIFFICULTY.medium;
+}
+
 export function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
