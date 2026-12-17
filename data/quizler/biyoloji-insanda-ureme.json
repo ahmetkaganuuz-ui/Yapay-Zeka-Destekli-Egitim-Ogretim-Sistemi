@@ -1,0 +1,16 @@
+{
+  "id": "biyoloji-insanda-ureme",
+  "title": "İnsanda Üreme",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["İnsanda sperm ve yumurta hücreleri hangi bölünme çeşidiyle oluşur?", "Mayoz", "Mitoz", "Amitoz", "Tomurcuklanma"],
+    ["İnsan sperm hücresinde kaç kromozom bulunur?", "23", "46", "44", "92"],
+    ["Döllenme sonucunda oluşan hücreye ne denir?", "Zigot", "Embriyo", "Fetüs", "Gamet"],
+    ["İnsanda döllenme nerede gerçekleşir?", "Fallop tüpü", "Rahim", "Yumurtalık", "Vajina"],
+    ["Yumurtalıkların ürettiği kadınlık hormonu hangisidir?", "Östrojen", "Testosteron", "İnsülin", "Tiroksin"],
+    ["Erkekte sperm üretimini hızlandıran ve testislerde üretilen hormon hangisidir?", "Testosteron", "Östrojen", "Adrenalin", "Prolaktin"],
+    ["Menstrüel döngü ortalama kaç günde bir tekrarlanır?", "28 gün", "7 gün", "14 gün", "60 gün"],
+    ["Sperm hücresinin hareket etmesini sağlayan yapı hangisidir?", "Kamçı", "Silier", "Sentriyol", "Koful"]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "biyoloji-embriyo-gelisimi",
+  "title": "Embriyo Gelişimi ve Doğum",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Zigotun gelişme sürecinde önce hangi bölünme çeşidi görülür?", "Mitoz", "Mayoz", "Döllenme", "Aşılanma"],
+    ["Zigotun rahim duvarına tutunması olayına ne denir?", "İmplantasyon", "Döllenme", "Yumurtlama", "Ovulasyon"],
+    ["Embriyoyu anne rahminde besleyen ve atıkları uzaklaştıran yapı hangisidir?", "Plasenta", "Amniyon kesesi", "Göbek kordonu", "Rahim ağzı"],
+    ["Bebeği anne karnında sarsıntılardan koruyan sıvı hangi yapının içindedir?", "Amniyon kesesi", "Plasenta", "Fallop tüpü", "Yumurtalık"],
+    ["Bebek ile plasenta arasındaki bağlantıyı sağlayan yapı hangisidir?", "Göbek kordonu", "Amniyon zarı", "Rahim duvarı", "Vajina"],
+    ["Doğuma kadar geçen süre yaklaşık kaç haftadır?", "38-40 hafta", "10-12 hafta", "20-22 hafta", "60-65 hafta"],
+    ["Gelişimin son evresinde bebeğe ne denir?", "Fetüs", "Zigot", "Gamet", "Morula"],
+    ["Embriyonun geliştiği organ hangisidir?", "Rahim", "Mide", "Akciğer", "Böbrek"]
+  ]
+}
