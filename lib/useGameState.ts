@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import type { GameState } from '@/lib/types';
 
 interface Options {
@@ -166,6 +166,9 @@ export function useGameState(pin: string, options: Options = {}) {
         return;
       }
 
+      // Supabase istemcisi yalnızca gerektiğinde indirilir; ilk sayfa yükü hafif kalır.
+      const { createClient } = await import('@supabase/supabase-js');
+      if (cancelled) return;
       client = createClient(config.supabaseUrl, config.supabaseAnonKey, {
         auth: { persistSession: false, autoRefreshToken: false },
         realtime: { params: { eventsPerSecond: 10 } },

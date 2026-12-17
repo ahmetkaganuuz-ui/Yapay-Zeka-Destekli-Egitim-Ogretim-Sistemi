@@ -98,7 +98,7 @@ export function RaceScene({ players }: { players: PublicPlayer[] }) {
     >
       {stars && (
         <mesh>
-          <sphereGeometry args={[40, 24, 24]} />
+          <sphereGeometry args={[40, 16, 16]} />
           <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} />
         </mesh>
       )}
@@ -151,7 +151,7 @@ export function RaceScene({ players }: { players: PublicPlayer[] }) {
               progress={player.progress}
               index={i}
             />
-            {i < 24 && (
+            {i < (fps ? 12 : 24) && (
               <Html center distanceFactor={16} position={[lane, 1.4, -player.progress * TRACK_LENGTH]}>
                 <div className="whitespace-nowrap rounded-full bg-space-900/80 px-2 py-0.5 text-[10px] font-semibold text-white">
                   {player.nickname}

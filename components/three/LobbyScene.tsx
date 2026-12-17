@@ -2,14 +2,13 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, OrbitControls } from '@react-three/drei';
+import { Sparkles, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Group, Mesh } from 'three';
 import { SceneCanvas } from './SceneCanvas';
 import { starTexture } from '@/lib/textures';
 import { PLANETS, type PlanetInfo } from '@/lib/planets';
 import { useFpsMode } from '@/lib/graphics';
-import { Sparkles } from '@react-three/drei';
 
 /** Güneş: parlak küre + ışık kaynağı. */
 function Sun() {
@@ -23,7 +22,7 @@ function Sun() {
   return (
     <group>
       <mesh ref={mesh}>
-                  <sphereGeometry args={[1.1, 24, 24]} />
+        <sphereGeometry args={[1.1, 24, 24]} />
         <meshBasicMaterial color="#ffb020" />
       </mesh>
       <pointLight intensity={60} color="#ffb020" distance={30} />
@@ -93,19 +92,6 @@ function Planet({
             <meshBasicMaterial color="#f3e2b3" transparent opacity={0.7} side={THREE.DoubleSide} />
           </mesh>
         )}
-        <Html center distanceFactor={16} position={[0, planet.radius + 0.28, 0]}>
-          <button
-            type="button"
-            onClick={() => onSelect(planet)}
-            className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold transition ${
-              active
-                ? 'border-neon-cyan bg-neon-cyan/25 text-white'
-                : 'border-white/20 bg-space-900/75 text-white/85 hover:border-neon-cyan/60'
-            }`}
-          >
-            {planet.name}
-          </button>
-        </Html>
       </group>
     </group>
   );
@@ -114,6 +100,8 @@ function Planet({
 /**
  * Lobi bekleme sahnesi: öğrenciler öğretmenin oyunu başlatmasını beklerken
  * 3D güneş sistemini fareyle döndürüp gezegenlere tıklayarak bilgi kartı okur.
+ * Gezegen adları sahne içi Html yerine alttaki hafif düğmelerde gösterilir
+ * (her karede DOM güncellemesi yapılmaz).
  */
 export function LobbyScene() {
   const stars = useMemo(() => starTexture(), []);
@@ -135,7 +123,7 @@ export function LobbyScene() {
 
         {stars && (
           <mesh>
-            <sphereGeometry args={[46, 24, 24]} />
+            <sphereGeometry args={[46, 16, 16]} />
             <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} />
           </mesh>
         )}
@@ -158,7 +146,7 @@ export function LobbyScene() {
       </SceneCanvas>
 
       {!selected && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center">
+        <div className="pointer-events-none absolute inset-x-0 top-2 flex justify-center">
           <span className="rounded-full bg-space-900/85 px-3 py-1 text-[11px] font-semibold text-white/85">
             🪐 Gezegenlere tıkla → bilgi kartı · fareyle sürükle → döndür
           </span>
@@ -166,7 +154,7 @@ export function LobbyScene() {
       )}
 
       {selected && (
-        <div className="absolute bottom-2 left-2 right-2 mx-auto max-w-md rounded-2xl border border-neon-cyan/40 bg-space-900/95 p-3 shadow-xl backdrop-blur sm:left-3 sm:right-auto">
+        <div className="absolute left-2 right-2 top-2 mx-auto max-w-md rounded-2xl border border-neon-cyan/40 bg-space-900/95 p-3 shadow-xl backdrop-blur sm:left-3 sm:right-auto">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2">
               <span
@@ -185,12 +173,35 @@ export function LobbyScene() {
               ✕
             </button>
           </div>
-          <p className="mt-1 text-[11px] font-semibold text-neon-cyan">
-            Çap: {selected.diameter}
-          </p>
+          <p className="mt-1 text-[11px] font-semibold text-neon-cyan">Çap: {selected.diameter}</p>
           <p className="mt-1 text-xs leading-relaxed text-white/75">{selected.fact}</p>
         </div>
       )}
+
+      <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+        {PLANETS.map((planet) => {
+          const active = selected?.id === planet.id;
+          return (
+            <button
+              key={planet.id}
+              type="button"
+              onClick={() => setSelected(active ? null : planet)}
+              className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                active
+                  ? 'border-neon-cyan bg-neon-cyan/20 text-white'
+                  : 'border-white/15 bg-white/5 text-white/75 hover:border-neon-cyan/50'
+              }`}
+            >
+              <span
+                className="inline-block h-2.5 w-2.5 rounded-full"
+                style={{ backgroundColor: planet.color }}
+                aria-hidden
+              />
+              {planet.name}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

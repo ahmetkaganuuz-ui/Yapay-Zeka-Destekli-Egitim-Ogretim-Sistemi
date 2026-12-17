@@ -218,7 +218,7 @@ export function StationScene({ teams }: { teams: TeamState[] }) {
 
       {stars && (
         <mesh>
-          <sphereGeometry args={[46, 24, 24]} />
+          <sphereGeometry args={[46, 16, 16]} />
           <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} />
         </mesh>
       )}

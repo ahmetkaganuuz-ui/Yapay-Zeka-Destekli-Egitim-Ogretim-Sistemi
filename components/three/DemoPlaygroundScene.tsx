@@ -94,7 +94,7 @@ export function DemoPlaygroundScene({ skin }: { skin: string }) {
       <SceneCanvas cameraPosition={[0, 3.4, 6.4]} className="h-[320px] w-full sm:h-[400px]">
         {stars && (
           <mesh>
-            <sphereGeometry args={[40, 24, 24]} />
+            <sphereGeometry args={[40, 16, 16]} />
             <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} />
           </mesh>
         )}

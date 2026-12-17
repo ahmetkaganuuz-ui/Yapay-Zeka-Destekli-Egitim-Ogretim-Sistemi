@@ -102,7 +102,7 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
               phase={i * 0.8}
             />
 
-            {i < 24 && (
+            {i < (fps ? 12 : 24) && (
               <Html center distanceFactor={14} position={[0, 0.35 + blocks * 0.32 + 0.8, 0]}>
                 <div className="whitespace-nowrap rounded-full bg-space-900/80 px-2 py-0.5 text-[10px] font-semibold text-neon-lime">
                   {player.nickname} · {blocks} blok
