@@ -15,14 +15,20 @@ export function OPTIONS() {
  *
  * AI sağlayıcısı gerektirmez; jüri sunumu bu kütüphaneden çalışır.
  */
+// Kütüphane dosyaları derleme anında sabittir; CDN önbelleğiyle her istekte
+// 257 dosyanın özeti tekrar hesaplanmaz.
+const CACHE_HEADERS = {
+  'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+};
+
 export function GET(request: NextRequest) {
   const id = request.nextUrl.searchParams.get('id');
   if (id) {
     const quiz = getCatalogQuiz(id);
     if (!quiz) return errorJson('Oyun bulunamadı.', 404);
-    return json(quiz);
+    return json(quiz, 200, CACHE_HEADERS);
   }
 
   const query = request.nextUrl.searchParams.get('q') ?? '';
-  return json({ total: CATALOG.length, quizzes: searchCatalog(query) });
+  return json({ total: CATALOG.length, quizzes: searchCatalog(query) }, 200, CACHE_HEADERS);
 }

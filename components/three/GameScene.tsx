@@ -17,10 +17,68 @@ interface GameSceneProps {
   teams?: TeamState[] | null;
 }
 
+/** Sahnede görsel bir değişiklik var mı? Puan/seri değişimi sahneyi etkilemez. */
+function samePlayers(a: PublicPlayer[], b: PublicPlayer[], includeScore: boolean): boolean {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    const x = a[i];
+    const y = b[i];
+    if (x === y) continue;
+    if (
+      x.id !== y.id ||
+      x.nickname !== y.nickname ||
+      x.selectedSkin !== y.selectedSkin ||
+      x.step !== y.step ||
+      x.progress !== y.progress ||
+      x.summit !== y.summit ||
+      (includeScore && x.score !== y.score)
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function sameTeams(a: TeamState[] | null | undefined, b: TeamState[] | null | undefined): boolean {
+  if (!a && !b) return true;
+  if (!a || !b) return false;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    const x = a[i];
+    const y = b[i];
+    if (x === y) continue;
+    if (
+      x.id !== y.id ||
+      x.name !== y.name ||
+      x.color !== y.color ||
+      x.score !== y.score ||
+      x.correctCount !== y.correctCount ||
+      x.modules !== y.modules ||
+      x.members !== y.members ||
+      x.progress !== y.progress ||
+      x.leading !== y.leading
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function sameSceneProps(prev: GameSceneProps, next: GameSceneProps): boolean {
+  if (prev.mode !== next.mode || prev.status !== next.status) return false;
+  // Lobide oyuncular gösterilmez; beklerken veri değişse de sahne aynı kalır.
+  if (next.status === 'waiting') return true;
+  const includeScore = next.status === 'finished';
+  if (!samePlayers(prev.players, next.players, includeScore)) return false;
+  if (next.mode === 'station') return sameTeams(prev.teams, next.teams);
+  return true;
+}
+
 /**
  * Aktif oyun moduna göre doğru 3D sahneyi seçer.
  * Lobide güneş sistemi keşif ekranı, sonuçta podyum gösterilir.
- * memo: oyuncu listesi değişmedikçe sahne yeniden çizilmez.
+ * memo (özel karşılaştırma): sahnede görsel değişiklik yoksa yeniden çizilmez.
  */
 export const GameScene = memo(function GameScene({ mode, status, players, teams }: GameSceneProps) {
   if (status === 'waiting') return <LobbyScene />;
@@ -36,4 +94,4 @@ export const GameScene = memo(function GameScene({ mode, status, players, teams 
     default:
       return <TowerClimbScene players={players} />;
   }
-});
+}, sameSceneProps);

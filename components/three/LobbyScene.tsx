@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -116,7 +116,7 @@ function Planet({
  * 3D güneş sistemini fareyle döndürüp gezegenlere tıklayarak bilgi kartı okur.
  */
 export function LobbyScene() {
-  const stars = starTexture();
+  const stars = useMemo(() => starTexture(), []);
   const fps = useFpsMode();
   const [selected, setSelected] = useState<PlanetInfo | null>(null);
 

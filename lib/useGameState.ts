@@ -55,6 +55,7 @@ export function useGameState(pin: string, options: Options = {}) {
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inFlight = useRef(false);
   const pending = useRef(false);
+  const lastPayload = useRef<string | null>(null);
 
   const refresh = useCallback(async () => {
     // Aynı anda birden fazla istek gitmesin; sonuç gelince sıradaki çalışır.
@@ -71,9 +72,15 @@ export function useGameState(pin: string, options: Options = {}) {
       const payload = await response.json();
       if (!mounted.current) return;
       if (!response.ok) {
+        lastPayload.current = null;
         setError(payload?.error ?? 'Oyun bulunamadı.');
       } else {
-        setState(payload as GameState);
+        // Veri değişmediyse aynı referansı koru: sayfa ve 3D sahne boşuna yeniden çizilmez.
+        const serialized = JSON.stringify(payload);
+        if (serialized !== lastPayload.current) {
+          lastPayload.current = serialized;
+          setState(payload as GameState);
+        }
         setError(null);
       }
     } catch {
