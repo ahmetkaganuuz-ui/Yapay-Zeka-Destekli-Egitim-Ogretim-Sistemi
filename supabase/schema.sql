@@ -36,7 +36,7 @@ create table if not exists public.quizzes (
   title text not null,
   subject text not null default 'Genel',
   difficulty text not null default 'medium' check (difficulty in ('easy', 'medium', 'hard')),
-  game_mode text not null default 'tower' check (game_mode in ('tower', 'race', 'defense')),
+  game_mode text not null default 'tower' check (game_mode in ('tower', 'race', 'defense', 'station')),
   created_at timestamptz not null default now()
 );
 
@@ -66,7 +66,7 @@ create table if not exists public.game_sessions (
   id uuid primary key default gen_random_uuid(),
   quiz_id uuid not null references public.quizzes (id) on delete cascade,
   pin_code text not null unique check (pin_code ~ '^[0-9]{6}$'),
-  game_mode text not null default 'tower' check (game_mode in ('tower', 'race', 'defense')),
+  game_mode text not null default 'tower' check (game_mode in ('tower', 'race', 'defense', 'station')),
   status text not null default 'waiting' check (status in ('waiting', 'active', 'finished')),
   current_question_index integer not null default 0,
   question_started_at timestamptz,
@@ -83,6 +83,8 @@ create table if not exists public.players (
   id uuid primary key default gen_random_uuid(),
   session_id uuid not null references public.game_sessions (id) on delete cascade,
   nickname text not null check (char_length(nickname) between 1 and 24),
+  -- Öğrencinin gerçek adı (öğretmen özetinde görünür)
+  real_name text not null default '',
   selected_skin text not null default 'astro',
   score integer not null default 0,
   correct_count integer not null default 0,
@@ -92,6 +94,8 @@ create table if not exists public.players (
   position_3d jsonb not null default '{"progress":0,"step":0}'::jsonb,
   -- Verilen cevaplar: {"0": 2, "1": 0}  (soru indeksi -> seçenek indeksi)
   answers jsonb not null default '{}'::jsonb,
+  -- Cevap süreleri (ms): {"0": 4200, "1": 9100}
+  answer_ms jsonb not null default '{}'::jsonb,
   joined_at timestamptz not null default now()
 );
 

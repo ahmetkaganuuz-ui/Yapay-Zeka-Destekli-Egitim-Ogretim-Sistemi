@@ -37,12 +37,20 @@ export interface DataStore {
     sessionId: string,
     patch: Partial<Pick<GameSession, 'status' | 'currentQuestionIndex' | 'questionStartedAt'>>,
   ): Promise<void>;
-  addPlayer(sessionId: string, nickname: string, skin: string, accountId?: string | null): Promise<Player>;
+  addPlayer(
+    sessionId: string,
+    nickname: string,
+    skin: string,
+    accountId?: string | null,
+    realName?: string,
+  ): Promise<Player>;
   getPlayers(sessionId: string): Promise<Player[]>;
   getPlayer(playerId: string): Promise<Player | null>;
   updatePlayer(
     playerId: string,
-    patch: Partial<Pick<Player, 'score' | 'correctCount' | 'streak' | 'bestStreak' | 'position3d' | 'answers'>>,
+    patch: Partial<
+      Pick<Player, 'score' | 'correctCount' | 'streak' | 'bestStreak' | 'position3d' | 'answers' | 'answerMs'>
+    >,
   ): Promise<void>;
 }
 
@@ -154,12 +162,13 @@ const memoryStore: DataStore = {
     if (!session) return;
     db.sessions.set(sessionId, { ...session, ...patch });
   },
-  async addPlayer(sessionId, nickname, skin) {
+  async addPlayer(sessionId, nickname, skin, _accountId, realName) {
     const db = memoryDb();
     const player: Player = {
       id: crypto.randomUUID(),
       sessionId,
       nickname,
+      realName: realName ?? '',
       selectedSkin: skin,
       score: 0,
       correctCount: 0,
@@ -167,6 +176,7 @@ const memoryStore: DataStore = {
       bestStreak: 0,
       position3d: { progress: 0, step: 0 },
       answers: {},
+      answerMs: {},
       joinedAt: new Date().toISOString(),
     };
     db.players.set(player.id, player);
@@ -407,14 +417,15 @@ const postgresStore: DataStore = {
     `;
   },
 
-  async addPlayer(sessionId, nickname, skin, accountId) {
+  async addPlayer(sessionId, nickname, skin, accountId, realName) {
     try {
       // Hesap silinmişse (eski çerez) bağlantı null olarak yazılır, istek düşmez.
       const rows = (await sqlClient()`
-        insert into public.players (session_id, nickname, selected_skin, account_id)
+        insert into public.players (session_id, nickname, real_name, selected_skin, account_id)
         values (
           ${sessionId},
           ${nickname},
+          ${realName ?? ''},
           ${skin},
           (select a.id from public.accounts a where a.id = ${accountId ?? null}::uuid)
         )
@@ -451,13 +462,15 @@ const postgresStore: DataStore = {
     const bestStreak = patch.bestStreak ?? null;
     const position3d = patch.position3d !== undefined ? JSON.stringify(patch.position3d) : null;
     const answers = patch.answers !== undefined ? JSON.stringify(patch.answers) : null;
+    const answerMs = patch.answerMs !== undefined ? JSON.stringify(patch.answerMs) : null;
     if (
       score === null &&
       correctCount === null &&
       streak === null &&
       bestStreak === null &&
       position3d === null &&
-      answers === null
+      answers === null &&
+      answerMs === null
     ) {
       return;
     }
@@ -468,7 +481,8 @@ const postgresStore: DataStore = {
         streak = coalesce(${streak}::int, streak),
         best_streak = coalesce(${bestStreak}::int, best_streak),
         position_3d = coalesce(${position3d}::jsonb, position_3d),
-        answers = coalesce(${answers}::jsonb, answers)
+        answers = coalesce(${answers}::jsonb, answers),
+        answer_ms = coalesce(${answerMs}::jsonb, answer_ms)
       where id = ${playerId}
     `;
   },

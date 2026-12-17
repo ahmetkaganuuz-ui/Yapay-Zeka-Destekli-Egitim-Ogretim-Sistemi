@@ -28,6 +28,7 @@ export async function GET(request: NextRequest, { params }: { params: { pin: str
 interface ActionBody {
   action?: string;
   nickname?: string;
+  realName?: string;
   skin?: string;
   playerId?: string;
   optionIndex?: number;
@@ -63,6 +64,15 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         return errorJson('Bu takma ad uygun değil. Lütfen başka bir ad seç.');
       }
 
+      // Gerçek ad zorunlu: öğretmen özetinde ad soyad + (takma ad) görünür.
+      const realName = String(body.realName ?? '').replace(/\s+/g, ' ').trim();
+      if (realName.length < 2 || realName.length > 40) {
+        return errorJson('Adını ve soyadını 2-40 karakter olarak gir.');
+      }
+      if (hasOffensiveName(realName)) {
+        return errorJson('Bu ad uygun değil. Lütfen gerçek adını gir.');
+      }
+
       const players = await store.getPlayers(session.id);
       if (players.length >= 60) return errorJson('Oda dolu (en fazla 60 oyuncu).', 409);
       if (players.some((p) => p.nickname.toLowerCase() === nickname.toLowerCase())) {
@@ -71,7 +81,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
 
       const skin = String(body.skin ?? 'astro');
       try {
-        const player = await store.addPlayer(session.id, nickname, skin, currentAccountId());
+        const player = await store.addPlayer(session.id, nickname, skin, currentAccountId(), realName);
         clearSessionCache(session.id);
         return json({ playerId: player.id, nickname: player.nickname, skin: player.selectedSkin }, 201);
       } catch (error) {
@@ -169,6 +179,8 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
 
       const score = player.score + gained;
       const answers = { ...player.answers, [questionKey]: optionIndex };
+      // Öğretmen özeti için cevap süresi kaydedilir (ms).
+      const answerMs = { ...(player.answerMs ?? {}), [questionKey]: Math.round(elapsedMs) };
 
       await store.updatePlayer(player.id, {
         score,
@@ -176,11 +188,13 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         streak: nextStreak,
         bestStreak: Math.max(player.bestStreak, nextStreak),
         answers,
+        answerMs,
         position3d: stepPosition(nextStep),
       });
 
       const summit = nextStep >= PLAY.summitSteps;
-      if (summit) {
+      // Takım modunda oyun bireysel zirveyle değil, tüm sorular bitince sona erer.
+      if (summit && session.gameMode !== 'station') {
         await store.updateSession(session.id, { status: 'finished' as SessionStatus });
       }
       clearSessionCache(session.id);

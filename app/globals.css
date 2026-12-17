@@ -316,3 +316,170 @@ html[data-theme='light'] select option {
   color: #0f172a;
   background-color: #ffffff;
 }
+
+/* ---------------------------------------------------------------- */
+/*  YÃ¼ksek kontrast modu (akÄ±llÄ± tahta / az gÃ¶ren Ã¶ÄŸrenciler)        */
+/* ---------------------------------------------------------------- */
+
+html[data-contrast='high'] body {
+  color: #ffffff;
+}
+html[data-contrast='high'] .card {
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html[data-contrast='high'] [class*='text-white/'] {
+  color: #ffffff !important;
+}
+html[data-contrast='high'] .text-white {
+  color: #ffffff !important;
+}
+html[data-contrast='high'] .bg-orbs {
+  display: none;
+}
+html[data-contrast='high'] [class*='bg-space-'],
+html[data-contrast='high'] [class*='bg-white/5'],
+html[data-contrast='high'] [class*='bg-white/10'] {
+  background-color: #000000 !important;
+}
+html[data-contrast='high'] [class*='border-white/'] {
+  border-color: #ffffff !important;
+}
+html[data-contrast='high'] .input {
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+}
+html[data-contrast='high'] .btn-secondary {
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+}
+html[data-contrast='high'] .btn-primary {
+  background: #ffe600 !important;
+  color: #000000 !important;
+}
+html[data-contrast='high'] .btn-danger {
+  background: #ff2d92 !important;
+  color: #000000 !important;
+}
+html[data-contrast='high'] .badge {
+  background-color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  color: #ffffff !important;
+}
+html[data-contrast='high'] .label {
+  color: #ffffff !important;
+}
+html[data-contrast='high'] a {
+  text-decoration: underline;
+}
+html[data-contrast='high'] .text-neon-cyan {
+  color: #7ff3ff !important;
+}
+html[data-contrast='high'] .text-neon-lime {
+  color: #c8ff5c !important;
+}
+html[data-contrast='high'] .text-neon-amber {
+  color: #ffd24a !important;
+}
+html[data-contrast='high'] .text-neon-pink {
+  color: #ff7ab8 !important;
+}
+
+/* YÃ¼ksek kontrast + parlak tema */
+html[data-theme='light'][data-contrast='high'] body {
+  color: #000000;
+}
+html[data-theme='light'][data-contrast='high'] .card {
+  background-color: #ffffff !important;
+  border: 2px solid #000000 !important;
+}
+html[data-theme='light'][data-contrast='high'] [class*='text-white/'],
+html[data-theme='light'][data-contrast='high'] .text-white {
+  color: #000000 !important;
+}
+html[data-theme='light'][data-contrast='high'] [class*='bg-space-'],
+html[data-theme='light'][data-contrast='high'] [class*='bg-white/5'],
+html[data-theme='light'][data-contrast='high'] [class*='bg-white/10'] {
+  background-color: #ffffff !important;
+}
+html[data-theme='light'][data-contrast='high'] [class*='border-white/'] {
+  border-color: #000000 !important;
+}
+html[data-theme='light'][data-contrast='high'] .input,
+html[data-theme='light'][data-contrast='high'] .btn-secondary {
+  background-color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+}
+html[data-theme='light'][data-contrast='high'] .btn-primary {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+html[data-theme='light'][data-contrast='high'] .badge {
+  background-color: #ffffff !important;
+  border: 1px solid #000000 !important;
+  color: #000000 !important;
+}
+html[data-theme='light'][data-contrast='high'] .label {
+  color: #000000 !important;
+}
+html[data-theme='light'][data-contrast='high'] .text-neon-cyan {
+  color: #005a6b !important;
+}
+html[data-theme='light'][data-contrast='high'] .text-neon-lime {
+  color: #2c4a00 !important;
+}
+html[data-theme='light'][data-contrast='high'] .text-neon-amber {
+  color: #7a3b00 !important;
+}
+html[data-theme='light'][data-contrast='high'] .text-neon-pink {
+  color: #9d174d !important;
+}
+
+/* ---------------------------------------------------------------- */
+/*  Ã–ÄŸretmen Ã¶zeti yazdÄ±rma / PDF                                   */
+/* ---------------------------------------------------------------- */
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #teacher-report,
+  #teacher-report * {
+    visibility: visible;
+  }
+  #teacher-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  #teacher-report * {
+    color: #000000 !important;
+    border-color: #b0b0b0 !important;
+  }
+  #teacher-report .no-print {
+    display: none !important;
+  }
+  #teacher-report .heat-bar > div {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -2,6 +2,8 @@ import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
 import { PLAY, progressForStep, readStep } from '@/lib/gameplay';
 import { clearSessionCache, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
+import { buildTeams, pickWinnerTeam } from '@/lib/teams';
+import { buildTeacherReport } from '@/lib/report';
 
 export interface StateOptions {
   playerId?: string | null;
@@ -95,7 +97,15 @@ export async function buildGameState(
     ? (players.find((p) => p.id === options.playerId) ?? null)
     : null;
 
-  const winnerPlayer = session.status === 'finished' ? pickWinner(players) : null;
+  const isStation = session.gameMode === 'station';
+  const teams = isStation ? buildTeams(players) : null;
+  const winnerTeam = isStation && session.status === 'finished' ? pickWinnerTeam(teams) : null;
+  const winnerPlayer = session.status === 'finished' && !isStation ? pickWinner(players) : null;
+  // Öğretmen özeti yalnızca ev sahibine ve oyun bitince gönderilir.
+  const report =
+    isHost && session.status === 'finished'
+      ? buildTeacherReport(players, questions, quiz?.subject ?? 'Genel')
+      : null;
 
   const state: GameState = {
     session: {
@@ -130,6 +140,9 @@ export async function buildGameState(
       stepsPerCorrect: PLAY.stepsPerCorrect,
       fastStepBonus: PLAY.fastStepBonus,
     },
+    teams,
+    winnerTeam,
+    report,
   };
 
   return { state, hostToken: session.hostToken };

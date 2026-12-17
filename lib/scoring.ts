@@ -65,6 +65,7 @@ export function mapPlayerRow(row: {
   id: string;
   session_id: string;
   nickname: string;
+  real_name?: string | null;
   selected_skin: string;
   score: number;
   correct_count: number;
@@ -72,6 +73,7 @@ export function mapPlayerRow(row: {
   best_streak: number;
   position_3d: unknown;
   answers: unknown;
+  answer_ms?: unknown;
   joined_at: string;
 }): Player {
   const pos = (row.position_3d ?? {}) as {
@@ -82,6 +84,7 @@ export function mapPlayerRow(row: {
     id: row.id,
     sessionId: row.session_id,
     nickname: row.nickname,
+    realName: row.real_name ?? '',
     selectedSkin: row.selected_skin,
     score: row.score,
     correctCount: row.correct_count,
@@ -92,6 +95,7 @@ export function mapPlayerRow(row: {
       step: Number(pos.step ?? 0),
     },
     answers: (row.answers ?? {}) as Record<string, number>,
+    answerMs: (row.answer_ms ?? {}) as Record<string, number>,
     joinedAt: row.joined_at,
   };
 }
@@ -101,5 +105,5 @@ export function assertDifficulty(value: unknown): Difficulty {
 }
 
 export function assertGameMode(value: unknown): GameMode {
-  return value === 'tower' || value === 'race' || value === 'defense' ? value : 'tower';
+  return value === 'tower' || value === 'race' || value === 'defense' || value === 'station' ? value : 'tower';
 }

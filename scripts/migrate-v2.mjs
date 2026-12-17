@@ -1,0 +1,45 @@
+// Tekrar çalıştırılabilir şema göçü:
+//  - game_mode kısıtına 'station' (takım uzay istasyonu) modu eklenir
+//  - players tablosuna real_name ve answer_ms sütunları eklenir
+// Kullanım: bun scripts/migrate-v2.mjs
+import fs from 'node:fs';
+import postgres from 'postgres';
+
+const env = fs.readFileSync('.env', 'utf8');
+const url = env.match(/^DATABASE_URL=(.*)$/m)?.[1]?.trim().replace(/^["']|["']$/g, '');
+if (!url) {
+  console.error('DATABASE_URL bulunamadı.');
+  process.exit(1);
+}
+
+const sql = postgres(url, { ssl: 'require', max: 1, prepare: false, onnotice: () => {} });
+
+await sql`alter table public.quizzes drop constraint if exists quizzes_game_mode_check`;
+await sql`
+  alter table public.quizzes
+  add constraint quizzes_game_mode_check
+  check (game_mode in ('tower', 'race', 'defense', 'station'))
+`;
+await sql`alter table public.game_sessions drop constraint if exists game_sessions_game_mode_check`;
+await sql`
+  alter table public.game_sessions
+  add constraint game_sessions_game_mode_check
+  check (game_mode in ('tower', 'race', 'defense', 'station'))
+`;
+await sql`alter table public.players add column if not exists real_name text not null default ''`;
+await sql`alter table public.players add column if not exists answer_ms jsonb not null default '{}'::jsonb`;
+
+const cols = await sql`
+  select column_name from information_schema.columns
+  where table_schema = 'public' and table_name = 'players'
+    and column_name in ('real_name', 'answer_ms')
+  order by 1
+`;
+const checks = await sql`
+  select conname, pg_get_constraintdef(oid) as def from pg_constraint
+  where conname in ('quizzes_game_mode_check', 'game_sessions_game_mode_check')
+  order by 1
+`;
+console.log('sütunlar:', cols.map((c) => c.column_name).join(', '));
+for (const check of checks) console.log(check.conname, '->', check.def);
+await sql.end();

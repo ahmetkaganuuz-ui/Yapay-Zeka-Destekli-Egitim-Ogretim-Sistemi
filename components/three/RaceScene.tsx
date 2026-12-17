@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import type { Group } from 'three';
 import { SceneCanvas } from './SceneCanvas';
 import { gridTexture, starTexture } from '@/lib/textures';
+import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
 
 const TRACK_LENGTH = 26;
@@ -87,6 +88,7 @@ export function RaceScene({ players }: { players: PublicPlayer[] }) {
   const totalWidth = Math.max(4, players.length * laneWidth);
   const track = useMemo(() => gridTexture('#0d1330', '#2de2ff', 8), []);
   const stars = useMemo(() => starTexture(), []);
+  const fps = useFpsMode();
 
   return (
     <SceneCanvas
@@ -132,8 +134,12 @@ export function RaceScene({ players }: { players: PublicPlayer[] }) {
       ))}
 
       <SpaceDecor />
-      <Sparkles count={70} scale={[totalWidth + 2, 5, 16]} position={[0, 3, -12]} size={2} speed={1.5} color="#ffffff" opacity={0.65} />
-      <Sparkles count={30} scale={[totalWidth + 4, 6, 14]} position={[0, 4, -10]} size={2.5} speed={1.8} color="#2de2ff" opacity={0.55} />
+      {!fps && (
+        <>
+          <Sparkles count={70} scale={[totalWidth + 2, 5, 16]} position={[0, 3, -12]} size={2} speed={1.5} color="#ffffff" opacity={0.65} />
+          <Sparkles count={30} scale={[totalWidth + 4, 6, 14]} position={[0, 4, -10]} size={2.5} speed={1.8} color="#2de2ff" opacity={0.55} />
+        </>
+      )}
 
       {players.map((player, i) => {
         const lane = (i - (players.length - 1) / 2) * laneWidth;

@@ -8,6 +8,7 @@ import { useCountdown } from '@/lib/useCountdown';
 import { readJson } from '@/lib/readJson';
 import { useI18n } from '@/lib/i18n';
 import { PLAY } from '@/lib/gameplay';
+import { TeacherReport } from '@/components/host/TeacherReport';
 
 export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
   const { t } = useI18n();
@@ -103,7 +104,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
       {session.status === 'waiting' && (
         <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
           <div className="card overflow-hidden p-0">
-            <GameScene mode={session.gameMode} status="waiting" players={players} />
+            <GameScene mode={session.gameMode} status="waiting" players={players} teams={state.teams} />
           </div>
           <div className="space-y-4">
             <div className="card">
@@ -158,7 +159,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
         <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
           <div className="space-y-4">
             <div className="card overflow-hidden p-0">
-              <GameScene mode={session.gameMode} status="active" players={players} />
+              <GameScene mode={session.gameMode} status="active" players={players} teams={state.teams} />
             </div>
 
             <div className="card">
@@ -230,6 +231,26 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
             <p className="text-xs font-bold uppercase tracking-widest text-white/45">
               {t('host.liveScore')}
             </p>
+            {state.teams && state.teams.length > 0 && (
+              <ul className="mt-3 space-y-1.5">
+                {state.teams.map((team, index) => (
+                  <li
+                    key={team.id}
+                    className="flex items-center justify-between rounded-xl border px-3 py-1.5 text-sm"
+                    style={{ borderColor: `${team.color}66`, backgroundColor: `${team.color}14` }}
+                  >
+                    <span className="font-semibold text-white/90">
+                      <span className="mr-1.5 text-[11px] text-white/40">{index + 1}.</span>
+                      {team.leading ? '👑 ' : ''}
+                      {team.name}
+                    </span>
+                    <span className="text-[11px] font-semibold" style={{ color: team.color }}>
+                      {team.modules} modül · {team.score}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <ul className="mt-3 space-y-2">
               {players.map((player, index) => (
                 <li key={player.id} className="rounded-xl bg-white/5 px-3 py-2">
@@ -262,9 +283,26 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
       {session.status === 'finished' && (
         <section className="mt-6 space-y-4">
           <div className="card overflow-hidden p-0">
-            <GameScene mode={session.gameMode} status="finished" players={players} />
+            <GameScene mode={session.gameMode} status="finished" players={players} teams={state.teams} />
           </div>
+
+          {/* Podyumun hemen altında öğretmene özel zorluk özeti */}
+          <TeacherReport report={state.report} title={session.title} pin={pin} />
+
           <div className="card">
+            {state.winnerTeam && (
+              <div className="mb-4 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-4">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-neon-amber">
+                  🏆 Kazanan takım
+                </p>
+                <p className="mt-0.5 text-lg font-black text-white">
+                  {state.winnerTeam.name} · {state.winnerTeam.modules} modül
+                </p>
+                <p className="text-[11px] font-semibold text-neon-amber">
+                  {state.winnerTeam.score} takım puanı · {state.winnerTeam.correctCount} doğru cevap
+                </p>
+              </div>
+            )}
             {state.winner && (
               <div className="mb-4 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-4">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-neon-amber">

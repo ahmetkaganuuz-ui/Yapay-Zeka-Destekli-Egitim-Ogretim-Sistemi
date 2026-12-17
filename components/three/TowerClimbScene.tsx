@@ -8,6 +8,7 @@ import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
 import { gridTexture, panelTexture } from '@/lib/textures';
 import { PLAY } from '@/lib/gameplay';
+import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
 
 const STEPS = PLAY.summitSteps;
@@ -55,6 +56,7 @@ export function TowerClimbScene({ players }: { players: PublicPlayer[] }) {
   const sorted = [...players].sort((a, b) => b.progress - a.progress);
   const tower = useMemo(() => panelTexture('#141d45', '#2de2ff', 2), []);
   const ground = useMemo(() => gridTexture('#0b1230', '#a3ff12', 6), []);
+  const fps = useFpsMode();
 
   return (
     <SceneCanvas
@@ -107,8 +109,12 @@ export function TowerClimbScene({ players }: { players: PublicPlayer[] }) {
         <meshStandardMaterial color="#ff2d92" emissive="#ff2d92" emissiveIntensity={0.35} />
       </mesh>
       <SummitHalo />
-      <Sparkles count={36} scale={[9, 12, 9]} position={[0, 4.5, 0]} size={3} speed={0.7} color="#a3ff12" />
-      <Sparkles count={18} scale={[7, 10, 7]} position={[0, 5, 0]} size={2.5} speed={0.4} color="#ffb020" />
+      {!fps && (
+        <>
+          <Sparkles count={36} scale={[9, 12, 9]} position={[0, 4.5, 0]} size={3} speed={0.7} color="#a3ff12" />
+          <Sparkles count={18} scale={[7, 10, 7]} position={[0, 5, 0]} size={2.5} speed={0.4} color="#ffb020" />
+        </>
+      )}
 
       {/* Karakterler */}
       {sorted.map((player, i) => {

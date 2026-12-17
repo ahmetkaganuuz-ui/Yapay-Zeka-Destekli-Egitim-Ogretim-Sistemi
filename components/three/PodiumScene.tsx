@@ -7,6 +7,7 @@ import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
 import { gridTexture } from '@/lib/textures';
+import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
 
 /** Podyumun üzerinde dönen ışık halkaları. */
@@ -48,6 +49,7 @@ const TIERS = [
 export function PodiumScene({ players }: { players: PublicPlayer[] }) {
   const top = [...players].sort((a, b) => b.score - a.score).slice(0, 3);
   const floor = useMemo(() => gridTexture('#0d1330', '#ffb020', 5), []);
+  const fps = useFpsMode();
 
   return (
     <SceneCanvas cameraPosition={[0, 4.2, 9]} className="h-[340px] w-full sm:h-[440px]">
@@ -98,9 +100,13 @@ export function PodiumScene({ players }: { players: PublicPlayer[] }) {
       </mesh>
 
       <PodiumRings />
-      <Sparkles count={80} scale={[12, 10, 8]} position={[0, 5, 0]} size={5} speed={1.6} color="#ffb020" opacity={0.9} />
-      <Sparkles count={60} scale={[14, 12, 9]} position={[0, 6, 0]} size={4} speed={2.2} color="#ff2d92" />
-      <Sparkles count={60} scale={[10, 8, 8]} position={[0, 4, 0]} size={4} speed={1.2} color="#2de2ff" />
+      {!fps && (
+        <>
+          <Sparkles count={80} scale={[12, 10, 8]} position={[0, 5, 0]} size={5} speed={1.6} color="#ffb020" opacity={0.9} />
+          <Sparkles count={60} scale={[14, 12, 9]} position={[0, 6, 0]} size={4} speed={2.2} color="#ff2d92" />
+          <Sparkles count={60} scale={[10, 8, 8]} position={[0, 4, 0]} size={4} speed={1.2} color="#2de2ff" />
+        </>
+      )}
     </SceneCanvas>
   );
 }

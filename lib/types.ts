@@ -1,5 +1,5 @@
 export type Difficulty = 'easy' | 'medium' | 'hard';
-export type GameMode = 'tower' | 'race' | 'defense';
+export type GameMode = 'tower' | 'race' | 'defense' | 'station';
 export type SessionStatus = 'waiting' | 'active' | 'finished';
 
 export interface Question {
@@ -38,6 +38,8 @@ export interface Player {
   id: string;
   sessionId: string;
   nickname: string;
+  /** Öğrencinin gerçek adı; yalnızca öğretmen özetinde görünür. */
+  realName: string;
   selectedSkin: string;
   score: number;
   correctCount: number;
@@ -45,7 +47,62 @@ export interface Player {
   bestStreak: number;
   position3d: { progress: number; step: number };
   answers: Record<string, number>;
+  /** Soru indeksi -> cevap süresi (ms). */
+  answerMs: Record<string, number>;
   joinedAt: string;
+}
+
+/** Takım modu (uzay istasyonu) takım durumu. */
+export interface TeamState {
+  id: string;
+  name: string;
+  color: string;
+  score: number;
+  correctCount: number;
+  /** Tamamlanan modül sayısı (güneş paneli, yaşam kapsülü, anten...). */
+  modules: number;
+  members: number;
+  progress: number;
+  /** İlk sırada mı? (lider) */
+  leading: boolean;
+}
+
+/** Öğretmen özeti: soru başına sınıf istatistikleri. */
+export interface QuestionStat {
+  index: number;
+  text: string;
+  correctOptionIndex: number;
+  answered: number;
+  correct: number;
+  wrong: number;
+  skipped: number;
+  avgMs: number;
+  wrongRate: number;
+}
+
+/** Öğretmen özeti: öğrenci başına döküm (gerçek ad + takma ad). */
+export interface StudentSummary {
+  id: string;
+  realName: string;
+  nickname: string;
+  score: number;
+  correctCount: number;
+  answered: number;
+  avgMs: number;
+  wrongQuestions: number[];
+}
+
+/** Yalnızca ev sahibine (öğretmen) gönderilen bitiş özeti. */
+export interface TeacherReport {
+  subject: string;
+  totalQuestions: number;
+  totalPlayers: number;
+  accuracy: number;
+  questionStats: QuestionStat[];
+  weak: QuestionStat[];
+  slowest: QuestionStat | null;
+  students: StudentSummary[];
+  feedback: string[];
 }
 
 /** Puanlamada kullanılan ham veri — şans faktörü içermez. */
@@ -99,6 +156,12 @@ export interface GameState {
   winner: PublicPlayer | null;
   /** Tırmanma oyununun kuralları — arayüz aynı sabitleri gösterir. */
   play: { questionSeconds: number; summitSteps: number; stepsPerCorrect: number; fastStepBonus: number };
+  /** Takım modu takımları (yalnızca station modunda dolu). */
+  teams: TeamState[] | null;
+  /** Takım modunda kazanan takım. */
+  winnerTeam: TeamState | null;
+  /** Öğretmen özeti; yalnızca host token ile ve oyun bitince dolar. */
+  report: TeacherReport | null;
 }
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
@@ -111,4 +174,5 @@ export const GAME_MODE_LABELS: Record<GameMode, string> = {
   tower: '3D Kule Tırmanışı',
   race: '3D Uzay Pist Yarışı',
   defense: '3D Kale Savunması',
+  station: '🤝 Uzay İstasyonu (Takım)',
 };

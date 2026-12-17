@@ -2,10 +2,12 @@
 
 import { LANG_LABELS, setStoredLang, useI18n, type Lang } from '@/lib/i18n';
 import { useTheme } from '@/lib/theme';
+import { useGraphics } from '@/lib/graphics';
 
 /** Tema (karanlık/parlak) ve dil (TR/EN/DE) seçicileri. */
 export function AppearanceMenu({ compact = false }: { compact?: boolean }) {
   const { theme, setTheme } = useTheme();
+  const { highContrast, fpsMode, setHighContrast, setFpsMode } = useGraphics();
   const { lang, t } = useI18n();
 
   if (compact) {
@@ -80,6 +82,43 @@ export function AppearanceMenu({ compact = false }: { compact?: boolean }) {
               </option>
             ))}
           </select>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 pt-4">
+        <p className="text-xs font-bold uppercase tracking-widest text-white/45">
+          {t('settings.access')}
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-space-900/40 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold">{t('settings.highContrast')}</span>
+              <button
+                type="button"
+                aria-pressed={highContrast}
+                className={highContrast ? 'btn-primary px-3 py-1 text-xs' : 'btn-secondary px-3 py-1 text-xs'}
+                onClick={() => setHighContrast(!highContrast)}
+              >
+                {highContrast ? t('settings.on') : t('settings.off')}
+              </button>
+            </div>
+            <p className="mt-1.5 text-[11px] text-white/50">{t('settings.contrastSub')}</p>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-space-900/40 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold">{t('settings.fps')}</span>
+              <button
+                type="button"
+                aria-pressed={fpsMode}
+                className={fpsMode ? 'btn-primary px-3 py-1 text-xs' : 'btn-secondary px-3 py-1 text-xs'}
+                onClick={() => setFpsMode(!fpsMode)}
+              >
+                {fpsMode ? t('settings.on') : t('settings.off')}
+              </button>
+            </div>
+            <p className="mt-1.5 text-[11px] text-white/50">{t('settings.fpsSub')}</p>
+          </div>
         </div>
       </div>
     </section>

@@ -13,6 +13,7 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
   const { t } = useI18n();
   const [pin, setPin] = useState(initialPin);
   const [nickname, setNickname] = useState('');
+  const [realName, setRealName] = useState('');
   const [skin, setSkin] = useState(SKINS[0].id);
   const [error, setError] = useState<string | null>(null);
   const [joining, setJoining] = useState(false);
@@ -37,6 +38,15 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
       setError(t('play.errPin'));
       return;
     }
+    const cleanRealName = realName.replace(/\s+/g, ' ').trim();
+    if (cleanRealName.length < 2) {
+      setError(t('play.errRealName'));
+      return;
+    }
+    if (hasOffensiveName(cleanRealName)) {
+      setError(t('play.errRealName'));
+      return;
+    }
     if (nickname.trim().length < 1) {
       setError(t('play.errNick'));
       return;
@@ -52,7 +62,7 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
       const response = await fetch(`/api/games/${pin}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'join', nickname: nickname.trim(), skin }),
+        body: JSON.stringify({ action: 'join', nickname: nickname.trim(), realName: cleanRealName, skin }),
       });
       const payload = await readJson<{
         playerId: string;
@@ -98,6 +108,16 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
               onChange={(event) => setPin(event.target.value.replace(/\D/g, '').slice(0, 6))}
               placeholder="000000"
             />
+            <label className="label mt-4">{t('play.realName')}</label>
+            <input
+              className="input"
+              value={realName}
+              maxLength={40}
+              onChange={(event) => setRealName(event.target.value)}
+              placeholder={t('play.realNamePlaceholder')}
+              autoComplete="name"
+            />
+            <p className="mt-1 text-[11px] text-white/40">{t('play.realNameNote')}</p>
             <label className="label mt-4">{t('play.nick')}</label>
             <input
               className="input"

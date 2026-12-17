@@ -7,6 +7,7 @@ import type { Mesh } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
 import { grassTexture, panelTexture, waveTexture } from '@/lib/textures';
+import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
 
 const MAX_BLOCKS = 12;
@@ -40,6 +41,7 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
   const sea = useMemo(() => waveTexture('#0a1a3a', '#2de2ff', 8), []);
   const grass = useMemo(() => grassTexture(), []);
   const block = useMemo(() => panelTexture('#1d2a5c', '#2de2ff', 1), []);
+  const fps = useFpsMode();
 
   return (
     <SceneCanvas
@@ -111,8 +113,12 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
         );
       })}
 
-      <Sparkles count={54} scale={[14, 6, 14]} size={2.5} speed={0.6} color="#a3ff12" />
-      <Sparkles count={24} scale={[12, 5, 12]} size={2} speed={0.4} color="#2de2ff" opacity={0.6} />
+      {!fps && (
+        <>
+          <Sparkles count={54} scale={[14, 6, 14]} size={2.5} speed={0.6} color="#a3ff12" />
+          <Sparkles count={24} scale={[12, 5, 12]} size={2} speed={0.4} color="#2de2ff" opacity={0.6} />
+        </>
+      )}
     </SceneCanvas>
   );
 }

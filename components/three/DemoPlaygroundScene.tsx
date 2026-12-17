@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { SceneCanvas } from './SceneCanvas';
 import { SkinCharacter } from './SkinCharacter';
 import { gridTexture, panelTexture, starTexture } from '@/lib/textures';
+import { useFpsMode } from '@/lib/graphics';
 
 /**
  * Deneme modu sahnesi: karakter sorularla değil, WASD / ok tuşlarıyla
@@ -79,6 +80,7 @@ export function DemoPlaygroundScene({ skin }: { skin: string }) {
   const ground = useMemo(() => gridTexture('#0b1230', '#2de2ff', 8), []);
   const stars = useMemo(() => starTexture(), []);
   const pillar = useMemo(() => panelTexture('#141d45', '#ff2d92', 1), []);
+  const fps = useFpsMode();
 
   const pillars: Array<[number, number]> = [
     [-8, -8],
@@ -129,8 +131,12 @@ export function DemoPlaygroundScene({ skin }: { skin: string }) {
           </mesh>
         ))}
 
-        <Sparkles count={50} scale={[18, 6, 18]} position={[0, 3, 0]} size={2.5} speed={0.5} color="#2de2ff" opacity={0.6} />
-        <Sparkles count={26} scale={[16, 5, 16]} position={[0, 2.5, 0]} size={2} speed={0.4} color="#ff2d92" opacity={0.5} />
+        {!fps && (
+          <>
+            <Sparkles count={50} scale={[18, 6, 18]} position={[0, 3, 0]} size={2.5} speed={0.5} color="#2de2ff" opacity={0.6} />
+            <Sparkles count={26} scale={[16, 5, 16]} position={[0, 2.5, 0]} size={2} speed={0.4} color="#ff2d92" opacity={0.5} />
+          </>
+        )}
 
         <PlayerRig skin={skin} />
       </SceneCanvas>

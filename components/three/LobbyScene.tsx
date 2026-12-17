@@ -1,137 +1,196 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Html, OrbitControls, Sparkles } from '@react-three/drei';
+import { Html, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
-import type { Group } from 'three';
-import { SkinCharacter } from './SkinCharacter';
+import type { Group, Mesh } from 'three';
 import { SceneCanvas } from './SceneCanvas';
-import { gridTexture, starTexture } from '@/lib/textures';
-import type { PublicPlayer } from '@/lib/types';
+import { starTexture } from '@/lib/textures';
+import { PLANETS, type PlanetInfo } from '@/lib/planets';
+import { useFpsMode } from '@/lib/graphics';
+import { Sparkles } from '@react-three/drei';
 
-/** Sahnenin üzerinde dönen gezegen yörüngeleri. */
-function LobbyOrbits() {
-  const group = useRef<Group>(null);
-  useFrame((state, delta) => {
-    if (group.current) group.current.rotation.y += delta * 0.35;
+/** Güneş: parlak küre + ışık kaynağı. */
+function Sun() {
+  const mesh = useRef<Mesh>(null);
+  useFrame((state) => {
+    if (mesh.current) {
+      const pulse = 1 + Math.sin(state.clock.elapsedTime * 1.6) * 0.03;
+      mesh.current.scale.setScalar(pulse);
+    }
   });
-  const planets = [
-    { r: 5.2, y: 3.2, size: 0.26, color: '#ff2d92' },
-    { r: 6.1, y: 4.1, size: 0.2, color: '#2de2ff' },
-    { r: 4.4, y: 4.6, size: 0.17, color: '#ffb020' },
-  ];
   return (
-    <group ref={group}>
-      {planets.map((planet, index) => {
-        const angle = (index / planets.length) * Math.PI * 2;
-        return (
-          <mesh
-            key={index}
-            position={[Math.cos(angle) * planet.r, planet.y, Math.sin(angle) * planet.r]}
-          >
-            <sphereGeometry args={[planet.size, 18, 18]} />
-            <meshStandardMaterial
-              color={planet.color}
-              emissive={planet.color}
-              emissiveIntensity={0.8}
-            />
-          </mesh>
-        );
-      })}
+    <group>
+      <mesh ref={mesh}>
+        <sphereGeometry args={[1.1, 32, 32]} />
+        <meshBasicMaterial color="#ffb020" />
+      </mesh>
+      <pointLight intensity={60} color="#ffb020" distance={30} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[1.3, 1.42, 48]} />
+        <meshBasicMaterial color="#ffd24a" transparent opacity={0.5} side={THREE.DoubleSide} />
+      </mesh>
     </group>
   );
 }
 
-function LobbyRing({ players }: { players: PublicPlayer[] }) {
-  const radius = Math.max(2.2, Math.min(4.4, players.length * 0.32));
+/** Tek gezegen: yörüngesinde döner, tıklanınca bilgi kartı açılır. */
+function Planet({
+  planet,
+  index,
+  active,
+  onSelect,
+}: {
+  planet: PlanetInfo;
+  index: number;
+  active: boolean;
+  onSelect: (planet: PlanetInfo) => void;
+}) {
+  const orbitRef = useRef<Group>(null);
+  const spinRef = useRef<Mesh>(null);
+  const initialAngle = (index / PLANETS.length) * Math.PI * 2;
+
+  useFrame((_, delta) => {
+    if (orbitRef.current) orbitRef.current.rotation.y += delta * planet.speed * 0.35;
+    if (spinRef.current) spinRef.current.rotation.y += delta * 0.8;
+  });
 
   return (
-    <group position={[0, 0, 0]}>
-      {players.map((player, index) => {
-        const angle = (index / Math.max(1, players.length)) * Math.PI * 2;
-        return (
-          <group
-            key={player.id}
-            position={[Math.cos(angle) * radius, 0, Math.sin(angle) * radius]}
-          >
-            <SkinCharacter skin={player.selectedSkin} phase={index * 0.9} scale={0.9} />
-            {players.length <= 24 && (
-              <Html center distanceFactor={10} position={[0, 1.5, 0]}>
-                <div className="whitespace-nowrap rounded-full border border-white/20 bg-space-900/85 px-2.5 py-1 text-[11px] font-semibold text-white">
-                  {player.nickname}
-                </div>
-              </Html>
-            )}
-          </group>
-        );
-      })}
-    </group>
-  );
-}
-
-export function LobbyScene({ players }: { players: PublicPlayer[] }) {
-  const ground = useMemo(() => gridTexture('#0d1330', '#2de2ff', 6), []);
-  const stars = useMemo(() => starTexture(), []);
-
-  return (
-    <SceneCanvas cameraPosition={[0, 4.2, 8.5]} className="h-[340px] w-full sm:h-[420px]">
-      <OrbitControls
-        enablePan={false}
-        autoRotate
-        autoRotateSpeed={0.6}
-        minPolarAngle={0.5}
-        maxPolarAngle={1.4}
-        minDistance={5}
-        maxDistance={14}
-      />
-
-      {stars && (
-        <mesh>
-          <sphereGeometry args={[40, 24, 24]} />
-          <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} />
+    <group ref={orbitRef} rotation={[0, initialAngle, 0]}>
+      {/* Yörünge çizgisi */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[planet.orbit - 0.012, planet.orbit + 0.012, 96]} />
+        <meshBasicMaterial color={planet.color} transparent opacity={0.16} side={THREE.DoubleSide} />
+      </mesh>
+      <group position={[planet.orbit, 0, 0]}>
+        <mesh
+          ref={spinRef}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect(planet);
+          }}
+          onPointerOver={(event) => {
+            event.stopPropagation();
+            document.body.style.cursor = 'pointer';
+          }}
+          onPointerOut={() => {
+            document.body.style.cursor = '';
+          }}
+        >
+          <sphereGeometry args={[planet.radius, 24, 24]} />
+          <meshStandardMaterial
+            color={planet.color}
+            emissive={planet.color}
+            emissiveIntensity={active ? 0.75 : 0.25}
+            roughness={0.55}
+            metalness={0.15}
+          />
         </mesh>
-      )}
-
-      {/* Zemin */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
-        <circleGeometry args={[9, 64]} />
-        <meshStandardMaterial
-          map={ground ?? undefined}
-          color={ground ? '#ffffff' : '#0d1330'}
-          roughness={0.8}
-          metalness={0.25}
-        />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
-        <ringGeometry args={[2.6, 6.4, 64]} />
-        <meshBasicMaterial color="#2de2ff" transparent opacity={0.08} />
-      </mesh>
-
-      {/* Dekoratif sütunlar */}
-      {[0, 1, 2, 3, 4, 5].map((i) => {
-        const angle = (i / 6) * Math.PI * 2;
-        return (
-          <mesh key={i} position={[Math.cos(angle) * 8, 1.2, Math.sin(angle) * 8]}>
-            <boxGeometry args={[0.5, 2.4, 0.5]} />
-            <meshStandardMaterial
-              color={i % 2 ? '#1d2a5c' : '#141d45'}
-              emissive={i % 2 ? '#2de2ff' : '#ff2d92'}
-              emissiveIntensity={0.15}
-            />
+        {planet.id === 'saturn' && (
+          <mesh rotation={[Math.PI / 2.4, 0, 0]}>
+            <ringGeometry args={[planet.radius * 1.5, planet.radius * 2.3, 40]} />
+            <meshBasicMaterial color="#f3e2b3" transparent opacity={0.7} side={THREE.DoubleSide} />
           </mesh>
-        );
-      })}
+        )}
+        <Html center distanceFactor={16} position={[0, planet.radius + 0.28, 0]}>
+          <button
+            type="button"
+            onClick={() => onSelect(planet)}
+            className={`whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold transition ${
+              active
+                ? 'border-neon-cyan bg-neon-cyan/25 text-white'
+                : 'border-white/20 bg-space-900/75 text-white/85 hover:border-neon-cyan/60'
+            }`}
+          >
+            {planet.name}
+          </button>
+        </Html>
+      </group>
+    </group>
+  );
+}
 
-      <LobbyOrbits />
-      <Sparkles count={64} scale={[16, 6, 16]} size={2.5} speed={0.5} color="#2de2ff" opacity={0.55} />
-      <Sparkles count={36} scale={[14, 5, 14]} size={2} speed={0.35} color="#ff2d92" opacity={0.45} />
+/**
+ * Lobi bekleme sahnesi: öğrenciler öğretmenin oyunu başlatmasını beklerken
+ * 3D güneş sistemini fareyle döndürüp gezegenlere tıklayarak bilgi kartı okur.
+ */
+export function LobbyScene() {
+  const stars = starTexture();
+  const fps = useFpsMode();
+  const [selected, setSelected] = useState<PlanetInfo | null>(null);
 
-      {players.length === 0 ? (
-        <SkinCharacter skin="astro" position={[0, 0.4, 0]} scale={1.3} phase={0} />
-      ) : (
-        <LobbyRing players={players} />
+  return (
+    <div className="relative">
+      <SceneCanvas cameraPosition={[0, 7.5, 14]} className="h-[340px] w-full sm:h-[420px]">
+        <OrbitControls
+          enablePan={false}
+          autoRotate
+          autoRotateSpeed={0.35}
+          minPolarAngle={0.35}
+          maxPolarAngle={1.45}
+          minDistance={7}
+          maxDistance={22}
+        />
+
+        {stars && (
+          <mesh>
+            <sphereGeometry args={[46, 24, 24]} />
+            <meshBasicMaterial map={stars} side={THREE.BackSide} fog={false} />
+          </mesh>
+        )}
+
+        <Sun />
+
+        {PLANETS.map((planet, index) => (
+          <Planet
+            key={planet.id}
+            planet={planet}
+            index={index}
+            active={selected?.id === planet.id}
+            onSelect={setSelected}
+          />
+        ))}
+
+        {!fps && (
+          <Sparkles count={50} scale={[26, 10, 26]} size={2.2} speed={0.4} color="#2de2ff" opacity={0.5} />
+        )}
+      </SceneCanvas>
+
+      {!selected && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center">
+          <span className="rounded-full bg-space-900/85 px-3 py-1 text-[11px] font-semibold text-white/85">
+            🪐 Gezegenlere tıkla → bilgi kartı · fareyle sürükle → döndür
+          </span>
+        </div>
       )}
-    </SceneCanvas>
+
+      {selected && (
+        <div className="absolute bottom-2 left-2 right-2 mx-auto max-w-md rounded-2xl border border-neon-cyan/40 bg-space-900/95 p-3 shadow-xl backdrop-blur sm:left-3 sm:right-auto">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span
+                className="inline-block h-4 w-4 rounded-full border border-white/40"
+                style={{ backgroundColor: selected.color }}
+                aria-hidden
+              />
+              <p className="text-sm font-black text-white">{selected.name}</p>
+            </div>
+            <button
+              type="button"
+              className="text-xs font-bold text-white/50 hover:text-white"
+              onClick={() => setSelected(null)}
+              aria-label="Kapat"
+            >
+              ✕
+            </button>
+          </div>
+          <p className="mt-1 text-[11px] font-semibold text-neon-cyan">
+            Çap: {selected.diameter}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-white/75">{selected.fact}</p>
+        </div>
+      )}
+    </div>
   );
 }

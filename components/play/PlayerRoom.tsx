@@ -189,7 +189,8 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
         <section className="mt-4 rounded-xl border border-neon-cyan/35 bg-neon-cyan/10 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] font-bold uppercase tracking-widest text-neon-cyan">
-              {t('room.demo')} · WASD ile yürü
+              {t('room.demo')}
+              {state.session.gameMode !== 'station' ? ' · WASD ile yürü' : ' · Uzay İstasyonu takım modu'}
             </p>
             {status === 'waiting' ? (
               <button
@@ -230,7 +231,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       {status === 'waiting' && (
         <section className="mt-4 space-y-3">
           <div className="card overflow-hidden p-0">
-            <GameScene mode={state.session.gameMode} status="waiting" players={state.players} />
+            <GameScene mode={state.session.gameMode} status="waiting" players={state.players} teams={state.teams} />
           </div>
           <div className="card flex items-center justify-between">
             <div>
@@ -248,12 +249,45 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       {status === 'active' && question && (
         <section className="mt-4 space-y-3">
           <div className="card overflow-hidden p-0">
-            {hostToken ? (
+            {hostToken && state.session.gameMode !== 'station' ? (
               <DemoPlaygroundScene skin={stored.skin} />
             ) : (
-              <GameScene mode={state.session.gameMode} status="active" players={state.players} />
+              <GameScene mode={state.session.gameMode} status="active" players={state.players} teams={state.teams} />
             )}
           </div>
+
+          {state.teams && state.teams.length > 0 && (
+            <div className="card">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-white/45">
+                🤝 Uzay İstasyonu · Takım Sıralaması
+              </p>
+              <ul className="mt-2 space-y-1.5">
+                {state.teams.map((team, index) => (
+                  <li
+                    key={team.id}
+                    className="flex items-center justify-between rounded-lg border px-3 py-1.5 text-sm"
+                    style={{ borderColor: `${team.color}66`, backgroundColor: `${team.color}14` }}
+                  >
+                    <span className="font-semibold text-white/90">
+                      <span className="mr-1.5 text-[11px] text-white/40">{index + 1}.</span>
+                      {team.leading ? '👑 ' : ''}
+                      {team.name}
+                      <span className="ml-1.5 text-[10px] font-normal text-white/45">
+                        ({team.members} kişi)
+                      </span>
+                    </span>
+                    <span className="text-[11px] font-semibold" style={{ color: team.color }}>
+                      {team.modules} modül · {team.score}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-[11px] leading-relaxed text-white/40">
+                Her 2 doğru cevap takım istasyonuna yeni bir modül ekler: güneş paneli, yaşam kapsülü,
+                anten ve laboratuvar. En çok modülü olan takım kazanır.
+              </p>
+            </div>
+          )}
 
           <div className="card">
             <div className="flex items-center justify-between gap-2">
@@ -391,9 +425,20 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       {status === 'finished' && (
         <section className="mt-4 space-y-3">
           <div className="card overflow-hidden p-0">
-            <GameScene mode={state.session.gameMode} status="finished" players={state.players} />
+            <GameScene mode={state.session.gameMode} status="finished" players={state.players} teams={state.teams} />
           </div>
           <div className="card">
+            {state.winnerTeam && (
+              <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
+                <p className="text-sm font-black text-neon-amber">
+                  🏆 {state.winnerTeam.name} kazandı!
+                </p>
+                <p className="mt-0.5 text-[11px] text-white/50">
+                  {state.winnerTeam.modules} modül · {state.winnerTeam.score} puan ·{' '}
+                  {state.winnerTeam.correctCount} doğru cevap
+                </p>
+              </div>
+            )}
             {state.winner && (
               <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
                 <p className="text-sm font-black text-neon-amber">
