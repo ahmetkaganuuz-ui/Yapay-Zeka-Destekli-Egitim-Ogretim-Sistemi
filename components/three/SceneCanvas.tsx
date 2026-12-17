@@ -5,6 +5,9 @@ import { Canvas } from '@react-three/fiber';
 import type { ReactNode } from 'react';
 import { FirstPersonRig, type FirstPersonView } from './FirstPersonRig';
 
+/** Canvas yeniden çizilse de aynı nesne kullanılsın diye modül düzeyinde sabit. */
+const GL_OPTIONS = { antialias: true, powerPreference: 'high-performance' as const };
+
 interface SceneCanvasProps {
   children: ReactNode;
   cameraPosition?: [number, number, number];
@@ -73,7 +76,7 @@ export function SceneCanvas({
       <Canvas
         camera={firstPerson ? { fov: 70 } : { position: cameraPosition, fov: 48 }}
         dpr={[1, 1.5]}
-        gl={{ antialias: true, powerPreference: 'high-performance' }}
+        gl={GL_OPTIONS}
       >
         <color attach="background" args={['#070b1d']} />
         <fog attach="fog" args={['#070b1d', 12, 34]} />

@@ -43,6 +43,7 @@ function loadBrowserConfig(): Promise<BrowserConfig | null> {
  * Oyun durumunu canlı tutar.
  * Supabase yapılandırılmışsa Realtime aboneliği kurulur; abonelik koptuğunda
  * ya da Realtime yoksa hafif yoklama yedek olarak devam eder.
+ * Sekme gizliyken yoklama durur; Realtime olayları 200 ms'de bir demetlenir.
  */
 export function useGameState(pin: string, options: Options = {}) {
   const { playerId, hostToken, pollMs } = options;
@@ -51,8 +52,17 @@ export function useGameState(pin: string, options: Options = {}) {
   const [loading, setLoading] = useState(true);
   const [realtime, setRealtime] = useState<RealtimeStatus>('connecting');
   const mounted = useRef(true);
+  const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inFlight = useRef(false);
+  const pending = useRef(false);
 
   const refresh = useCallback(async () => {
+    // Aynı anda birden fazla istek gitmesin; sonuç gelince sıradaki çalışır.
+    if (inFlight.current) {
+      pending.current = true;
+      return;
+    }
+    inFlight.current = true;
     try {
       const params = new URLSearchParams();
       if (playerId) params.set('playerId', playerId);
@@ -69,15 +79,33 @@ export function useGameState(pin: string, options: Options = {}) {
     } catch {
       if (mounted.current) setError('Sunucuya ulaşılamadı.');
     } finally {
+      inFlight.current = false;
       if (mounted.current) setLoading(false);
+      if (pending.current) {
+        pending.current = false;
+        void refresh();
+      }
     }
   }, [pin, playerId, hostToken]);
+
+  // Realtime olaylarını demetle: çok oyuncu aynı anda cevap verince tek istek gider.
+  const scheduleRefresh = useCallback(() => {
+    if (refreshTimer.current) return;
+    refreshTimer.current = setTimeout(() => {
+      refreshTimer.current = null;
+      void refresh();
+    }, 200);
+  }, [refresh]);
 
   useEffect(() => {
     mounted.current = true;
     void refresh();
     return () => {
       mounted.current = false;
+      if (refreshTimer.current) {
+        clearTimeout(refreshTimer.current);
+        refreshTimer.current = null;
+      }
     };
   }, [refresh]);
 
@@ -88,8 +116,30 @@ export function useGameState(pin: string, options: Options = {}) {
   const finished = state?.session.status === 'finished';
   useEffect(() => {
     if (finished) return;
-    const timer = setInterval(() => void refresh(), interval);
-    return () => clearInterval(timer);
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const start = () => {
+      if (!timer) timer = setInterval(() => void refresh(), interval);
+    };
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+    const onVisibility = () => {
+      if (document.hidden) {
+        stop();
+      } else {
+        void refresh();
+        start();
+      }
+    };
+    if (typeof document === 'undefined' || !document.hidden) start();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      stop();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [refresh, interval, finished]);
 
   const sessionId = state?.session.id ?? null;
@@ -120,7 +170,7 @@ export function useGameState(pin: string, options: Options = {}) {
         .on(
           'postgres_changes',
           { event: '*', schema: 'public', table: 'players', ...sessionFilter },
-          () => void refresh(),
+          () => scheduleRefresh(),
         )
         .on(
           'postgres_changes',
@@ -130,7 +180,7 @@ export function useGameState(pin: string, options: Options = {}) {
             table: 'game_sessions',
             ...(sessionId ? { filter: `id=eq.${sessionId}` } : {}),
           },
-          () => void refresh(),
+          () => scheduleRefresh(),
         )
         .subscribe((status) => {
           if (cancelled) return;
@@ -152,7 +202,7 @@ export function useGameState(pin: string, options: Options = {}) {
         client.realtime.disconnect();
       }
     };
-  }, [pin, refresh, sessionId]);
+  }, [pin, scheduleRefresh, sessionId]);
 
   return { state, error, loading, realtime, refresh };
 }

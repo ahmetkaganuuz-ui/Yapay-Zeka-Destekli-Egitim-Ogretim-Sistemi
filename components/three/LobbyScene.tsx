@@ -56,11 +56,13 @@ function LobbyRing({ players }: { players: PublicPlayer[] }) {
             position={[Math.cos(angle) * radius, 0, Math.sin(angle) * radius]}
           >
             <SkinCharacter skin={player.selectedSkin} phase={index * 0.9} scale={0.9} />
-            <Html center distanceFactor={10} position={[0, 1.5, 0]}>
-              <div className="whitespace-nowrap rounded-full border border-white/20 bg-space-900/85 px-2.5 py-1 text-[11px] font-semibold text-white">
-                {player.nickname}
-              </div>
-            </Html>
+            {players.length <= 24 && (
+              <Html center distanceFactor={10} position={[0, 1.5, 0]}>
+                <div className="whitespace-nowrap rounded-full border border-white/20 bg-space-900/85 px-2.5 py-1 text-[11px] font-semibold text-white">
+                  {player.nickname}
+                </div>
+              </Html>
+            )}
           </group>
         );
       })}

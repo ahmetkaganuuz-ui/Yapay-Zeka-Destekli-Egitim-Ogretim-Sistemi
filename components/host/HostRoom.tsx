@@ -1,23 +1,30 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { GameScene } from '@/components/three/GameScene';
 import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { readJson } from '@/lib/readJson';
 import { useI18n } from '@/lib/i18n';
+import { PLAY } from '@/lib/gameplay';
 
 export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
   const { t } = useI18n();
   const { state, error, refresh } = useGameState(pin, { hostToken });
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [joinUrl, setJoinUrl] = useState('');
+
+  // Adres yalnızca tarayıcıda bilinir; ilk çizimde sunucuyla aynı kalsın diye effect'te alınır.
+  useEffect(() => {
+    setJoinUrl(`${window.location.origin}/play?pin=${pin}`);
+  }, [pin]);
 
   const question = state?.session.question ?? null;
   const remaining = useCountdown(
     state?.session.status === 'active' ? state.session.questionStartedAt : null,
-    question?.timeLimit ?? 20,
+    question?.timeLimit ?? PLAY.questionSeconds,
   );
 
   const send = useCallback(
@@ -61,7 +68,6 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
 
   const { session, players } = state;
   const isLastQuestion = session.currentQuestionIndex + 1 >= session.totalQuestions;
-  const joinUrl = typeof window !== 'undefined' ? `${window.location.origin}/play?pin=${pin}` : '';
 
   return (
     <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">

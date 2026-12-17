@@ -38,9 +38,24 @@ export function hasOffensiveName(raw: string): boolean {
   if (!normalized) return false;
 
   // Tek harflerle ayrılmış yazımı birleştir: "s i k" -> "sik"
-  const joined = normalized.replace(/(?<=\b\p{L}) (?=\p{L}\b)/gu, '');
-  const compact = joined.replace(/ /g, '');
-  const tokens = joined.split(' ');
+  // (regex lookbehind kullanmadan; eski Safari sürümlerinde de çalışsın)
+  const parts: string[] = [];
+  let buffer = '';
+  for (const token of normalized.split(' ')) {
+    if (token.length === 1) {
+      buffer += token;
+      continue;
+    }
+    if (buffer) {
+      parts.push(buffer);
+      buffer = '';
+    }
+    parts.push(token);
+  }
+  if (buffer) parts.push(buffer);
+
+  const tokens = parts;
+  const compact = parts.join('');
 
   for (const word of SHORT_WORDS) {
     if (tokens.includes(word)) return true;

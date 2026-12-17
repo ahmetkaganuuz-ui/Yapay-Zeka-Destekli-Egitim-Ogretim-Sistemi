@@ -31,8 +31,15 @@ const snapshotCache = new Map<string, SessionSnapshot>();
 
 /** Yazma işleminden sonra çağrılır; o oturumun anlık görüntüsünü geçersiz kılar. */
 export function clearSessionCache(sessionId?: string): void {
-  if (sessionId) snapshotCache.delete(sessionId);
-  else snapshotCache.clear();
+  if (!sessionId) {
+    snapshotCache.clear();
+    return;
+  }
+  // Önbellek PIN ile anahtarlanır; oturum kimliğine göre tüm eşleşen kayıtları sil.
+  snapshotCache.delete(sessionId);
+  for (const [key, value] of snapshotCache) {
+    if (value.session.id === sessionId) snapshotCache.delete(key);
+  }
 }
 
 /** Test değiştiğinde (ör. yeniden yükleme) soru önbelleğini temizler. */

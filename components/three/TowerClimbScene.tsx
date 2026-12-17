@@ -128,11 +128,13 @@ export function TowerClimbScene({ players }: { players: PublicPlayer[] }) {
               scale={0.62}
               phase={i * 0.7}
             />
-            <Html center distanceFactor={13} position={[x, y + 0.95, z]}>
-              <div className="whitespace-nowrap rounded-full bg-space-900/80 px-2 py-0.5 text-[10px] font-semibold text-neon-cyan">
-                {player.nickname}
-              </div>
-            </Html>
+            {i < 24 && (
+              <Html center distanceFactor={13} position={[x, y + 0.95, z]}>
+                <div className="whitespace-nowrap rounded-full bg-space-900/80 px-2 py-0.5 text-[10px] font-semibold text-neon-cyan">
+                  {player.nickname}
+                </div>
+              </Html>
+            )}
           </group>
         );
       })}

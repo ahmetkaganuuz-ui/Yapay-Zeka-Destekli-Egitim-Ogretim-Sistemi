@@ -393,16 +393,18 @@ const postgresStore: DataStore = {
   },
 
   async updateSession(sessionId, patch) {
-    const sql = sqlClient();
-    if (patch.status !== undefined) {
-      await sql`update public.game_sessions set status = ${patch.status} where id = ${sessionId}`;
-    }
-    if (patch.currentQuestionIndex !== undefined) {
-      await sql`update public.game_sessions set current_question_index = ${patch.currentQuestionIndex} where id = ${sessionId}`;
-    }
-    if (patch.questionStartedAt !== undefined) {
-      await sql`update public.game_sessions set question_started_at = ${patch.questionStartedAt} where id = ${sessionId}`;
-    }
+    // Tek UPDATE: alanlar ayrı ayrı sorgu göndermek yerine tek turda yazılır.
+    const status = patch.status ?? null;
+    const questionIndex = patch.currentQuestionIndex ?? null;
+    const startedAt = patch.questionStartedAt ?? null;
+    if (status === null && questionIndex === null && startedAt === null) return;
+    await sqlClient()`
+      update public.game_sessions set
+        status = coalesce(${status}, status),
+        current_question_index = coalesce(${questionIndex}::int, current_question_index),
+        question_started_at = coalesce(${startedAt}::timestamptz, question_started_at)
+      where id = ${sessionId}
+    `;
   },
 
   async addPlayer(sessionId, nickname, skin, accountId) {
@@ -442,25 +444,33 @@ const postgresStore: DataStore = {
   },
 
   async updatePlayer(playerId, patch) {
-    const sql = sqlClient();
-    if (patch.score !== undefined) {
-      await sql`update public.players set score = ${patch.score} where id = ${playerId}`;
+    // Tek UPDATE: cevap başına 6 ayrı gidiş-dönüş yerine tek sorgu.
+    const score = patch.score ?? null;
+    const correctCount = patch.correctCount ?? null;
+    const streak = patch.streak ?? null;
+    const bestStreak = patch.bestStreak ?? null;
+    const position3d = patch.position3d !== undefined ? JSON.stringify(patch.position3d) : null;
+    const answers = patch.answers !== undefined ? JSON.stringify(patch.answers) : null;
+    if (
+      score === null &&
+      correctCount === null &&
+      streak === null &&
+      bestStreak === null &&
+      position3d === null &&
+      answers === null
+    ) {
+      return;
     }
-    if (patch.correctCount !== undefined) {
-      await sql`update public.players set correct_count = ${patch.correctCount} where id = ${playerId}`;
-    }
-    if (patch.streak !== undefined) {
-      await sql`update public.players set streak = ${patch.streak} where id = ${playerId}`;
-    }
-    if (patch.bestStreak !== undefined) {
-      await sql`update public.players set best_streak = ${patch.bestStreak} where id = ${playerId}`;
-    }
-    if (patch.position3d !== undefined) {
-      await sql`update public.players set position_3d = ${sql.json(patch.position3d)} where id = ${playerId}`;
-    }
-    if (patch.answers !== undefined) {
-      await sql`update public.players set answers = ${sql.json(patch.answers)} where id = ${playerId}`;
-    }
+    await sqlClient()`
+      update public.players set
+        score = coalesce(${score}::int, score),
+        correct_count = coalesce(${correctCount}::int, correct_count),
+        streak = coalesce(${streak}::int, streak),
+        best_streak = coalesce(${bestStreak}::int, best_streak),
+        position_3d = coalesce(${position3d}::jsonb, position_3d),
+        answers = coalesce(${answers}::jsonb, answers)
+      where id = ${playerId}
+    `;
   },
 };
 

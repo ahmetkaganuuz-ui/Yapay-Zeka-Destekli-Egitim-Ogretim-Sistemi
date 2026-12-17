@@ -423,8 +423,8 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                   </span>
                   <span className="text-[11px] text-white/40">
                     {player.step} {t('room.step')} ·{' '}
+                    <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
                   </span>
-                  <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
                 </li>
               ))}
             </ul>

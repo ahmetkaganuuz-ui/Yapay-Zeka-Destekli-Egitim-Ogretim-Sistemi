@@ -145,11 +145,13 @@ export function RaceScene({ players }: { players: PublicPlayer[] }) {
               progress={player.progress}
               index={i}
             />
-            <Html center distanceFactor={16} position={[lane, 1.4, -player.progress * TRACK_LENGTH]}>
-              <div className="whitespace-nowrap rounded-full bg-space-900/80 px-2 py-0.5 text-[10px] font-semibold text-white">
-                {player.nickname}
-              </div>
-            </Html>
+            {i < 24 && (
+              <Html center distanceFactor={16} position={[lane, 1.4, -player.progress * TRACK_LENGTH]}>
+                <div className="whitespace-nowrap rounded-full bg-space-900/80 px-2 py-0.5 text-[10px] font-semibold text-white">
+                  {player.nickname}
+                </div>
+              </Html>
+            )}
           </group>
         );
       })}
