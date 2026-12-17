@@ -8,7 +8,8 @@ import { useCountdown } from '@/lib/useCountdown';
 import { getSkin } from '@/lib/skins';
 import { readJson } from '@/lib/readJson';
 import { PLAY } from '@/lib/gameplay';
-import { GAME_MODE_LABELS, type AnswerResult } from '@/lib/types';
+import { useI18n } from '@/lib/i18n';
+import type { AnswerResult } from '@/lib/types';
 
 interface StoredPlayer {
   playerId: string;
@@ -17,6 +18,7 @@ interface StoredPlayer {
 }
 
 export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string }) {
+  const { t } = useI18n();
   const [stored, setStored] = useState<StoredPlayer | null>(null);
   const [checked, setChecked] = useState(false);
   const [answer, setAnswer] = useState<AnswerResult | null>(null);
@@ -119,16 +121,16 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   );
 
   if (!checked) {
-    return <main className="px-5 py-20 text-center text-white/50">Yükleniyor…</main>;
+    return <main className="px-5 py-20 text-center text-white/50">{t('common.loading')}</main>;
   }
 
   if (!stored) {
     return (
       <main className="mx-auto max-w-md px-5 py-20 text-center">
-        <p className="text-lg font-bold">Bu odaya katılmadın.</p>
-        <p className="mt-2 text-sm text-white/50">PIN ve takma adını girerek lobiye dön.</p>
+        <p className="text-lg font-bold">{t('room.notJoined')}</p>
+        <p className="mt-2 text-sm text-white/50">{t('room.rejoin')}</p>
         <Link href={`/play?pin=${pin}`} className="btn-primary mt-6">
-          Oyuna Katıl
+          {t('nav.join')}
         </Link>
       </main>
     );
@@ -139,14 +141,14 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       <main className="mx-auto max-w-md px-5 py-20 text-center">
         <p className="text-lg font-bold text-neon-pink">{error}</p>
         <Link href="/play" className="btn-secondary mt-6">
-          Geri dön
+          {t('common.back')}
         </Link>
       </main>
     );
   }
 
   if (!state) {
-    return <main className="px-5 py-20 text-center text-white/50">Odaya bağlanılıyor…</main>;
+    return <main className="px-5 py-20 text-center text-white/50">{t('room.connecting')}</main>;
   }
 
   const skin = getSkin(stored.skin);
@@ -169,14 +171,14 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
         </div>
         <div className="flex items-center gap-4 text-right">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Basamak</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">{t('room.step')}</p>
             <p className="font-mono text-xl font-black text-neon-lime">
               {state.me?.step ?? 0}
               <span className="text-xs text-white/35">/{summitSteps}</span>
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Puan</p>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">{t('room.score')}</p>
             <p className="font-mono text-xl font-black text-neon-cyan">{state.me?.score ?? 0}</p>
           </div>
         </div>
@@ -186,7 +188,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
         <section className="mt-4 rounded-xl border border-neon-cyan/35 bg-neon-cyan/10 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] font-bold uppercase tracking-widest text-neon-cyan">
-              Deneme modu · ev sahibi kontrolü
+              {t('room.demo')}
             </p>
             {status === 'waiting' ? (
               <button
@@ -195,7 +197,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                 disabled={hostBusy}
                 onClick={() => void hostAction('start')}
               >
-                ▶ Oyunu Başlat
+                {t('common.start')}
               </button>
             ) : (
               <div className="flex gap-2">
@@ -206,8 +208,8 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                   onClick={() => void hostAction('next')}
                 >
                   {state.session.currentQuestionIndex + 1 >= state.session.totalQuestions
-                    ? '🏁 Oyunu Bitir'
-                    : 'Sonraki Soru →'}
+                    ? t('common.finished')
+                    : t('common.next')}
                 </button>
                 <button
                   type="button"
@@ -215,7 +217,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                   disabled={hostBusy}
                   onClick={() => void hostAction('finish')}
                 >
-                  Bitir
+                  {t('common.finish')}
                 </button>
               </div>
             )}
@@ -231,9 +233,10 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
           </div>
           <div className="card flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold">Öğretmenin başlatması bekleniyor…</p>
+              <p className="text-sm font-bold">{t('room.waitingTeacher')}</p>
               <p className="text-xs text-white/45">
-                {GAME_MODE_LABELS[state.session.gameMode]} · {state.players.length} oyuncu lobide
+                {t(`mode.${state.session.gameMode}`)} ·{' '}
+                {t('room.playersInLobby', { n: state.players.length })}
               </p>
             </div>
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-neon-lime" />
@@ -250,10 +253,10 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
           <div className="card">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[11px] font-bold uppercase tracking-widest text-white/45">
-                🏔️ Parkur · Kule Tırmanışı
+                {t('room.path')}
               </p>
               <p className="font-mono text-sm font-black text-neon-cyan">
-                {step} / {summitSteps} basamak
+                {t('room.stepProgress', { step, summit: summitSteps })}
               </p>
             </div>
             <div className="relative mt-2 h-3 overflow-hidden rounded-full bg-white/10">
@@ -266,19 +269,18 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               </span>
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-white/40">
-              İlerleme yalnızca doğru cevapla olur. Hızlı doğru cevap{' '}
-              <span className="font-bold text-neon-lime">
-                +{stepsPerCorrect} ile +{stepsPerCorrect + fastStepBonus} basamak
-              </span>{' '}
-              kazandırır; yanlış cevap basamak kaybettirmez. Zirveye ilk ulaşan oyunu kazanır;
-              yeni soru her {state.play.questionSeconds} saniyede gelir.
+              {t('room.rule', {
+                min: stepsPerCorrect,
+                max: stepsPerCorrect + fastStepBonus,
+                sec: state.play.questionSeconds,
+              })}
             </p>
           </div>
 
           <div className="card">
             <div className="flex items-center justify-between">
               <span className="badge">
-                Soru {question.index + 1} / {state.session.totalQuestions}
+                {t('room.question')} {question.index + 1} / {state.session.totalQuestions}
               </span>
               <span
                 className={`font-mono text-base font-black ${
@@ -337,7 +339,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                     {option}
                     {sending && isChosen && (
                       <span className="ml-2 text-[11px] font-semibold text-white/45">
-                        gönderiliyor…
+                        {t('room.sending')}
                       </span>
                     )}
                   </button>
@@ -358,18 +360,25 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                 }`}
               >
                 {answer.correct
-                  ? `Doğru! +${answer.gained} puan (${Math.round(answer.speedMs / 100) / 10} sn, seri ${answer.streak})`
-                  : 'Yanlış cevap. Seri sıfırlandı, sonraki soruda toparla!'}
+                  ? t('room.correct', {
+                      pts: answer.gained,
+                      sec: Math.round(answer.speedMs / 100) / 10,
+                      streak: answer.streak,
+                    })
+                  : t('room.wrong')}
               </div>
             )}
 
             {!answer && remaining === 0 && (
-              <p className="mt-3 text-xs font-semibold text-neon-amber">Süre doldu.</p>
+              <p className="mt-3 text-xs font-semibold text-neon-amber">{t('room.timeUp')}</p>
             )}
           </div>
 
           <p className="text-center text-[11px] text-white/40">
-            Sıralaman: {rank > 0 ? `${rank}. / ${state.players.length}` : '-'} · Seri: {state.me?.streak ?? 0}
+            {t('room.rank', {
+              rank: rank > 0 ? `${rank}. / ${state.players.length}` : '-',
+              streak: state.me?.streak ?? 0,
+            })}
           </p>
         </section>
       )}
@@ -384,17 +393,16 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
                 <p className="text-sm font-black text-neon-amber">
                   🏆 {state.winner.nickname}{' '}
-                  {state.winner.summit
-                    ? 'zirveye ulaştı ve oyunu kazandı!'
-                    : 'kulede en yüksekte bitirip oyunu kazandı!'}
+                  {state.winner.summit ? t('room.winnerSummit') : t('room.winnerTop')}
                 </p>
                 <p className="mt-0.5 text-[11px] text-white/50">
-                  {state.winner.step} basamak · {state.winner.score} puan
+                  {state.winner.step} {t('room.step')} · {state.winner.score} {t('room.score')}
                 </p>
               </div>
             )}
             <p className="text-sm font-bold">
-              Oyun bitti! {rank > 0 ? `Sıralaman: ${rank}. / ${state.players.length}` : ''}
+              {t('room.finished')}{' '}
+              {rank > 0 ? `${rank}. / ${state.players.length}` : ''}
             </p>
             <ul className="mt-3 space-y-1.5">
               {state.players.slice(0, 10).map((player, index) => (
@@ -408,13 +416,15 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                     <span className="mr-2 text-white/40">{index + 1}.</span>
                     {player.nickname}
                   </span>
-                  <span className="text-[11px] text-white/40">{player.step} basamak · </span>
+                  <span className="text-[11px] text-white/40">
+                    {player.step} {t('room.step')} ·{' '}
+                  </span>
                   <span className="font-mono font-bold text-neon-cyan">{player.score}</span>
                 </li>
               ))}
             </ul>
             <Link href="/play" className="btn-secondary mt-4 w-full">
-              Yeni Oyuna Katıl
+              {t('room.newGame')}
             </Link>
           </div>
         </section>

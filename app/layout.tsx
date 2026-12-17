@@ -13,10 +13,23 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/** Tema ve dil tercihini ilk boyamadan önce uygular (yanıp sönmeyi önler). */
+const PREFS_SCRIPT = `(function(){try{var t=localStorage.getItem('yorunge:theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}else{document.documentElement.dataset.theme='dark';}var l=localStorage.getItem('yorunge:lang');if(l==='tr'||l==='en'||l==='de'){document.documentElement.lang=l;}}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr">
-      <body>{children}</body>
+    <html lang="tr" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
+      </head>
+      <body>
+        <div className="bg-orbs" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="relative z-10">{children}</div>
+      </body>
     </html>
   );
 }

@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-veri-bilgi",
+  "title": "Veri ve Bilgi",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "İşlenmemiş ham kayıtlara ne denir?",
+      "Veri",
+      "Bilgi",
+      "Program",
+      "Donanım"
+    ],
+    [
+      "İşlenmiş ve anlam kazanmış veriye ne denir?",
+      "Bilgi",
+      "Veri",
+      "Kod",
+      "Dosya"
+    ],
+    [
+      "Aşağıdakilerden hangisi kişisel veri olabilir?",
+      "Kimlik numarası",
+      "Hava sıcaklığı",
+      "Gün adı",
+      "Ülke başkenti"
+    ],
+    [
+      "Kişisel verilerle ilgili hangisi doğrudur?",
+      "Başkalarıyla paylaşılmamalıdır",
+      "Herkesle paylaşılabilir",
+      "Sosyal medyada yayınlanmalıdır",
+      "Şifresiz saklanmalıdır"
+    ],
+    [
+      "Bir sınıfın notlarının ortalamasını hesaplamak veriyi ne yapar?",
+      "İşler ve anlamlı bilgiye dönüştürür",
+      "Siler",
+      "Çoğaltır",
+      "Bozar"
+    ],
+    [
+      "Verileri düzenli hale getirmek için hangi araç kullanılır?",
+      "Tablo (elektronik tablo)",
+      "Klavye",
+      "Yazıcı",
+      "Hoparlör"
+    ],
+    [
+      "Aynı bilginin farklı kaynaklarda farklı yazılması durumunda ne yapılmalıdır?",
+      "Güvenilir kaynaklardan doğrulanmalıdır",
+      "İlk görülen doğru kabul edilmelidir",
+      "Hiçbiri kullanılmamalıdır",
+      "Rastgele biri seçilmelidir"
+    ],
+    [
+      "Bir grafikte verilerin dağılımını en iyi gösteren yöntem hangisidir?",
+      "Uygun grafik türü seçmek",
+      "Rastgele sayı yazmak",
+      "Grafiği boş bırakmak",
+      "Yalnızca başlık yazmak"
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "turkce-iletisim",
+  "title": "İletişim ve Sözlü Anlatım",
+  "subject": "Türkçe",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "İletişimde mesajı gönderen kişiye ne denir?",
+      "Gönderici (kaynak)",
+      "Alıcı",
+      "Mesaj",
+      "Kanal"
+    ],
+    [
+      "İletişimde mesajı alan kişiye ne denir?",
+      "Alıcı",
+      "Gönderici",
+      "Kanal",
+      "Dönüt"
+    ],
+    [
+      "Konuşma sırasında karşıdakinin sözünü kesmek nasıl bir davranıştır?",
+      "Yanlış bir iletişim davranışı",
+      "Doğru bir dinleme yöntemi",
+      "Etkili bir sunum",
+      "Beden dili"
+    ],
+    [
+      "Etkili dinlemenin temel özelliği nedir?",
+      "Konuşanı dikkatle ve göz temasıyla dinlemek",
+      "Sürekli söze girmek",
+      "Telefonla oynamak",
+      "Başka bir işle uğraşmak"
+    ],
+    [
+      "Aşağıdakilerden hangisi beden dili unsurudur?",
+      "Jest ve mimikler",
+      "Cümle uzunluğu",
+      "Noktalama işareti",
+      "Sayfa numarası"
+    ],
+    [
+      "Bir konu hakkında dinleyicilere bilgi vermek için yapılan konuşmaya ne denir?",
+      "Sunum",
+      "Sohbet",
+      "Tartışma",
+      "Mektup"
+    ],
+    [
+      "Hitap ederken kullanılan saygı ifadesi hangisidir?",
+      "“Siz”",
+      "“Sen”",
+      "“O”",
+      "“Biz”"
+    ],
+    [
+      "İnternette yazılanların kalıcı olabileceği düşünülerek nasıl yazılmalıdır?",
+      "Nazik ve sorumlu biçimde",
+      "İstediğim gibi",
+      "Başkalarını kıracak biçimde",
+      "Rastgele"
+    ]
+  ]
+}

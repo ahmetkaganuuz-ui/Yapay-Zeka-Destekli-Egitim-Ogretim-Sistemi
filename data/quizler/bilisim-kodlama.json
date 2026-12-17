@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-kodlama",
+  "title": "Kodlama ve Blok Tabanlı Programlama",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Blok tabanlı kodlama ortamı hangisidir?",
+      "Scratch",
+      "Excel",
+      "Word",
+      "Paint"
+    ],
+    [
+      "Bir komutun yalnızca belirli bir koşulda çalışmasını sağlayan blok hangisidir?",
+      "“Eğer … ise” bloğu",
+      "“Sürekli tekrarla” bloğu",
+      "“Hareket et” bloğu",
+      "“Konuş” bloğu"
+    ],
+    [
+      "Kodlarda hata bulup düzeltme işlemine ne denir?",
+      "Hata ayıklama (debug)",
+      "Derleme",
+      "Kaydetme",
+      "Paylaşma"
+    ],
+    [
+      "Bir programda yazılan açıklama satırlarına ne denir?",
+      "Yorum",
+      "Komut",
+      "Değişken",
+      "Döngü"
+    ],
+    [
+      "Kullanıcıdan veri almak için kullanılan komut hangisidir?",
+      "Girdi (input)",
+      "Çıktı (output)",
+      "Döngü",
+      "Sabit"
+    ],
+    [
+      "Program sonucunu ekranda göstermeye ne denir?",
+      "Çıktı (output)",
+      "Girdi (input)",
+      "Değişken",
+      "Koşul"
+    ],
+    [
+      "10 kez aynı işlemi yapmak için hangisi kullanılır?",
+      "Tekrarlı döngü",
+      "Eğer bloğu",
+      "Değişken",
+      "Yorum satırı"
+    ],
+    [
+      "Kodlamada bir değişkene “puan” adı verilip 0 değeri atanırsa ne olur?",
+      "Puan 0 olarak başlar",
+      "Program kapanır",
+      "Puan 100 olur",
+      "Ekran silinir"
+    ]
+  ]
+}

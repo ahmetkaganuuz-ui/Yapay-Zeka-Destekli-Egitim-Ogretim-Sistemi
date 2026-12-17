@@ -1,11 +1,31 @@
 'use client';
 
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { Html, Sparkles } from '@react-three/drei';
+import type { Mesh } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
 import type { PublicPlayer } from '@/lib/types';
 
 const MAX_BLOCKS = 12;
+
+/** Adaların çevresinde dönen koruma halkası. */
+function ShieldRing({ index }: { index: number }) {
+  const ring = useRef<Mesh>(null);
+  useFrame((state, delta) => {
+    if (!ring.current) return;
+    ring.current.rotation.z += delta * 0.5;
+    const pulse = 1 + Math.sin(state.clock.elapsedTime * 1.8 + index) * 0.04;
+    ring.current.scale.setScalar(pulse);
+  });
+  return (
+    <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0]}>
+      <ringGeometry args={[1.62, 1.78, 40]} />
+      <meshBasicMaterial color="#2de2ff" transparent opacity={0.45} />
+    </mesh>
+  );
+}
 
 /**
  * Mod 3 — 3D Kale Savunması.
@@ -43,6 +63,7 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
               <cylinderGeometry args={[1.4, 1.6, 0.4, 8]} />
               <meshStandardMaterial color="#123a2a" roughness={0.9} />
             </mesh>
+            <ShieldRing index={i} />
 
             {/* Savunma blokları */}
             {Array.from({ length: blocks }, (_, b) => (
@@ -74,7 +95,8 @@ export function DefenseScene({ players }: { players: PublicPlayer[] }) {
         );
       })}
 
-      <Sparkles count={50} scale={[14, 6, 14]} size={2.5} speed={0.5} color="#a3ff12" />
+      <Sparkles count={54} scale={[14, 6, 14]} size={2.5} speed={0.6} color="#a3ff12" />
+      <Sparkles count={24} scale={[12, 5, 12]} size={2} speed={0.4} color="#2de2ff" opacity={0.6} />
     </SceneCanvas>
   );
 }

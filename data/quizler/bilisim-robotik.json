@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-robotik",
+  "title": "Robotik ve Kodlama",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Robotların çevresini algılamasını sağlayan parça hangisidir?",
+      "Sensör",
+      "Motor",
+      "Tekerlek",
+      "Pil"
+    ],
+    [
+      "Robotun hareket etmesini sağlayan parça hangisidir?",
+      "Motor",
+      "Sensör",
+      "Ekran",
+      "Hoparlör"
+    ],
+    [
+      "Bir robotun izlediği çizgiyi fark etmesi için hangi sensör kullanılır?",
+      "Işık (renk) sensörü",
+      "Isı sensörü",
+      "Ses sensörü",
+      "Nem sensörü"
+    ],
+    [
+      "Robotun hareketlerini yöneten birime ne denir?",
+      "Kontrol kartı (mikrodenetleyici)",
+      "Batarya",
+      "Tekerlek",
+      "Gövde"
+    ],
+    [
+      "Robot programında “ileri git, sağa dön, ileri git” komutları neyle çalışır?",
+      "Sıralı komutlarla",
+      "Rastgele hareketle",
+      "Kendiliğinden",
+      "Yazıyla"
+    ],
+    [
+      "Robotun engeli fark edip durması hangi yapıyla programlanır?",
+      "Koşul yapısı (eğer engel varsa dur)",
+      "Yalnızca döngü",
+      "Değişken",
+      "Yorum satırı"
+    ],
+    [
+      "Robotik projelerde kullanılan popüler eğitim kartı hangisidir?",
+      "Arduino",
+      "Monitör",
+      "Yazıcı",
+      "Hoparlör"
+    ],
+    [
+      "Robotun hareketini tekrarlayan bir iş için hangi yapı kullanılır?",
+      "Döngü",
+      "Koşul",
+      "Değişken",
+      "Sabit"
+    ]
+  ]
+}

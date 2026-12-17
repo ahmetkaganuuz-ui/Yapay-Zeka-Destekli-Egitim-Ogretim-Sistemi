@@ -1,0 +1,64 @@
+{
+  "id": "felsefe-etik",
+  "title": "Felsefe: Bilgi ve Etik",
+  "subject": "Felsefe",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Felsefenin temel uğraş alanı hangisidir?",
+      "Bilgi, varlık ve değerleri sorgulamak",
+      "Yalnızca sayıları işlemek",
+      "Deney yapmak",
+      "Tarihi ezberlemek"
+    ],
+    [
+      "Hangi bilgi türü deney ve gözleme dayanır?",
+      "Bilimsel bilgi",
+      "Felsefi görüş",
+      "Sanatsal yorum",
+      "Dini inanç"
+    ],
+    [
+      "“Bilgi nedir?” sorusunu inceleyen felsefe dalı hangisidir?",
+      "Epistemoloji (bilgi felsefesi)",
+      "Etik",
+      "Estetik",
+      "Mantık"
+    ],
+    [
+      "Ahlaki doğru ve yanlışı inceleyen felsefe dalı hangisidir?",
+      "Etik (ahlak felsefesi)",
+      "Estetik",
+      "Ontoloji",
+      "Epistemoloji"
+    ],
+    [
+      "Bir şeyin güzel olup olmadığını inceleyen felsefe dalı hangisidir?",
+      "Estetik",
+      "Etik",
+      "Mantık",
+      "Metafizik"
+    ],
+    [
+      "Birden çok öncülden kesin sonuç çıkarma biçimi hangisidir?",
+      "Tümdengelim",
+      "Gözlem",
+      "Deney",
+      "Anket"
+    ],
+    [
+      "Felsefi düşüncenin özelliği hangisidir?",
+      "Sorgulayıcı ve eleştirel olması",
+      "Dogmatik olması",
+      "Sadece tek kişiye özel olması",
+      "Kanıta hiç başvurmaması"
+    ],
+    [
+      "Bir düşüncenin doğruluğunu sınamak için ne yapılır?",
+      "Akıl yürütme yoluyla gerekçelendirilir",
+      "Sadece tekrar edilir",
+      "Kimseye söylenmez",
+      "Ezberlenir"
+    ]
+  ]
+}

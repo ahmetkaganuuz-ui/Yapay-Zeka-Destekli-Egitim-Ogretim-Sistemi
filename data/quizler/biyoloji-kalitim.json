@@ -1,0 +1,64 @@
+{
+  "id": "biyoloji-kalitim",
+  "title": "Kalıtım ve Genetik",
+  "subject": "Biyoloji",
+  "difficulty": "hard",
+  "questions": [
+    [
+      "Kalıtsal özellikleri taşıyan yapı birimi hangisidir?",
+      "Gen",
+      "Kromozom",
+      "Hücre",
+      "Doku"
+    ],
+    [
+      "İnsan vücut hücrelerinde kaç kromozom bulunur?",
+      "46",
+      "23",
+      "44",
+      "48"
+    ],
+    [
+      "İnsan üreme hücrelerinde kaç kromozom bulunur?",
+      "23",
+      "46",
+      "22",
+      "44"
+    ],
+    [
+      "Genetik bilimin kurucusu kabul edilen bilim insanı kimdir?",
+      "Gregor Mendel",
+      "Charles Darwin",
+      "Louis Pasteur",
+      "Robert Hooke"
+    ],
+    [
+      "Bezelyelerde melez (Aa) bireylerin çaprazlanmasından bir karakter için oluşan fenotip oranı nedir?",
+      "3:1",
+      "1:1",
+      "1:2:1",
+      "2:1"
+    ],
+    [
+      "Bir karakter için aynı alelleri taşıyan bireye ne denir?",
+      "Homozigot (arı döl)",
+      "Heterozigot",
+      "Melez",
+      "Baskın"
+    ],
+    [
+      "X kromozomu üzerinde taşınan hastalıklar için hangisi doğrudur?",
+      "Erkeklerde daha sık görülür",
+      "Yalnızca kadınlarda görülür",
+      "Kimseye geçmez",
+      "Yalnızca bitkilerde görülür"
+    ],
+    [
+      "DNA’nın yapı taşlarından biri değildir?",
+      "Amino asit",
+      "Adenin",
+      "Guanin",
+      "Timin"
+    ]
+  ]
+}

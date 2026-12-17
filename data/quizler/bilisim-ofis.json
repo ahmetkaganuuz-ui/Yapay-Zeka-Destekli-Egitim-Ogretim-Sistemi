@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-ofis",
+  "title": "Ofis Programları",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir metin belgesi hazırlamak için hangi program kullanılır?",
+      "Kelime işlemci",
+      "Elektronik tablo",
+      "Sunum programı",
+      "Görüntü düzenleyici"
+    ],
+    [
+      "Hesaplama ve tablolar için hangi program kullanılır?",
+      "Elektronik tablo",
+      "Kelime işlemci",
+      "Sunum programı",
+      "Çizim programı"
+    ],
+    [
+      "Sunum hazırlamak için hangi program kullanılır?",
+      "Sunum programı",
+      "Kelime işlemci",
+      "Elektronik tablo",
+      "Ses kayıt programı"
+    ],
+    [
+      "Elektronik tabloda toplam almak için hangi işlev kullanılır?",
+      "TOPLA",
+      "ORTA",
+      "BAŞLIK",
+      "SAYFA"
+    ],
+    [
+      "Elektronik tabloda A1 hücresine ne yazılır?",
+      "A sütunu ile 1 satırın kesişimi değeri",
+      "Sayfanın başlığı",
+      "Dosyanın adı",
+      "Yazıcının adı"
+    ],
+    [
+      "Bir belgeyi yazdırmadan önce ne yapmak faydalıdır?",
+      "Yazdırma önizlemesini görmek",
+      "Belgeyi silmek",
+      "Bilgisayarı kapatmak",
+      "Klavyeyi çıkarmak"
+    ],
+    [
+      "Elektronik tabloda sütun grafiği neyi gösterir?",
+      "Verileri karşılaştırmayı",
+      "Yalnızca başlığı",
+      "Yazı tipini",
+      "Sayfa numarasını"
+    ],
+    [
+      "Aynı yazı tipini tüm başlıklara uygulamak için ne kullanılır?",
+      "Stil veya biçim boyacısı",
+      "Silgi",
+      "Cetvel",
+      "Kesme tahtası"
+    ]
+  ]
+}

@@ -1,9 +1,41 @@
 'use client';
 
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { Html, Sparkles } from '@react-three/drei';
+import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
 import type { PublicPlayer } from '@/lib/types';
+
+/** Podyumun üzerinde dönen ışık halkaları. */
+function PodiumRings() {
+  const ringA = useRef<Group>(null);
+  const ringB = useRef<Group>(null);
+  useFrame((state, delta) => {
+    if (ringA.current) ringA.current.rotation.y += delta * 0.45;
+    if (ringB.current) {
+      ringB.current.rotation.y -= delta * 0.3;
+      ringB.current.position.y = 4.6 + Math.sin(state.clock.elapsedTime * 1.4) * 0.25;
+    }
+  });
+  return (
+    <>
+      <group ref={ringA} position={[0, 3.4, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[3.4, 0.04, 8, 48]} />
+          <meshStandardMaterial color="#ffb020" emissive="#ffb020" emissiveIntensity={1.1} />
+        </mesh>
+      </group>
+      <group ref={ringB} position={[0, 4.6, 0]}>
+        <mesh rotation={[Math.PI / 2.3, 0.4, 0]}>
+          <torusGeometry args={[4.2, 0.035, 8, 48]} />
+          <meshStandardMaterial color="#2de2ff" emissive="#2de2ff" emissiveIntensity={1} />
+        </mesh>
+      </group>
+    </>
+  );
+}
 
 const TIERS = [
   { height: 1.9, x: 0, medal: '🥇', label: '1.' },
@@ -58,6 +90,7 @@ export function PodiumScene({ players }: { players: PublicPlayer[] }) {
         <meshStandardMaterial color="#0d1330" roughness={0.8} />
       </mesh>
 
+      <PodiumRings />
       <Sparkles count={80} scale={[12, 10, 8]} position={[0, 5, 0]} size={5} speed={1.6} color="#ffb020" opacity={0.9} />
       <Sparkles count={60} scale={[14, 12, 9]} position={[0, 6, 0]} size={4} speed={2.2} color="#ff2d92" />
       <Sparkles count={60} scale={[10, 8, 8]} position={[0, 4, 0]} size={4} speed={1.2} color="#2de2ff" />

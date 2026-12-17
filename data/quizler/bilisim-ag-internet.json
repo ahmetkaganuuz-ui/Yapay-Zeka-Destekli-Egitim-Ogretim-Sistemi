@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-ag-internet",
+  "title": "Ağ ve İnternet",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "İnternette bir sitenin adresine ne denir?",
+      "URL",
+      "IP",
+      "DNS",
+      "HTML"
+    ],
+    [
+      "Bir web sayfasının yapısını oluşturan işaretleme dili hangisidir?",
+      "HTML",
+      "MP3",
+      "JPEG",
+      "EXE"
+    ],
+    [
+      "İnternete bağlı cihazların kullandığı sayısal adres hangisidir?",
+      "IP adresi",
+      "Web adresi",
+      "Dosya adı",
+      "Kullanıcı adı"
+    ],
+    [
+      "Alan adlarını IP adresine çeviren sistem hangisidir?",
+      "DNS",
+      "USB",
+      "RAM",
+      "CPU"
+    ],
+    [
+      "Aşağıdakilerden hangisi bir tarayıcıdır?",
+      "Chrome",
+      "Excel",
+      "Windows",
+      "Photoshop"
+    ],
+    [
+      "İnternette bilgi alışverişini şifreleyen güvenli protokol hangisidir?",
+      "HTTPS",
+      "FTP",
+      "SMTP",
+      "HTTP"
+    ],
+    [
+      "Yerel alan ağı (LAN) neyi ifade eder?",
+      "Sınırlı bir alandaki cihazların bağlantısını",
+      "Dünyadaki tüm cihazları",
+      "Yalnızca telefonları",
+      "Uydu bağlantısını"
+    ],
+    [
+      "a****@ornek.com ifadesinde “@” işareti neyi ayırır?",
+      "Kullanıcı adı ile alan adını",
+      "İki farklı dosyayı",
+      "Sürüm numarasını",
+      "Renk kodunu"
+    ]
+  ]
+}

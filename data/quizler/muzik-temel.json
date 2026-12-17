@@ -1,0 +1,64 @@
+{
+  "id": "muzik-temel",
+  "title": "Müzik: Temel Kavramlar",
+  "subject": "Müzik",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Sesleri istediğimiz gibi çıkarmak için nefesimizi ayarlamamıza yarayan organ hangisidir?",
+      "Akciğer",
+      "Mide",
+      "Böbrek",
+      "Kalp"
+    ],
+    [
+      "Türk müziğinde kullanılan telli çalgı hangisidir?",
+      "Bağlama",
+      "Darbuka",
+      "Kaval",
+      "Zurna"
+    ],
+    [
+      "Üflemeli çalgı hangisidir?",
+      "Flüt",
+      "Gitar",
+      "Kemençe",
+      "Davul"
+    ],
+    [
+      "Vurmalı çalgı hangisidir?",
+      "Davul",
+      "Keman",
+      "Ud",
+      "Ney"
+    ],
+    [
+      "Yedi nota hangi sırayla yazılır?",
+      "Do, re, mi, fa, sol, la, si",
+      "Do, mi, re, sol, fa, si, la",
+      "La, si, do, mi, re, fa, sol",
+      "Mi, fa, do, re, sol, la, si"
+    ],
+    [
+      "Bir sesin kalın veya ince olmasını belirleyen özellik hangisidir?",
+      "Frekans (yükseklik)",
+      "Şiddet",
+      "Süre",
+      "Tını"
+    ],
+    [
+      "Müzikte sesleri eşit sürelerle düzenleyen kavram hangisidir?",
+      "Ritim",
+      "Armoni",
+      "Melodi",
+      "Tempo"
+    ],
+    [
+      "İstiklal Marşı’nın bestecisi kimdir?",
+      "Zeki Üngör",
+      "Mehmet Akif Ersoy",
+      "Itrî",
+      "Dede Efendi"
+    ]
+  ]
+}

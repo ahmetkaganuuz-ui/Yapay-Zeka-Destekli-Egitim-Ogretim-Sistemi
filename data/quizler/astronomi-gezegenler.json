@@ -1,0 +1,64 @@
+{
+  "id": "astronomi-gezegenler",
+  "title": "Astronomi: Gezegenler ve Uydular",
+  "subject": "Astronomi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "“Kızıl Gezegen” olarak bilinen gezegen hangisidir?",
+      "Mars",
+      "Venüs",
+      "Merkür",
+      "Jüpiter"
+    ],
+    [
+      "Güneş Sistemi’nin en sıcak gezegeni hangisidir?",
+      "Venüs",
+      "Merkür",
+      "Mars",
+      "Dünya"
+    ],
+    [
+      "Dünya’nın tek doğal uydusu hangisidir?",
+      "Ay",
+      "Titan",
+      "Europa",
+      "Phobos"
+    ],
+    [
+      "Jüpiter’in en büyük uydularından biri hangisidir?",
+      "Ganymede",
+      "Ay",
+      "Titan",
+      "Triton"
+    ],
+    [
+      "Hangi gezegen yan yatmış ekseniyle bilinir?",
+      "Uranüs",
+      "Neptün",
+      "Satürn",
+      "Mars"
+    ],
+    [
+      "Güneş’ten en uzak gezegen hangisidir?",
+      "Neptün",
+      "Uranüs",
+      "Satürn",
+      "Jüpiter"
+    ],
+    [
+      "Plüton günümüzde hangi sınıfta yer alır?",
+      "Cüce gezegen",
+      "Gaz devi",
+      "Yıldız",
+      "Uydu"
+    ],
+    [
+      "Bir gezegenin Güneş etrafındaki bir tam turuna ne denir?",
+      "Yörünge (dolanım)",
+      "Dönme",
+      "Tutulma",
+      "Evre"
+    ]
+  ]
+}

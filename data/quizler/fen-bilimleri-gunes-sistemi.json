@@ -1,0 +1,64 @@
+{
+  "id": "fen-bilimleri-gunes-sistemi",
+  "title": "Güneş Sistemi ve Tutulmalar",
+  "subject": "Fen Bilimleri",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Güneş Sistemi’nde kaç gezegen vardır?",
+      "8",
+      "7",
+      "9",
+      "10"
+    ],
+    [
+      "Güneş’e en yakın gezegen hangisidir?",
+      "Merkür",
+      "Venüs",
+      "Dünya",
+      "Mars"
+    ],
+    [
+      "Güneş tutulması hangi sıralamada gerçekleşir?",
+      "Güneş – Ay – Dünya",
+      "Güneş – Dünya – Ay",
+      "Ay – Güneş – Dünya",
+      "Dünya – Güneş – Ay"
+    ],
+    [
+      "Ay tutulması hangi sıralamada gerçekleşir?",
+      "Güneş – Dünya – Ay",
+      "Güneş – Ay – Dünya",
+      "Ay – Dünya – Güneş",
+      "Dünya – Ay – Güneş"
+    ],
+    [
+      "Gezegenlerin Güneş etrafında dolanmasını sağlayan kuvvet hangisidir?",
+      "Güneş’in çekim kuvveti",
+      "Mıknatıs kuvveti",
+      "Sürtünme kuvveti",
+      "Rüzgâr"
+    ],
+    [
+      "Dünya’nın eksen eğikliği hangi olaya yol açar?",
+      "Mevsimlerin oluşmasına",
+      "Gece ve gündüze",
+      "Gelgitlere",
+      "Depremlere"
+    ],
+    [
+      "Güneş Sistemi’nin en büyük gezegeni hangisidir?",
+      "Jüpiter",
+      "Satürn",
+      "Dünya",
+      "Neptün"
+    ],
+    [
+      "Halkaları ile ünlü gezegen hangisidir?",
+      "Satürn",
+      "Mars",
+      "Venüs",
+      "Merkür"
+    ]
+  ]
+}

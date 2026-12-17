@@ -3,14 +3,15 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { readJson } from '@/lib/readJson';
+import { useI18n } from '@/lib/i18n';
 import type { Difficulty, GameMode } from '@/lib/types';
 
 const TEST_QUIZ_ID = 'gunes-sistemi';
 
-const TEST_MODES: Array<{ mode: GameMode; label: string }> = [
-  { mode: 'tower', label: '🏗️ Kule Tırmanışı' },
-  { mode: 'race', label: '🚀 Uzay Yarışı' },
-  { mode: 'defense', label: '🏰 Kale Savunması' },
+const TEST_MODES: Array<{ mode: GameMode; icon: string }> = [
+  { mode: 'tower', icon: '🏗️' },
+  { mode: 'race', icon: '🚀' },
+  { mode: 'defense', icon: '🏰' },
 ];
 
 interface CatalogQuiz {
@@ -41,6 +42,7 @@ interface JoinedPlayer {
 /** Katalogdaki hazır testle anında oyun kurar, demo oyuncu ekler ve tek sekmede oynanabilir odayı açar. */
 export function TestGameButtons() {
   const router = useRouter();
+  const { t } = useI18n();
   const [busy, setBusy] = useState<GameMode | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -102,7 +104,9 @@ export function TestGameButtons() {
 
   return (
     <div className="mt-4">
-      <p className="text-[11px] font-bold uppercase tracking-widest text-white/35">Oyunu Dene</p>
+      <p className="text-[11px] font-bold uppercase tracking-widest text-white/35">
+        {t('home.try')}
+      </p>
       <div className="mt-2 flex flex-wrap gap-2">
         {TEST_MODES.map((item) => (
           <button
@@ -112,7 +116,7 @@ export function TestGameButtons() {
             disabled={busy !== null}
             onClick={() => void start(item.mode)}
           >
-            {busy === item.mode ? 'Hazırlanıyor…' : item.label}
+            {busy === item.mode ? t('home.preparing') : `${item.icon} ${t(`mode.${item.mode}`)}`}
           </button>
         ))}
       </div>

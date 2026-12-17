@@ -1,0 +1,64 @@
+{
+  "id": "turkce-okuma",
+  "title": "Okuma ve Anlama",
+  "subject": "Türkçe",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "“Küçük kedi bahçede oynuyordu.” cümlesinde işi yapan varlık hangisidir?",
+      "Kedi",
+      "Bahçe",
+      "Oynuyordu",
+      "Küçük"
+    ],
+    [
+      "Bir metnin yazılma amacını anlamak için neye bakılır?",
+      "Ana fikrine",
+      "Sayfa sayısına",
+      "Yazı tipine",
+      "Kâğıt rengine"
+    ],
+    [
+      "Bir metinde en çok üzerinde durulan ana düşünceye ne denir?",
+      "Ana fikir",
+      "Konu",
+      "Başlık",
+      "Karakter"
+    ],
+    [
+      "Bir metnin kısa ve öz özetine ne denir?",
+      "Özet",
+      "Başlık",
+      "Giriş",
+      "Sonuç"
+    ],
+    [
+      "Hikâyede işi yapan kişiye ne denir?",
+      "Karakter (kahraman)",
+      "Yazar",
+      "Okuyucu",
+      "Editör"
+    ],
+    [
+      "Bir metinde olayların geçtiği yer ve zamana ne denir?",
+      "Olayın geçtiği ortam",
+      "Ana fikir",
+      "Konu",
+      "Başlık"
+    ],
+    [
+      "Bilinmeyen bir kelimenin anlamını bulmak için ne yapılır?",
+      "Sözlüğe bakılır",
+      "Kelime silinir",
+      "Kitap kapatılır",
+      "Başlık değiştirilir"
+    ],
+    [
+      "Şiirde satırların oluşturduğu yapı birimine ne denir?",
+      "Dize (mısra)",
+      "Paragraf",
+      "Cümle",
+      "Başlık"
+    ]
+  ]
+}

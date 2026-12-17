@@ -1,0 +1,64 @@
+{
+  "id": "fen-bilimleri-kuvvet-hareket",
+  "title": "Kuvvet ve Hareket",
+  "subject": "Fen Bilimleri",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Kuvvetin SI birimi nedir?",
+      "Newton",
+      "Joule",
+      "Watt",
+      "Pascal"
+    ],
+    [
+      "Bir cismin hareketini zorlaştıran kuvvet hangisidir?",
+      "Sürtünme",
+      "Yerçekimi",
+      "İtme",
+      "Çekme"
+    ],
+    [
+      "Cisimleri Dünya’nın merkezine doğru çeken kuvvet hangisidir?",
+      "Yerçekimi",
+      "Sürtünme",
+      "Manyetik kuvvet",
+      "Kaldırma kuvveti"
+    ],
+    [
+      "Hız kaç şekilde hesaplanır?",
+      "Yol / zaman",
+      "Zaman / yol",
+      "Kütle × hız",
+      "Kuvvet / alan"
+    ],
+    [
+      "Kütlenin SI birimi nedir?",
+      "Kilogram",
+      "Newton",
+      "Joule",
+      "Saniye"
+    ],
+    [
+      "Duran bir cismi hareket ettirmek için ne uygulanır?",
+      "Kuvvet",
+      "Isı",
+      "Ses",
+      "Işık"
+    ],
+    [
+      "Sürtünmeyi azaltmak için ne yapılır?",
+      "Yüzeyi yağlamak",
+      "Yüzeyi pürüzlendirmek",
+      "Cismi ağırlaştırmak",
+      "Kuvveti artırmak"
+    ],
+    [
+      "Hareket halindeki bir otobüsün ani fren yaptığında yolcuların öne doğru gitmesi hangi olaydır?",
+      "Eylemsizlik",
+      "Yoğuşma",
+      "Genleşme",
+      "Yansıma"
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "gorsel-sanatlar-renk",
+  "title": "Görsel Sanatlar: Renk ve Tasarım",
+  "subject": "Görsel Sanatlar",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Ana renkler hangileridir?",
+      "Kırmızı, sarı, mavi",
+      "Yeşil, mor, turuncu",
+      "Siyah, beyaz, gri",
+      "Pembe, kahverengi, lacivert"
+    ],
+    [
+      "Kırmızı ile sarı karıştırılınca hangi renk oluşur?",
+      "Turuncu",
+      "Yeşil",
+      "Mor",
+      "Mavi"
+    ],
+    [
+      "Mavi ile sarı karıştırılınca hangi renk oluşur?",
+      "Yeşil",
+      "Mor",
+      "Turuncu",
+      "Kahverengi"
+    ],
+    [
+      "Kırmızı ile mavi karıştırılınca hangi renk oluşur?",
+      "Mor",
+      "Yeşil",
+      "Turuncu",
+      "Sarı"
+    ],
+    [
+      "Bir yüzeye sonradan eklenen ışık ve gölge çalışmasına ne denir?",
+      "Işık-gölge",
+      "Perspektif",
+      "Kompozisyon",
+      "Doku"
+    ],
+    [
+      "Bir resimdeki nesnelere uzaktan bakıldığında küçülmesini sağlayan yöntem hangisidir?",
+      "Perspektif",
+      "Renk piramidi",
+      "Kolaj",
+      "Baskı"
+    ],
+    [
+      "Renk çemberinde birbirinin karşısında yer alan renklere ne denir?",
+      "Tamamlayıcı renkler",
+      "Ana renkler",
+      "Ara renkler",
+      "Sıcak renkler"
+    ],
+    [
+      "Kâğıt, kumaş gibi parçaları yapıştırarak resim oluşturma tekniği hangisidir?",
+      "Kolaj",
+      "Ebru",
+      "Seramik",
+      "Heykel"
+    ]
+  ]
+}

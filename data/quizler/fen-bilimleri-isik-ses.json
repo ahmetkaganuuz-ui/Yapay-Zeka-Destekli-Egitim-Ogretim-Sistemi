@@ -1,0 +1,64 @@
+{
+  "id": "fen-bilimleri-isik-ses",
+  "title": "Işık ve Ses",
+  "subject": "Fen Bilimleri",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Işık boşlukta yayılır mı?",
+      "Evet, yayılır",
+      "Hayır, yayılmaz",
+      "Yalnızca suda",
+      "Yalnızca katılarda"
+    ],
+    [
+      "Ses hangi ortamda yayılmaz?",
+      "Boşlukta",
+      "Gazda",
+      "Sıvıda",
+      "Katıda"
+    ],
+    [
+      "Ses en hızlı hangi ortamda yayılır?",
+      "Katı",
+      "Sıvı",
+      "Gaz",
+      "Boşluk"
+    ],
+    [
+      "Ayna hangi olayla görüntü oluşturur?",
+      "Yansıma",
+      "Kırılma",
+      "Soğurma",
+      "Dağılma"
+    ],
+    [
+      "Beyaz ışığı renklerine ayıran araç hangisidir?",
+      "Prizma",
+      "Mercek",
+      "Ayna",
+      "Mıknatıs"
+    ],
+    [
+      "Işığın bir yılda boşlukta aldığı yola ne denir?",
+      "Işık yılı",
+      "Ses yılı",
+      "Dalgaboyu",
+      "Frekans"
+    ],
+    [
+      "Sesin yüksekliğini belirleyen özellik hangisidir?",
+      "Frekans",
+      "Genlik",
+      "Hız",
+      "Sıcaklık"
+    ],
+    [
+      "Gölge oluşmasının nedeni nedir?",
+      "Işığın engel tarafından engellenmesi",
+      "Sesin yansıması",
+      "Havanın ısınması",
+      "Mıknatısın çekmesi"
+    ]
+  ]
+}

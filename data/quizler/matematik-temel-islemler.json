@@ -1,0 +1,64 @@
+{
+  "id": "matematik-temel-islemler",
+  "title": "Temel İşlemler ve Problemler",
+  "subject": "Matematik",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "25 + 17 kaçtır?",
+      "42",
+      "41",
+      "43",
+      "32"
+    ],
+    [
+      "84 – 39 kaçtır?",
+      "45",
+      "44",
+      "46",
+      "55"
+    ],
+    [
+      "12 × 8 kaçtır?",
+      "96",
+      "86",
+      "108",
+      "94"
+    ],
+    [
+      "144 ÷ 12 kaçtır?",
+      "12",
+      "14",
+      "11",
+      "16"
+    ],
+    [
+      "Bir sınıfta 32 öğrenci 4 eşit gruba ayrılırsa her grupta kaç öğrenci olur?",
+      "8",
+      "6",
+      "7",
+      "9"
+    ],
+    [
+      "Bir kalem 15 TL ise 5 kalem kaç TL’dir?",
+      "75",
+      "70",
+      "80",
+      "60"
+    ],
+    [
+      "Bir bilet 40 TL, 3 bilet alan 200 TL verirse ne kadar para üstü alır?",
+      "80 TL",
+      "120 TL",
+      "60 TL",
+      "100 TL"
+    ],
+    [
+      "7’nin 3 katının 5 fazlası kaçtır?",
+      "26",
+      "24",
+      "21",
+      "28"
+    ]
+  ]
+}

@@ -1,9 +1,45 @@
 'use client';
 
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { Html, OrbitControls, Sparkles } from '@react-three/drei';
+import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
 import type { PublicPlayer } from '@/lib/types';
+
+/** Sahnenin üzerinde dönen gezegen yörüngeleri. */
+function LobbyOrbits() {
+  const group = useRef<Group>(null);
+  useFrame((state, delta) => {
+    if (group.current) group.current.rotation.y += delta * 0.35;
+  });
+  const planets = [
+    { r: 5.2, y: 3.2, size: 0.26, color: '#ff2d92' },
+    { r: 6.1, y: 4.1, size: 0.2, color: '#2de2ff' },
+    { r: 4.4, y: 4.6, size: 0.17, color: '#ffb020' },
+  ];
+  return (
+    <group ref={group}>
+      {planets.map((planet, index) => {
+        const angle = (index / planets.length) * Math.PI * 2;
+        return (
+          <mesh
+            key={index}
+            position={[Math.cos(angle) * planet.r, planet.y, Math.sin(angle) * planet.r]}
+          >
+            <sphereGeometry args={[planet.size, 18, 18]} />
+            <meshStandardMaterial
+              color={planet.color}
+              emissive={planet.color}
+              emissiveIntensity={0.8}
+            />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
 
 function LobbyRing({ players }: { players: PublicPlayer[] }) {
   const radius = Math.max(2.2, Math.min(4.4, players.length * 0.32));
@@ -68,7 +104,9 @@ export function LobbyScene({ players }: { players: PublicPlayer[] }) {
         );
       })}
 
-      <Sparkles count={60} scale={[16, 6, 16]} size={2.5} speed={0.4} color="#2de2ff" opacity={0.5} />
+      <LobbyOrbits />
+      <Sparkles count={64} scale={[16, 6, 16]} size={2.5} speed={0.5} color="#2de2ff" opacity={0.55} />
+      <Sparkles count={36} scale={[14, 5, 14]} size={2} speed={0.35} color="#ff2d92" opacity={0.45} />
 
       {players.length === 0 ? (
         <SkinCharacter skin="astro" position={[0, 0.4, 0]} scale={1.3} phase={0} />

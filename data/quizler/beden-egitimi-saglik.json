@@ -1,0 +1,64 @@
+{
+  "id": "beden-egitimi-saglik",
+  "title": "Beden Eğitimi ve Sağlıklı Yaşam",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Egzersizden önce yapılması gereken ısınmanın amacı nedir?",
+      "Sakatlanmayı önlemek",
+      "Zaman kaybetmek",
+      "Nefes açmak için yemek yemek",
+      "Su içmemek"
+    ],
+    [
+      "Haftada kaç gün fiziksel aktivite yapılması önerilir?",
+      "Her gün en az 60 dakika",
+      "Ayda bir kez",
+      "Yılda bir kez",
+      "Sadece tatillerde"
+    ],
+    [
+      "Aşağıdakilerden hangisi takım sporudur?",
+      "Basketbol",
+      "Yüzme",
+      "Bisiklet",
+      "Atletizm"
+    ],
+    [
+      "Aşağıdakilerden hangisi bireysel spor dalıdır?",
+      "Yüzme",
+      "Futbol",
+      "Voleybol",
+      "Hentbol"
+    ],
+    [
+      "Egzersiz sırasında su içmek doğru mudur?",
+      "Evet, düzenli aralıklarla içilmelidir",
+      "Hayır, hiç içilmemelidir",
+      "Sadece sonra içilmelidir",
+      "Sadece gazlı içecek içilmelidir"
+    ],
+    [
+      "Sağlıklı bir duruş için ne yapılmalıdır?",
+      "Omurga düz tutulmalı, iki ayağa eşit yük verilmelidir",
+      "Tek ayak üzerinde durulmalıdır",
+      "Sürekli kambur durulmalıdır",
+      "Çanta tek omuzda taşınmalıdır"
+    ],
+    [
+      "Aşağıdakilerden hangisi sağlıklı beslenmeye örnektir?",
+      "Sebze, meyve ve protein dengeli tüketmek",
+      "Sadece şeker yemek",
+      "Öğün atlamak",
+      "Sürekli asitli içecek içmek"
+    ],
+    [
+      "Nabız ölçmek neyi gösterir?",
+      "Kalbin dakikadaki atış sayısını",
+      "Boy uzunluğunu",
+      "Kilo miktarını",
+      "Göz rengini"
+    ]
+  ]
+}

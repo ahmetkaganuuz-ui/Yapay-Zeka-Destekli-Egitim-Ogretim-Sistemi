@@ -1,0 +1,64 @@
+{
+  "id": "kimya-karislar",
+  "title": "Kimya: Karışımlar ve Ayırma",
+  "subject": "Kimya",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Tuzlu su nasıl bir karışımdır?",
+      "Homojen karışım",
+      "Heterojen karışım",
+      "Saf madde",
+      "Bileşik"
+    ],
+    [
+      "Zeytinyağı ve su karışımı nasıl bir karışımdır?",
+      "Heterojen karışım",
+      "Homojen karışım",
+      "Saf madde",
+      "Çözelti"
+    ],
+    [
+      "Kum ve suyu ayırmak için hangi yöntem kullanılır?",
+      "Süzme",
+      "Buharlaştırma",
+      "Yakma",
+      "Damıtma"
+    ],
+    [
+      "Tuzlu sudan tuz elde etmek için hangi yöntem kullanılır?",
+      "Buharlaştırma",
+      "Süzme",
+      "Mıknatısla ayırma",
+      "Savurma"
+    ],
+    [
+      "Demir tozu ile kum karışımını ayırmak için hangi yöntem uygundur?",
+      "Mıknatısla ayırma",
+      "Süzme",
+      "Buharlaştırma",
+      "Damıtma"
+    ],
+    [
+      "Su ile alkol karışımını ayırmak için hangi yöntem kullanılır?",
+      "Damıtma",
+      "Süzme",
+      "Mıknatısla ayırma",
+      "Eleme"
+    ],
+    [
+      "Çözünen maddenin çözücü içinde dağılmasıyla oluşan homojen karışıma ne denir?",
+      "Çözelti",
+      "Süspansiyon",
+      "Emülsiyon",
+      "Karışım"
+    ],
+    [
+      "Mıknatısla ayrılabilen madde hangisidir?",
+      "Demir",
+      "Cam",
+      "Plastik",
+      "Tuz"
+    ]
+  ]
+}

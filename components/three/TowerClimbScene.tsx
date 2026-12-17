@@ -1,6 +1,9 @@
 'use client';
 
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { Html, Sparkles } from '@react-three/drei';
+import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
 import { PLAY } from '@/lib/gameplay';
@@ -13,6 +16,34 @@ const STEP_HEIGHT = 8 / STEPS;
 function stepPosition(index: number): [number, number, number] {
   const angle = index * 0.62;
   return [Math.cos(angle) * RADIUS, index * STEP_HEIGHT, Math.sin(angle) * RADIUS];
+}
+
+/** Zirvede dönen ışık halkası. */
+function SummitHalo() {
+  const ring = useRef<Group>(null);
+  useFrame((state, delta) => {
+    if (!ring.current) return;
+    ring.current.rotation.y += delta * 0.7;
+    const pulse = 1 + Math.sin(state.clock.elapsedTime * 2.2) * 0.06;
+    ring.current.scale.setScalar(pulse);
+  });
+  return (
+    <group ref={ring} position={[0, STEPS * STEP_HEIGHT + 0.25, 0]}>
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[1.9, 0.055, 10, 44]} />
+        <meshStandardMaterial color="#ffb020" emissive="#ffb020" emissiveIntensity={1.3} />
+      </mesh>
+      {[0, 1, 2].map((i) => {
+        const a = (i / 3) * Math.PI * 2;
+        return (
+          <mesh key={i} position={[Math.cos(a) * 1.9, 0.18, Math.sin(a) * 1.9]}>
+            <sphereGeometry args={[0.1, 12, 12]} />
+            <meshStandardMaterial color="#2de2ff" emissive="#2de2ff" emissiveIntensity={1.1} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
 }
 
 /**
@@ -56,7 +87,9 @@ export function TowerClimbScene({ players }: { players: PublicPlayer[] }) {
         <coneGeometry args={[0.35, 0.7, 4]} />
         <meshStandardMaterial color="#ff2d92" emissive="#ff2d92" emissiveIntensity={0.35} />
       </mesh>
-      <Sparkles count={24} scale={[9, 12, 9]} position={[0, 4.5, 0]} size={3} speed={0.6} color="#a3ff12" />
+      <SummitHalo />
+      <Sparkles count={36} scale={[9, 12, 9]} position={[0, 4.5, 0]} size={3} speed={0.7} color="#a3ff12" />
+      <Sparkles count={18} scale={[7, 10, 7]} position={[0, 5, 0]} size={2.5} speed={0.4} color="#ffb020" />
 
       {/* Karakterler */}
       {sorted.map((player, i) => {

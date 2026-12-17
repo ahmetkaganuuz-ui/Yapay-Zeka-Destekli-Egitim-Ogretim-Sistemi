@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-donanim-yazilim",
+  "title": "Donanım ve Yazılım",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bilgisayarın fiziksel parçalarına ne denir?",
+      "Donanım",
+      "Yazılım",
+      "Veri",
+      "Ağ"
+    ],
+    [
+      "Bilgisayarda çalışan programlara ne denir?",
+      "Yazılım",
+      "Donanım",
+      "Elektrik",
+      "Kablo"
+    ],
+    [
+      "Aşağıdakilerden hangisi giriş birimidir?",
+      "Klavye",
+      "Monitör",
+      "Yazıcı",
+      "Hoparlör"
+    ],
+    [
+      "Aşağıdakilerden hangisi çıkış birimidir?",
+      "Monitör",
+      "Klavye",
+      "Fare",
+      "Tarayıcı"
+    ],
+    [
+      "Bilgisayarın beyni sayılan birim hangisidir?",
+      "İşlemci (CPU)",
+      "Klavye",
+      "Ekran",
+      "Fare"
+    ],
+    [
+      "Aşağıdakilerden hangisi işletim sistemidir?",
+      "Windows",
+      "Word",
+      "Chrome",
+      "Excel"
+    ],
+    [
+      "Kalıcı olarak dosya saklayan birim hangisidir?",
+      "Sabit disk",
+      "RAM",
+      "İşlemci",
+      "Ekran kartı"
+    ],
+    [
+      "Bilgisayar açılırken ilk çalışan temel yazılım hangisidir?",
+      "İşletim sistemi",
+      "Kelime işlemci",
+      "Oyun",
+      "Tarayıcı"
+    ]
+  ]
+}

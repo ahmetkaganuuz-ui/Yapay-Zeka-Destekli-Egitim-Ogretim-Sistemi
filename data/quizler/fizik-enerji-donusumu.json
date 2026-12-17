@@ -1,0 +1,71 @@
+{
+  "id": "fizik-enerji-donusumu",
+  "title": "Fizik: Enerji Dönüşümleri",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Enerjinin SI birimi nedir?",
+      "Joule",
+      "Newton",
+      "Watt",
+      "Pascal"
+    ],
+    [
+      "Ampulün çalışmasında hangi enerji dönüşümü olur?",
+      "Elektrik enerjisi → ışık ve ısı enerjisi",
+      "Kimyasal enerji → ses enerjisi",
+      "Isı enerjisi → elektrik enerjisi",
+      "Hareket enerjisi → kimyasal enerji"
+    ],
+    [
+      "Güneş panellerinde hangi dönüşüm olur?",
+      "Güneş enerjisi → elektrik enerjisi",
+      "Rüzgâr enerjisi → ısı enerjisi",
+      "Elektrik enerjisi → kimyasal enerji",
+      "Isı enerjisi → ses enerjisi"
+    ],
+    [
+      "Hareket halindeki cismin sahip olduğu enerji hangisidir?",
+      "Kinetik enerji",
+      "Potansiyel enerji",
+      "Kimyasal enerji",
+      "Isı enerjisi"
+    ],
+    [
+      "Yukarıda tutulan bir cismin sahip olduğu enerji hangisidir?",
+      "Çekim potansiyel enerjisi",
+      "Kinetik enerji",
+      "Ses enerjisi",
+      "Işık enerjisi"
+    ],
+    [
+      "Enerjinin yoktan var olmayacağı, sadece biçim değiştireceği ilkesine ne denir?",
+      "Enerjinin korunumu",
+      "Eylemsizlik",
+      "Etki-tepki",
+      "Sürtünme"
+    ],
+    [
+      "Sürtünmeli yüzeyde hareket eden cismin enerjisinin bir kısmı neye dönüşür?",
+      "Isı enerjisine",
+      "Kimyasal enerjiye",
+      "Işık enerjisine",
+      "Ses enerjisine"
+    ],
+    [
+      "Rüzgâr türbinlerinde hangi dönüşüm gerçekleşir?",
+      "Rüzgâr (hareket) enerjisi → elektrik enerjisi",
+      "Elektrik enerjisi → ışık enerjisi",
+      "Güneş enerjisi → kimyasal enerji",
+      "Isı enerjisi → hareket enerjisi"
+    ],
+    [
+      "Verimli bir enerji dönüşümünde ne olması beklenir?",
+      "Enerji kaybının az olması",
+      "Enerjinin tamamen yok olması",
+      "Enerjinin artması",
+      "Isının hiç oluşmaması"
+    ]
+  ]
+}

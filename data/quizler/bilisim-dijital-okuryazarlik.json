@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-dijital-okuryazarlik",
+  "title": "Dijital Okuryazarlık",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Dijital ortamdaki bilgilerin doğruluğunu kontrol etmeye ne denir?",
+      "Doğrulama",
+      "Kopyalama",
+      "Paylaşma",
+      "Silme"
+    ],
+    [
+      "Bir haberi paylaşmadan önce ne yapılmalıdır?",
+      "Kaynağından doğrulanmalıdır",
+      "Herkese gönderilmelidir",
+      "Başlığı değiştirilmelidir",
+      "Beğenilmelidir"
+    ],
+    [
+      "İnternette başkalarına saygılı davranmaya ne denir?",
+      "Dijital nezaket (nettiquette)",
+      "Siber saldırı",
+      "Veri madenciliği",
+      "Yazılım güncelleme"
+    ],
+    [
+      "Aşağıdakilerden hangisi siber zorbalıktır?",
+      "Birine internetten tehdit veya hakaret mesajı atmak",
+      "Ödevini dijital olarak teslim etmek",
+      "Grup projesi yapmak",
+      "Ders videosu izlemek"
+    ],
+    [
+      "Ekran başında uzun süre oturmak neye yol açabilir?",
+      "Göz ve duruş problemlerine",
+      "Boyun uzamasına",
+      "Kasların güçlenmesine",
+      "Uyku süresinin artmasına"
+    ],
+    [
+      "Kişisel bilgileri paylaşırken neye dikkat edilir?",
+      "Gerekmedikçe paylaşmamaya",
+      "Her yerde paylaşmaya",
+      "Şifreleri yazmaya",
+      "Adresi duyurmaya"
+    ],
+    [
+      "Dijital ayak izi neyi ifade eder?",
+      "İnternette bıraktığımız izlerin tamamını",
+      "Ayakkabı numarasını",
+      "Ekran boyutunu",
+      "İnternet hızını"
+    ],
+    [
+      "İnternetten alınan bir bilgiyi kaynak gösterirken ne yapılmalıdır?",
+      "Kaynağın adı ve tarihi belirtilmelidir",
+      "Kaynak yazılmamalıdır",
+      "Başkasının adı yazılmalıdır",
+      "Tarih değiştirilmelidir"
+    ]
+  ]
+}

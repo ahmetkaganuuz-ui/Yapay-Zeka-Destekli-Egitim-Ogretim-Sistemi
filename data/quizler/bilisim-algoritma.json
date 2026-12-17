@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-algoritma",
+  "title": "Algoritma ve Problem Çözme",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir problemi çözmek için izlenecek adımlar dizisine ne denir?",
+      "Algoritma",
+      "Program",
+      "Donanım",
+      "Veri"
+    ],
+    [
+      "Aşağıdakilerden hangisi algoritmanın özelliği olmalıdır?",
+      "Net ve sıralı adımlar içermek",
+      "Belirsiz olmak",
+      "Sonsuz döngüde olmak",
+      "Her seferinde farklı sonuç vermek"
+    ],
+    [
+      "Bir çizim programında “dört kenarı eşit şekil çiz” adımı hangi şekli oluşturur?",
+      "Kare",
+      "Üçgen",
+      "Daire",
+      "Yıldız"
+    ],
+    [
+      "Verilen bir sayı 10’dan büyük mü kontrolü hangi yapıyla yapılır?",
+      "Koşul (if-else)",
+      "Döngü",
+      "Değişken",
+      "Fonksiyon"
+    ],
+    [
+      "Aynı işlemi belirli sayıda tekrar etmek için hangi yapı kullanılır?",
+      "Döngü",
+      "Koşul",
+      "Sabit",
+      "Yorum"
+    ],
+    [
+      "Bir işlemde değeri saklamak için kullanılan yapı hangisidir?",
+      "Değişken",
+      "Döngü",
+      "Koşul",
+      "Algoritma"
+    ],
+    [
+      "Aşağıdakilerden hangisi problemi çözmenin ilk adımıdır?",
+      "Problemi anlamak",
+      "Kod yazmak",
+      "Test etmek",
+      "Silip yeniden yazmak"
+    ],
+    [
+      "Algoritma yazarken takıldığında hatayı bulmak için ne yapılır?",
+      "Adım adım izlenir (iz sürme)",
+      "Bilgisayar kapatılır",
+      "Soru silinir",
+      "Klavye değiştirilir"
+    ]
+  ]
+}

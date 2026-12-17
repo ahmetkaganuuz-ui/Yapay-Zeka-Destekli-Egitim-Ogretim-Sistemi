@@ -9,6 +9,34 @@ import type { PublicPlayer } from '@/lib/types';
 
 const TRACK_LENGTH = 26;
 
+/** Pistin üzerinde süzülen dönen gezegenler ve yıldız tozu. */
+function SpaceDecor() {
+  const group = useRef<Group>(null);
+  useFrame((state, delta) => {
+    if (group.current) group.current.rotation.y += delta * 0.22;
+  });
+  const bodies = [
+    { pos: [-7, 5.2, -14] as [number, number, number], r: 0.9, color: '#9b6bff' },
+    { pos: [7.5, 4.4, -18] as [number, number, number], r: 0.7, color: '#ff2d92' },
+    { pos: [-5, 3.8, -24] as [number, number, number], r: 0.55, color: '#2de2ff' },
+  ];
+  return (
+    <group ref={group}>
+      {bodies.map((body, index) => (
+        <mesh key={index} position={body.pos}>
+          <sphereGeometry args={[body.r, 20, 20]} />
+          <meshStandardMaterial
+            color={body.color}
+            emissive={body.color}
+            emissiveIntensity={0.55}
+            roughness={0.6}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 function Rocket({
   color,
   lane,
@@ -87,7 +115,9 @@ export function RaceScene({ players }: { players: PublicPlayer[] }) {
         </mesh>
       ))}
 
-      <Sparkles count={70} scale={[totalWidth + 2, 5, 16]} position={[0, 3, -12]} size={2} speed={1.2} color="#ffffff" opacity={0.6} />
+      <SpaceDecor />
+      <Sparkles count={70} scale={[totalWidth + 2, 5, 16]} position={[0, 3, -12]} size={2} speed={1.5} color="#ffffff" opacity={0.65} />
+      <Sparkles count={30} scale={[totalWidth + 4, 6, 14]} position={[0, 4, -10]} size={2.5} speed={1.8} color="#2de2ff" opacity={0.55} />
 
       {players.map((player, i) => {
         const lane = (i - (players.length - 1) / 2) * laneWidth;

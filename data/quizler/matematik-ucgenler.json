@@ -1,0 +1,64 @@
+{
+  "id": "matematik-ucgenler",
+  "title": "Üçgenler ve Dörtgenler",
+  "subject": "Matematik",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Üçgenin iç açıları toplamı kaç derecedir?",
+      "180",
+      "360",
+      "270",
+      "90"
+    ],
+    [
+      "Dörtgenin iç açıları toplamı kaç derecedir?",
+      "360",
+      "180",
+      "270",
+      "540"
+    ],
+    [
+      "Kenar uzunlukları eşit ve açıları 90° olan dörtgen hangisidir?",
+      "Kare",
+      "Dikdörtgen",
+      "Paralelkenar",
+      "Yamuk"
+    ],
+    [
+      "Karşılıklı kenarları eşit ve paralel, açıları dik olan dörtgen hangisidir?",
+      "Dikdörtgen",
+      "Eşkenar dörtgen",
+      "Yamuk",
+      "Üçgen"
+    ],
+    [
+      "Bir üçgenin iki açısı 50° ve 60° ise üçüncü açısı kaç derecedir?",
+      "70",
+      "60",
+      "80",
+      "50"
+    ],
+    [
+      "Alanı 24 cm² olan bir üçgenin tabanı 6 cm ise yüksekliği kaç cm’dir?",
+      "8",
+      "6",
+      "4",
+      "12"
+    ],
+    [
+      "Çevresi 36 cm olan eşkenar üçgenin bir kenarı kaç cm’dir?",
+      "12",
+      "9",
+      "18",
+      "6"
+    ],
+    [
+      "Aşağıdakilerden hangisi bir üçgen çeşidi değildir?",
+      "Dikdörtgen",
+      "Eşkenar",
+      "İkizkenar",
+      "Çeşitkenar"
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "ingilizce-okul",
+  "title": "İngilizce: Okul ve Günlük Yaşam",
+  "subject": "İngilizce",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "“Teacher” kelimesinin Türkçe karşılığı nedir?",
+      "Öğretmen",
+      "Öğrenci",
+      "Müdür",
+      "Velî"
+    ],
+    [
+      "“Student” kelimesinin Türkçe karşılığı nedir?",
+      "Öğrenci",
+      "Öğretmen",
+      "Doktor",
+      "Mühendis"
+    ],
+    [
+      "“Wednesday” hangi gündür?",
+      "Çarşamba",
+      "Salı",
+      "Perşembe",
+      "Pazartesi"
+    ],
+    [
+      "“What time is it?” sorusuna uygun cevap hangisidir?",
+      "It is nine o’clock.",
+      "I am fine.",
+      "My name is Ali.",
+      "I like apples."
+    ],
+    [
+      "“How are you?” sorusunun cevabı hangisidir?",
+      "I am fine, thank you.",
+      "I am ten.",
+      "It is Monday.",
+      "She is my sister."
+    ],
+    [
+      "“I ____ a student.” cümlesinde boşluğa hangisi gelir?",
+      "am",
+      "is",
+      "are",
+      "be"
+    ],
+    [
+      "“Pencil” kelimesinin Türkçe karşılığı nedir?",
+      "Kalem",
+      "Silgi",
+      "Defter",
+      "Cetvel"
+    ],
+    [
+      "“Good morning” ne zaman kullanılır?",
+      "Sabah",
+      "Gece",
+      "Akşam",
+      "Öğle sonrası"
+    ]
+  ]
+}

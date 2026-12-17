@@ -1,0 +1,64 @@
+{
+  "id": "hayat-bilgisi-guvenlik",
+  "title": "Hayat Bilgisi: Güvenli Yaşam",
+  "subject": "Hayat Bilgisi",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Yabancı biri sizi bir yere götürmek isterse ne yapmalısınız?",
+      "Kabul etmemeli ve güvendiğiniz bir yetişkine haber vermelisiniz",
+      "Hemen gitmelisiniz",
+      "Ona adresinizi vermelisiniz",
+      "Hediye almalısınız"
+    ],
+    [
+      "Trafikte karşıdan karşıya geçerken ne yapılır?",
+      "Yaya geçidini ve yeşil ışığı kullanmak",
+      "Koşarak geçmek",
+      "Araçların arasından geçmek",
+      "Telefona bakarak geçmek"
+    ],
+    [
+      "Elektrikli cihazlara ıslak elle dokunmak neden tehlikelidir?",
+      "Elektrik çarpabilir",
+      "Cihaz hızlanır",
+      "Pil artar",
+      "Işık parlar"
+    ],
+    [
+      "Evde ilaçlarla karşılaşan çocuk ne yapmalıdır?",
+      "Asla kendi başına almamalı, yetişkine söylemelidir",
+      "Hepsini içmelidir",
+      "Arkadaşına vermelidir",
+      "Kutuyu açıp oynamalıdır"
+    ],
+    [
+      "Yangın çıktığında ilk ne yapılır?",
+      "Ortamdan uzaklaşıp güvenli yerden 112 aranır",
+      "Saklanılır",
+      "Pencereye çıkılır",
+      "Asansöre binilir"
+    ],
+    [
+      "Kişisel bilgilerinizi internetten isteyen tanımadığınız birine ne denir?",
+      "Cevap verilmemelidir, aileye söylenmelidir",
+      "Tüm bilgiler verilmelidir",
+      "Fotoğraf gönderilmelidir",
+      "Adres paylaşılmalıdır"
+    ],
+    [
+      "Güneş çarpmasına karşı ne yapılmalıdır?",
+      "Bol su içilmeli ve gölgede durulmalıdır",
+      "Güneşte koşulmalıdır",
+      "Kalın giysiler giyilmelidir",
+      "Su içilmemelidir"
+    ],
+    [
+      "Acil bir durumda güvenilir yetişkin yoksa hangi numara aranır?",
+      "112",
+      "155",
+      "156",
+      "110"
+    ]
+  ]
+}

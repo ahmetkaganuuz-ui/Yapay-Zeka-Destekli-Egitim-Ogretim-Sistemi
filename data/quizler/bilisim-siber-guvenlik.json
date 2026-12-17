@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-siber-guvenlik",
+  "title": "Siber Güvenlik",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Güçlü bir parolanın özelliği hangisidir?",
+      "Harfler, sayılar ve simgeler içermesi",
+      "Sadece doğum tarihi olması",
+      "Herkesin tahmin edebilmesi",
+      "Kısa ve basit olması"
+    ],
+    [
+      "Aynı parolayı tüm hesaplarda kullanmak neden tehlikelidir?",
+      "Bir hesap ele geçirilirse diğerleri de ele geçebilir",
+      "İnternet yavaşlar",
+      "Bilgisayar ısınır",
+      "Ekran kararır"
+    ],
+    [
+      "“Oltulama (phishing)” ne demektir?",
+      "Sahte mesajlarla kişisel bilgiyi ele geçirmeye çalışmak",
+      "Bilgisayarı tamir etmek",
+      "Dosya yedeklemek",
+      "Yazılım güncellemek"
+    ],
+    [
+      "Güvenilir olmayan bir bağlantıya tıklamak neye yol açabilir?",
+      "Zararlı yazılım bulaşmasına",
+      "İnternetin hızlanmasına",
+      "Bilgisayarın garantisinin uzamasına",
+      "Dosyaların büyümesine"
+    ],
+    [
+      "İki adımlı doğrulama (2FA) ne sağlar?",
+      "Hesaba girişte ek bir güvenlik katmanı",
+      "İnternet hızını artırma",
+      "Ekran parlaklığını artırma",
+      "Pil süresini uzatma"
+    ],
+    [
+      "Halka açık kablosuz ağda hangi işlem yapılırken dikkatli olunmalıdır?",
+      "Bankacılık ve alışveriş işlemleri",
+      "Not okumak",
+      "Duvar kâğıdı değiştirmek",
+      "Saat sormak"
+    ],
+    [
+      "Bilgisayarda güncellemeler neden yapılmalıdır?",
+      "Güvenlik açıkları kapatılır",
+      "Pil azalır",
+      "Disk boşalır",
+      "İnternet kesilir"
+    ],
+    [
+      "Hesabınızın ele geçirildiğini düşünürseniz ilk ne yapmalısınız?",
+      "Parolayı değiştirip girişleri kontrol etmek",
+      "Kimseye söylememek",
+      "Bilgisayarı yeniden başlatmamak",
+      "Hesabı silmeden beklemek"
+    ]
+  ]
+}

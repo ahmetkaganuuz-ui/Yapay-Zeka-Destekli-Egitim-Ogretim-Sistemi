@@ -1,0 +1,64 @@
+{
+  "id": "matematik-veri-analiz",
+  "title": "Veri Analizi ve Olasılık",
+  "subject": "Matematik",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Bir veri grubundaki sayıların toplamının sayı adedine bölümüne ne denir?",
+      "Aritmetik ortalama",
+      "Medyan",
+      "Mod",
+      "Açıklık"
+    ],
+    [
+      "Bir veri grubunda en çok tekrar eden değere ne denir?",
+      "Mod",
+      "Medyan",
+      "Ortalama",
+      "Açıklık"
+    ],
+    [
+      "Sıralı bir veri grubunun ortasındaki değere ne denir?",
+      "Medyan (ortanca)",
+      "Mod",
+      "Ortalama",
+      "Açıklık"
+    ],
+    [
+      "En büyük değer ile en küçük değer arasındaki farka ne denir?",
+      "Açıklık",
+      "Ortalama",
+      "Medyan",
+      "Mod"
+    ],
+    [
+      "Adil bir zar atıldığında 6 gelme olasılığı nedir?",
+      "1/6",
+      "1/2",
+      "1/3",
+      "6"
+    ],
+    [
+      "Bir torbada 3 kırmızı, 2 mavi top varsa mavi çekme olasılığı nedir?",
+      "2/5",
+      "3/5",
+      "1/2",
+      "2/3"
+    ],
+    [
+      "2, 4, 6, 8 sayılarının ortalaması kaçtır?",
+      "5",
+      "4",
+      "6",
+      "8"
+    ],
+    [
+      "Bir madeni para havaya atıldığında yazı gelme olasılığı nedir?",
+      "1/2",
+      "1/4",
+      "1",
+      "1/3"
+    ]
+  ]
+}

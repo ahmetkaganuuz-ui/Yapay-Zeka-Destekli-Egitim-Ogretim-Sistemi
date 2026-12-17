@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-yapay-zeka",
+  "title": "Yapay Zekâ Okuryazarlığı",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Yapay zekâ nedir?",
+      "Makinelerin insan gibi öğrenip karar vermesini sağlayan teknoloji",
+      "Bilgisayarın bir parçası",
+      "İnternet tarayıcısı",
+      "Yazıcı türü"
+    ],
+    [
+      "Yapay zekâ modellerinin çoğunlukla ihtiyaç duyduğu şey nedir?",
+      "Çok sayıda veri",
+      "Az miktarda ışık",
+      "Yalnızca kâğıt",
+      "Su"
+    ],
+    [
+      "Yapay zekâ çıktıları her zaman doğru mudur?",
+      "Hayır, kontrol edilmelidir",
+      "Evet, asla yanılmaz",
+      "Evet, kaynak gerekmez",
+      "Sadece matematikte doğrudur"
+    ],
+    [
+      "Yapay zekânın var olmayan bilgiyi gerçek gibi üretmesine ne denir?",
+      "Halüsinasyon",
+      "Güncelleme",
+      "Yedekleme",
+      "Sıkıştırma"
+    ],
+    [
+      "Aşağıdakilerden hangisi günlük hayatta yapay zekâ kullanımına örnektir?",
+      "Sesli asistan",
+      "Kalem",
+      "Kâğıt",
+      "Sıra"
+    ],
+    [
+      "Yapay zekâ üretilen bir görselin gerçek olup olmadığı nasıl anlaşılır?",
+      "Farklı kaynaklardan doğrulanarak",
+      "Görselin boyutuna bakarak",
+      "Başlığına bakarak",
+      "Rengi kırmızıysa gerçek sayılarak"
+    ],
+    [
+      "Üretken yapay zekâyı kullanırken hangisi doğrudur?",
+      "Sorumluluk alınmalı, bilgi doğrulanmalıdır",
+      "Her çıktı sorgusuz kullanılmalıdır",
+      "Kişisel veriler paylaşılmalıdır",
+      "Kaynak gösterilmemelidir"
+    ],
+    [
+      "Yapay zekâ bir oyunu insan gibi oynamayı nasıl öğrenir?",
+      "Örnek ve deneyimlerden öğrenerek",
+      "Kitap okumadan",
+      "Rastgele harf yazarak",
+      "Hiç veri olmadan"
+    ]
+  ]
+}

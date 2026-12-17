@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { GameUploader } from '@/components/games/GameUploader';
 import { listCustomGames } from '@/lib/customGames';
+import { GamesHeader } from '@/components/games/GamesHeader';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,25 +10,7 @@ export default async function GamesPage() {
 
   return (
     <main className="mx-auto w-full max-w-4xl px-5 py-8 sm:px-8">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <Link href="/" className="text-xs font-semibold text-neon-cyan hover:underline">
-            ← Ana sayfa
-          </Link>
-          <h1 className="mt-1 text-3xl font-black">Oyunlar</h1>
-          <p className="mt-1 text-sm text-white/55">
-            Kendi HTML oyununu yükle, listeden seç ve doğrudan oynat.
-          </p>
-        </div>
-        <nav className="flex gap-2">
-          <Link href="/hesap" className="btn-secondary">
-            Hesabım
-          </Link>
-          <Link href="/play" className="btn-primary">
-            Oyuna Katıl
-          </Link>
-        </nav>
-      </header>
+      <GamesHeader />
 
       <div className="mt-6 space-y-4">
         <GameUploader />
