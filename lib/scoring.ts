@@ -61,6 +61,19 @@ export function mapQuestionRow(row: {
   };
 }
 
+/** jsonb sütunu nesne ya da (eski kayıtlarda) JSON metni olarak gelebilir. */
+function parseJsonValue<T>(value: unknown, fallback: T): T {
+  if (typeof value === 'string') {
+    try {
+      const parsed = JSON.parse(value);
+      return (parsed ?? fallback) as T;
+    } catch {
+      return fallback;
+    }
+  }
+  return (value ?? fallback) as T;
+}
+
 export function mapPlayerRow(row: {
   id: string;
   session_id: string;
@@ -76,10 +89,7 @@ export function mapPlayerRow(row: {
   answer_ms?: unknown;
   joined_at: string;
 }): Player {
-  const pos = (row.position_3d ?? {}) as {
-    progress?: number;
-    step?: number;
-  };
+  const pos = parseJsonValue<{ progress?: number; step?: number }>(row.position_3d, {});
   return {
     id: row.id,
     sessionId: row.session_id,
@@ -94,8 +104,8 @@ export function mapPlayerRow(row: {
       progress: Number(pos.progress ?? 0),
       step: Number(pos.step ?? 0),
     },
-    answers: (row.answers ?? {}) as Record<string, number>,
-    answerMs: (row.answer_ms ?? {}) as Record<string, number>,
+    answers: parseJsonValue<Record<string, number>>(row.answers, {}),
+    answerMs: parseJsonValue<Record<string, number>>(row.answer_ms, {}),
     joinedAt: row.joined_at,
   };
 }

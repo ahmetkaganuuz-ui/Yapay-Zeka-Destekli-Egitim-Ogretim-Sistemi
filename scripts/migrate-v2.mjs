@@ -37,6 +37,16 @@ await sql`
   check (lobby_style in ('solar', 'classic'))
 `;
 
+// Eski kod jsonb alanlarını JSON metni olarak (çift kodlanmış) yazıyordu;
+// gerçek nesneye çevir. Zaten nesne olan satırlara dokunulmaz.
+for (const column of ['answers', 'answer_ms', 'position_3d']) {
+  await sql.unsafe(`
+    update public.players
+    set ${column} = (${column} #>> '{}')::jsonb
+    where jsonb_typeof(${column}) = 'string'
+  `);
+}
+
 const cols = await sql`
   select column_name from information_schema.columns
   where table_schema = 'public' and table_name = 'players'

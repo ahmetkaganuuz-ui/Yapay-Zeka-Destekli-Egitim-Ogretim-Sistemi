@@ -473,9 +473,12 @@ const postgresStore: DataStore = {
     const correctCount = patch.correctCount ?? null;
     const streak = patch.streak ?? null;
     const bestStreak = patch.bestStreak ?? null;
-    const position3d = patch.position3d !== undefined ? JSON.stringify(patch.position3d) : null;
-    const answers = patch.answers !== undefined ? JSON.stringify(patch.answers) : null;
-    const answerMs = patch.answerMs !== undefined ? JSON.stringify(patch.answerMs) : null;
+    // Not: JSON.stringify + ::jsonb çift kodlamaya yol açar (jsonb string olur).
+    // sql.json() değeri tek kez JSON olarak gönderir.
+    const jsonArg = (value: unknown) => (value === undefined ? null : sqlClient().json(value));
+    const position3d = jsonArg(patch.position3d);
+    const answers = jsonArg(patch.answers);
+    const answerMs = jsonArg(patch.answerMs);
     if (
       score === null &&
       correctCount === null &&
