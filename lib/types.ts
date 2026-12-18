@@ -1,6 +1,8 @@
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export type GameMode = 'tower' | 'race' | 'defense' | 'station';
 export type SessionStatus = 'waiting' | 'active' | 'finished';
+/** Lobi görünümü: güneş sistemi keşfi veya eski klasik lobi. */
+export type LobbyStyle = 'solar' | 'classic';
 
 export interface Question {
   id: string;
@@ -27,6 +29,7 @@ export interface GameSession {
   quizId: string;
   pinCode: string;
   gameMode: GameMode;
+  lobbyStyle: LobbyStyle;
   status: SessionStatus;
   currentQuestionIndex: number;
   questionStartedAt: string | null;
@@ -137,6 +140,7 @@ export interface GameState {
     title: string;
     subject: string;
     gameMode: GameMode;
+    lobbyStyle: LobbyStyle;
     status: SessionStatus;
     currentQuestionIndex: number;
     totalQuestions: number;
@@ -168,6 +172,11 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   easy: 'Kolay',
   medium: 'Orta',
   hard: 'Zor',
+};
+
+export const LOBBY_STYLE_LABELS: Record<LobbyStyle, string> = {
+  solar: 'Güneş Sistemi',
+  classic: 'Normal',
 };
 
 export const GAME_MODE_LABELS: Record<GameMode, string> = {

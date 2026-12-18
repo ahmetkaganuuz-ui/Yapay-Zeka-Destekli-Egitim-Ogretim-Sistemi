@@ -1,4 +1,4 @@
-import type { Difficulty, GameMode, Player, Question } from '@/lib/types';
+import type { Difficulty, GameMode, LobbyStyle, Player, Question } from '@/lib/types';
 
 /** Puanlama sabitleri — tamamen bilgi, hız ve seriye dayalıdır. */
 export const SCORING = {
@@ -106,4 +106,8 @@ export function assertDifficulty(value: unknown): Difficulty {
 
 export function assertGameMode(value: unknown): GameMode {
   return value === 'tower' || value === 'race' || value === 'defense' || value === 'station' ? value : 'tower';
+}
+
+export function assertLobbyStyle(value: unknown): LobbyStyle {
+  return value === 'classic' ? 'classic' : 'solar';
 }

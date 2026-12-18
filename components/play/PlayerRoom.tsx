@@ -238,7 +238,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       {status === 'waiting' && (
         <section className="mt-4 space-y-3">
           <div className="card overflow-hidden p-0">
-            <GameScene mode={state.session.gameMode} status="waiting" players={state.players} teams={state.teams} />
+            <GameScene mode={state.session.gameMode} lobbyStyle={state.session.lobbyStyle} status="waiting" players={state.players} teams={state.teams} />
           </div>
           <div className="card flex items-center justify-between">
             <div>

@@ -111,7 +111,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
       {session.status === 'waiting' && (
         <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
           <div className="card overflow-hidden p-0">
-            <GameScene mode={session.gameMode} status="waiting" players={players} teams={state.teams} />
+            <GameScene mode={session.gameMode} lobbyStyle={session.lobbyStyle} status="waiting" players={players} teams={state.teams} />
           </div>
           <div className="space-y-4">
             <div className="card">

@@ -2,16 +2,19 @@
 
 import { memo } from 'react';
 import { LobbyScene } from './LobbyScene';
+import { ClassicLobbyScene } from './ClassicLobbyScene';
 import { TowerClimbScene } from './TowerClimbScene';
 import { RaceScene } from './RaceScene';
 import { DefenseScene } from './DefenseScene';
 import { PodiumScene } from './PodiumScene';
 import { StationScene } from './StationScene';
-import type { GameMode, PublicPlayer, SessionStatus, TeamState } from '@/lib/types';
+import type { GameMode, LobbyStyle, PublicPlayer, SessionStatus, TeamState } from '@/lib/types';
 
 interface GameSceneProps {
   mode: GameMode;
   status: SessionStatus;
+  /** Lobi görünümü: solar (güneş sistemi) veya classic (eski lobi). */
+  lobbyStyle?: LobbyStyle;
   players: PublicPlayer[];
   /** Takım modu takımları (station). */
   teams?: TeamState[] | null;
@@ -67,8 +70,13 @@ function sameTeams(a: TeamState[] | null | undefined, b: TeamState[] | null | un
 
 function sameSceneProps(prev: GameSceneProps, next: GameSceneProps): boolean {
   if (prev.mode !== next.mode || prev.status !== next.status) return false;
-  // Lobide oyuncular gösterilmez; beklerken veri değişse de sahne aynı kalır.
-  if (next.status === 'waiting') return true;
+  if (prev.lobbyStyle !== next.lobbyStyle) return false;
+  if (next.status === 'waiting') {
+    // Güneş sistemi lobisinde oyuncular gösterilmez; beklerken sahne aynı kalır.
+    if ((next.lobbyStyle ?? 'solar') === 'solar') return true;
+    // Klasik lobide oyuncular halkada görünür; liste değişince sahne güncellenir.
+    return samePlayers(prev.players, next.players, false);
+  }
   const includeScore = next.status === 'finished';
   if (!samePlayers(prev.players, next.players, includeScore)) return false;
   if (next.mode === 'station') return sameTeams(prev.teams, next.teams);
@@ -80,8 +88,10 @@ function sameSceneProps(prev: GameSceneProps, next: GameSceneProps): boolean {
  * Lobide güneş sistemi keşif ekranı, sonuçta podyum gösterilir.
  * memo (özel karşılaştırma): sahnede görsel değişiklik yoksa yeniden çizilmez.
  */
-export const GameScene = memo(function GameScene({ mode, status, players, teams }: GameSceneProps) {
-  if (status === 'waiting') return <LobbyScene />;
+export const GameScene = memo(function GameScene({ mode, status, lobbyStyle, players, teams }: GameSceneProps) {
+  if (status === 'waiting') {
+    return lobbyStyle === 'classic' ? <ClassicLobbyScene players={players} /> : <LobbyScene />;
+  }
   if (mode === 'station') return <StationScene teams={teams ?? []} />;
   if (status === 'finished') return <PodiumScene players={players} />;
 

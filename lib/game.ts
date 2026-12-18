@@ -155,6 +155,7 @@ export async function buildGameState(
       title: quiz?.title ?? 'Yörünge Yarışması',
       subject: quiz?.subject ?? 'Genel',
       gameMode: session.gameMode,
+      lobbyStyle: session.lobbyStyle,
       status: session.status,
       currentQuestionIndex: session.currentQuestionIndex,
       totalQuestions: questions.length,

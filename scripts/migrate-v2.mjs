@@ -1,6 +1,7 @@
 // Tekrar çalıştırılabilir şema göçü:
 //  - game_mode kısıtına 'station' (takım uzay istasyonu) modu eklenir
 //  - players tablosuna real_name ve answer_ms sütunları eklenir
+//  - game_sessions tablosuna lobby_style (solar/classic) sütunu eklenir
 // Kullanım: bun scripts/migrate-v2.mjs
 import fs from 'node:fs';
 import postgres from 'postgres';
@@ -28,6 +29,13 @@ await sql`
 `;
 await sql`alter table public.players add column if not exists real_name text not null default ''`;
 await sql`alter table public.players add column if not exists answer_ms jsonb not null default '{}'::jsonb`;
+await sql`alter table public.game_sessions add column if not exists lobby_style text not null default 'solar'`;
+await sql`alter table public.game_sessions drop constraint if exists game_sessions_lobby_style_check`;
+await sql`
+  alter table public.game_sessions
+  add constraint game_sessions_lobby_style_check
+  check (lobby_style in ('solar', 'classic'))
+`;
 
 const cols = await sql`
   select column_name from information_schema.columns

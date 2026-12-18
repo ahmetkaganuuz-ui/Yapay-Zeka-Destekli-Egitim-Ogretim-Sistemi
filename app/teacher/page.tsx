@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { DIFFICULTY_LABELS, GAME_MODE_LABELS } from '@/lib/types';
-import type { Difficulty, GameMode } from '@/lib/types';
+import { DIFFICULTY_LABELS, GAME_MODE_LABELS, LOBBY_STYLE_LABELS } from '@/lib/types';
+import type { Difficulty, GameMode, LobbyStyle } from '@/lib/types';
 import { ACCEPTED_DOCUMENT_TYPES, extractDocumentText } from '@/lib/extractText';
 import { AutocompleteInput, type AutocompleteSuggestion } from '@/components/teacher/TopicAutocomplete';
 
@@ -60,6 +60,7 @@ export default function TeacherPage() {
   const [subject, setSubject] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
   const [gameMode, setGameMode] = useState<GameMode>('tower');
+  const [lobbyStyle, setLobbyStyle] = useState<LobbyStyle>('solar');
 
   const [topic, setTopic] = useState('');
   const [count, setCount] = useState(5);
@@ -278,6 +279,7 @@ export default function TeacherPage() {
           subject: input.subject || 'Genel',
           difficulty: input.difficulty,
           gameMode,
+          lobbyStyle,
           questions: input.questions.map((q) => {
             // Boş seçenekler atılırken doğru cevabın indeksi kaymamalı.
             const kept = q.options
@@ -510,6 +512,17 @@ export default function TeacherPage() {
                     {label}
                   </option>
                 ))}
+              </select>
+            </div>
+            <div>
+              <label className="label">Lobi</label>
+              <select
+                className="input"
+                value={lobbyStyle}
+                onChange={(event) => setLobbyStyle(event.target.value as LobbyStyle)}
+              >
+                <option value="solar">🪐 {LOBBY_STYLE_LABELS.solar}</option>
+                <option value="classic">Normal (eski lobi)</option>
               </select>
             </div>
           </div>

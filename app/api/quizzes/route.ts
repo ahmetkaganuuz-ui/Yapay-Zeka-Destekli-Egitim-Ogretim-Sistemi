@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import { errorJson, json, preflight } from '@/lib/api';
 import { getStore } from '@/lib/store';
-import { assertDifficulty, assertGameMode } from '@/lib/scoring';
+import { assertDifficulty, assertGameMode, assertLobbyStyle } from '@/lib/scoring';
 import type { Difficulty, GameMode } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +24,7 @@ interface QuizPayload {
   subject?: string;
   difficulty?: string;
   gameMode?: string;
+  lobbyStyle?: string;
   questions?: QuestionPayload[];
 }
 
@@ -72,6 +73,7 @@ export async function POST(request: NextRequest) {
       subject: String(body.subject ?? 'Genel').trim() || 'Genel',
       difficulty: assertDifficulty(body.difficulty) as Difficulty,
       gameMode: assertGameMode(body.gameMode) as GameMode,
+      lobbyStyle: assertLobbyStyle(body.lobbyStyle),
       questions,
     });
     return json({ ...created, store: store.kind }, 201);

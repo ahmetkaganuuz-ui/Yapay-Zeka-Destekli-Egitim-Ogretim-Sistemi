@@ -1,5 +1,5 @@
 import postgres from 'postgres';
-import type { Difficulty, GameMode, GameSession, Player, Question, Quiz, SessionStatus } from '@/lib/types';
+import type { Difficulty, GameMode, GameSession, LobbyStyle, Player, Question, Quiz, SessionStatus } from '@/lib/types';
 import { mapPlayerRow, mapQuestionRow } from '@/lib/scoring';
 
 export interface CreateQuizInput {
@@ -8,6 +8,7 @@ export interface CreateQuizInput {
   subject: string;
   difficulty: Difficulty;
   gameMode: GameMode;
+  lobbyStyle: LobbyStyle;
   questions: Array<{
     questionText: string;
     imageUrl: string | null;
@@ -133,6 +134,7 @@ const memoryStore: DataStore = {
       quizId,
       pinCode,
       gameMode: input.gameMode,
+      lobbyStyle: input.lobbyStyle,
       status: 'waiting',
       currentQuestionIndex: 0,
       questionStartedAt: null,
@@ -250,6 +252,7 @@ interface SessionRow {
   quiz_id: string;
   pin_code: string;
   game_mode: GameMode;
+  lobby_style: LobbyStyle;
   status: SessionStatus;
   current_question_index: number;
   question_started_at: string | null;
@@ -273,6 +276,7 @@ function mapSessionRow(row: SessionRow): GameSession {
     quizId: row.quiz_id,
     pinCode: row.pin_code,
     gameMode: row.game_mode,
+    lobbyStyle: row.lobby_style === 'classic' ? 'classic' : 'solar',
     status: row.status,
     currentQuestionIndex: row.current_question_index,
     questionStartedAt: row.question_started_at,
@@ -333,8 +337,8 @@ const postgresStore: DataStore = {
         const pinCode = String(pinRows[0]?.pin ?? generatePin());
         try {
           const sessionRows = (await tx`
-            insert into public.game_sessions (quiz_id, pin_code, game_mode, status, host_token)
-            values (${quizId}, ${pinCode}, ${input.gameMode}, 'waiting', ${hostToken})
+            insert into public.game_sessions (quiz_id, pin_code, game_mode, lobby_style, status, host_token)
+            values (${quizId}, ${pinCode}, ${input.gameMode}, ${input.lobbyStyle}, 'waiting', ${hostToken})
             returning id
           `) as Array<{ id: string }>;
           return { quizId, sessionId: sessionRows[0].id, pinCode, hostToken };
@@ -357,7 +361,7 @@ const postgresStore: DataStore = {
     // Tek tur: oturum + oyuncular (iki ayrı gidiş-dönüş yerine bir tane).
     const rows = (await sqlClient()`
       select
-        s.id, s.quiz_id, s.pin_code, s.game_mode, s.status, s.current_question_index,
+        s.id, s.quiz_id, s.pin_code, s.game_mode, s.lobby_style, s.status, s.current_question_index,
         s.question_started_at, s.host_token, s.created_at,
         coalesce(
           jsonb_agg(to_jsonb(p) order by p.score desc, p.joined_at asc)
