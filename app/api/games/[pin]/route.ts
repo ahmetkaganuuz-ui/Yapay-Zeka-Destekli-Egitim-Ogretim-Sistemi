@@ -17,7 +17,7 @@ import {
   rewardForCorrect,
   stepPosition,
 } from '@/lib/gameplay';
-import type { SessionStatus } from '@/lib/types';
+import type { GameSession, Player, SessionStatus } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,7 +54,16 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
   }
 
   const store = getStore();
-  const session = await store.getSessionByPin(params.pin);
+  // Cevap isteğinde oturum ve oyuncu tek sorguda gelir (bir gidiş-dönüş daha az).
+  let session: GameSession | null;
+  let prefetchedPlayer: Player | null = null;
+  if (body.action === 'answer' && body.playerId) {
+    const pair = await store.getAnswerPair(params.pin, body.playerId);
+    session = pair?.session ?? null;
+    prefetchedPlayer = pair?.player ?? null;
+  } else {
+    session = await store.getSessionByPin(params.pin);
+  }
   if (!session) return errorJson('Bu PIN ile aktif bir oyun bulunamadı.', 404);
 
   const { quiz, questions } = await getQuizBundle(store, session.quizId);
@@ -83,27 +92,23 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         return errorJson('Bu ad uygun değil. Lütfen gerçek adını gir.');
       }
 
-      const players = await store.getPlayers(session.id);
-      if (players.length >= MAX_PLAYERS) {
-        return errorJson(`Oda dolu (en fazla ${MAX_PLAYERS} oyuncu).`, 409);
-      }
-      if (players.some((p) => p.nickname.toLowerCase() === nickname.toLowerCase())) {
-        return errorJson('Bu takma ad bu odada kullanılıyor.', 409);
-      }
-
       const skin = String(body.skin ?? 'astro');
       try {
-        const player = await store.addPlayer(session.id, nickname, skin, currentAccountId(), realName);
-        // Aynı anda katılan kalabalıkta sınır yarışla aşılmasın: sınırı aşan son oyuncu geri alınır.
-        const after = await store.getPlayers(session.id);
-        if (after.length > MAX_PLAYERS) {
-          await store.removePlayer(player.id);
-          clearSessionCache(session.id);
-          return errorJson(`Oda dolu (en fazla ${MAX_PLAYERS} oyuncu).`, 409);
-        }
+        const player = await store.addPlayerIfRoom(
+          session.id,
+          nickname,
+          skin,
+          currentAccountId(),
+          realName,
+          MAX_PLAYERS,
+        );
+        if (!player) return errorJson(`Oda dolu (en fazla ${MAX_PLAYERS} oyuncu).`, 409);
         clearSessionCache(session.id);
         return json({ playerId: player.id, nickname: player.nickname, skin: player.selectedSkin }, 201);
       } catch (error) {
+        if (error instanceof Error && error.message === 'Bu takma ad bu odada kullanılıyor.') {
+          return errorJson(error.message, 409);
+        }
         return errorJson(error instanceof Error ? error.message : 'Oyuncu eklenemedi.', 500);
       }
     }
@@ -156,8 +161,8 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       const question = questions[session.currentQuestionIndex];
       if (!question) return errorJson('Geçerli soru bulunamadı.', 409);
 
-      const player = body.playerId ? await store.getPlayer(body.playerId) : null;
-      if (!player || player.sessionId !== session.id) {
+      const player = prefetchedPlayer && prefetchedPlayer.sessionId === session.id ? prefetchedPlayer : null;
+      if (!player) {
         return errorJson('Oyuncu bulunamadı.', 404);
       }
 

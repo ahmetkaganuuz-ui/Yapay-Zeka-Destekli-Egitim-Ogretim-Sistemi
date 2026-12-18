@@ -144,9 +144,10 @@ export async function buildGameState(
   const winnerTeam = isStation && session.status === 'finished' ? pickWinnerTeam(teams) : null;
   const winnerPlayer = session.status === 'finished' && !isStation ? pickWinner(players) : null;
   // Öğretmen özeti yalnızca ev sahibine ve oyun bitince gönderilir.
+  // Anlık görüntüde cevap ayrıntıları yok; rapor için tam oyuncu listesi okunur.
   const report =
     isHost && session.status === 'finished'
-      ? buildTeacherReport(players, questions, quiz?.subject ?? 'Genel')
+      ? buildTeacherReport(await store.getPlayers(session.id), questions, quiz?.subject ?? 'Genel')
       : null;
 
   const state: GameState = {

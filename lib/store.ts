@@ -38,17 +38,22 @@ export interface DataStore {
     sessionId: string,
     patch: Partial<Pick<GameSession, 'status' | 'currentQuestionIndex' | 'questionStartedAt'>>,
   ): Promise<void>;
-  addPlayer(
+  /** Yer varsa oyuncuyu ekler; oda doluysa null döner (kontrol + ekleme tek adımda). */
+  addPlayerIfRoom(
     sessionId: string,
     nickname: string,
     skin: string,
-    accountId?: string | null,
-    realName?: string,
-  ): Promise<Player>;
+    accountId: string | null | undefined,
+    realName: string,
+    maxPlayers: number,
+  ): Promise<Player | null>;
   getPlayers(sessionId: string): Promise<Player[]>;
   getPlayer(playerId: string): Promise<Player | null>;
-  /** Fazla katılım yarışında sınırı aşan oyuncuyu geri alır. */
-  removePlayer(playerId: string): Promise<void>;
+  /** Oturum + oyuncuyu tek sorguda getirir (cevap isteğinde bir gidiş-dönüş tasarrufu). */
+  getAnswerPair(
+    pin: string,
+    playerId: string,
+  ): Promise<{ session: GameSession; player: Player | null } | null>;
   updatePlayer(
     playerId: string,
     patch: Partial<
@@ -166,8 +171,13 @@ const memoryStore: DataStore = {
     if (!session) return;
     db.sessions.set(sessionId, { ...session, ...patch });
   },
-  async addPlayer(sessionId, nickname, skin, _accountId, realName) {
+  async addPlayerIfRoom(sessionId, nickname, skin, _accountId, realName, maxPlayers) {
     const db = memoryDb();
+    const room = [...db.players.values()].filter((p) => p.sessionId === sessionId);
+    if (room.length >= maxPlayers) return null;
+    if (room.some((p) => p.nickname.toLowerCase() === nickname.toLowerCase())) {
+      throw new Error('Bu takma ad bu odada kullanılıyor.');
+    }
     const player: Player = {
       id: crypto.randomUUID(),
       sessionId,
@@ -194,8 +204,10 @@ const memoryStore: DataStore = {
   async getPlayer(playerId) {
     return memoryDb().players.get(playerId) ?? null;
   },
-  async removePlayer(playerId) {
-    memoryDb().players.delete(playerId);
+  async getAnswerPair(pin, playerId) {
+    const session = await memoryStore.getSessionByPin(pin);
+    if (!session) return null;
+    return { session, player: await memoryStore.getPlayer(playerId) };
   },
   async updatePlayer(playerId, patch) {
     const db = memoryDb();
@@ -369,8 +381,15 @@ const postgresStore: DataStore = {
         s.id, s.quiz_id, s.pin_code, s.game_mode, s.lobby_style, s.status, s.current_question_index,
         s.question_started_at, s.host_token, s.created_at,
         coalesce(
-          jsonb_agg(to_jsonb(p) order by p.score desc, p.joined_at asc)
-            filter (where p.id is not null),
+          -- Yalnızca durum için gerekli alanlar: answers/answer_ms büyür, her yoklamada taşınmaz.
+          jsonb_agg(
+            jsonb_build_object(
+              'id', p.id, 'session_id', p.session_id, 'nickname', p.nickname,
+              'real_name', p.real_name, 'selected_skin', p.selected_skin,
+              'score', p.score, 'correct_count', p.correct_count, 'streak', p.streak,
+              'best_streak', p.best_streak, 'position_3d', p.position_3d, 'joined_at', p.joined_at
+            ) order by p.score desc, p.joined_at asc
+          ) filter (where p.id is not null),
           '[]'::jsonb
         ) as players
       from public.game_sessions s
@@ -426,8 +445,9 @@ const postgresStore: DataStore = {
     `;
   },
 
-  async addPlayer(sessionId, nickname, skin, accountId, realName) {
+  async addPlayerIfRoom(sessionId, nickname, skin, accountId, realName, maxPlayers) {
     try {
+      // Kilit koymadan ekle: eşzamanlı katılımlar birbirini beklemez.
       // Hesap silinmişse (eski çerez) bağlantı null olarak yazılır, istek düşmez.
       const rows = (await sqlClient()`
         insert into public.players (session_id, nickname, real_name, selected_skin, account_id)
@@ -440,7 +460,23 @@ const postgresStore: DataStore = {
         )
         returning *
       `) as Array<Parameters<typeof mapPlayerRow>[0]>;
-      return mapPlayerRow(rows[0]);
+      const player = mapPlayerRow(rows[0]);
+      // Sınırı aşan en yeni katılımcıları (bu oyuncu dahil) sil. Böylece kalabalık
+      // katılımda bile odada en fazla maxPlayers kişi kalır ve kimse sırada beklemez.
+      await sqlClient()`
+        delete from public.players
+        where session_id = ${sessionId}
+          and id in (
+            select id from public.players
+            where session_id = ${sessionId}
+            order by joined_at asc, id asc
+            offset ${maxPlayers}
+          )
+      `;
+      const kept = (await sqlClient()`
+        select 1 from public.players where id = ${player.id} limit 1
+      `) as Array<{ '?column?': number }>;
+      return kept.length > 0 ? player : null;
     } catch (error) {
       if ((error as { code?: string }).code === '23505') {
         throw new Error('Bu takma ad bu odada kullanılıyor.');
@@ -463,8 +499,21 @@ const postgresStore: DataStore = {
     return rows[0] ? mapPlayerRow(rows[0]) : null;
   },
 
-  async removePlayer(playerId) {
-    await sqlClient()`delete from public.players where id = ${playerId}`;
+  async getAnswerPair(pin, playerId) {
+    const rows = (await sqlClient()`
+      select
+        (select to_jsonb(s) from public.game_sessions s where s.pin_code = ${pin} limit 1) as session,
+        (select to_jsonb(p) from public.players p where p.id::text = ${playerId} limit 1) as player
+    `) as Array<{
+      session: SessionRow | null;
+      player: Parameters<typeof mapPlayerRow>[0] | null;
+    }>;
+    const row = rows[0];
+    if (!row?.session) return null;
+    return {
+      session: mapSessionRow(row.session),
+      player: row.player ? mapPlayerRow(row.player) : null,
+    };
   },
 
   async updatePlayer(playerId, patch) {
