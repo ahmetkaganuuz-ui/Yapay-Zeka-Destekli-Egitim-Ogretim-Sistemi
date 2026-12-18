@@ -96,14 +96,16 @@ export function useGameState(pin: string, options: Options = {}) {
   }, [pin, playerId, hostToken]);
 
   // Realtime olaylarını demetle: çok oyuncu aynı anda cevap verince tek istek gider.
-  // Küçük rastgele gecikme, aynı anda gelen onlarca istemcinin sunucuya yığılmasını önler.
+  // Rastgele gecikme, aynı anda gelen onlarca istemcinin sunucuya yığılmasını önler.
+  // Ev sahibi ekranı hızlı güncellenir; oyuncuların yenilemesi 1,5 sn'ye yayılır.
   const scheduleRefresh = useCallback(() => {
     if (refreshTimer.current) return;
+    const spread = hostToken ? 150 : 1200;
     refreshTimer.current = setTimeout(() => {
       refreshTimer.current = null;
       void refresh();
-    }, 400 + Math.floor(Math.random() * 300));
-  }, [refresh]);
+    }, 300 + Math.floor(Math.random() * spread));
+  }, [refresh, hostToken]);
 
   useEffect(() => {
     mounted.current = true;

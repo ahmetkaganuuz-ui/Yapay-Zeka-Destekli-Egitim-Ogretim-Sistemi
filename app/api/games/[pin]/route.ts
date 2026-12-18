@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { errorJson, json, preflight } from '@/lib/api';
+import { errorJson, json, preflight, withDbRetry } from '@/lib/api';
 import { getStore } from '@/lib/store';
 import { currentAccountId } from '@/lib/auth';
 import { buildGameState } from '@/lib/game';
@@ -30,7 +30,7 @@ export async function GET(request: NextRequest, { params }: { params: { pin: str
   const playerId = request.nextUrl.searchParams.get('playerId');
   const hostToken = request.nextUrl.searchParams.get('hostToken');
 
-  const result = await buildGameState(params.pin, { playerId, hostToken });
+  const result = await withDbRetry(() => buildGameState(params.pin, { playerId, hostToken }));
   if (!result) return errorJson('Bu PIN ile aktif bir oyun bulunamadı.', 404);
   return json(result.state);
 }
@@ -52,7 +52,10 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
   } catch {
     return errorJson('Geçersiz istek gövdesi.');
   }
+  return withDbRetry(() => handlePost(body, params));
+}
 
+async function handlePost(body: ActionBody, params: { pin: string }) {
   const store = getStore();
   // Cevap isteğinde oturum ve oyuncu tek sorguda gelir (bir gidiş-dönüş daha az).
   let session: GameSession | null;
