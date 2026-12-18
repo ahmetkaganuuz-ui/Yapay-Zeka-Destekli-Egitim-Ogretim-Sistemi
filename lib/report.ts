@@ -38,6 +38,7 @@ export function buildTeacherReport(
     questionStats.push({
       index,
       text: question.questionText,
+      options: question.options,
       correctOptionIndex: question.correctOptionIndex,
       answered,
       correct,
@@ -61,6 +62,7 @@ export function buildTeacherReport(
   const students: StudentSummary[] = players
     .map((player) => {
       const wrongQuestions: number[] = [];
+      const wrongChoices: Record<number, number> = {};
       let answered = 0;
       let timeSum = 0;
       let timeCount = 0;
@@ -69,7 +71,10 @@ export function buildTeacherReport(
         const option = player.answers?.[key];
         if (typeof option !== 'number') continue;
         answered += 1;
-        if (option !== questions[index]?.correctOptionIndex) wrongQuestions.push(index);
+        if (option !== questions[index]?.correctOptionIndex) {
+          wrongQuestions.push(index);
+          wrongChoices[index] = option;
+        }
         const ms = Number(player.answerMs?.[key]);
         if (Number.isFinite(ms) && ms > 0) {
           timeSum += ms;
@@ -85,6 +90,7 @@ export function buildTeacherReport(
         answered,
         avgMs: timeCount > 0 ? Math.round(timeSum / timeCount) : 0,
         wrongQuestions,
+        wrongChoices,
       };
     })
     .sort((a, b) => b.score - a.score || a.nickname.localeCompare(b.nickname, 'tr'));

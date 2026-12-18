@@ -160,7 +160,13 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   }
 
   const skin = getSkin(stored.skin);
-  const rank = state.players.findIndex((player) => player.id === stored.playerId) + 1;
+  // Beraberlikte aynı puandaki herkes aynı sırayı alır.
+  const myScore = state.me?.score ?? 0;
+  const rank = state.me ? state.players.filter((player) => player.score > myScore).length + 1 : 0;
+  const rankOf = (score: number) => state.players.filter((player) => player.score > score).length + 1;
+  const winners = state.winners ?? (state.winner ? [state.winner] : []);
+  const winnerTeams = state.winnerTeams ?? (state.winnerTeam ? [state.winnerTeam] : []);
+  const iTied = winners.length > 1 && winners.some((w) => w.id === stored.playerId);
   const answered = answer !== null;
 
   return (
@@ -450,25 +456,58 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             <GameScene mode={state.session.gameMode} status="finished" players={state.players} teams={state.teams} />
           </div>
           <div className="card">
-            {state.winnerTeam && (
+            {winnerTeams.length > 1 && (
               <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
                 <p className="text-sm font-black text-neon-amber">
-                  🏆 {state.winnerTeam.name} kazandı!
+                  🤝 Berabere: {winnerTeams.map((team) => team.name).join(' · ')}
                 </p>
                 <p className="mt-0.5 text-[11px] text-white/50">
-                  {state.winnerTeam.modules} modül · {state.winnerTeam.score} puan ·{' '}
-                  {state.winnerTeam.correctCount} doğru cevap
+                  {winnerTeams[0].score} puan · {winnerTeams[0].modules} modül · takımlar aynı sonucu aldı
                 </p>
               </div>
             )}
-            {state.winner && (
+            {winnerTeams.length === 1 && (
               <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
                 <p className="text-sm font-black text-neon-amber">
-                  🏆 {state.winner.nickname}{' '}
-                  {state.winner.summit ? t('room.winnerSummit') : t('room.winnerTop')}
+                  🏆 {winnerTeams[0].name} kazandı!
                 </p>
                 <p className="mt-0.5 text-[11px] text-white/50">
-                  {state.winner.step} {t('room.step')} · {state.winner.score} {t('room.score')}
+                  {winnerTeams[0].modules} modül · {winnerTeams[0].score} puan ·{' '}
+                  {winnerTeams[0].correctCount} doğru cevap
+                </p>
+              </div>
+            )}
+            {iTied && (
+              <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
+                <p className="text-sm font-black text-neon-amber">
+                  🤝 Berabere kaldın! {winners[0].score} {t('room.score')} ile {winners.length} oyuncu
+                  aynı sonucu aldı.
+                </p>
+                <p className="mt-0.5 text-[11px] text-white/50">
+                  {winners.slice(0, 10).map((w) => w.nickname).join(', ')}
+                  {winners.length > 10 ? ` +${winners.length - 10}` : ''}
+                </p>
+              </div>
+            )}
+            {winners.length > 1 && !iTied && (
+              <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
+                <p className="text-sm font-black text-neon-amber">
+                  🤝 Berabere: {winners[0].score} {t('room.score')} ile {winners.length} kazanan
+                </p>
+                <p className="mt-0.5 text-[11px] text-white/50">
+                  {winners.slice(0, 10).map((w) => w.nickname).join(', ')}
+                  {winners.length > 10 ? ` +${winners.length - 10}` : ''}
+                </p>
+              </div>
+            )}
+            {winners.length === 1 && (
+              <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
+                <p className="text-sm font-black text-neon-amber">
+                  🏆 {winners[0].nickname}{' '}
+                  {winners[0].summit ? t('room.winnerSummit') : t('room.winnerTop')}
+                </p>
+                <p className="mt-0.5 text-[11px] text-white/50">
+                  {winners[0].step} {t('room.step')} · {winners[0].score} {t('room.score')}
                 </p>
               </div>
             )}
@@ -477,7 +516,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               {rank > 0 ? `${rank}. / ${state.players.length}` : ''}
             </p>
             <ul className="mt-3 space-y-1.5">
-              {state.players.slice(0, 10).map((player, index) => (
+              {state.players.slice(0, 10).map((player) => (
                 <li
                   key={player.id}
                   className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-sm ${
@@ -485,7 +524,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                   }`}
                 >
                   <span>
-                    <span className="mr-2 text-white/40">{index + 1}.</span>
+                    <span className="mr-2 text-white/40">{rankOf(player.score)}.</span>
                     {player.nickname}
                   </span>
                   <span className="text-[11px] text-white/40">

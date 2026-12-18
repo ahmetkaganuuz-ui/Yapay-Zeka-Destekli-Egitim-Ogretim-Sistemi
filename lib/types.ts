@@ -74,6 +74,7 @@ export interface TeamState {
 export interface QuestionStat {
   index: number;
   text: string;
+  options: string[];
   correctOptionIndex: number;
   answered: number;
   correct: number;
@@ -93,6 +94,8 @@ export interface StudentSummary {
   answered: number;
   avgMs: number;
   wrongQuestions: number[];
+  /** Yanlış yapılan sorular: soru indeksi -> öğrencinin seçtiği seçenek indeksi. */
+  wrongChoices: Record<number, number>;
 }
 
 /** Yalnızca ev sahibine (öğretmen) gönderilen bitiş özeti. */
@@ -160,14 +163,18 @@ export interface GameState {
   players: PublicPlayer[];
   me: PublicPlayer | null;
   reveal: { correctOptionIndex: number } | null;
-  /** Oyun bittiğinde zirveye en yakın (kazanan) oyuncu. */
+  /** Oyun bittiğinde zirveye en yakın (kazanan) oyuncu; beraberlikte ilk sıradaki. */
   winner: PublicPlayer | null;
+  /** Oyun bittiğinde en yüksek puanlı tüm oyuncular; beraberlikte birden fazla olur. */
+  winners: PublicPlayer[];
   /** Tırmanma oyununun kuralları — arayüz aynı sabitleri gösterir. */
   play: { questionSeconds: number; summitSteps: number; stepsPerCorrect: number; fastStepBonus: number };
   /** Takım modu takımları (yalnızca station modunda dolu). */
   teams: TeamState[] | null;
-  /** Takım modunda kazanan takım. */
+  /** Takım modunda kazanan takım; beraberlikte ilk sıradaki. */
   winnerTeam: TeamState | null;
+  /** Takım modunda en yüksek puanlı tüm takımlar; beraberlikte birden fazla olur. */
+  winnerTeams: TeamState[];
   /** Öğretmen özeti; yalnızca host token ile ve oyun bitince dolar. */
   report: TeacherReport | null;
 }

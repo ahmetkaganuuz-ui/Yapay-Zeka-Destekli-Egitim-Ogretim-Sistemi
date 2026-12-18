@@ -81,7 +81,13 @@ export function buildTeams(players: Player[]): TeamState[] {
   return teams;
 }
 
-export function pickWinnerTeam(teams: TeamState[] | null): TeamState | null {
-  if (!teams || teams.length === 0) return null;
-  return teams[0] ?? null;
+/**
+ * Kazanan takımlar: en yüksek puanlı takımlar. Aynı puanda birden fazla takım
+ * varsa hepsi kazanan sayılır (berabere). Hiç puan/modül yoksa kazanan yoktur.
+ */
+export function pickWinnerTeams(teams: TeamState[] | null): TeamState[] {
+  if (!teams || teams.length === 0) return [];
+  const top = teams[0];
+  if (top.score <= 0 && top.modules <= 0) return [];
+  return teams.filter((team) => team.score === top.score);
 }

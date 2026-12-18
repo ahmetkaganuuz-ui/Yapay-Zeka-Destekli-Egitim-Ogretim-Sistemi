@@ -2,7 +2,7 @@ import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
 import { PLAY, meteorIndexFor, progressForStep, questionSecondsFor, readStep } from '@/lib/gameplay';
 import { clearSessionCache, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
-import { buildTeams, pickWinnerTeam } from '@/lib/teams';
+import { buildTeams, pickWinnerTeams } from '@/lib/teams';
 import { buildTeacherReport } from '@/lib/report';
 
 export interface StateOptions {
@@ -102,14 +102,20 @@ async function advanceOnSchedule(
   return { ...session, currentQuestionIndex: target, questionStartedAt: nextStartedAt };
 }
 
-/** Zirveye en yakın, eşitlikte en yüksek puanlı oyuncu. */
-function pickWinner(players: Player[]): Player | null {
-  if (players.length === 0) return null;
-  return [...players].sort((a, b) => {
+/**
+ * Oyun sonu kazananları: en yüksek puanı alan tüm oyuncular. Aynı puanda birden
+ * fazla oyuncu varsa hepsi kazanan sayılır (berabere). Hiç puan yoksa kazanan yoktur.
+ */
+function pickWinners(players: Player[]): Player[] {
+  if (players.length === 0) return [];
+  const ordered = [...players].sort((a, b) => {
     const stepDiff = readStep(b.position3d) - readStep(a.position3d);
     if (stepDiff !== 0) return stepDiff;
     return b.score - a.score;
-  })[0];
+  });
+  const top = ordered[0];
+  if (top.score <= 0) return [];
+  return ordered.filter((player) => player.score === top.score);
 }
 
 export async function buildGameState(
@@ -141,8 +147,10 @@ export async function buildGameState(
   const meteorIndex = meteorIndexFor(session.id, questions.length);
   const isStation = session.gameMode === 'station';
   const teams = isStation ? buildTeams(players) : null;
-  const winnerTeam = isStation && session.status === 'finished' ? pickWinnerTeam(teams) : null;
-  const winnerPlayer = session.status === 'finished' && !isStation ? pickWinner(players) : null;
+  const winnerTeams = isStation && session.status === 'finished' ? pickWinnerTeams(teams) : [];
+  const winnerPlayers = session.status === 'finished' && !isStation ? pickWinners(players) : [];
+  const winnerTeam = winnerTeams[0] ?? null;
+  const winnerPlayer = winnerPlayers[0] ?? null;
   // Öğretmen özeti yalnızca ev sahibine ve oyun bitince gönderilir.
   // Anlık görüntüde cevap ayrıntıları yok; rapor için tam oyuncu listesi okunur.
   const report =
@@ -179,6 +187,7 @@ export async function buildGameState(
     // Doğru cevap yalnızca öğretmen (host token) tarafından görülebilir.
     reveal: isHost && question ? { correctOptionIndex: question.correctOptionIndex } : null,
     winner: winnerPlayer ? toPublicPlayer(winnerPlayer) : null,
+    winners: winnerPlayers.map(toPublicPlayer),
     play: {
       questionSeconds,
       summitSteps: PLAY.summitSteps,
@@ -187,6 +196,7 @@ export async function buildGameState(
     },
     teams,
     winnerTeam,
+    winnerTeams,
     report,
   };
 
