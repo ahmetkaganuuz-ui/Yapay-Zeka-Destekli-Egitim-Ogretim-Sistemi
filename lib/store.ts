@@ -47,6 +47,8 @@ export interface DataStore {
   ): Promise<Player>;
   getPlayers(sessionId: string): Promise<Player[]>;
   getPlayer(playerId: string): Promise<Player | null>;
+  /** Fazla katılım yarışında sınırı aşan oyuncuyu geri alır. */
+  removePlayer(playerId: string): Promise<void>;
   updatePlayer(
     playerId: string,
     patch: Partial<
@@ -191,6 +193,9 @@ const memoryStore: DataStore = {
   },
   async getPlayer(playerId) {
     return memoryDb().players.get(playerId) ?? null;
+  },
+  async removePlayer(playerId) {
+    memoryDb().players.delete(playerId);
   },
   async updatePlayer(playerId, patch) {
     const db = memoryDb();
@@ -456,6 +461,10 @@ const postgresStore: DataStore = {
       select * from public.players where id = ${playerId} limit 1
     `) as Array<Parameters<typeof mapPlayerRow>[0]>;
     return rows[0] ? mapPlayerRow(rows[0]) : null;
+  },
+
+  async removePlayer(playerId) {
+    await sqlClient()`delete from public.players where id = ${playerId}`;
   },
 
   async updatePlayer(playerId, patch) {

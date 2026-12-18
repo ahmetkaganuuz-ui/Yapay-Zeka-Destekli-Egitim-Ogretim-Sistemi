@@ -247,6 +247,11 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                 {t(`mode.${state.session.gameMode}`)} ·{' '}
                 {t('room.playersInLobby', { n: state.players.length })}
               </p>
+              {state.session.totalQuestions >= 2 && (
+                <p className="mt-1 text-[11px] font-semibold text-neon-amber">
+                  ☄️ Bu oyunda bir meteor sorusu var: 2 kat puan!
+                </p>
+              )}
             </div>
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-neon-lime" />
           </div>
@@ -325,9 +330,16 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
 
           <div className="card">
             <div className="flex items-center justify-between">
-              <span className="badge">
-                {t('room.question')} {question.index + 1} / {state.session.totalQuestions}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="badge">
+                  {t('room.question')} {question.index + 1} / {state.session.totalQuestions}
+                </span>
+                {question.meteor && (
+                  <span className="rounded-full border border-neon-amber/60 bg-neon-amber/15 px-2.5 py-0.5 text-[11px] font-black text-neon-amber">
+                    ☄️ Meteor sorusu · 2× puan
+                  </span>
+                )}
+              </div>
               <span
                 className={`font-mono text-base font-black ${
                   remaining <= 5 ? 'text-neon-pink' : 'text-neon-cyan'
@@ -412,6 +424,9 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                       streak: answer.streak,
                     })
                   : t('room.wrong')}
+                {answer.correct && answer.meteor && (
+                  <span className="mt-1 block font-black">☄️ Meteor bonusu: 2 kat puan!</span>
+                )}
               </div>
             )}
 

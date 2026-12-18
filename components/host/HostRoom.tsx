@@ -129,6 +129,11 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                   max: state.play.stepsPerCorrect + state.play.fastStepBonus,
                 })}
               </p>
+              {session.totalQuestions >= 2 && (
+                <p className="mt-2 rounded-lg border border-neon-amber/30 bg-neon-amber/10 px-3 py-2 text-[11px] font-semibold text-neon-amber">
+                  ☄️ Bu oyunda rastgele bir soru meteor sorusu: doğru cevabı 2 kat puan kazandırır.
+                </p>
+              )}
               <button
                 type="button"
                 className="btn-primary mt-4 w-full py-3"
@@ -171,9 +176,16 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
 
             <div className="card">
               <div className="flex items-center justify-between">
-                <span className="badge">
-                  {t('room.question')} {session.currentQuestionIndex + 1} / {session.totalQuestions}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="badge">
+                    {t('room.question')} {session.currentQuestionIndex + 1} / {session.totalQuestions}
+                  </span>
+                  {question.meteor && (
+                    <span className="rounded-full border border-neon-amber/60 bg-neon-amber/15 px-2.5 py-0.5 text-[11px] font-black text-neon-amber">
+                      ☄️ Meteor sorusu · 2× puan
+                    </span>
+                  )}
+                </div>
                 <span
                   className={`font-mono text-lg font-black ${
                     remaining <= 5 ? 'text-neon-pink' : 'text-neon-cyan'

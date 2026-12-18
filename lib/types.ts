@@ -116,6 +116,8 @@ export interface AnswerResult {
   score: number;
   streak: number;
   speedMs: number;
+  /** Bu soru meteor sorusu muydu? (doğru cevap 2 kat puan) */
+  meteor?: boolean;
 }
 
 export interface PublicPlayer {
@@ -151,6 +153,8 @@ export interface GameState {
       imageUrl: string | null;
       options: string[];
       timeLimit: number;
+      /** Meteor sorusu: doğru cevap 2 kat puan verir. */
+      meteor: boolean;
     } | null;
   };
   players: PublicPlayer[];

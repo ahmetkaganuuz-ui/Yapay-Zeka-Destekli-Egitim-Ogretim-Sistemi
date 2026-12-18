@@ -6,7 +6,17 @@ import { buildGameState } from '@/lib/game';
 import { calculateScore } from '@/lib/scoring';
 import { clearSessionCache, getQuizBundle } from '@/lib/gameCache';
 import { hasOffensiveName } from '@/lib/nameFilter';
-import { PLAY, progressForStep, questionSecondsFor, readStep, rewardForCorrect, stepPosition } from '@/lib/gameplay';
+import {
+  MAX_PLAYERS,
+  METEOR_MULTIPLIER,
+  PLAY,
+  meteorIndexFor,
+  progressForStep,
+  questionSecondsFor,
+  readStep,
+  rewardForCorrect,
+  stepPosition,
+} from '@/lib/gameplay';
 import type { SessionStatus } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -74,7 +84,9 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       }
 
       const players = await store.getPlayers(session.id);
-      if (players.length >= 60) return errorJson('Oda dolu (en fazla 60 oyuncu).', 409);
+      if (players.length >= MAX_PLAYERS) {
+        return errorJson(`Oda dolu (en fazla ${MAX_PLAYERS} oyuncu).`, 409);
+      }
       if (players.some((p) => p.nickname.toLowerCase() === nickname.toLowerCase())) {
         return errorJson('Bu takma ad bu odada kullanılıyor.', 409);
       }
@@ -82,6 +94,13 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       const skin = String(body.skin ?? 'astro');
       try {
         const player = await store.addPlayer(session.id, nickname, skin, currentAccountId(), realName);
+        // Aynı anda katılan kalabalıkta sınır yarışla aşılmasın: sınırı aşan son oyuncu geri alınır.
+        const after = await store.getPlayers(session.id);
+        if (after.length > MAX_PLAYERS) {
+          await store.removePlayer(player.id);
+          clearSessionCache(session.id);
+          return errorJson(`Oda dolu (en fazla ${MAX_PLAYERS} oyuncu).`, 409);
+        }
         clearSessionCache(session.id);
         return json({ playerId: player.id, nickname: player.nickname, skin: player.selectedSkin }, 201);
       } catch (error) {
@@ -162,12 +181,16 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
       }
 
       const correct = optionIndex === question.correctOptionIndex;
-      const { gained, nextStreak } = calculateScore({
+      const meteor = session.currentQuestionIndex === meteorIndexFor(session.id, questions.length);
+      const scored = calculateScore({
         correct,
         elapsedMs,
         timeLimitSec: limitSec,
         currentStreak: player.streak,
       });
+      // Meteor sorusunda doğru cevap 2 kat puan kazandırır.
+      const gained = meteor ? scored.gained * METEOR_MULTIPLIER : scored.gained;
+      const nextStreak = scored.nextStreak;
 
       // İlerleme yalnızca doğru cevapla olur; hızlı doğru cevap daha çok basamak kazandırır.
       // Yanlış cevap basamak kaybettirmez, oyuncu yerinde kalır.
@@ -210,6 +233,7 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         reward,
         progress: progressForStep(nextStep),
         summit,
+        meteor,
       });
     }
 

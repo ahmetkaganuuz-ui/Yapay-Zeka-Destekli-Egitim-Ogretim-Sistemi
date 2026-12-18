@@ -1,6 +1,6 @@
 import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
-import { PLAY, progressForStep, questionSecondsFor, readStep } from '@/lib/gameplay';
+import { PLAY, meteorIndexFor, progressForStep, questionSecondsFor, readStep } from '@/lib/gameplay';
 import { clearSessionCache, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
 import { buildTeams, pickWinnerTeam } from '@/lib/teams';
 import { buildTeacherReport } from '@/lib/report';
@@ -138,6 +138,7 @@ export async function buildGameState(
     ? (players.find((p) => p.id === options.playerId) ?? null)
     : null;
 
+  const meteorIndex = meteorIndexFor(session.id, questions.length);
   const isStation = session.gameMode === 'station';
   const teams = isStation ? buildTeams(players) : null;
   const winnerTeam = isStation && session.status === 'finished' ? pickWinnerTeam(teams) : null;
@@ -168,6 +169,7 @@ export async function buildGameState(
             options: question.options,
             // Soru süresi oyun kuralından gelir: her 15 saniyede yeni soru.
             timeLimit: questionSeconds,
+            meteor: session.currentQuestionIndex === meteorIndex,
           }
         : null,
     },

@@ -19,6 +19,26 @@ export const PLAY = {
   fastStepBonus: 6,
 } as const;
 
+/** Bir odaya aynı anda katılabilecek en fazla oyuncu sayısı. */
+export const MAX_PLAYERS = 150;
+
+/** Meteor sorusunda doğru cevabın puan çarpanı. */
+export const METEOR_MULTIPLIER = 2;
+
+/**
+ * Her oyunda rastgele bir soru "meteor sorusu" olur ve doğru cevabı 2 kat puan verir.
+ * Seçim oturum kimliğinden türetilir; oyun boyunca değişmez ve ek veri gerektirmez.
+ * Tek soruluk oyunda meteor olmaz.
+ */
+export function meteorIndexFor(sessionId: string, totalQuestions: number): number | null {
+  if (totalQuestions < 2) return null;
+  let hash = 0;
+  for (let i = 0; i < sessionId.length; i += 1) {
+    hash = (Math.imul(hash, 31) + sessionId.charCodeAt(i)) >>> 0;
+  }
+  return hash % totalQuestions;
+}
+
 /** Soru süresi testin zorluğuna göre değişir (saniye). */
 export const QUESTION_SECONDS_BY_DIFFICULTY = {
   easy: 20,
