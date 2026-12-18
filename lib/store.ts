@@ -239,7 +239,10 @@ export function sqlClient(): SqlClient {
   globalForSql.__tubitakSql = postgres(url, {
     ssl: 'require',
     max: pooled ? 1 : 5,
-    idle_timeout: 20,
+    // Supabase bağlantı havuzunun istemci sınırı var (200). Sunucusuz ortamda her
+    // örnek bir bağlantı açar; boşta duran bağlantılar kısa sürede kapanmalı ki
+    // kalabalık oyunlarda yeni istekler bağlantı bulabilsin.
+    idle_timeout: 5,
     connect_timeout: 15,
     prepare: !pooled,
     onnotice: () => {},

@@ -96,12 +96,13 @@ export function useGameState(pin: string, options: Options = {}) {
   }, [pin, playerId, hostToken]);
 
   // Realtime olaylarını demetle: çok oyuncu aynı anda cevap verince tek istek gider.
+  // Küçük rastgele gecikme, aynı anda gelen onlarca istemcinin sunucuya yığılmasını önler.
   const scheduleRefresh = useCallback(() => {
     if (refreshTimer.current) return;
     refreshTimer.current = setTimeout(() => {
       refreshTimer.current = null;
       void refresh();
-    }, 200);
+    }, 400 + Math.floor(Math.random() * 300));
   }, [refresh]);
 
   useEffect(() => {
@@ -116,9 +117,10 @@ export function useGameState(pin: string, options: Options = {}) {
     };
   }, [refresh]);
 
-  // Realtime yedeklemesi. Sorular 15 sn'de bir otomatik ilerlediği için
-  // yoklama aralığı kısa tutulur; aksi halde süresi dolmuş soru ekranda kalır.
-  const interval = pollMs ?? (realtime === 'subscribed' ? 2500 : 1500);
+  // Realtime yedeklemesi. Realtime bağlıyken değişiklikler anında gelir; yoklama
+  // yalnızca güvenlik ağıdır ve seyrek yapılır (kalabalıkta sunucu yükü azalır).
+  // Realtime yoksa soru süresi kaçmasın diye sık yoklanır.
+  const interval = pollMs ?? (realtime === 'subscribed' ? 5000 : 1500);
   // Oyun bittikten sonra durum değişmez; boşuna yoklama yapılmaz.
   const finished = state?.session.status === 'finished';
   useEffect(() => {
