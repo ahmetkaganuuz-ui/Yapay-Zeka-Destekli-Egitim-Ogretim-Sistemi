@@ -56,6 +56,8 @@ export function useGameState(pin: string, options: Options = {}) {
   const inFlight = useRef(false);
   const pending = useRef(false);
   const lastPayload = useRef<string | null>(null);
+  // Kuyrukta bekleyen yenileme en güncel parametrelerle (playerId/hostToken) çalışsın.
+  const refreshRef = useRef<() => Promise<void>>(async () => {});
 
   const refresh = useCallback(async () => {
     // Aynı anda birden fazla istek gitmesin; sonuç gelince sıradaki çalışır.
@@ -90,10 +92,12 @@ export function useGameState(pin: string, options: Options = {}) {
       if (mounted.current) setLoading(false);
       if (pending.current) {
         pending.current = false;
-        void refresh();
+        void refreshRef.current();
       }
     }
   }, [pin, playerId, hostToken]);
+
+  refreshRef.current = refresh;
 
   // Realtime olaylarını demetle: çok oyuncu aynı anda cevap verince tek istek gider.
   // Rastgele gecikme, aynı anda gelen onlarca istemcinin sunucuya yığılmasını önler.
