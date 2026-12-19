@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { readJson } from '@/lib/readJson';
 import { useI18n } from '@/lib/i18n';
 import type { Difficulty, GameMode } from '@/lib/types';
+import { saveStoredPlayer } from '@/lib/playerSession';
 
 const TEST_QUIZ_ID = 'gunes-sistemi';
 
@@ -88,11 +89,12 @@ export function TestGameButtons() {
         throw new Error(joined?.error ?? `Demo oyuncu katılamadı (HTTP ${joinResponse.status}).`);
       }
 
-      // Oyuncu odası oturum bilgisini sessionStorage'dan okur.
-      window.sessionStorage.setItem(
-        `tubitak:player:${created.pinCode}`,
-        JSON.stringify({ playerId: joined.playerId, nickname: joined.nickname, skin: joined.skin }),
-      );
+      // Oyuncu odası oturum bilgisini depodan okur (sekme + kalıcı depo).
+      saveStoredPlayer(created.pinCode, {
+        playerId: joined.playerId,
+        nickname: joined.nickname,
+        skin: joined.skin,
+      });
 
       // Deneme modu: oyuncu ekranı + ev sahibi kontrolü tek sekmede.
       router.push(`/play/${created.pinCode}?host=${created.hostToken}`);

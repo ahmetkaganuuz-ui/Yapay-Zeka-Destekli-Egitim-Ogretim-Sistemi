@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "test:load": "bun scripts/load-test.mjs",
+    "test:e2e": "bun scripts/e2e-public.mjs",
     "validate:quizzes": "bun scripts/validate-quizzes.mjs",
     "pages": "bash scripts/pages.sh"
 

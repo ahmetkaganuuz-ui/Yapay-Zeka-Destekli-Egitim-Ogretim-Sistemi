@@ -3,7 +3,7 @@
 //
 //   bun scripts/e2e-public.mjs https://<proje>.vercel.app
 //
-const base = (process.argv[2] ?? 'https://yorunge.vercel.app').replace(/\/$/, '');
+const base = (process.argv[2] ?? 'https://yorunge-mu.vercel.app').replace(/\/$/, '');
 
 const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const PC_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -60,8 +60,16 @@ const pin = created.data?.pinCode;
 const hostToken = created.data?.hostToken;
 
 // 2) İki farklı cihaz aynı PIN ile katılır
-const phone = await call(`/api/games/${pin}`, { method: 'POST', ua: PHONE_UA, body: { action: 'join', nickname: 'Telefon', skin: 'astro' } });
-const pc = await call(`/api/games/${pin}`, { method: 'POST', ua: PC_UA, body: { action: 'join', nickname: 'Bilgisayar', skin: 'astro' } });
+const phone = await call(`/api/games/${pin}`, {
+  method: 'POST',
+  ua: PHONE_UA,
+  body: { action: 'join', nickname: 'Telefon', realName: 'Deneme Telefon', skin: 'astro' },
+});
+const pc = await call(`/api/games/${pin}`, {
+  method: 'POST',
+  ua: PC_UA,
+  body: { action: 'join', nickname: 'Bilgisayar', realName: 'Deneme Bilgisayar', skin: 'astro' },
+});
 check('Telefon katıldı', phone.status === 201 && Boolean(phone.data?.playerId), `HTTP ${phone.status}`);
 check('Bilgisayar katıldı', pc.status === 201 && Boolean(pc.data?.playerId), `HTTP ${pc.status}`);
 

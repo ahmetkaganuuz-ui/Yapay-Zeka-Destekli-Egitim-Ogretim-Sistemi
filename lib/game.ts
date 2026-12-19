@@ -155,7 +155,12 @@ export async function buildGameState(
   // Anlık görüntüde cevap ayrıntıları yok; rapor için tam oyuncu listesi okunur.
   const report =
     isHost && session.status === 'finished'
-      ? buildTeacherReport(await store.getPlayers(session.id), questions, quiz?.subject ?? 'Genel')
+      ? buildTeacherReport(
+          await store.getPlayers(session.id),
+          questions,
+          quiz?.subject ?? 'Genel',
+          isStation ? buildTeams(players) : null,
+        )
       : null;
 
   const state: GameState = {
@@ -170,6 +175,7 @@ export async function buildGameState(
       currentQuestionIndex: session.currentQuestionIndex,
       totalQuestions: questions.length,
       questionStartedAt: session.questionStartedAt,
+      serverNow: Date.now(),
       question: question
         ? {
             index: session.currentQuestionIndex,

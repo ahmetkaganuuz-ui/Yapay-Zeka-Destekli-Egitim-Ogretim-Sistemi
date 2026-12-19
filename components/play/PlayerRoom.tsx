@@ -10,13 +10,8 @@ import { readJson } from '@/lib/readJson';
 import { PLAY } from '@/lib/gameplay';
 import { useI18n } from '@/lib/i18n';
 import { playCorrect, playWrong, playWin } from '@/lib/sounds';
+import { readStoredPlayer, type StoredPlayer } from '@/lib/playerSession';
 import type { AnswerResult } from '@/lib/types';
-
-interface StoredPlayer {
-  playerId: string;
-  nickname: string;
-  skin: string;
-}
 
 export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string }) {
   const { t } = useI18n();
@@ -30,18 +25,13 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   const [hostError, setHostError] = useState<string | null>(null);
 
   useEffect(() => {
-    const raw = window.sessionStorage.getItem(`tubitak:player:${pin}`);
-    if (raw) {
-      try {
-        setStored(JSON.parse(raw) as StoredPlayer);
-      } catch {
-        setStored(null);
-      }
-    }
+    setStored(readStoredPlayer(pin));
     setChecked(true);
   }, [pin]);
 
-  const { state, error, refresh } = useGameState(pin, { playerId: stored?.playerId ?? null });
+  const { state, error, refresh, online, serverOffset } = useGameState(pin, {
+    playerId: stored?.playerId ?? null,
+  });
 
   const questionIndex = state?.session.currentQuestionIndex ?? -1;
   const status = state?.session.status ?? 'waiting';
@@ -88,6 +78,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   const remaining = useCountdown(
     status === 'active' ? state?.session.questionStartedAt ?? null : null,
     question?.timeLimit ?? PLAY.questionSeconds,
+    serverOffset,
   );
 
   const summitSteps = state?.play?.summitSteps ?? PLAY.summitSteps;
@@ -102,22 +93,47 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       setAnswerError(null);
       setChosenIndex(optionIndex);
       try {
-        const response = await fetch(`/api/games/${pin}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'answer',
-            playerId: stored.playerId,
-            optionIndex,
-          }),
-        });
-        const payload = await readJson<AnswerResult & { error?: string }>(response);
-        if (!response.ok || !payload) {
-          throw new Error(payload?.error ?? `Cevap gönderilemedi (HTTP ${response.status}).`);
+        // Ağ koparsa aynı cevap birkaç kez denenir. Sunucu aynı cevabı ikinci kez
+        // puanlamaz (duplicate) ama ilk istek ulaştıysa öğrenci yine sonucu görür.
+        let payload: (AnswerResult & { error?: string }) | null = null;
+        let lastError: unknown = null;
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+          if (attempt > 0) await new Promise((r) => setTimeout(r, 300 * attempt));
+          try {
+            const response = await fetch(`/api/games/${pin}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'answer',
+                playerId: stored.playerId,
+                optionIndex,
+              }),
+            });
+            const parsed = await readJson<AnswerResult & { error?: string }>(response);
+            if (!response.ok || !parsed) {
+              const message = parsed?.error ?? `Cevap gönderilemedi (HTTP ${response.status}).`;
+              // 5xx geçici olabilir; 4xx (süre doldu, zaten cevaplandı...) tekrar denenmez.
+              if (response.status >= 500 && attempt < 2) {
+                lastError = new Error(message);
+                continue;
+              }
+              throw new Error(message);
+            }
+            payload = parsed;
+            break;
+          } catch (err) {
+            lastError = err;
+            // Fetch hatası (ağ koptu) ise tekrar dene; kendi attığımız mesajlarda döngüden çık.
+            if (err instanceof TypeError && attempt < 2) continue;
+            throw err;
+          }
         }
+        if (!payload) throw lastError instanceof Error ? lastError : new Error('Cevap gönderilemedi.');
         setAnswer(payload);
         if (payload.correct) playCorrect();
         else playWrong();
+        // Sunucu cevabı zaten kaydetmişse ekranda güncel puanı al.
+        if (payload.duplicate) void refresh();
       } catch (err) {
         setChosenIndex(null);
         setAnswerError(err instanceof Error ? err.message : 'Cevap gönderilemedi.');
@@ -125,7 +141,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
         setSending(false);
       }
     },
-    [pin, stored, sending],
+    [pin, stored, sending, refresh],
   );
 
   if (!checked) {
@@ -171,6 +187,11 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
+      {(!online || error) && (
+        <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 px-3 py-2 text-xs font-semibold text-neon-amber">
+          ⚠️ {online ? 'Sunucuya ulaşılamıyor, tekrar deneniyor…' : 'İnternet bağlantısı koptu. Bağlantı dönünce oyun kaldığı yerden sürer.'}
+        </div>
+      )}
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="text-2xl" aria-hidden>
@@ -423,13 +444,17 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                     : 'border-neon-pink/50 bg-neon-pink/10 text-neon-pink'
                 }`}
               >
-                {answer.correct
-                  ? t('room.correct', {
-                      pts: answer.gained,
-                      sec: Math.round(answer.speedMs / 100) / 10,
-                      streak: answer.streak,
-                    })
-                  : t('room.wrong')}
+                {answer.duplicate
+                  ? answer.correct
+                    ? '✓ Cevabın kaydedildi.'
+                    : 'Yanlış cevap kaydedildi.'
+                  : answer.correct
+                    ? t('room.correct', {
+                        pts: answer.gained,
+                        sec: Math.round(answer.speedMs / 100) / 10,
+                        streak: answer.streak,
+                      })
+                    : t('room.wrong')}
                 {answer.correct && answer.meteor && (
                   <span className="mt-1 block font-black">☄️ Meteor bonusu: 2 kat puan!</span>
                 )}

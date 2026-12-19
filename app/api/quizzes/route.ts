@@ -3,6 +3,7 @@ import { errorJson, json, preflight } from '@/lib/api';
 import { getStore } from '@/lib/store';
 import { assertDifficulty, assertGameMode, assertLobbyStyle } from '@/lib/scoring';
 import type { Difficulty, GameMode } from '@/lib/types';
+import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +31,13 @@ interface QuizPayload {
 
 /** Testi kaydeder, 6 haneli PIN ile oyun oturumu açar. */
 export async function POST(request: NextRequest) {
+  const limit = checkRateLimit(`quiz:${clientKey(request)}`, 20, 60_000);
+  if (!limit.ok) {
+    return errorJson('Çok fazla yarışma isteği. Lütfen biraz bekleyin.', 429, {
+      'Retry-After': String(limit.retryAfterSec),
+    });
+  }
+
   let body: QuizPayload;
   try {
     body = (await request.json()) as QuizPayload;

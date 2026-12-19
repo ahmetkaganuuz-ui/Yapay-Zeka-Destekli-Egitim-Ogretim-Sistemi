@@ -10,10 +10,11 @@ import { useI18n } from '@/lib/i18n';
 import { PLAY } from '@/lib/gameplay';
 import { TeacherReport } from '@/components/host/TeacherReport';
 import { playWin } from '@/lib/sounds';
+import { saveReportArchive } from '@/lib/reportArchive';
 
 export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
   const { t } = useI18n();
-  const { state, error, refresh } = useGameState(pin, { hostToken });
+  const { state, error, refresh, online, serverOffset } = useGameState(pin, { hostToken });
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [joinUrl, setJoinUrl] = useState('');
@@ -29,10 +30,25 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
     if (status === 'finished') playWin();
   }, [status]);
 
+  // Biten oyunun özeti rapor arşivine eklenir (öğretmen sonradan açabilsin).
+  useEffect(() => {
+    if (!state || state.session.status !== 'finished' || !state.report) return;
+    saveReportArchive({
+      pin,
+      hostToken,
+      title: state.session.title,
+      subject: state.session.subject,
+      finishedAt: new Date().toISOString(),
+      accuracy: state.report.accuracy,
+      players: state.report.totalPlayers,
+    });
+  }, [state, pin, hostToken]);
+
   const question = state?.session.question ?? null;
   const remaining = useCountdown(
     state?.session.status === 'active' ? state.session.questionStartedAt : null,
     question?.timeLimit ?? PLAY.questionSeconds,
+    serverOffset,
   );
 
   const send = useCallback(
@@ -115,6 +131,12 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
           <p className="font-mono text-3xl font-black tracking-[0.35em] text-white">{pin}</p>
         </div>
       </header>
+
+      {(!online || error) && (
+        <p className="mt-4 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3 text-xs font-semibold text-neon-amber">
+          ⚠️ {online ? 'Sunucuya ulaşılamıyor, tekrar deneniyor…' : 'İnternet bağlantısı koptu. Bağlantı dönünce ekran kendini yeniler.'}
+        </p>
+      )}
 
       {actionError && (
         <p className="mt-4 rounded-xl border border-neon-pink/40 bg-neon-pink/10 p-3 text-sm text-neon-pink">

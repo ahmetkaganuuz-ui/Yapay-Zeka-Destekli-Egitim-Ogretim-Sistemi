@@ -1,5 +1,6 @@
-import type { Player, Question, QuestionStat, StudentSummary, TeacherReport } from '@/lib/types';
+import type { Player, Question, QuestionStat, StudentSummary, TeamState, TeamSummary, TeacherReport } from '@/lib/types';
 import { PLAY } from '@/lib/gameplay';
+import { TEAM_DEFS, assignTeams } from '@/lib/teams';
 
 /**
  * Öğretmen için bitiş özeti: hangi soruda sınıfın çoğu yanlış yaptı,
@@ -10,6 +11,7 @@ export function buildTeacherReport(
   players: Player[],
   questions: Question[],
   subject: string,
+  teamStates: TeamState[] | null = null,
 ): TeacherReport {
   const total = questions.length;
   const questionStats: QuestionStat[] = [];
@@ -155,6 +157,39 @@ export function buildTeacherReport(
       };
     }
   }
+  // Takım modu özeti: her takımın üyeleri üzerinden cevap doğruluğu hesaplanır.
+  let teamSummaries: TeamSummary[] = [];
+  if (teamStates && teamStates.length > 0) {
+    const assignment = assignTeams(players);
+    teamSummaries = teamStates.map((team) => {
+      // assignTeams, TEAM_DEFS sırasına göre indeks döndürür; takım listesi puana göre sıralı olabilir.
+      const defIndex = TEAM_DEFS.findIndex((def) => def.id === team.id);
+      const members = players.filter(
+        (player) => (assignment.get(player.id) ?? 0) === (defIndex >= 0 ? defIndex : 0),
+      );
+      let answered = 0;
+      let correct = 0;
+      for (const player of members) {
+        for (let index = 0; index < total; index += 1) {
+          const option = player.answers?.[String(index)];
+          if (typeof option !== 'number') continue;
+          answered += 1;
+          if (option === questions[index]?.correctOptionIndex) correct += 1;
+        }
+      }
+      return {
+        id: team.id,
+        name: team.name,
+        color: team.color,
+        score: team.score,
+        correctCount: team.correctCount,
+        modules: team.modules,
+        members: team.members,
+        accuracy: answered > 0 ? Math.round((correct / answered) * 100) : 0,
+      };
+    });
+  }
+
   const overview: TeacherReport['overview'] = {
     totalAnswered,
     totalCorrect,
@@ -222,6 +257,25 @@ export function buildTeacherReport(
       );
     }
 
+    if (teamSummaries.length > 0) {
+      const top = Math.max(...teamSummaries.map((team) => team.modules * 100000 + team.score));
+      const leaders = teamSummaries.filter((team) => team.modules * 100000 + team.score === top);
+      if (top > 0) {
+        feedback.push(
+          leaders.length > 1
+            ? `Takımlar berabere: ${leaders.map((team) => team.name).join(', ')} (${leaders[0].modules} modül, ${leaders[0].score} puan).`
+            : `${leaders[0].name} ${leaders[0].modules} modül ve ${leaders[0].score} puanla önde bitirdi.`,
+        );
+      }
+      const weakest = [...teamSummaries].sort((a, b) => a.accuracy - b.accuracy)[0];
+      const strongest = [...teamSummaries].sort((a, b) => b.accuracy - a.accuracy)[0];
+      if (weakest && strongest && weakest.id !== strongest.id && weakest.accuracy < strongest.accuracy) {
+        feedback.push(
+          `Takım doğruluğu: ${strongest.name} %${strongest.accuracy}, ${weakest.name} %${weakest.accuracy}. ${weakest.name} için kısa bir tekrar faydalı olur.`,
+        );
+      }
+    }
+
     if (total > 0 && accuracy < 50) {
       feedback.push(`“${subject}” konusunu baştan tekrar etmek faydalı olur; doğruluk oranı %50'nin altında.`);
     } else if (accuracy >= 80) {
@@ -234,6 +288,7 @@ export function buildTeacherReport(
     totalQuestions: total,
     totalPlayers: players.length,
     accuracy,
+    teams: teamSummaries,
     overview,
     questionStats,
     weak,

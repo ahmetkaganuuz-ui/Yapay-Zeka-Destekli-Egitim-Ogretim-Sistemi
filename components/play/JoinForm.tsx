@@ -7,6 +7,7 @@ import { CUSTOM_SKIN_STORAGE_KEY, SKINS, getSkin } from '@/lib/skins';
 import { readJson } from '@/lib/readJson';
 import { hasOffensiveName } from '@/lib/nameFilter';
 import { useI18n } from '@/lib/i18n';
+import { saveStoredPlayer } from '@/lib/playerSession';
 
 export function JoinForm({ initialPin }: { initialPin: string }) {
   const router = useRouter();
@@ -74,10 +75,11 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
         throw new Error(payload?.error ?? `Oyuna katılınamadı (HTTP ${response.status}).`);
       }
 
-      window.sessionStorage.setItem(
-        `tubitak:player:${pin}`,
-        JSON.stringify({ playerId: payload.playerId, nickname: payload.nickname, skin: payload.skin }),
-      );
+      saveStoredPlayer(pin, {
+        playerId: payload.playerId,
+        nickname: payload.nickname,
+        skin: payload.skin,
+      });
       router.push(`/play/${pin}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : t('play.errJoin'));

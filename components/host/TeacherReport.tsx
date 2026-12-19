@@ -28,7 +28,20 @@ export function TeacherReport({
     overview.hardestQuestionIndex !== null ? report.questionStats[overview.hardestQuestionIndex] : null;
 
   function handlePdf() {
-    window.print();
+    // Tarayıcı yazdırma penceresinde önerilen PDF dosya adı sayfa başlığından gelir.
+    const previous = document.title;
+    const stamp = new Date().toISOString().slice(0, 10);
+    document.title = `Yorunge-Rapor-${pin}-${stamp}`;
+    const restore = () => {
+      document.title = previous;
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    try {
+      window.print();
+    } finally {
+      setTimeout(restore, 1000);
+    }
   }
 
   function heatColor(rate: number): string {
@@ -109,6 +122,45 @@ export function TeacherReport({
           </p>
         </div>
       </div>
+
+      {/* Takım modu özeti */}
+      {report.teams && report.teams.length > 0 && (
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-white/55">
+            🤝 Takım özeti · Uzay İstasyonu
+          </p>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-[520px] border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-white/15 text-[10px] uppercase tracking-widest text-white/45">
+                  <th className="py-1.5 pr-2">Takım</th>
+                  <th className="py-1.5 pr-2">Üye</th>
+                  <th className="py-1.5 pr-2">Modül</th>
+                  <th className="py-1.5 pr-2">Puan</th>
+                  <th className="py-1.5 pr-2">Doğru</th>
+                  <th className="py-1.5">Doğruluk</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...report.teams]
+                  .sort((a, b) => b.modules - a.modules || b.score - a.score)
+                  .map((team) => (
+                    <tr key={team.id} className="border-b border-white/5">
+                      <td className="py-1.5 pr-2 font-semibold" style={{ color: team.color }}>
+                        {team.name}
+                      </td>
+                      <td className="py-1.5 pr-2 text-white/70">{team.members}</td>
+                      <td className="py-1.5 pr-2 font-mono text-white/85">{team.modules}</td>
+                      <td className="py-1.5 pr-2 font-mono text-neon-cyan">{team.score}</td>
+                      <td className="py-1.5 pr-2 text-white/70">{team.correctCount}</td>
+                      <td className="py-1.5 text-white/70">%{team.accuracy}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* Yapay zekâ destekli geri bildirim (kural tabanlı) */}
       <div className="rounded-xl border border-neon-cyan/35 p-3">

@@ -51,6 +51,8 @@ export function useGameState(pin: string, options: Options = {}) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [realtime, setRealtime] = useState<RealtimeStatus>('connecting');
+  const [serverOffset, setServerOffset] = useState(0);
+  const [online, setOnline] = useState(true);
   const mounted = useRef(true);
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inFlight = useRef(false);
@@ -77,6 +79,11 @@ export function useGameState(pin: string, options: Options = {}) {
         lastPayload.current = null;
         setError(payload?.error ?? 'Oyun bulunamadı.');
       } else {
+        // Sunucu saati ile cihaz saati arasındaki farkı her yanıtta güncelle.
+        const serverNow = Number(payload?.session?.serverNow);
+        if (Number.isFinite(serverNow) && serverNow > 0) {
+          setServerOffset(serverNow - Date.now());
+        }
         // Veri değişmediyse aynı referansı koru: sayfa ve 3D sahne boşuna yeniden çizilmez.
         const serialized = JSON.stringify(payload);
         if (serialized !== lastPayload.current) {
@@ -157,6 +164,22 @@ export function useGameState(pin: string, options: Options = {}) {
     };
   }, [refresh, interval, finished]);
 
+  // Ağ kopunca şikâyet etme, dönünce hemen tazele.
+  useEffect(() => {
+    const onOnline = () => {
+      setOnline(true);
+      void refreshRef.current();
+    };
+    const onOffline = () => setOnline(false);
+    setOnline(typeof navigator === 'undefined' ? true : navigator.onLine !== false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
   const sessionId = state?.session.id ?? null;
 
   // Supabase Realtime: bu oturumun oyuncu ve durum değişimlerini anında yansıt.
@@ -222,5 +245,5 @@ export function useGameState(pin: string, options: Options = {}) {
     };
   }, [pin, scheduleRefresh, sessionId]);
 
-  return { state, error, loading, realtime, refresh };
+  return { state, error, loading, realtime, online, serverOffset, refresh };
 }

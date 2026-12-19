@@ -6,6 +6,7 @@ import { buildGameState } from '@/lib/game';
 import { calculateScore } from '@/lib/scoring';
 import { clearSessionCache, getQuizBundle } from '@/lib/gameCache';
 import { hasOffensiveName } from '@/lib/nameFilter';
+import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 import {
   MAX_PLAYERS,
   METEOR_MULTIPLIER,
@@ -52,6 +53,21 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
   } catch {
     return errorJson('Geçersiz istek gövdesi.');
   }
+  // Hız sınırı: okul ağında tüm sınıf aynı IP'den gelebilir, bu yüzden sınırlar geniş.
+  const ip = clientKey(request);
+  const limit =
+    body.action === 'join'
+      ? checkRateLimit(`join:${ip}`, 300, 60_000)
+      : body.action === 'answer'
+        ? body.playerId
+          ? checkRateLimit(`answer:${body.playerId}`, 30, 60_000)
+          : checkRateLimit(`answer-ip:${ip}`, 3000, 60_000)
+        : checkRateLimit(`host:${ip}:${body.action ?? ''}`, 120, 60_000);
+  if (!limit.ok) {
+    return errorJson('Çok fazla istek. Lütfen biraz bekleyin.', 429, {
+      'Retry-After': String(limit.retryAfterSec),
+    });
+  }
   return withDbRetry(() => handlePost(body, params));
 }
 
@@ -75,9 +91,6 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
   switch (body.action) {
     /* ---------------------------- Öğrenci katılımı --------------------------- */
     case 'join': {
-      if (session.status === 'finished') return errorJson('Bu oyun sona erdi.', 409);
-      if (session.status === 'active') return errorJson('Oyun başladı, yeni oyuncu alınmıyor.', 409);
-
       const nickname = String(body.nickname ?? '').trim();
       if (nickname.length < 1 || nickname.length > 24) {
         return errorJson('Takma ad 1-24 karakter olmalı.');
@@ -95,6 +108,25 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         return errorJson('Bu ad uygun değil. Lütfen gerçek adını gir.');
       }
 
+      // Geri dönüş: aynı takma ad ve gerçek adla gelen oyuncu mevcut oturumuna bağlanır.
+      // Sekme kapansa, cihaz değişse ya da oyun başlamış olsa bile oyuncu kaybolmaz.
+      const sameName = (a: string, b: string) =>
+        a.trim().toLocaleLowerCase('tr-TR') === b.trim().toLocaleLowerCase('tr-TR');
+      const existingPlayers = await store.getPlayers(session.id);
+      const returning = existingPlayers.find(
+        (p) => sameName(p.nickname, nickname) && sameName(p.realName ?? '', realName),
+      );
+      if (returning) {
+        return json({
+          playerId: returning.id,
+          nickname: returning.nickname,
+          skin: returning.selectedSkin,
+          rejoined: true,
+        });
+      }
+
+      if (session.status === 'finished') return errorJson('Bu oyun sona erdi.', 409);
+      if (session.status === 'active') return errorJson('Oyun başladı, yeni oyuncu alınmıyor.', 409);
       const skin = String(body.skin ?? 'astro');
       try {
         const player = await store.addPlayerIfRoom(
@@ -169,14 +201,28 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         return errorJson('Oyuncu bulunamadı.', 404);
       }
 
-      const questionKey = String(session.currentQuestionIndex);
-      if (player.answers[questionKey] !== undefined) {
-        return errorJson('Bu soruya zaten cevap verdin.', 409);
-      }
-
       const optionIndex = Number(body.optionIndex);
       if (!Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= question.options.length) {
         return errorJson('Geçersiz seçenek.', 400);
+      }
+
+      const questionKey = String(session.currentQuestionIndex);
+      const previous = player.answers[questionKey];
+      if (previous !== undefined) {
+        // Ağ kopması nedeniyle aynı cevap tekrar geldiyse başarılı say; puan ikinci kez eklenmez.
+        if (previous === optionIndex) {
+          const storedMs = Number(player.answerMs?.[questionKey]);
+          return json({
+            correct: previous === question.correctOptionIndex,
+            correctOptionIndex: question.correctOptionIndex,
+            gained: 0,
+            score: player.score,
+            streak: player.streak,
+            speedMs: Number.isFinite(storedMs) ? storedMs : 0,
+            duplicate: true,
+          });
+        }
+        return errorJson('Bu soruya zaten cevap verdin.', 409);
       }
 
       const now = Date.now();

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import type { ReactNode } from 'react';
 import { FirstPersonRig, type FirstPersonView } from './FirstPersonRig';
@@ -8,6 +8,8 @@ import { useFpsMode } from '@/lib/graphics';
 
 /** Canvas yeniden çizilse de aynı nesne kullanılsın diye modül düzeyinde sabit. */
 const GL_OPTIONS = { antialias: true, powerPreference: 'high-performance' as const };
+/** Hafif mod: kenar yumuşatma kapalı (zayıf cihazlarda daha akıcı). */
+const GL_OPTIONS_LITE = { antialias: false, powerPreference: 'low-power' as const };
 
 interface SceneCanvasProps {
   children: ReactNode;
@@ -52,6 +54,7 @@ export function SceneCanvas({
 }: SceneCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const fps = useFpsMode();
+  const glOptions = useMemo(() => (fps ? GL_OPTIONS_LITE : GL_OPTIONS), [fps]);
 
   useEffect(() => {
     const nudge = () => window.dispatchEvent(new Event('resize'));
@@ -78,7 +81,7 @@ export function SceneCanvas({
       <Canvas
         camera={firstPerson ? { fov: 70 } : { position: cameraPosition, fov: 48 }}
         dpr={fps ? [0.5, 0.85] : [1, 1.25]}
-        gl={GL_OPTIONS}
+        gl={glOptions}
       >
         <color attach="background" args={['#070b1d']} />
         <fog attach="fog" args={['#070b1d', 12, 34]} />

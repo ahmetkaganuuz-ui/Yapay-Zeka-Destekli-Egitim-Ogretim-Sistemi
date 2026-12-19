@@ -30,7 +30,7 @@ lib/
   store.ts                      Supabase / bellek içi demo deposu
   game.ts useGameState.ts       Durum üretimi ve canlı yenileme
   ai.ts extractText.ts          AI istemcisi, PDF/DOCX/TXT metin çıkarma
-supabase/schema.sql             Tablolar, RLS, Realtime, Storage bucket\nsupabase/accounts.sql           Hesaplar ve kazanılan oyunlar tablosu\nsupabase/custom-games.sql       Özel HTML oyunları tablosu
+supabase/schema.sql             Tablolar, RLS, Realtime, Storage bucket\nsupabase/accounts.sql           Hesaplar ve kazanılan oyunlar tablosu\nsupabase/custom-games.sql       Özel HTML oyunları tablosu\nsupabase/cleanup.sql            Eski oyun verilerini silme fonksiyonu (30 gün saklama)\ntests/core.test.ts              Puanlama, oyun kuralları, takım ve rapor testleri\nscripts/load-test.mjs           Kalabalık oyun yük testi (ort. 40 oyuncu)\nscripts/e2e-public.mjs          Uçtan uca oyun testi (telefon + bilgisayar)
 .env.example                    Ortam değişkenleri şablonu
 ```
 
@@ -84,6 +84,46 @@ sağlayıcı çalışır (OpenAI, Gemini OpenAI-compat uç noktası, Z.ai/GLM, O
 | Kule basamağı | Doğru cevap: hıza göre +6 ile +12 basamak; yanlış cevap: değişmez |
 
 Yanlış cevap seriyi sıfırlar; rastgele sandık, puan çalma veya yer değiştirme yoktur.
+
+## Testler ve kalabalık prova
+
+```bash
+bun run test          # puanlama, oyun kuralları, takım modu ve öğretmen raporu testleri
+bun run typecheck
+
+# Kalabalık prova (bellek deposuyla yerel sunucu)
+DATA_BACKEND=memory PORT=3234 bun run start
+bun run test:load http://127.0.0.1:3234 40     # 40 öğrenciyle eşzamanlı katılım + 3 soru
+
+# Uçtan uca test (canlı ya da yerel adres)
+bun run test:e2e https://yorunge-mu.vercel.app
+```
+
+`test:load` gecikme (p95) ve hata sayısını raporlar. Gerçek cihazlarla sınıf provası
+ayrıca yapılmalıdır; kapasite sınırı 150 oyuncudur.
+
+## Dayanıklılık ve öğretmen araçları
+
+- **Oyuna geri dönüş:** Öğrenci oturumu sekme kapanınca da saklanır. Aynı PIN, takma ad ve
+  gerçek adla tekrar giren öğrenci (oyun başlamış ya da bitmiş olsa bile) kendi hesabına bağlanır.
+- **Sunucu saati:** Kalan süre sunucudan gelen saate göre hesaplanır; cihaz saati yanlış olsa da süre doğru işler.
+- **Cevap tekrarı:** Ağ koparsa cevap birkaç kez gönderilir. Aynı cevap ikinci kez geldiğinde puan tekrar eklenmez.
+- **Bağlantı göstergesi:** İnternet ya da sunucu kesilince ekranda uyarı çıkar; bağlantı dönünce oyun kendini yeniler.
+- **Hafif mod:** Ayarlar → Performans (FPS) modu. Zayıf cihazlarda otomatik açılır; düşük çözünürlük, kenar yumuşatma ve parçacıklar kapanır.
+- **Gerçek PDF:** Öğretmen raporundaki “PDF olarak indir” tarayıcının yazdırma penceresini açar;
+  dosya adı `Yorunge-Rapor-<PIN>-<tarih>` olur. Raporun tamamı yazdırma medyasında görünür.
+- **Rapor arşivi:** Bu tarayıcıda bitirilen oyunlar `/teacher` sayfasındaki “Rapor arşivi” listesinde görünür.
+- **Takım modu özeti:** Uzay İstasyonu oyununda rapor takım başına üye, modül, puan ve doğruluk gösterir.
+- **Hata izleme:** Tarayıcı hataları `/api/client-error` üzerinden sunucu günlüğüne yazılır;
+  Vercel Functions loglarında `[client-error]` ile aranır.
+
+## Hız sınırı ve veri saklama
+
+- Aynı IP'den dakikada en fazla 300 katılım, 20 yarışma isteği ve 60 hata raporu kabul edilir.
+  Okul ağında tüm sınıf aynı IP'yi kullandığı için cevap sınırı oyuncu başına dakikada 30'dur.
+- Eski verileri temizlemek için `supabase/cleanup.sql` dosyasındaki fonksiyonu çalıştır:
+  `select public.purge_old_game_data(30);` Biten oyunlar 30 gün sonra, hiç başlamamış lobiler 1 gün sonra silinir.
+  Bu işlem geri alınamaz; önce yedek alınmalıdır.
 
 ## Yayın — Vercel + Supabase (bilgisayar kapalıyken de çalışır)
 

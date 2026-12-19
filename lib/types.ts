@@ -122,12 +122,27 @@ export interface TeacherOverview {
   hardestQuestionIndex: number | null;
 }
 
+/** Takım modu özeti: takım başına puan, modül ve doğruluk. */
+export interface TeamSummary {
+  id: string;
+  name: string;
+  color: string;
+  score: number;
+  correctCount: number;
+  modules: number;
+  members: number;
+  /** Takımın cevap doğruluğu (0-100). */
+  accuracy: number;
+}
+
 /** Yalnızca ev sahibine (öğretmen) gönderilen bitiş özeti. */
 export interface TeacherReport {
   subject: string;
   totalQuestions: number;
   totalPlayers: number;
   accuracy: number;
+  /** Takım modunda (uzay istasyonu) takım özeti; bireysel modda boş dizi. */
+  teams: TeamSummary[];
   overview: TeacherOverview;
   questionStats: QuestionStat[];
   weak: QuestionStat[];
@@ -146,6 +161,8 @@ export interface AnswerResult {
   speedMs: number;
   /** Bu soru meteor sorusu muydu? (doğru cevap 2 kat puan) */
   meteor?: boolean;
+  /** Cevap daha önce kaydedilmişse (ağ tekrarı) true döner; puan ikinci kez eklenmez. */
+  duplicate?: boolean;
 }
 
 export interface PublicPlayer {
@@ -175,6 +192,8 @@ export interface GameState {
     currentQuestionIndex: number;
     totalQuestions: number;
     questionStartedAt: string | null;
+    /** Sunucunun yanıt anındaki saati (ms). Kalan süre cihaz saatine bağlı kalmasın. */
+    serverNow: number;
     question: {
       index: number;
       text: string;

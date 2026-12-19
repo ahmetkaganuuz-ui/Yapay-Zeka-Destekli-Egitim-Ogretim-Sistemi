@@ -7,6 +7,7 @@ import { DIFFICULTY_LABELS, GAME_MODE_LABELS, LOBBY_STYLE_LABELS } from '@/lib/t
 import type { Difficulty, GameMode, LobbyStyle } from '@/lib/types';
 import { ACCEPTED_DOCUMENT_TYPES, extractDocumentText } from '@/lib/extractText';
 import { AutocompleteInput, type AutocompleteSuggestion } from '@/components/teacher/TopicAutocomplete';
+import { ReportArchive } from '@/components/teacher/ReportArchive';
 
 interface Draft {
   id: string;
@@ -438,6 +439,8 @@ export default function TeacherPage() {
           />
         </div>
       </header>
+
+      <ReportArchive />
 
       {aiConfigured === false && (
         <div className="mt-5 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3 text-sm text-neon-amber">
