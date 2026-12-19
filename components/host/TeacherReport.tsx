@@ -22,6 +22,11 @@ export function TeacherReport({
 }) {
   if (!report) return null;
 
+  const printedAt = new Date().toLocaleString('tr-TR');
+  const { overview } = report;
+  const hardest =
+    overview.hardestQuestionIndex !== null ? report.questionStats[overview.hardestQuestionIndex] : null;
+
   function handlePdf() {
     window.print();
   }
@@ -45,6 +50,7 @@ export function TeacherReport({
             PIN {pin} · {report.subject} · {report.totalPlayers} öğrenci ·{' '}
             {report.totalQuestions} soru · genel doğruluk %{report.accuracy}
           </p>
+          <p className="text-[10px] text-white/35">Rapor tarihi: {printedAt}</p>
         </div>
         <button type="button" className="btn-primary no-print px-4 py-2 text-xs" onClick={handlePdf}>
           📄 PDF olarak indir
@@ -56,6 +62,53 @@ export function TeacherReport({
           {resultLine}
         </div>
       )}
+
+      {/* Sınıf geneli göstergeler */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">Doğruluk</p>
+          <p className="mt-0.5 font-mono text-xl font-black text-neon-lime">%{report.accuracy}</p>
+          <p className="text-[10px] text-white/45">
+            {overview.totalCorrect}/{overview.totalAnswered} cevap doğru
+          </p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">Ortalama puan</p>
+          <p className="mt-0.5 font-mono text-xl font-black text-neon-cyan">{overview.avgScore}</p>
+          <p className="text-[10px] text-white/45">{report.totalPlayers} öğrenci ortalaması</p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">Ortalama süre</p>
+          <p className="mt-0.5 font-mono text-xl font-black text-white">
+            {overview.avgMs > 0 ? `${(overview.avgMs / 1000).toFixed(1)} sn` : '—'}
+          </p>
+          <p className="text-[10px] text-white/45">cevap başına</p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">En hızlı doğru</p>
+          <p className="mt-0.5 font-mono text-xl font-black text-neon-amber">
+            {overview.fastest ? `${(overview.fastest.ms / 1000).toFixed(1)} sn` : '—'}
+          </p>
+          <p className="truncate text-[10px] text-white/45">
+            {overview.fastest
+              ? `${overview.fastest.realName}${
+                  overview.fastest.questionIndex >= 0
+                    ? ` · ${overview.fastest.questionIndex + 1}. soru`
+                    : ''
+                }`
+              : 'veri yok'}
+          </p>
+        </div>
+        <div className="col-span-2 rounded-xl border border-white/10 bg-white/5 p-3 sm:col-span-1">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">En zor soru</p>
+          <p className="mt-0.5 text-xl font-black text-neon-pink">
+            {hardest ? `${hardest.index + 1}. soru` : '—'}
+          </p>
+          <p className="text-[10px] text-white/45">
+            {hardest ? `${hardest.wrong}/${hardest.answered} yanlış` : 'henüz yok'}
+          </p>
+        </div>
+      </div>
 
       {/* Yapay zekâ destekli geri bildirim (kural tabanlı) */}
       <div className="rounded-xl border border-neon-cyan/35 p-3">
@@ -103,11 +156,27 @@ export function TeacherReport({
                     }}
                   />
                 </div>
+                {stat.topWrong && (
+                  <p className="mt-1 text-[10px] leading-relaxed text-white/60">
+                    En çok seçilen yanlış: “{stat.topWrong.text}” ({stat.topWrong.count} öğrenci) · doğru:
+                    “{stat.options[stat.correctOptionIndex] ?? '—'}”
+                  </p>
+                )}
                 {wrongNames.length > 0 && (
                   <p className="mt-1 text-[10px] leading-relaxed text-white/50">
                     Yanlış yapanlar: {wrongNames.join(', ')}
                   </p>
                 )}
+                {(() => {
+                  const skippedNames = report.students
+                    .filter((student) => !student.answeredQuestions.includes(stat.index))
+                    .map((student) => student.realName);
+                  return skippedNames.length > 0 ? (
+                    <p className="mt-1 text-[10px] leading-relaxed text-white/45">
+                      Cevaplamayanlar: {skippedNames.join(', ')}
+                    </p>
+                  ) : null;
+                })()}
               </div>
             );
           })}
@@ -120,12 +189,13 @@ export function TeacherReport({
           🧑‍🎓 Öğrenci dökümü · gerçek ad (takma ad)
         </p>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-left text-xs">
+          <table className="w-full min-w-[640px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-white/15 text-[10px] uppercase tracking-widest text-white/45">
                 <th className="py-1.5 pr-2">Öğrenci</th>
                 <th className="py-1.5 pr-2">Puan</th>
                 <th className="py-1.5 pr-2">Doğru</th>
+                <th className="py-1.5 pr-2">En iyi seri</th>
                 <th className="py-1.5 pr-2">Yanlış yaptığı sorular</th>
                 <th className="py-1.5">Ort. süre</th>
               </tr>
@@ -138,8 +208,9 @@ export function TeacherReport({
                   </td>
                   <td className="py-1.5 pr-2 font-mono text-neon-cyan">{student.score}</td>
                   <td className="py-1.5 pr-2">
-                    {student.correctCount}/{student.answered}
+                    {student.correctCount}/{student.answered} · %{student.accuracy}
                   </td>
+                  <td className="py-1.5 pr-2 text-white/70">{student.bestStreak}</td>
                   <td className="py-1.5 pr-2 text-white/70">
                     {student.wrongQuestions.length > 0 ? (
                       <ul className="space-y-0.5">

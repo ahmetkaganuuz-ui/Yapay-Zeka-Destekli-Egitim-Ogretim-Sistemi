@@ -82,6 +82,8 @@ export interface QuestionStat {
   skipped: number;
   avgMs: number;
   wrongRate: number;
+  /** En çok seçilen yanlış seçenek (kavram yanılgısı olabilir). */
+  topWrong: { optionIndex: number; text: string; count: number } | null;
 }
 
 /** Öğretmen özeti: öğrenci başına döküm (gerçek ad + takma ad). */
@@ -96,6 +98,28 @@ export interface StudentSummary {
   wrongQuestions: number[];
   /** Yanlış yapılan sorular: soru indeksi -> öğrencinin seçtiği seçenek indeksi. */
   wrongChoices: Record<number, number>;
+  /** Cevaplanan soru indeksleri; boş bırakılan soruyu bulmak için. */
+  answeredQuestions: number[];
+  /** Doğru cevap oranı (0-100). */
+  accuracy: number;
+  /** En uzun ardışık doğru serisi. */
+  bestStreak: number;
+  /** Doğru cevaplar arasındaki en hızlı süre (ms); yoksa null. */
+  fastestMs: number | null;
+}
+
+/** Öğretmen özeti: sınıf geneli göstergeleri. */
+export interface TeacherOverview {
+  totalAnswered: number;
+  totalCorrect: number;
+  /** Sınıfın ortalama puanı (tam sayıya yuvarlanır). */
+  avgScore: number;
+  /** Cevapların ortalama süresi (ms). */
+  avgMs: number;
+  /** Sınıfın en hızlı doğru cevabı. */
+  fastest: { realName: string; nickname: string; questionIndex: number; ms: number } | null;
+  /** Sınıfın en çok zorlandığı soru indeksi; yanlış yoksa null. */
+  hardestQuestionIndex: number | null;
 }
 
 /** Yalnızca ev sahibine (öğretmen) gönderilen bitiş özeti. */
@@ -104,6 +128,7 @@ export interface TeacherReport {
   totalQuestions: number;
   totalPlayers: number;
   accuracy: number;
+  overview: TeacherOverview;
   questionStats: QuestionStat[];
   weak: QuestionStat[];
   slowest: QuestionStat | null;

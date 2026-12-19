@@ -21,11 +21,13 @@ export function buildTeacherReport(
     let correct = 0;
     let timeSum = 0;
     let timeCount = 0;
+    const optionCounts = new Array<number>(question.options.length).fill(0);
 
     for (const player of players) {
       const option = player.answers?.[key];
       if (typeof option !== 'number') continue;
       answered += 1;
+      if (option >= 0 && option < optionCounts.length) optionCounts[option] += 1;
       if (option === question.correctOptionIndex) correct += 1;
       const ms = Number(player.answerMs?.[key]);
       if (Number.isFinite(ms) && ms > 0) {
@@ -35,6 +37,15 @@ export function buildTeacherReport(
     }
 
     const wrong = answered - correct;
+    // Yanlış seçenekler arasında en çok işaretlenen (eşitlikte küçük indeks).
+    let topWrong: QuestionStat['topWrong'] = null;
+    for (let option = 0; option < optionCounts.length; option += 1) {
+      if (option === question.correctOptionIndex) continue;
+      const count = optionCounts[option];
+      if (count > 0 && (!topWrong || count > topWrong.count)) {
+        topWrong = { optionIndex: option, text: question.options[option] ?? '', count };
+      }
+    }
     questionStats.push({
       index,
       text: question.questionText,
@@ -46,6 +57,7 @@ export function buildTeacherReport(
       skipped: Math.max(0, players.length - answered),
       avgMs: timeCount > 0 ? Math.round(timeSum / timeCount) : 0,
       wrongRate: answered > 0 ? wrong / answered : 0,
+      topWrong,
     });
   }
 
@@ -63,22 +75,30 @@ export function buildTeacherReport(
     .map((player) => {
       const wrongQuestions: number[] = [];
       const wrongChoices: Record<number, number> = {};
+      const answeredQuestions: number[] = [];
       let answered = 0;
+      let correctAnswers = 0;
       let timeSum = 0;
       let timeCount = 0;
+      let fastestMs: number | null = null;
       for (let index = 0; index < total; index += 1) {
         const key = String(index);
         const option = player.answers?.[key];
         if (typeof option !== 'number') continue;
         answered += 1;
-        if (option !== questions[index]?.correctOptionIndex) {
+        answeredQuestions.push(index);
+        const isCorrect = option === questions[index]?.correctOptionIndex;
+        if (!isCorrect) {
           wrongQuestions.push(index);
           wrongChoices[index] = option;
+        } else {
+          correctAnswers += 1;
         }
         const ms = Number(player.answerMs?.[key]);
         if (Number.isFinite(ms) && ms > 0) {
           timeSum += ms;
           timeCount += 1;
+          if (isCorrect && (fastestMs === null || ms < fastestMs)) fastestMs = ms;
         }
       }
       return {
@@ -91,6 +111,10 @@ export function buildTeacherReport(
         avgMs: timeCount > 0 ? Math.round(timeSum / timeCount) : 0,
         wrongQuestions,
         wrongChoices,
+        answeredQuestions,
+        accuracy: answered > 0 ? Math.round((correctAnswers / answered) * 100) : 0,
+        bestStreak: player.bestStreak ?? 0,
+        fastestMs,
       };
     })
     .sort((a, b) => b.score - a.score || a.nickname.localeCompare(b.nickname, 'tr'));
@@ -98,6 +122,50 @@ export function buildTeacherReport(
   const totalAnswered = questionStats.reduce((sum, stat) => sum + stat.answered, 0);
   const totalCorrect = questionStats.reduce((sum, stat) => sum + stat.correct, 0);
   const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+  // Sınıf geneli göstergeler.
+  let allTimeSum = 0;
+  let allTimeCount = 0;
+  for (const stat of questionStats) {
+    if (stat.avgMs > 0 && stat.answered > 0) {
+      allTimeSum += stat.avgMs * stat.answered;
+      allTimeCount += stat.answered;
+    }
+  }
+  let fastest: TeacherReport['overview']['fastest'] = null;
+  for (const student of students) {
+    if (student.fastestMs === null) continue;
+    if (!fastest || student.fastestMs < fastest.ms) {
+      // En hızlı doğru cevabın hangi soruda olduğunu bul.
+      const player = players.find((item) => item.id === student.id);
+      let questionIndex = -1;
+      for (let index = 0; index < total; index += 1) {
+        if (player?.answers?.[String(index)] !== questions[index]?.correctOptionIndex) continue;
+        const ms = Number(player?.answerMs?.[String(index)]);
+        if (Number.isFinite(ms) && ms === student.fastestMs) {
+          questionIndex = index;
+          break;
+        }
+      }
+      fastest = {
+        realName: student.realName,
+        nickname: student.nickname,
+        questionIndex,
+        ms: student.fastestMs,
+      };
+    }
+  }
+  const overview: TeacherReport['overview'] = {
+    totalAnswered,
+    totalCorrect,
+    avgScore:
+      players.length > 0
+        ? Math.round(players.reduce((sum, player) => sum + player.score, 0) / players.length)
+        : 0,
+    avgMs: allTimeCount > 0 ? Math.round(allTimeSum / allTimeCount) : 0,
+    fastest,
+    hardestQuestionIndex: weak[0] && weak[0].wrong > 0 ? weak[0].index : null,
+  };
 
   const feedback: string[] = [];
   if (players.length === 0 || totalAnswered === 0) {
@@ -134,6 +202,26 @@ export function buildTeacherReport(
       feedback.push(`Sınıfın tamamının doğru yaptığı sorular: ${strong.join(', ')}. Bu konular pekişmiş görünüyor.`);
     }
 
+    // En çok seçilen yanlış seçenek: kavram yanılgısına işaret edebilir.
+    const misconception = [...questionStats]
+      .filter((stat) => stat.topWrong && stat.topWrong.count >= 2 && stat.wrongRate >= 0.3)
+      .sort((a, b) => (b.topWrong?.count ?? 0) - (a.topWrong?.count ?? 0) || a.index - b.index)[0];
+    if (misconception?.topWrong) {
+      feedback.push(
+        `${misconception.index + 1}. soruda ${misconception.topWrong.count} öğrenci “${misconception.topWrong.text}” seçeneğini işaretledi; doğru cevap “${misconception.options[misconception.correctOptionIndex] ?? ''}”. Bu seçenek bir kavram yanılgısı olabilir, kısaca açıklanmalı.`,
+      );
+    }
+
+    const perfect = students.filter(
+      (student) => total > 0 && student.answered === total && student.wrongQuestions.length === 0,
+    );
+    if (perfect.length > 0) {
+      const names = perfect.slice(0, 8).map((student) => `${student.realName} (${student.nickname})`).join(', ');
+      feedback.push(
+        `Tüm soruları doğru yapanlar: ${names}${perfect.length > 8 ? ` +${perfect.length - 8} öğrenci` : ''}.`,
+      );
+    }
+
     if (total > 0 && accuracy < 50) {
       feedback.push(`“${subject}” konusunu baştan tekrar etmek faydalı olur; doğruluk oranı %50'nin altında.`);
     } else if (accuracy >= 80) {
@@ -146,6 +234,7 @@ export function buildTeacherReport(
     totalQuestions: total,
     totalPlayers: players.length,
     accuracy,
+    overview,
     questionStats,
     weak,
     slowest,
