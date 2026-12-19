@@ -40,45 +40,83 @@ function PodiumRings() {
 }
 
 const TIERS = [
-  { height: 1.9, x: 0, medal: '🥇', label: '1.' },
-  { height: 1.3, x: -2.1, medal: '🥈', label: '2.' },
-  { height: 0.9, x: 2.1, medal: '🥉', label: '3.' },
+  { height: 1.9, x: 0 },
+  { height: 1.3, x: -2.1 },
+  { height: 0.9, x: 2.1 },
 ];
+
+const MEDALS: Record<number, string> = { 1: '🥇', 2: '🥈', 3: '🥉' };
+const TIER_COLORS: Record<number, string> = { 1: '#ffb020', 2: '#c9d3e6', 3: '#c98a4b' };
+
+interface PodiumSlot {
+  player: PublicPlayer;
+  /** Paylaşılan sıra: aynı puandaki oyuncular aynı sırayı alır. */
+  rank: number;
+  /** Bu gruptan podyuma sığmayan oyuncu sayısı (yoksa 0). */
+  extra: number;
+}
+
+/** Oyuncuları puana göre sıralar; eşit puandaki oyuncular aynı sırayı paylaşır. */
+function buildSlots(players: PublicPlayer[]): (PodiumSlot | null)[] {
+  const sorted = [...players].sort((a, b) => b.score - a.score);
+  const slots: (PodiumSlot | null)[] = TIERS.map(() => null);
+  let i = 0;
+  let slotIndex = 0;
+  while (i < sorted.length && slotIndex < TIERS.length) {
+    const score = sorted[i].score;
+    const rank = sorted.findIndex((p) => p.score === score) + 1;
+    let end = i;
+    while (end < sorted.length && sorted[end].score === score) end += 1;
+    const groupSize = end - i;
+    const room = TIERS.length - slotIndex;
+    const shown = Math.min(groupSize, room);
+    for (let k = 0; k < shown; k += 1) {
+      slots[slotIndex + k] = {
+        player: sorted[i + k],
+        rank,
+        extra: k === shown - 1 ? groupSize - shown : 0,
+      };
+    }
+    slotIndex += shown;
+    i = end;
+  }
+  return slots;
+}
 
 /** Oyun sonu — ilk 3 karakter konfeti eşliğinde 3D podyumda. */
 export function PodiumScene({ players }: { players: PublicPlayer[] }) {
-  const top = [...players].sort((a, b) => b.score - a.score).slice(0, 3);
+  const slots = buildSlots(players);
   const floor = useMemo(() => gridTexture('#0d1330', '#ffb020', 5), []);
   const fps = useFpsMode();
 
   return (
     <SceneCanvas cameraPosition={[0, 4.2, 9]} className="h-[340px] w-full sm:h-[440px]">
       {TIERS.map((tier, index) => {
-        const player = top[index];
+        const slot = slots[index];
+        // Beraberlikte aynı sıradaki oyuncular aynı yükseklikte ve renkte durur.
+        const height = slot ? TIERS[slot.rank - 1].height : tier.height;
+        const color = slot ? TIER_COLORS[slot.rank] : index === 0 ? '#ffb020' : index === 1 ? '#c9d3e6' : '#c98a4b';
         return (
-          <group key={tier.label} position={[tier.x, 0, 0]}>
-            <mesh position={[0, tier.height / 2, 0]}>
-              <boxGeometry args={[1.9, tier.height, 1.9]} />
-              <meshStandardMaterial
-                color={index === 0 ? '#ffb020' : index === 1 ? '#c9d3e6' : '#c98a4b'}
-                roughness={0.35}
-                metalness={0.6}
-              />
+          <group key={index} position={[tier.x, 0, 0]}>
+            <mesh position={[0, height / 2, 0]}>
+              <boxGeometry args={[1.9, height, 1.9]} />
+              <meshStandardMaterial color={color} roughness={0.35} metalness={0.6} />
             </mesh>
-            {player && (
+            {slot && (
               <>
                 <SkinCharacter
-                  skin={player.selectedSkin}
-                  position={[0, tier.height + 0.05, 0]}
+                  skin={slot.player.selectedSkin}
+                  position={[0, height + 0.05, 0]}
                   scale={1.05}
                   spin
                   phase={index * 1.4}
                 />
-                <Html center distanceFactor={11} position={[0, tier.height + 2.1, 0]}>
+                <Html center distanceFactor={11} position={[0, height + 1.45, 0]}>
                   <div className="flex flex-col items-center gap-0.5">
-                    <span className="text-2xl">{tier.medal}</span>
+                    <span className="text-2xl">{MEDALS[slot.rank]}</span>
                     <span className="whitespace-nowrap rounded-full bg-space-900/85 px-2.5 py-1 text-[11px] font-bold text-white">
-                      {player.nickname} · {player.score}
+                      {slot.rank}. {slot.player.nickname} · {slot.player.score}
+                      {slot.extra > 0 ? ` +${slot.extra}` : ''}
                     </span>
                   </div>
                 </Html>
