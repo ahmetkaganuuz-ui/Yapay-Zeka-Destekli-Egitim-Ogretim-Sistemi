@@ -1,11 +1,40 @@
 import { describe, expect, test } from 'bun:test';
 import { calculateScore, mapPlayerRow } from '@/lib/scoring';
-import { METEOR_MULTIPLIER, meteorIndexFor, progressForStep, rewardForCorrect, stepPosition } from '@/lib/gameplay';
-import { buildTeams, pickWinnerTeams } from '@/lib/teams';
+import {
+  METEOR_MULTIPLIER,
+  meteorIndexFor,
+  progressForStep,
+  questionSecondsFor,
+  readStep,
+  rewardForCorrect,
+  stepPosition,
+} from '@/lib/gameplay';
+import {
+  assignTeams,
+  buildTeams,
+  modulesForCorrect,
+  pickWinnerTeams,
+  teamCountFor,
+} from '@/lib/teams';
 import { buildTeacherReport } from '@/lib/report';
 import type { Player, Question } from '@/lib/types';
 import { makePlayerToken, verifyPlayerToken } from '@/lib/playerToken';
-import { decodePngSkin, encodePngSkin, getSkin, normalizeSkinValue } from '@/lib/skins';
+import {
+  SKINS,
+  decodeCustomSkin,
+  decodePngSkin,
+  encodeCustomSkin,
+  encodePngSkin,
+  getSkin,
+  normalizeSkinValue,
+} from '@/lib/skins';
+import {
+  CATALOG,
+  findCatalogQuiz,
+  getCatalogQuiz,
+  normalizeText,
+  searchCatalog,
+} from '@/lib/catalog';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -207,5 +236,136 @@ describe('öğretmen raporu', () => {
     expect(typeof players[0].joinedAt).toBe('string');
     const report = buildTeacherReport(players, questions, 'Fen', buildTeams(players));
     expect(report.teams.length).toBe(3);
+  });
+
+  test('boş sınıfta rapor çökmez ve kazanan yoktur', () => {
+    const report = buildTeacherReport([], questions, 'Fen');
+    expect(report.totalPlayers).toBe(0);
+    expect(report.accuracy).toBe(0);
+    expect(report.questionStats.length).toBe(2);
+    expect(report.overview.fastest).toBeNull();
+    expect(report.teams).toEqual([]);
+    expect(report.feedback.length).toBeGreaterThan(0);
+  });
+
+  test('cevap vermeyen oyuncunun doğruluğu 0 ve en hızlı süresi yoktur', () => {
+    const report = buildTeacherReport([player({ id: 'c', nickname: 'Sessiz' })], questions, 'Fen');
+    const student = report.students[0];
+    expect(student.accuracy).toBe(0);
+    expect(student.answered).toBe(0);
+    expect(student.answeredQuestions).toEqual([]);
+    expect(student.fastestMs).toBeNull();
+    expect(report.overview.avgScore).toBe(0);
+  });
+});
+
+describe('oyun kütüphanesi', () => {
+  test('kütüphane güneş sistemi testini ve dosya testlerini içerir', () => {
+    expect(CATALOG.length).toBeGreaterThanOrEqual(270);
+    const quiz = getCatalogQuiz('gunes-sistemi');
+    expect(quiz?.title).toBe('Güneş Sistemi Bilgi Yarışması');
+    expect(quiz?.questions.length).toBeGreaterThanOrEqual(5);
+    expect(getCatalogQuiz('olmayan-test')).toBeNull();
+  });
+
+  test('her testin kimliği benzersiz, soruları ve seçenekleri geçerlidir', () => {
+    const ids = new Set(CATALOG.map((quiz) => quiz.id));
+    expect(ids.size).toBe(CATALOG.length);
+    for (const quiz of CATALOG) {
+      expect(quiz.title.length).toBeGreaterThan(0);
+      expect(quiz.questions.length).toBeGreaterThan(0);
+      for (const question of quiz.questions) {
+        expect(question.options.length).toBe(4);
+        expect(question.correctOptionIndex).toBeGreaterThanOrEqual(0);
+        expect(question.correctOptionIndex).toBeLessThan(4);
+        expect(question.timeLimit).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  test('arama ve serbest metin eşleşmesi doğru çalışır', () => {
+    expect(searchCatalog('güneş').some((quiz) => quiz.id === 'gunes-sistemi')).toBe(true);
+    expect(searchCatalog('').length).toBe(CATALOG.length);
+    expect(findCatalogQuiz('Güneş Sistemi Bilgi Yarışması')?.id).toBe('gunes-sistemi');
+    expect(findCatalogQuiz('')).toBeNull();
+    expect(normalizeText('Güneş Sistemi')).toBe('gunes sistemi');
+  });
+});
+
+describe('oyun ilerlemesi ayrıntıları', () => {
+  test('soru süresi zorluğa göre seçilir', () => {
+    expect(questionSecondsFor('easy')).toBe(20);
+    expect(questionSecondsFor('medium')).toBe(15);
+    expect(questionSecondsFor('hard')).toBe(12);
+    expect(questionSecondsFor(null)).toBe(15);
+  });
+
+  test('kayıtlı basamak güvenli okunur ve sınırda kalır', () => {
+    expect(readStep(null)).toBe(0);
+    expect(readStep({ progress: 0.5 })).toBe(20);
+    expect(readStep({ step: 999 })).toBe(40);
+    expect(readStep({ step: -3 })).toBe(0);
+    expect(readStep({ step: 17 })).toBe(17);
+  });
+});
+
+describe('takım dağılımı ayrıntıları', () => {
+  test('takım sayısı 12 oyuncuda 4 olur ve modüller sınırlı artar', () => {
+    expect(teamCountFor(11)).toBe(3);
+    expect(teamCountFor(12)).toBe(4);
+    expect(modulesForCorrect(0)).toBe(0);
+    expect(modulesForCorrect(5)).toBe(2);
+    expect(modulesForCorrect(500)).toBe(24);
+  });
+
+  test('oyuncular katılım sırasına göre sırayla takımlara dağıtılır', () => {
+    const players = ['p1', 'p2', 'p3', 'p4'].map((id, index) =>
+      player({
+        id,
+        nickname: id,
+        joinedAt: `2026-01-01T00:00:0${index + 1}.000Z`,
+      }),
+    );
+    const assignment = assignTeams([...players].reverse());
+    expect([0, 1, 2, 3].map((index) => assignment.get(`p${index + 1}`))).toEqual([0, 1, 2, 0]);
+  });
+
+  test('boş oyuncu listesinde kazanan takım yoktur', () => {
+    const teams = buildTeams([]);
+    expect(teams.length).toBe(3);
+    expect(pickWinnerTeams(teams)).toEqual([]);
+    expect(pickWinnerTeams(null)).toEqual([]);
+  });
+});
+
+describe('karakter ve jeton ayrıntıları', () => {
+  test('kendi karakteri gidiş-dönüş korunur', () => {
+    const encoded = encodeCustomSkin({ shape: 'orb', hat: 'crown', color: '#2DE2FF', accent: '#0b3c5d' });
+    const decoded = decodeCustomSkin(encoded);
+    expect(decoded).toEqual({ shape: 'orb', hat: 'crown', color: '#2de2ff', accent: '#0b3c5d' });
+    expect(getSkin(encoded).name).toBe('Kendi Karakterim');
+    expect(decodeCustomSkin('custom|s:yok|h:yok|c:zzz|a:zzz')).toEqual({
+      shape: 'capsule',
+      hat: 'none',
+      color: '#2de2ff',
+      accent: '#0b3c5d',
+    });
+  });
+
+  test('PNG karakter yalnızca güvenli ve kısa adresleri kabul eder', () => {
+    expect(SKINS.length).toBe(8);
+    expect(getSkin('bilinmeyen').id).toBe('astro');
+    expect(decodePngSkin(encodePngSkin('javascript:alert(1)'))).toBeNull();
+    expect(decodePngSkin(encodePngSkin('http://ornek.com/a.png'))).toBeNull();
+    const longData = `data:image/png;base64,${'A'.repeat(90_000)}`;
+    expect(decodePngSkin(encodePngSkin(longData))).toBeNull();
+  });
+
+  test('jeton 64 karakterdir ve bozuk jeton reddedilir', () => {
+    const token = makePlayerToken('host', 's1', 'p1');
+    expect(token.length).toBe(64);
+    expect(verifyPlayerToken('host', 's1', 'p1', `${token}0`)).toBe(false);
+    expect(verifyPlayerToken('host', 's1', 'p1', 'kisa')).toBe(false);
+    expect(verifyPlayerToken('host', 's1', 'p1', 123)).toBe(false);
   });
 });
