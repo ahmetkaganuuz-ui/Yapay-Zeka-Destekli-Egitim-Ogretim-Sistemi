@@ -5,12 +5,14 @@ import Link from 'next/link';
 import { GameScene, DemoPlaygroundScene } from '@/components/three/LazyScenes';
 import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
-import { getSkin } from '@/lib/skins';
 import { readJson } from '@/lib/readJson';
 import { PLAY } from '@/lib/gameplay';
 import { useI18n } from '@/lib/i18n';
 import { playCorrect, playWrong, playWin } from '@/lib/sounds';
-import { readStoredPlayer, type StoredPlayer } from '@/lib/playerSession';
+import { readStoredPlayer, saveStoredPlayer, type StoredPlayer } from '@/lib/playerSession';
+import { SkinChooser } from '@/components/skins/SkinChooser';
+import { SkinIcon } from '@/components/skins/SkinIcon';
+import { LobbyChat } from '@/components/play/LobbyChat';
 import type { AnswerResult } from '@/lib/types';
 
 export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string }) {
@@ -23,11 +25,34 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   const [answerError, setAnswerError] = useState<string | null>(null);
   const [hostBusy, setHostBusy] = useState(false);
   const [hostError, setHostError] = useState<string | null>(null);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [skinOpen, setSkinOpen] = useState(false);
+  const [skinError, setSkinError] = useState<string | null>(null);
 
   useEffect(() => {
     setStored(readStoredPlayer(pin));
     setChecked(true);
   }, [pin]);
+
+  // T tuşu lobi sohbetini açar/kapatır. Yazı alanında yazarken tetiklenmez.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      if (event.key === 't' || event.key === 'T') {
+        event.preventDefault();
+        setChatOpen((open) => !open);
+      } else if (event.key === 'Escape') {
+        setChatOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const { state, error, refresh, online, serverOffset } = useGameState(pin, {
     playerId: stored?.playerId ?? null,
@@ -106,6 +131,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               body: JSON.stringify({
                 action: 'answer',
                 playerId: stored.playerId,
+                playerToken: stored.token,
                 optionIndex,
               }),
             });
@@ -144,6 +170,38 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     [pin, stored, sending, refresh],
   );
 
+  // Lobide karakter değiştir: hemen göster, sunucuya jetonla kaydet.
+  const changeSkin = useCallback(
+    async (nextSkin: string) => {
+      if (!stored) return;
+      const previous = stored;
+      const updated = { ...stored, skin: nextSkin };
+      setStored(updated);
+      saveStoredPlayer(pin, updated);
+      setSkinError(null);
+      try {
+        const response = await fetch(`/api/games/${pin}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'skin',
+            playerId: stored.playerId,
+            playerToken: stored.token,
+            skin: nextSkin,
+          }),
+        });
+        const payload = await readJson<{ error?: string }>(response);
+        if (!response.ok) throw new Error(payload?.error ?? 'Karakter değiştirilemedi.');
+        await refresh();
+      } catch (err) {
+        setStored(previous);
+        saveStoredPlayer(pin, previous);
+        setSkinError(err instanceof Error ? err.message : 'Karakter değiştirilemedi.');
+      }
+    },
+    [pin, stored, refresh],
+  );
+
   if (!checked) {
     return <main className="px-5 py-20 text-center text-white/50">{t('common.loading')}</main>;
   }
@@ -175,7 +233,6 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     return <main className="px-5 py-20 text-center text-white/50">{t('room.connecting')}</main>;
   }
 
-  const skin = getSkin(stored.skin);
   // Beraberlikte aynı puandaki herkes aynı sırayı alır.
   const myScore = state.me?.score ?? 0;
   const rank = state.me ? state.players.filter((player) => player.score > myScore).length + 1 : 0;
@@ -194,9 +251,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       )}
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-2xl" aria-hidden>
-            {skin.emoji}
-          </span>
+          <SkinIcon skin={stored.skin} size={34} />
           <div>
             <p className="text-sm font-black text-white">{stored.nickname}</p>
             <p className="text-[11px] text-white/45">
@@ -262,12 +317,26 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
         </section>
       )}
 
+      {chatOpen && status !== 'finished' && (
+        <div className="mt-4">
+          <LobbyChat
+            pin={pin}
+            playerId={stored.playerId}
+            playerToken={stored.token}
+            messages={state.chat ?? []}
+            open={chatOpen}
+            onClose={() => setChatOpen(false)}
+            onRefresh={refresh}
+          />
+        </div>
+      )}
+
       {status === 'waiting' && (
-        <section className="mt-4 space-y-3">
+        <section className="mt-4 space-y-3 animate-fade-up">
           <div className="card overflow-hidden p-0">
             <GameScene mode={state.session.gameMode} lobbyStyle={state.session.lobbyStyle} status="waiting" players={state.players} teams={state.teams} />
           </div>
-          <div className="card flex items-center justify-between">
+          <div className="card flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold">{t('room.waitingTeacher')}</p>
               <p className="text-xs text-white/45">
@@ -282,11 +351,38 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             </div>
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-neon-lime" />
           </div>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="btn-secondary flex-1 px-3 py-2 text-xs"
+              onClick={() => setSkinOpen((open) => !open)}
+            >
+              🎭 {t('room.changeSkin')}
+            </button>
+            <button
+              type="button"
+              className="btn-secondary flex-1 px-3 py-2 text-xs"
+              onClick={() => setChatOpen((open) => !open)}
+            >
+              💬 {t('room.chat')} (T)
+            </button>
+          </div>
+
+          {skinOpen && (
+            <div className="card animate-slide-up">
+              <p className="text-xs font-bold uppercase tracking-widest text-white/45">
+                {t('room.changeSkin')}
+              </p>
+              <SkinChooser skin={stored.skin} onChange={(next) => void changeSkin(next)} showDrawLink={false} />
+              {skinError && <p className="mt-2 text-xs font-semibold text-neon-pink">{skinError}</p>}
+            </div>
+          )}
         </section>
       )}
 
       {status === 'active' && question && (
-        <section className="mt-4 space-y-3">
+        <section key={question.index} className="mt-4 space-y-3 animate-fade-up">
           <div className="card overflow-hidden p-0">
             {hostToken && state.session.gameMode !== 'station' ? (
               <DemoPlaygroundScene skin={stored.skin} />
@@ -438,7 +534,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
 
             {answer && (
               <div
-                className={`mt-3 rounded-xl border p-3 text-sm ${
+                className={`mt-3 rounded-xl border p-3 text-sm animate-pop-in ${
                   answer.correct
                     ? 'border-neon-lime/50 bg-neon-lime/10 text-neon-lime'
                     : 'border-neon-pink/50 bg-neon-pink/10 text-neon-pink'
@@ -476,7 +572,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       )}
 
       {status === 'finished' && (
-        <section className="mt-4 space-y-3">
+        <section className="mt-4 space-y-3 animate-fade-up">
           <div className="card overflow-hidden p-0">
             <GameScene mode={state.session.gameMode} status="finished" players={state.players} teams={state.teams} />
           </div>

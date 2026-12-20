@@ -163,6 +163,9 @@ export async function buildGameState(
         )
       : null;
 
+  // Lobi sohbeti: oyun bittiyse gerek yok; tablo yoksa depo boş dizi döner.
+  const chat = session.status === 'finished' ? [] : await store.getChatMessages(session.id);
+
   const state: GameState = {
     session: {
       id: session.id,
@@ -204,6 +207,7 @@ export async function buildGameState(
     winnerTeam,
     winnerTeams,
     report,
+    chat,
   };
 
   return { state, hostToken: session.hostToken };

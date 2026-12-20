@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test';
-import { calculateScore } from '@/lib/scoring';
+import { calculateScore, mapPlayerRow } from '@/lib/scoring';
 import { METEOR_MULTIPLIER, meteorIndexFor, progressForStep, rewardForCorrect, stepPosition } from '@/lib/gameplay';
 import { buildTeams, pickWinnerTeams } from '@/lib/teams';
 import { buildTeacherReport } from '@/lib/report';
 import type { Player, Question } from '@/lib/types';
+import { makePlayerToken, verifyPlayerToken } from '@/lib/playerToken';
+import { decodePngSkin, encodePngSkin, getSkin, normalizeSkinValue } from '@/lib/skins';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -98,6 +100,26 @@ describe('takım modu', () => {
   });
 });
 
+describe('oyuncu jetonu ve karakter', () => {
+  test('jeton yalnızca doğru gizli anahtarla doğrulanır', () => {
+    const token = makePlayerToken('gizli-host', 's1', 'p1');
+    expect(verifyPlayerToken('gizli-host', 's1', 'p1', token)).toBe(true);
+    expect(verifyPlayerToken('baska-host', 's1', 'p1', token)).toBe(false);
+    expect(verifyPlayerToken('gizli-host', 's1', 'p2', token)).toBe(false);
+    expect(verifyPlayerToken('gizli-host', 's1', 'p1', undefined)).toBe(false);
+  });
+
+  test('PNG karakter yalnızca güvenli adreslerle kabul edilir', () => {
+    const png = encodePngSkin('https://ornek.supabase.co/storage/v1/object/public/quiz-assets/player-skins/a.png');
+    expect(decodePngSkin(png)).toContain('https://');
+    expect(getSkin(png).image).toBeTruthy();
+    expect(normalizeSkinValue(png)).toBe(png);
+    expect(normalizeSkinValue('png|javascript:alert(1)')).toBe('astro');
+    expect(normalizeSkinValue('custom|s:orb|c:2de2ff|a:0b3c5d|h:crown')).toStartWith('custom|');
+    expect(normalizeSkinValue('bilinmeyen')).toBe('astro');
+  });
+});
+
 describe('öğretmen raporu', () => {
   test('özet, en çok yanlış ve öğrenci istatistikleri doğru hesaplanır', () => {
     const players = [
@@ -160,5 +182,30 @@ describe('öğretmen raporu', () => {
     const totalMembers = report.teams.reduce((sum, team) => sum + team.members, 0);
     expect(totalMembers).toBe(2);
     expect(report.teams.some((team) => team.accuracy === 100)).toBe(true);
+  });
+
+  test('Postgres Date alanıyla gelen oyuncular takım raporunda çökmez', () => {
+    const row = (id: string, nickname: string, joinedAt: Date) => ({
+      id,
+      session_id: 's1',
+      nickname,
+      real_name: nickname,
+      selected_skin: 'astro',
+      score: 0,
+      correct_count: 0,
+      streak: 0,
+      best_streak: 0,
+      position_3d: { progress: 0, step: 0 },
+      answers: {},
+      answer_ms: {},
+      joined_at: joinedAt,
+    });
+    const players = [
+      mapPlayerRow(row('a', 'A', new Date('2026-01-01T00:00:01.000Z'))),
+      mapPlayerRow(row('b', 'B', new Date('2026-01-01T00:00:02.000Z'))),
+    ];
+    expect(typeof players[0].joinedAt).toBe('string');
+    const report = buildTeacherReport(players, questions, 'Fen', buildTeams(players));
+    expect(report.teams.length).toBe(3);
   });
 });

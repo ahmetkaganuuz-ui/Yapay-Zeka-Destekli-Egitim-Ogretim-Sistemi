@@ -7,6 +7,8 @@ import { calculateScore } from '@/lib/scoring';
 import { clearSessionCache, getQuizBundle } from '@/lib/gameCache';
 import { hasOffensiveName } from '@/lib/nameFilter';
 import { checkRateLimit, clientKey } from '@/lib/rateLimit';
+import { makePlayerToken, verifyPlayerToken } from '@/lib/playerToken';
+import { normalizeSkinValue } from '@/lib/skins';
 import {
   MAX_PLAYERS,
   METEOR_MULTIPLIER,
@@ -42,6 +44,8 @@ interface ActionBody {
   realName?: string;
   skin?: string;
   playerId?: string;
+  playerToken?: string;
+  text?: string;
   optionIndex?: number;
   hostToken?: string;
 }
@@ -62,7 +66,13 @@ export async function POST(request: NextRequest, { params }: { params: { pin: st
         ? body.playerId
           ? checkRateLimit(`answer:${body.playerId}`, 30, 60_000)
           : checkRateLimit(`answer-ip:${ip}`, 3000, 60_000)
-        : checkRateLimit(`host:${ip}:${body.action ?? ''}`, 120, 60_000);
+        : body.action === 'chat'
+          ? body.playerId
+            ? checkRateLimit(`chat:${body.playerId}`, 12, 10_000)
+            : checkRateLimit(`chat-ip:${ip}`, 600, 10_000)
+          : body.action === 'skin'
+            ? checkRateLimit(`skin:${ip}`, 600, 60_000)
+            : checkRateLimit(`host:${ip}:${body.action ?? ''}`, 120, 60_000);
   if (!limit.ok) {
     return errorJson('Çok fazla istek. Lütfen biraz bekleyin.', 429, {
       'Retry-After': String(limit.retryAfterSec),
@@ -108,8 +118,9 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         return errorJson('Bu ad uygun değil. Lütfen gerçek adını gir.');
       }
 
-      // Geri dönüş: aynı takma ad ve gerçek adla gelen oyuncu mevcut oturumuna bağlanır.
-      // Sekme kapansa, cihaz değişse ya da oyun başlamış olsa bile oyuncu kaybolmaz.
+      // Geri dönüş: aynı takma ad ve gerçek adla gelen oyuncu YALNIZCA kendi
+      // jetonuyla mevcut oturumuna bağlanır. Jeton yoksa ya da yanlışsa aynı adla
+      // giren başkası oyuncunun yerine geçemez.
       const sameName = (a: string, b: string) =>
         a.trim().toLocaleLowerCase('tr-TR') === b.trim().toLocaleLowerCase('tr-TR');
       const existingPlayers = await store.getPlayers(session.id);
@@ -117,17 +128,21 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         (p) => sameName(p.nickname, nickname) && sameName(p.realName ?? '', realName),
       );
       if (returning) {
+        if (!verifyPlayerToken(session.hostToken, session.id, returning.id, body.playerToken)) {
+          return errorJson('Bu takma ad bu odada kullanılıyor. Farklı bir takma ad seç.', 409);
+        }
         return json({
           playerId: returning.id,
           nickname: returning.nickname,
           skin: returning.selectedSkin,
+          playerToken: body.playerToken,
           rejoined: true,
         });
       }
 
       if (session.status === 'finished') return errorJson('Bu oyun sona erdi.', 409);
       if (session.status === 'active') return errorJson('Oyun başladı, yeni oyuncu alınmıyor.', 409);
-      const skin = String(body.skin ?? 'astro');
+      const skin = normalizeSkinValue(body.skin);
       try {
         const player = await store.addPlayerIfRoom(
           session.id,
@@ -139,7 +154,15 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         );
         if (!player) return errorJson(`Oda dolu (en fazla ${MAX_PLAYERS} oyuncu).`, 409);
         clearSessionCache(session.id);
-        return json({ playerId: player.id, nickname: player.nickname, skin: player.selectedSkin }, 201);
+        return json(
+          {
+            playerId: player.id,
+            nickname: player.nickname,
+            skin: player.selectedSkin,
+            playerToken: makePlayerToken(session.hostToken, session.id, player.id),
+          },
+          201,
+        );
       } catch (error) {
         if (error instanceof Error && error.message === 'Bu takma ad bu odada kullanılıyor.') {
           return errorJson(error.message, 409);
@@ -199,6 +222,11 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
       const player = prefetchedPlayer && prefetchedPlayer.sessionId === session.id ? prefetchedPlayer : null;
       if (!player) {
         return errorJson('Oyuncu bulunamadı.', 404);
+      }
+      // Oyuncu kimliği herkese açık listede görünür; cevabı yalnızca jetonu
+      // doğru olan gerçek oyuncu verebilir.
+      if (!verifyPlayerToken(session.hostToken, session.id, player.id, body.playerToken)) {
+        return errorJson('Oyuncu doğrulaması başarısız.', 403);
       }
 
       const optionIndex = Number(body.optionIndex);
@@ -289,6 +317,47 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         summit,
         meteor,
       });
+    }
+
+    /* ------------------------------ Karakter -------------------------------- */
+    case 'skin': {
+      if (session.status !== 'waiting') return errorJson('Karakter yalnızca oyun başlamadan değişir.', 409);
+      const player = body.playerId ? await store.getPlayer(body.playerId) : null;
+      if (!player || player.sessionId !== session.id) return errorJson('Oyuncu bulunamadı.', 404);
+      if (!verifyPlayerToken(session.hostToken, session.id, player.id, body.playerToken)) {
+        return errorJson('Oyuncu doğrulaması başarısız.', 403);
+      }
+      const skin = normalizeSkinValue(body.skin);
+      await store.updatePlayer(player.id, { selectedSkin: skin });
+      clearSessionCache(session.id);
+      break;
+    }
+
+    /* ------------------------------- Sohbet --------------------------------- */
+    case 'chat': {
+      if (session.status === 'finished') return errorJson('Oyun sona erdi.', 409);
+      const player = body.playerId ? await store.getPlayer(body.playerId) : null;
+      if (!player || player.sessionId !== session.id) return errorJson('Oyuncu bulunamadı.', 404);
+      if (!verifyPlayerToken(session.hostToken, session.id, player.id, body.playerToken)) {
+        return errorJson('Oyuncu doğrulaması başarısız.', 403);
+      }
+      const text = String(body.text ?? '').replace(/\s+/g, ' ').trim();
+      if (text.length < 1 || text.length > 200) {
+        return errorJson('Mesaj 1-200 karakter olmalı.', 400);
+      }
+      if (hasOffensiveName(text)) {
+        return errorJson('Bu mesaj uygun değil.', 400);
+      }
+      try {
+        await store.addChatMessage(session.id, player.id, player.nickname, text);
+      } catch (error) {
+        if ((error as { code?: string }).code === '42P01') {
+          return errorJson('Sohbet şu an kullanılamıyor.', 503);
+        }
+        throw error;
+      }
+      clearSessionCache(session.id);
+      break;
     }
 
     default:

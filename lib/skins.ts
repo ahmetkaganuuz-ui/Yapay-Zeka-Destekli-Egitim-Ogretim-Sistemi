@@ -11,6 +11,8 @@ export interface SkinDefinition {
   shape: 'capsule' | 'orb' | 'crystal' | 'blob';
   /** Baş üstü aksesuarı */
   hat: 'antenna' | 'crown' | 'ears' | 'none';
+  /** PNG karakter: 2D arayüzde ve 3D sahnede gösterilen görsel adresi. */
+  image?: string;
 }
 
 /**
@@ -62,7 +64,41 @@ export const DEFAULT_CUSTOM_SKIN: CustomSkin = {
 export const CUSTOM_SKIN_PREFIX = 'custom|';
 export const CUSTOM_SKIN_STORAGE_KEY = 'tubitak:customSkin';
 
+/** PNG karakter: png|<https adresi veya data:image/png;base64,...> */
+export const PNG_SKIN_PREFIX = 'png|';
+export const PNG_SKIN_MAX_DATA_LENGTH = 80_000;
+export const PNG_SKIN_MAX_URL_LENGTH = 800;
+
 const HEX = /^#[0-9a-fA-F]{6}$/;
+
+/** PNG karakter görselinin güvenli adresi; geçersizse null. */
+export function decodePngSkin(id: string | null | undefined): string | null {
+  if (!id || !id.startsWith(PNG_SKIN_PREFIX)) return null;
+  const src = id.slice(PNG_SKIN_PREFIX.length);
+  if (src.startsWith('data:image/png;base64,')) {
+    return id.length <= PNG_SKIN_MAX_DATA_LENGTH && /^[A-Za-z0-9+/=]+$/.test(src.slice(22))
+      ? src
+      : null;
+  }
+  if (src.startsWith('https://') && id.length <= PNG_SKIN_MAX_URL_LENGTH) {
+    return /^https:\/\/\S+$/.test(src) ? src : null;
+  }
+  return null;
+}
+
+export function encodePngSkin(src: string): string {
+  return `${PNG_SKIN_PREFIX}${src}`;
+}
+
+/** Oyuncu karakteri alanı için güvenli değer: bilinen skin, çizilmiş karakter ya da PNG. */
+export function normalizeSkinValue(value: unknown): string {
+  if (typeof value !== 'string') return DEFAULT_SKIN;
+  if (value.length > PNG_SKIN_MAX_DATA_LENGTH + 8) return DEFAULT_SKIN;
+  if (SKINS.some((skin) => skin.id === value)) return value;
+  if (decodeCustomSkin(value)) return value;
+  if (decodePngSkin(value)) return value;
+  return DEFAULT_SKIN;
+}
 
 /**
  * Karakteri tek bir metne sıkıştırır: custom|s:orb|c:2de2ff|a:0b3c5d|h:crown
@@ -96,6 +132,19 @@ export function decodeCustomSkin(id: string | null | undefined): CustomSkin | nu
 }
 
 export function getSkin(id: string | null | undefined): SkinDefinition {
+  const png = decodePngSkin(id);
+  if (png && id) {
+    return {
+      id,
+      name: 'PNG Karakter',
+      emoji: '🖼️',
+      color: '#2de2ff',
+      accent: '#0b3c5d',
+      shape: 'capsule',
+      hat: 'none',
+      image: png,
+    };
+  }
   const custom = decodeCustomSkin(id);
   if (custom && id) {
     return {

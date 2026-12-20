@@ -36,7 +36,9 @@ export function modulesForCorrect(correctCount: number): number {
 
 /** Oyuncuları katılım sırasına göre takımlara böler (oyuncu id -> takım indeksi). */
 export function assignTeams(players: Player[]): Map<string, number> {
-  const ordered = [...players].sort((a, b) => a.joinedAt.localeCompare(b.joinedAt));
+  const ordered = [...players].sort((a, b) =>
+    String(a.joinedAt ?? '').localeCompare(String(b.joinedAt ?? '')),
+  );
   const teamCount = teamCountFor(ordered.length);
   const map = new Map<string, number>();
   ordered.forEach((player, order) => map.set(player.id, teamIndexFor(order, teamCount)));

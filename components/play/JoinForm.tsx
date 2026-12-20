@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CUSTOM_SKIN_STORAGE_KEY, SKINS, getSkin } from '@/lib/skins';
+import { SKINS } from '@/lib/skins';
 import { readJson } from '@/lib/readJson';
 import { hasOffensiveName } from '@/lib/nameFilter';
 import { useI18n } from '@/lib/i18n';
-import { saveStoredPlayer } from '@/lib/playerSession';
+import { readStoredPlayer, saveStoredPlayer } from '@/lib/playerSession';
+import { SkinChooser } from '@/components/skins/SkinChooser';
 
 export function JoinForm({ initialPin }: { initialPin: string }) {
   const router = useRouter();
@@ -18,11 +19,9 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
   const [skin, setSkin] = useState(SKINS[0].id);
   const [error, setError] = useState<string | null>(null);
   const [joining, setJoining] = useState(false);
-  const [customSkin, setCustomSkin] = useState<string | null>(null);
 
-  // Çizilen karakter ve varsa hesap adı otomatik gelir.
+  // Varsa hesap adı otomatik gelir.
   useEffect(() => {
-    setCustomSkin(window.localStorage.getItem(CUSTOM_SKIN_STORAGE_KEY));
     void fetch('/api/auth/me', { cache: 'no-store' })
       .then((response) => (response.ok ? response.json() : null))
       .then((payload) => {
@@ -60,15 +59,25 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
     setJoining(true);
     setError(null);
     try {
+      // Bu tarayıcıda bu PIN'e ait kayıt varsa jetonu gönder: aynı adla gelen
+      // başkası senin yerine geçemesin.
+      const previous = readStoredPlayer(pin);
       const response = await fetch(`/api/games/${pin}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'join', nickname: nickname.trim(), realName: cleanRealName, skin }),
+        body: JSON.stringify({
+          action: 'join',
+          nickname: nickname.trim(),
+          realName: cleanRealName,
+          skin,
+          playerToken: previous?.token,
+        }),
       });
       const payload = await readJson<{
         playerId: string;
         nickname: string;
         skin: string;
+        playerToken?: string;
         error?: string;
       }>(response);
       if (!response.ok || !payload) {
@@ -79,6 +88,7 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
         playerId: payload.playerId,
         nickname: payload.nickname,
         skin: payload.skin,
+        token: payload.playerToken,
       });
       router.push(`/play/${pin}`);
     } catch (err) {
@@ -144,61 +154,7 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
           <p className="text-xs font-bold uppercase tracking-widest text-white/45">
             {t('play.pickSkin')}
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {customSkin && (
-              <button
-                type="button"
-                onClick={() => setSkin(customSkin)}
-                aria-pressed={skin === customSkin}
-                className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-3 transition ${
-                  skin === customSkin
-                    ? 'border-neon-cyan bg-neon-cyan/10 shadow-glow'
-                    : 'border-white/10 bg-space-900/40 hover:border-white/25'
-                }`}
-              >
-                <span className="text-2xl" aria-hidden>
-                  🎨
-                </span>
-                <span className="text-xs font-bold text-white/85">{t('play.customSkin')}</span>
-                <span
-                  className="h-1.5 w-8 rounded-full"
-                  style={{ backgroundColor: getSkin(customSkin).color }}
-                />
-              </button>
-            )}
-
-            {SKINS.map((item) => {
-              const active = item.id === skin;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setSkin(item.id)}
-                  aria-pressed={active}
-                  className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-3 transition ${
-                    active
-                      ? 'border-neon-cyan bg-neon-cyan/10 shadow-glow'
-                      : 'border-white/10 bg-space-900/40 hover:border-white/25'
-                  }`}
-                >
-                  <span className="text-2xl" aria-hidden>
-                    {item.emoji}
-                  </span>
-                  <span className="text-xs font-bold text-white/85">{item.name}</span>
-                  <span
-                    className="h-1.5 w-8 rounded-full"
-                    style={{ backgroundColor: item.color }}
-                  />
-                </button>
-              );
-            })}
-          </div>
-          <p className="mt-3 text-[11px] text-white/40">
-            {t('play.skinNote')}{' '}
-            <Link href="/hesap" className="font-semibold text-neon-cyan hover:underline">
-              {t('play.drawSkin')}
-            </Link>
-          </p>
+          <SkinChooser skin={skin} onChange={setSkin} />
         </div>
       </div>
     </main>

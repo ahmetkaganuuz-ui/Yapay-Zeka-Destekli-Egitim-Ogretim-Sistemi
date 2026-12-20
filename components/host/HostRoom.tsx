@@ -11,6 +11,8 @@ import { PLAY } from '@/lib/gameplay';
 import { TeacherReport } from '@/components/host/TeacherReport';
 import { playWin } from '@/lib/sounds';
 import { saveReportArchive } from '@/lib/reportArchive';
+import { getSkin } from '@/lib/skins';
+import { SkinIcon } from '@/components/skins/SkinIcon';
 
 export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
   const { t } = useI18n();
@@ -145,7 +147,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
       )}
 
       {session.status === 'waiting' && (
-        <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
+        <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px] animate-fade-up">
           <div className="card overflow-hidden p-0">
             <GameScene mode={session.gameMode} lobbyStyle={session.lobbyStyle} status="waiting" players={players} teams={state.teams} />
           </div>
@@ -193,18 +195,39 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                     key={player.id}
                     className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-1.5 text-sm"
                   >
-                    <span className="text-white/85">{player.nickname}</span>
-                    <span className="text-[11px] text-white/40">{player.selectedSkin}</span>
+                    <span className="flex items-center gap-1.5 text-white/85 animate-fade-up">
+                      <SkinIcon skin={player.selectedSkin} size={18} />
+                      {player.nickname}
+                    </span>
+                    <span className="text-[11px] text-white/40">
+                      {getSkin(player.selectedSkin).name}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
+
+            {(state.chat ?? []).length > 0 && (
+              <div className="card">
+                <p className="text-xs font-bold uppercase tracking-widest text-white/45">
+                  💬 {t('host.chat')}
+                </p>
+                <ul className="mt-2 max-h-40 space-y-1 overflow-y-auto pr-1 text-xs">
+                  {(state.chat ?? []).slice(-10).map((message) => (
+                    <li key={message.id} className="rounded-lg bg-white/5 px-2.5 py-1.5 text-white/80 animate-pop-in">
+                      <span className="mr-1.5 font-bold text-neon-cyan">{message.nickname}</span>
+                      {message.text}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
       )}
 
       {session.status === 'active' && question && (
-        <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
+        <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px] animate-fade-up">
           <div className="space-y-4">
             <div className="card overflow-hidden p-0">
               <GameScene mode={session.gameMode} status="active" players={players} teams={state.teams} />
@@ -336,7 +359,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
       )}
 
       {session.status === 'finished' && (
-        <section className="mt-6 space-y-4">
+        <section className="mt-6 space-y-4 animate-fade-up">
           <div className="card overflow-hidden p-0">
             <GameScene mode={session.gameMode} status="finished" players={players} teams={state.teams} />
           </div>

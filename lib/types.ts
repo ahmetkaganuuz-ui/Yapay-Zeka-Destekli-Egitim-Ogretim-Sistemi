@@ -165,6 +165,15 @@ export interface AnswerResult {
   duplicate?: boolean;
 }
 
+/** Lobi sohbet mesajı. */
+export interface ChatMessage {
+  id: string;
+  playerId: string;
+  nickname: string;
+  text: string;
+  createdAt: string;
+}
+
 export interface PublicPlayer {
   id: string;
   nickname: string;
@@ -221,6 +230,8 @@ export interface GameState {
   winnerTeams: TeamState[];
   /** Öğretmen özeti; yalnızca host token ile ve oyun bitince dolar. */
   report: TeacherReport | null;
+  /** Lobi sohbeti: son mesajlar (eskiden yeniye). Oyun bitince boş dizi. */
+  chat: ChatMessage[];
 }
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {

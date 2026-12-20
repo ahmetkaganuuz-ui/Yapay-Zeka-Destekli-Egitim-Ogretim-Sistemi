@@ -223,6 +223,11 @@ export function useGameState(pin: string, options: Options = {}) {
           },
           () => scheduleRefresh(),
         )
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: 'game_chat', ...sessionFilter },
+          () => scheduleRefresh(),
+        )
         .subscribe((status) => {
           if (cancelled) return;
           if (status === 'SUBSCRIBED') setRealtime('subscribed');

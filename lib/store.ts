@@ -1,5 +1,5 @@
 import postgres from 'postgres';
-import type { Difficulty, GameMode, GameSession, LobbyStyle, Player, Question, Quiz, SessionStatus } from '@/lib/types';
+import type { ChatMessage, Difficulty, GameMode, GameSession, LobbyStyle, Player, Question, Quiz, SessionStatus } from '@/lib/types';
 import { mapPlayerRow, mapQuestionRow } from '@/lib/scoring';
 
 export interface CreateQuizInput {
@@ -57,9 +57,15 @@ export interface DataStore {
   updatePlayer(
     playerId: string,
     patch: Partial<
-      Pick<Player, 'score' | 'correctCount' | 'streak' | 'bestStreak' | 'position3d' | 'answers' | 'answerMs'>
+      Pick<
+        Player,
+        'score' | 'correctCount' | 'streak' | 'bestStreak' | 'position3d' | 'answers' | 'answerMs' | 'selectedSkin'
+      >
     >,
   ): Promise<void>;
+  /** Lobi sohbeti: son mesajlar (eskiden yeniye). Tablo yoksa boş dizi döner. */
+  getChatMessages(sessionId: string, limit?: number): Promise<ChatMessage[]>;
+  addChatMessage(sessionId: string, playerId: string, nickname: string, text: string): Promise<ChatMessage>;
 }
 
 export function generatePin(): string {
@@ -83,6 +89,7 @@ interface MemoryDb {
   sessions: Map<string, GameSession>;
   players: Map<string, Player>;
   proUsers: Set<string>;
+  chat: Map<string, ChatMessage[]>;
 }
 
 const globalForStore = globalThis as unknown as { __tubitakDb?: MemoryDb };
@@ -95,6 +102,7 @@ function memoryDb(): MemoryDb {
       sessions: new Map(),
       players: new Map(),
       proUsers: new Set(),
+      chat: new Map(),
     };
   }
   return globalForStore.__tubitakDb;
@@ -214,6 +222,24 @@ const memoryStore: DataStore = {
     const player = db.players.get(playerId);
     if (!player) return;
     db.players.set(playerId, { ...player, ...patch });
+  },
+  async getChatMessages(sessionId, limit = 40) {
+    return (memoryDb().chat.get(sessionId) ?? []).slice(-limit);
+  },
+  async addChatMessage(sessionId, playerId, nickname, text) {
+    const db = memoryDb();
+    const message: ChatMessage = {
+      id: crypto.randomUUID(),
+      playerId,
+      nickname,
+      text,
+      createdAt: new Date().toISOString(),
+    };
+    const list = db.chat.get(sessionId) ?? [];
+    list.push(message);
+    // Bellek şişmesin: oturum başına en fazla 200 mesaj tutulur.
+    db.chat.set(sessionId, list.slice(-200));
+    return message;
   },
 };
 
@@ -525,6 +551,7 @@ const postgresStore: DataStore = {
     const correctCount = patch.correctCount ?? null;
     const streak = patch.streak ?? null;
     const bestStreak = patch.bestStreak ?? null;
+    const selectedSkin = patch.selectedSkin ?? null;
     // Not: JSON.stringify + ::jsonb çift kodlamaya yol açar (jsonb string olur).
     // sql.json() değeri tek kez JSON olarak gönderir.
     const jsonArg = (value: unknown) => (value === undefined ? null : sqlClient().json(value));
@@ -536,6 +563,7 @@ const postgresStore: DataStore = {
       correctCount === null &&
       streak === null &&
       bestStreak === null &&
+      selectedSkin === null &&
       position3d === null &&
       answers === null &&
       answerMs === null
@@ -548,11 +576,53 @@ const postgresStore: DataStore = {
         correct_count = coalesce(${correctCount}::int, correct_count),
         streak = coalesce(${streak}::int, streak),
         best_streak = coalesce(${bestStreak}::int, best_streak),
+        selected_skin = coalesce(${selectedSkin}, selected_skin),
         position_3d = coalesce(${position3d}::jsonb, position_3d),
         answers = coalesce(${answers}::jsonb, answers),
         answer_ms = coalesce(${answerMs}::jsonb, answer_ms)
       where id = ${playerId}
     `;
+  },
+
+  async getChatMessages(sessionId, limit = 40) {
+    try {
+      const rows = (await sqlClient()`
+        select id, player_id, nickname, text, created_at
+        from public.game_chat
+        where session_id = ${sessionId}
+        order by created_at desc
+        limit ${limit}
+      `) as Array<{ id: string; player_id: string; nickname: string; text: string; created_at: string }>;
+      return rows
+        .map((row) => ({
+          id: row.id,
+          playerId: row.player_id,
+          nickname: row.nickname,
+          text: row.text,
+          createdAt: row.created_at,
+        }))
+        .reverse();
+    } catch (error) {
+      // Sohbet tablosu henüz kurulmadıysa (supabase/chat.sql) oyun yine çalışsın.
+      if ((error as { code?: string }).code === '42P01') return [];
+      throw error;
+    }
+  },
+
+  async addChatMessage(sessionId, playerId, nickname, text) {
+    const rows = (await sqlClient()`
+      insert into public.game_chat (session_id, player_id, nickname, text)
+      values (${sessionId}, ${playerId}, ${nickname}, ${text})
+      returning id, player_id, nickname, text, created_at
+    `) as Array<{ id: string; player_id: string; nickname: string; text: string; created_at: string }>;
+    const row = rows[0];
+    return {
+      id: row.id,
+      playerId: row.player_id,
+      nickname: row.nickname,
+      text: row.text,
+      createdAt: row.created_at,
+    };
   },
 };
 

@@ -4,6 +4,8 @@ export interface StoredPlayer {
   playerId: string;
   nickname: string;
   skin: string;
+  /** Oyuncu jetonu: aynı adla gelen başkası senin yerine geçemesin. */
+  token?: string;
 }
 
 /**

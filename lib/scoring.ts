@@ -87,7 +87,7 @@ export function mapPlayerRow(row: {
   position_3d: unknown;
   answers: unknown;
   answer_ms?: unknown;
-  joined_at: string;
+  joined_at: string | Date;
 }): Player {
   const pos = parseJsonValue<{ progress?: number; step?: number }>(row.position_3d, {});
   return {
@@ -106,7 +106,11 @@ export function mapPlayerRow(row: {
     },
     answers: parseJsonValue<Record<string, number>>(row.answers, {}),
     answerMs: parseJsonValue<Record<string, number>>(row.answer_ms, {}),
-    joinedAt: row.joined_at,
+    // Postgres timestamptz alanını Date olarak döndürebilir; her zaman ISO metni tut.
+    joinedAt:
+      typeof row.joined_at === 'string'
+        ? row.joined_at
+        : new Date(row.joined_at ?? 0).toISOString(),
   };
 }
 

@@ -85,6 +85,10 @@ const joins = await timed(`${playerCount} oyuncu katılıyor`, () =>
 );
 const joined = joins.filter((r) => r.status === 201 && r.data?.playerId);
 check('Tüm oyuncular katıldı', joined.length === playerCount, `${joined.length}/${playerCount}`);
+check(
+  'Her oyuncuya özel jeton verildi',
+  joined.every((r) => typeof r.data?.playerToken === 'string' && r.data.playerToken.length === 64),
+);
 
 const start = await call(`/api/games/${pin}`, { method: 'POST', body: { action: 'start', hostToken } });
 check('Oyun başladı', start.status === 200 && start.data?.session?.status === 'active');
@@ -98,6 +102,7 @@ for (let q = 0; q < 3; q += 1) {
           body: {
             action: 'answer',
             playerId: player.data.playerId,
+            playerToken: player.data.playerToken,
             optionIndex: q === 2 && i % 3 === 0 ? 1 : 0,
           },
         }),

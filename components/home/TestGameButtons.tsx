@@ -37,6 +37,7 @@ interface JoinedPlayer {
   playerId: string;
   nickname: string;
   skin: string;
+  playerToken?: string;
   error?: string;
 }
 
@@ -82,7 +83,12 @@ export function TestGameButtons() {
       const joinResponse = await fetch(`/api/games/${created.pinCode}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'join', nickname: 'Deneme Oyuncusu', skin: 'astro' }),
+        body: JSON.stringify({
+          action: 'join',
+          nickname: 'Deneme Oyuncusu',
+          realName: 'Deneme Oyuncusu',
+          skin: 'astro',
+        }),
       });
       const joined = await readJson<JoinedPlayer>(joinResponse);
       if (!joinResponse.ok || !joined) {
@@ -94,6 +100,7 @@ export function TestGameButtons() {
         playerId: joined.playerId,
         nickname: joined.nickname,
         skin: joined.skin,
+        token: joined.playerToken,
       });
 
       // Deneme modu: oyuncu ekranı + ev sahibi kontrolü tek sekmede.
