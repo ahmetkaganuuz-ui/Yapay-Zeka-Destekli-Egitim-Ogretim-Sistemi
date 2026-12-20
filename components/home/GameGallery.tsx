@@ -7,8 +7,12 @@ import { startDemoGame } from '@/lib/demoGame';
 import { useI18n } from '@/lib/i18n';
 import type { Difficulty } from '@/lib/types';
 
-/** Galeride gösterilecek oyun sayısı. */
-export const GALLERY_LIMIT = 50;
+/**
+ * Galeride gösterilecek oyun sayısı.
+ * 50 → 100 (2 katı) + bu mesaj için 5 yeni oyun = 105.
+ * Kullanıcı her mesajda 5 oyun daha ister; bu sayıyı 5 artır.
+ */
+export const GALLERY_LIMIT = 105;
 
 interface CatalogSummary {
   id: string;
