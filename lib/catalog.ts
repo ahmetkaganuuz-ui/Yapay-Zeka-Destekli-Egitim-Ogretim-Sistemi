@@ -1,5 +1,6 @@
 import type { Difficulty } from '@/lib/types';
 import { loadFileQuizzes } from '@/lib/catalogFiles';
+import { findMaarifQuizForQuery, getMaarifQuiz } from '@/lib/maarifCatalog';
 
 /**
  * Yerel oyun kütüphanesi.
@@ -1712,7 +1713,7 @@ export const CATALOG: CatalogQuiz[] = [
 const BY_ID = new Map(CATALOG.map((quiz) => [quiz.id, quiz]));
 
 export function getCatalogQuiz(id: string): CatalogQuiz | null {
-  return BY_ID.get(id) ?? null;
+  return BY_ID.get(id) ?? getMaarifQuiz(id);
 }
 
 export function summarize(quiz: CatalogQuiz): CatalogSummary {
@@ -1802,7 +1803,9 @@ export function findCatalogQuiz(query: string): CatalogQuiz | null {
   }
 
   const threshold = wanted.length === 1 ? 1 : 0.6;
-  return bestScore >= threshold ? best : null;
+  if (bestScore >= threshold && best) return best;
+  // Base katalogda yoksa Maarif Modeli sanal kataloğunda ara.
+  return findMaarifQuizForQuery(query);
 }
 
 export function searchCatalog(query: string): CatalogSummary[] {

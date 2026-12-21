@@ -1,0 +1,601 @@
+import type { Difficulty } from '@/lib/types';
+
+/**
+ * Türkiye Yüzyılı Maarif Modeli kapsamındaki ders ve üniteler.
+ *
+ * Her konu iki yoldan soru üretir:
+ *  - `sources`: mevcut soru dosyalarındaki doğrulanmış soruları havuz olarak kullanır.
+ *  - `gen`: matematik/fizik gibi hesaplanabilir konularda soruyu kuralla üretir.
+ *  - `facts`: yeni eklenen konularda elle yazılmış doğru bilgiler.
+ */
+export type FactRow = [text: string, correct: string, w1: string, w2: string, w3: string];
+
+export type MaarifGen =
+  | 'add'
+  | 'sub'
+  | 'mul'
+  | 'div'
+  | 'mixed'
+  | 'integers'
+  | 'fraction'
+  | 'decimal'
+  | 'percent'
+  | 'ratio'
+  | 'equation'
+  | 'area'
+  | 'perimeter'
+  | 'volume'
+  | 'angle'
+  | 'statistics'
+  | 'pattern'
+  | 'gcd'
+  | 'lcm'
+  | 'exponent'
+  | 'sqrt'
+  | 'rounding'
+  | 'divisibility'
+  | 'placevalue'
+  | 'time'
+  | 'speed'
+  | 'force'
+  | 'work'
+  | 'density'
+  | 'pressure'
+  | 'ohm'
+  | 'heat'
+  | 'kinetic'
+  | 'potential'
+  | 'lever'
+  | 'wave'
+  | 'binary';
+
+export interface MaarifTopicDef {
+  id: string;
+  subject: string;
+  name: string;
+  difficulty: Difficulty;
+  sources?: string[];
+  facts?: FactRow[];
+  gen?: MaarifGen;
+}
+
+const F = (facts: FactRow[]): FactRow[] => facts;
+
+export const MAARIF_TOPICS: MaarifTopicDef[] = [
+  /* ------------------------------ Türkçe ------------------------------ */
+  { id: 'turkce-okuma-anlama', subject: 'Türkçe', name: 'Okuma ve Anlama', difficulty: 'easy', sources: ['turkce-okuma', 'turkce-iletisim'] },
+  { id: 'turkce-dil-bilgisi', subject: 'Türkçe', name: 'Dil Bilgisi', difficulty: 'medium', sources: ['turkce-dil-bilgisi', 'turkce-sozcuk-turleri', 'turkce-cumle-bilgisi'] },
+  { id: 'turkce-yazim-kurallari', subject: 'Türkçe', name: 'Yazım Kuralları', difficulty: 'easy', sources: ['turkce-yazim-kurallari'] },
+  { id: 'turkce-noktalama', subject: 'Türkçe', name: 'Noktalama İşaretleri', difficulty: 'easy', sources: ['turkce-noktalama'] },
+  { id: 'turkce-soz-sanatlari', subject: 'Türkçe', name: 'Söz Sanatları', difficulty: 'medium', sources: ['turkce-soz-sanatlari', 'turkce-edebiyat-turleri'] },
+  { id: 'turkce-deyimler', subject: 'Türkçe', name: 'Deyimler ve Atasözleri', difficulty: 'easy', sources: ['turkce-deyimler'] },
+  { id: 'turkce-dinleme-konusma', subject: 'Türkçe', name: 'Dinleme ve Konuşma', difficulty: 'easy', sources: ['turkce-iletisim', 'turkce-okuma'] },
+  { id: 'turkce-sozcuk-anlami', subject: 'Türkçe', name: 'Sözcükte Anlam', difficulty: 'medium', sources: ['turkce-sozcuk-turleri', 'turkce-okuma'] },
+  { id: 'turkce-fiiller', subject: 'Türkçe', name: 'Fiiller ve Cümle Bilgisi', difficulty: 'medium', sources: ['turkce-cumle-bilgisi', 'turkce-dil-bilgisi'] },
+  { id: 'turkce-paragraf', subject: 'Türkçe', name: 'Paragraf ve Metin Bilgisi', difficulty: 'medium', sources: ['turkce-okuma'] },
+  { id: 'turkce-metin-turleri', subject: 'Türkçe', name: 'Metin Türleri', difficulty: 'easy', sources: ['turkce-edebiyat-turleri'] },
+  { id: 'turkce-kelime-dagarcigi', subject: 'Türkçe', name: 'Kelime Dağarcığı', difficulty: 'easy', sources: ['turkce-deyimler', 'turkce-sozcuk-turleri'] },
+
+  /* ----------------------------- Matematik ---------------------------- */
+  { id: 'mat-dogal-sayilar', subject: 'Matematik', name: 'Doğal Sayılar', difficulty: 'easy', gen: 'add' },
+  { id: 'mat-tam-sayilar', subject: 'Matematik', name: 'Tam Sayılar', difficulty: 'medium', gen: 'integers' },
+  { id: 'mat-carpma', subject: 'Matematik', name: 'Çarpma İşlemi', difficulty: 'easy', gen: 'mul' },
+  { id: 'mat-bolme', subject: 'Matematik', name: 'Bölme İşlemi', difficulty: 'easy', gen: 'div' },
+  { id: 'mat-kesirler', subject: 'Matematik', name: 'Kesirler ve İşlemler', difficulty: 'medium', gen: 'fraction' },
+  { id: 'mat-ondalik', subject: 'Matematik', name: 'Ondalık Sayılar', difficulty: 'medium', gen: 'decimal' },
+  { id: 'mat-yuzde', subject: 'Matematik', name: 'Yüzde Problemleri', difficulty: 'medium', gen: 'percent' },
+  { id: 'mat-oran-oranti', subject: 'Matematik', name: 'Oran ve Orantı', difficulty: 'medium', gen: 'ratio' },
+  { id: 'mat-cebirsel-ifadeler', subject: 'Matematik', name: 'Cebirsel İfadeler', difficulty: 'medium', gen: 'equation' },
+  { id: 'mat-denklemler', subject: 'Matematik', name: 'Denklemler', difficulty: 'medium', gen: 'equation' },
+  {
+    id: 'mat-esitsizlikler', subject: 'Matematik', name: 'Eşitsizlikler', difficulty: 'medium',
+    facts: F([
+      ['x + 3 > 5 eşitsizliğini sağlayan en küçük tam sayı kaçtır?', '3', '2', '1', '4'],
+      ['-2x > 4 eşitsizliğinde x için doğru olan hangisidir?', 'x < -2', 'x > -2', 'x > 2', 'x < 2'],
+      ['2x - 1 ≤ 5 eşitsizliğini sağlayan x değerleri hangisidir?', 'x ≤ 3', 'x ≥ 3', 'x ≤ 2', 'x ≥ 4'],
+      ['Bir eşitsizliğin iki tarafı negatif sayıyla çarpılırsa ne olur?', 'Eşitsizlik yön değiştirir', 'Eşitsizlik aynı kalır', 'Eşitlik olur', 'Çözüm boş olur'],
+      ['x ≥ 0 koşulunu sağlayan sayılar hangileridir?', 'Sıfır ve pozitif sayılar', 'Yalnızca negatif sayılar', 'Yalnızca sıfır', 'Yalnızca kesirler'],
+    ]),
+  },
+  { id: 'mat-alan-cevre', subject: 'Matematik', name: 'Alan ve Çevre', difficulty: 'medium', gen: 'area' },
+  { id: 'mat-cevre', subject: 'Matematik', name: 'Çevre Hesabı', difficulty: 'easy', gen: 'perimeter' },
+  { id: 'mat-hacim', subject: 'Matematik', name: 'Hacim ve Geometrik Cisimler', difficulty: 'medium', gen: 'volume' },
+  { id: 'mat-ucgenler', subject: 'Matematik', name: 'Üçgenler ve Açılar', difficulty: 'medium', gen: 'angle' },
+  { id: 'mat-dikdortgen', subject: 'Matematik', name: 'Dikdörtgen ve Kare', difficulty: 'easy', gen: 'area' },
+  { id: 'mat-olcme-birimleri', subject: 'Matematik', name: 'Ölçme ve Birimler', difficulty: 'easy', gen: 'time' },
+  { id: 'mat-zaman', subject: 'Matematik', name: 'Zaman Hesapları', difficulty: 'easy', gen: 'time' },
+  { id: 'mat-veri-analizi', subject: 'Matematik', name: 'Veri Analizi', difficulty: 'medium', gen: 'statistics' },
+  { id: 'mat-ortalama', subject: 'Matematik', name: 'Aritmetik Ortalama', difficulty: 'easy', gen: 'statistics' },
+  { id: 'mat-olasilik', subject: 'Matematik', name: 'Olasılık', difficulty: 'medium', sources: ['matematik-olasilik', 'matematik-veri-analiz'] },
+  { id: 'mat-oruntuler', subject: 'Matematik', name: 'Sayı Örüntüleri', difficulty: 'medium', gen: 'pattern' },
+  { id: 'mat-carpan-katlar', subject: 'Matematik', name: 'Çarpanlar ve Katlar', difficulty: 'medium', gen: 'lcm' },
+  { id: 'mat-ebob-ekok', subject: 'Matematik', name: 'EBOB ve EKOK', difficulty: 'hard', gen: 'gcd' },
+  { id: 'mat-uslu-ifadeler', subject: 'Matematik', name: 'Üslü İfadeler', difficulty: 'medium', gen: 'exponent' },
+  { id: 'mat-karekok', subject: 'Matematik', name: 'Kareköklü İfadeler', difficulty: 'medium', gen: 'sqrt' },
+  { id: 'mat-yuvarlama', subject: 'Matematik', name: 'Yuvarlama', difficulty: 'easy', gen: 'rounding' },
+  { id: 'mat-bolum-kurallari', subject: 'Matematik', name: 'Bölünebilme Kuralları', difficulty: 'medium', gen: 'divisibility' },
+  { id: 'mat-basamak-degeri', subject: 'Matematik', name: 'Basamak Değeri', difficulty: 'easy', gen: 'placevalue' },
+  {
+    id: 'mat-kumeler', subject: 'Matematik', name: 'Kümeler', difficulty: 'medium',
+    facts: F([
+      ['Eleman sayısı 4 olan bir kümenin alt küme sayısı kaçtır?', '16', '8', '12', '4'],
+      ['Kümelerde “ve” bağlacı hangi işlemi ifade eder?', 'Kesişim', 'Birleşim', 'Fark', 'Tümleyen'],
+      ['A = {1, 2, 3} kümesinin eleman sayısı kaçtır?', '3', '2', '4', '1'],
+      ['Boş kümenin eleman sayısı kaçtır?', '0', '1', '2', 'Sonsuz'],
+      ['A = {1, 2} ve B = {2, 3} ise A ∩ B hangisidir?', '{2}', '{1, 2, 3}', '{1, 3}', '{ }'],
+    ]),
+  },
+  {
+    id: 'mat-fonksiyonlar', subject: 'Matematik', name: 'Fonksiyonlar', difficulty: 'medium',
+    facts: F([
+      ['f(x) = 2x + 1 ise f(3) kaçtır?', '7', '6', '8', '5'],
+      ['f(x) = x² ise f(4) kaçtır?', '16', '8', '12', '4'],
+      ['Bir fonksiyonda her x değeri için kaç tane y değeri vardır?', 'Bir', 'İki', 'Sonsuz', 'Sıfır'],
+      ['f(x) = 3x - 2 ise f(0) kaçtır?', '-2', '0', '2', '3'],
+      ['Fonksiyonun tanım kümesi hangi değerleri içerir?', 'Girdi değerlerini', 'Çıktı değerlerini', 'Yalnızca sıfırı', 'Yalnızca pozitifleri'],
+    ]),
+  },
+  { id: 'mat-diziler', subject: 'Matematik', name: 'Diziler', difficulty: 'medium', gen: 'pattern' },
+  { id: 'mat-istatistik', subject: 'Matematik', name: 'İstatistik', difficulty: 'medium', gen: 'statistics' },
+  {
+    id: 'mat-limit', subject: 'Matematik', name: 'Limit', difficulty: 'hard',
+    facts: F([
+      ['x → 2 iken f(x) = x + 3 fonksiyonunun limiti kaçtır?', '5', '2', '3', '6'],
+      ['x → 0 iken x² fonksiyonunun limiti kaçtır?', '0', '1', '2', 'Sonsuz'],
+      ['Sabit bir c sayısının limiti nedir?', 'c', '0', '1', 'Sonsuz'],
+      ['x → 1 iken 2x + 1 ifadesinin limiti kaçtır?', '3', '2', '1', '4'],
+      ['Limit kavramı neyi inceler?', 'Bir noktaya yaklaşırken değeri', 'Fonksiyonun türevini', 'Alanı', 'Kümeyi'],
+    ]),
+  },
+  {
+    id: 'mat-turev', subject: 'Matematik', name: 'Türev', difficulty: 'hard',
+    facts: F([
+      ['f(x) = x² ise f′(x) nedir?', '2x', 'x', 'x²', '2'],
+      ['Sabit bir sayının türevi nedir?', '0', '1', 'Sayının kendisi', 'Sonsuz'],
+      ['f(x) = 3x ise f′(x) nedir?', '3', '1', '0', '3x'],
+      ['f(x) = x ise f′(x) nedir?', '1', '0', 'x', '2'],
+      ['Türev günlük hayatta hangi hızı ifade eder?', 'Değişim hızını', 'Toplam alanı', 'Ortalamayı', 'Kümeyi'],
+    ]),
+  },
+  {
+    id: 'mat-integral', subject: 'Matematik', name: 'İntegral', difficulty: 'hard',
+    facts: F([
+      ['∫ 2x dx ifadesinin sonucu nedir?', 'x² + C', '2 + C', 'x + C', '2x² + C'],
+      ['∫ 1 dx ifadesinin sonucu nedir?', 'x + C', '1 + C', '0', 'x² + C'],
+      ['İntegraldeki sabit C’ye ne ad verilir?', 'İntegral sabiti', 'Limit', 'Türev', 'Katsayı'],
+      ['∫ 3x² dx ifadesinin sonucu nedir?', 'x³ + C', '3x + C', '6x + C', 'x² + C'],
+      ['Belirli integral hangi alanı hesaplar?', 'Eğri altında kalan alanı', 'Çevreyi', 'Hacmi', 'Eğimi'],
+    ]),
+  },
+  { id: 'mat-problemler', subject: 'Matematik', name: 'Problem Çözme', difficulty: 'medium', gen: 'mixed' },
+  /* --------------------------- Fen Bilimleri -------------------------- */
+  { id: 'fen-gunes-sistemi', subject: 'Fen Bilimleri', name: 'Güneş Sistemi ve Tutulmalar', difficulty: 'easy', sources: ['fen-bilimleri-gunes-sistemi'] },
+  { id: 'fen-dunya-evren', subject: 'Fen Bilimleri', name: 'Dünya ve Evren', difficulty: 'easy', sources: ['fen-bilimleri-dunya-evren'] },
+  { id: 'fen-canlilar', subject: 'Fen Bilimleri', name: 'Canlılar ve Yaşam', difficulty: 'easy', sources: ['fen-bilimleri-canlilar'] },
+  { id: 'fen-madde', subject: 'Fen Bilimleri', name: 'Madde ve Doğası', difficulty: 'easy', sources: ['fen-bilimleri-madde'] },
+  { id: 'fen-kuvvet-hareket', subject: 'Fen Bilimleri', name: 'Kuvvet ve Hareket', difficulty: 'easy', sources: ['fen-bilimleri-kuvvet-hareket'] },
+  { id: 'fen-enerji', subject: 'Fen Bilimleri', name: 'Enerji ve Dönüşümleri', difficulty: 'easy', sources: ['fen-bilimleri-enerji'] },
+  { id: 'fen-isik-ses', subject: 'Fen Bilimleri', name: 'Işık ve Ses', difficulty: 'easy', sources: ['fen-bilimleri-isik-ses'] },
+  { id: 'fen-elektrik', subject: 'Fen Bilimleri', name: 'Elektrik ve Enerji', difficulty: 'medium', gen: 'ohm' },
+  {
+    id: 'fen-deney-gozlem', subject: 'Fen Bilimleri', name: 'Bilimsel Süreç ve Deney', difficulty: 'easy',
+    facts: F([
+      ['Bir deneyde değiştirilen değişkene ne denir?', 'Bağımsız değişken', 'Bağımlı değişken', 'Kontrol değişkeni', 'Sabit'],
+      ['Deneyde ölçülen sonuca ne denir?', 'Bağımlı değişken', 'Bağımsız değişken', 'Kontrol', 'Hipotez'],
+      ['Deneyde aynı kalan değişkenlere ne denir?', 'Kontrol değişkenleri', 'Bağımlı değişken', 'Bağımsız değişken', 'Sonuç'],
+      ['Denenebilir tahmine ne denir?', 'Hipotez', 'Teori', 'Kanun', 'Gözlem'],
+      ['Ölçümlerin tekrarlanmasının temel nedeni nedir?', 'Sonucu güvenilir kılmak', 'Deneyi uzatmak', 'Malzemeyi bitirmek', 'Hipotezi değiştirmek'],
+    ]),
+  },
+  {
+    id: 'fen-bilim-tarihi', subject: 'Fen Bilimleri', name: 'Bilim Tarihi', difficulty: 'medium',
+    facts: F([
+      ['Yer çekimi yasasını açıklayan bilim insanı kimdir?', 'Isaac Newton', 'Albert Einstein', 'Galileo Galilei', 'Marie Curie'],
+      ['Penisilini keşfeden bilim insanı kimdir?', 'Alexander Fleming', 'Louis Pasteur', 'Robert Koch', 'Nikola Tesla'],
+      ['Ampulü geliştiren bilim insanı kimdir?', 'Thomas Edison', 'Alexander Bell', 'Wright Kardeşler', 'James Watt'],
+      ['Radyoaktivite üzerine çalışan Nobel sahibi bilim insanı kimdir?', 'Marie Curie', 'Rosalind Franklin', 'Ada Lovelace', 'Rachel Carson'],
+      ['Dünya’nın Güneş merkezli modelini savunan bilim insanı kimdir?', 'Kopernik', 'Batlamyus', 'Aristoteles', 'Arşimet'],
+    ]),
+  },
+
+  /* ------------------------------- Fizik ------------------------------ */
+  { id: 'fizik-kuvvet-hareket', subject: 'Fizik', name: 'Kuvvet ve Hareket', difficulty: 'medium', sources: ['fizik-kuvvet-hareket'] },
+  { id: 'fizik-hiz', subject: 'Fizik', name: 'Hız ve Hareket Problemleri', difficulty: 'medium', gen: 'speed' },
+  { id: 'fizik-elektrik', subject: 'Fizik', name: 'Elektrik Devreleri', difficulty: 'medium', sources: ['fizik-elektrik-devre'] },
+  { id: 'fizik-ohm', subject: 'Fizik', name: 'Ohm Yasası', difficulty: 'medium', gen: 'ohm' },
+  { id: 'fizik-manyetizma', subject: 'Fizik', name: 'Manyetizma ve Elektromıknatıs', difficulty: 'medium', sources: ['fizik-manyetizma'] },
+  { id: 'fizik-dalgalar', subject: 'Fizik', name: 'Dalgalar ve Titreşim', difficulty: 'medium', sources: ['fizik-dalgalar', 'fizik-ses'] },
+  { id: 'fizik-optik', subject: 'Fizik', name: 'Işık ve Optik', difficulty: 'medium', sources: ['fizik-isik-optik'] },
+  { id: 'fizik-isi-sicaklik', subject: 'Fizik', name: 'Isı ve Sıcaklık', difficulty: 'medium', sources: ['fizik-isi-sicaklik'] },
+  { id: 'fizik-enerji', subject: 'Fizik', name: 'İş, Güç ve Enerji', difficulty: 'medium', sources: ['fizik-is-guc-enerji', 'fizik-enerji-donusumu'] },
+  { id: 'fizik-is-guc', subject: 'Fizik', name: 'İş ve Güç', difficulty: 'medium', gen: 'work' },
+  { id: 'fizik-basinc', subject: 'Fizik', name: 'Basınç ve Kaldırma Kuvveti', difficulty: 'medium', sources: ['fizik-basinc', 'fizik-yogunluk'] },
+  { id: 'fizik-basit-makineler', subject: 'Fizik', name: 'Basit Makineler', difficulty: 'medium', sources: ['fizik-basit-makineler'] },
+  {
+    id: 'fizik-modern-fizik', subject: 'Fizik', name: 'Modern Fizik', difficulty: 'hard',
+    facts: F([
+      ['Işık hızı yaklaşık kaç m/s’dir?', '300.000.000', '3.000.000', '30.000.000', '3.000.000.000'],
+      ['Görelilik teorisini geliştiren bilim insanı kimdir?', 'Albert Einstein', 'Isaac Newton', 'Niels Bohr', 'Max Planck'],
+      ['Atomun çekirdeğinde hangi parçacıklar bulunur?', 'Proton ve nötron', 'Elektron ve proton', 'Yalnızca elektron', 'Foton ve nötrino'],
+      ['Kuantum fiziği hangi ölçekteki olayları inceler?', 'Atom altı parçacıkları', 'Gezegenleri', 'Galaksileri', 'Kıtaları'],
+      ['Foton hangi ışığın parçacığıdır?', 'Işık', 'Ses', 'Isı', 'Elektrik'],
+    ]),
+  },
+  { id: 'fizik-gunluk-hayat', subject: 'Fizik', name: 'Günlük Hayatta Fizik', difficulty: 'easy', sources: ['fizik-gunluk-hayatta-fizik'] },
+  { id: 'fizik-yogunluk', subject: 'Fizik', name: 'Yoğunluk ve Yüzdürme', difficulty: 'medium', gen: 'density' },
+  { id: 'fizik-enerji-hesap', subject: 'Fizik', name: 'Enerji Hesapları', difficulty: 'medium', gen: 'kinetic' },
+  { id: 'fizik-dalga-hesap', subject: 'Fizik', name: 'Dalga Hesapları', difficulty: 'medium', gen: 'wave' },
+  { id: 'fizik-kaldirac', subject: 'Fizik', name: 'Kaldıraç ve Moment', difficulty: 'medium', gen: 'lever' },
+
+  /* ------------------------------- Kimya ------------------------------ */
+  { id: 'kimya-atom', subject: 'Kimya', name: 'Atomun Yapısı', difficulty: 'medium', sources: ['kimya-atom-yapisi'] },
+  { id: 'kimya-periyodik', subject: 'Kimya', name: 'Periyodik Tablo ve Elementler', difficulty: 'medium', sources: ['kimya-periyodik-tablo', 'kimya-element-sembolleri'] },
+  { id: 'kimya-tepkimeler', subject: 'Kimya', name: 'Kimyasal Tepkimeler', difficulty: 'medium', sources: ['kimya-kimyasal-tepkimeler'] },
+  { id: 'kimya-asit-baz', subject: 'Kimya', name: 'Asitler, Bazlar ve Tuzlar', difficulty: 'medium', sources: ['kimya-asitler-bazlar'] },
+  { id: 'kimya-karisimlar', subject: 'Kimya', name: 'Karışımlar ve Ayırma', difficulty: 'medium', sources: ['kimya-karisimlar', 'kimya-karisim-ayirma', 'kimya-karislar'] },
+  { id: 'kimya-maddenin-halleri', subject: 'Kimya', name: 'Maddenin Halleri ve Gazlar', difficulty: 'medium', sources: ['kimya-maddenin-halleri', 'kimya-gazlar'] },
+  { id: 'kimya-metaller', subject: 'Kimya', name: 'Metaller ve Alaşımlar', difficulty: 'easy', sources: ['kimya-metaller'] },
+  { id: 'kimya-gunluk', subject: 'Kimya', name: 'Günlük Hayatta Kimya', difficulty: 'easy', sources: ['kimya-gunluk-kimya', 'kimya-su-ozellikleri'] },
+  {
+    id: 'kimya-organik', subject: 'Kimya', name: 'Organik Kimya', difficulty: 'hard',
+    facts: F([
+      ['Organik bileşiklerin temel elementi hangisidir?', 'Karbon', 'Oksijen', 'Azot', 'Demir'],
+      ['Doğal gazın ana bileşeni hangisidir?', 'Metan', 'Etan', 'Propan', 'Bütan'],
+      ['Alkol fermantasyonu sonucu hangi gaz açığa çıkar?', 'Karbondioksit', 'Oksijen', 'Hidrojen', 'Azot'],
+      ['Yemeklik yağlar hangi organik bileşik sınıfındadır?', 'Lipitler', 'Proteinler', 'Karbonhidratlar', 'Asitler'],
+      ['Polimerler hangi yolla oluşur?', 'Monomerlerin birleşmesiyle', 'Atomların bölünmesiyle', 'Tuzların çözünmesiyle', 'Gazların yoğuşmasıyla'],
+    ]),
+  },
+  {
+    id: 'kimya-cevre-kimya', subject: 'Kimya', name: 'Çevre Kimyası', difficulty: 'medium',
+    facts: F([
+      ['Sera gazlarının artması hangi soruna yol açar?', 'Küresel ısınma', 'Ozon tabakasının kalınlaşması', 'Denizlerin tatlılaşması', 'Havanın ağırlaşması'],
+      ['Asit yağmurlarının başlıca nedeni hangisidir?', 'Kükürt ve azot oksitleri', 'Karbondioksit', 'Metan', 'Oksijen'],
+      ['Suyun sertliğine yol açan iyonlar hangileridir?', 'Kalsiyum ve magnezyum', 'Sodyum ve klor', 'Demir ve bakır', 'Potasyum ve iyot'],
+      ['Geri dönüşüm hangi kaynağı korur?', 'Doğal kaynakları', 'Ses düzeyini', 'Işık miktarını', 'Yer çekimini'],
+      ['Atık suların arıtılması hangi amacı taşır?', 'Suyu kirleticilerden temizlemeyi', 'Suyu buharlaştırmayı', 'Suyu dondurmayı', 'Suyun rengini değiştirmeyi'],
+    ]),
+  },
+  {
+    id: 'kimya-lab-guvenligi', subject: 'Kimya', name: 'Laboratuvar Güvenliği', difficulty: 'easy',
+    facts: F([
+      ['Laboratuvarda kimyasal madde kokusu nasıl kontrol edilir?', 'Elle yelpazeleyerek', 'Doğrudan koklayarak', 'Tadına bakarak', 'Üzerine eğilerek'],
+      ['Asit yanığı durumunda ilk ne yapılmalıdır?', 'Bol suyla yıkamak', 'Krem sürmek', 'Sargı yapmak', 'Isıtmak'],
+      ['Laboratuvarda gözlük neden takılır?', 'Gözü sıçramalardan korumak', 'Işığı artırmak', 'Rengi görmek', 'Tozu emmek'],
+      ['Cam malzeme kırıldığında ne yapılmalıdır?', 'Dikkatle temizleyip atık kabına atmak', 'Elle toplayıp cebe koymak', 'Halının altına saklamak', 'Süpürmeden bırakmak'],
+      ['Kimyasal maddeler hangi kapla taşınmalıdır?', 'Etiketli ve kapalı kapla', 'Açık kapla', 'İçecek şişesiyle', 'Kağıt torbayla'],
+    ]),
+  },
+
+  /* ------------------------------ Biyoloji ---------------------------- */
+  { id: 'biyo-hucre', subject: 'Biyoloji', name: 'Hücre ve Organeller', difficulty: 'medium', sources: ['biyoloji-hucre'] },
+  { id: 'biyo-bolunme', subject: 'Biyoloji', name: 'Hücre Bölünmesi', difficulty: 'medium', sources: ['biyoloji-hucre-bolunmesi'] },
+  { id: 'biyo-kalitim', subject: 'Biyoloji', name: 'Kalıtım ve Genetik', difficulty: 'medium', sources: ['biyoloji-kalitim', 'biyoloji-ureme-cesitleri'] },
+  { id: 'biyo-ureme', subject: 'Biyoloji', name: 'Üreme ve Gelişme', difficulty: 'medium', sources: ['biyoloji-insanda-ureme', 'biyoloji-ureme-sistemi', 'biyoloji-embriyo-gelisim', 'biyoloji-embriyo-gelisimi'] },
+  { id: 'biyo-bitki-ureme', subject: 'Biyoloji', name: 'Bitki ve Hayvanlarda Üreme', difficulty: 'medium', sources: ['biyoloji-bitki-ureme', 'biyoloji-hayvan-ureme'] },
+  { id: 'biyo-dolasim', subject: 'Biyoloji', name: 'Dolaşım Sistemi', difficulty: 'easy', sources: ['biyoloji-dolasim'] },
+  { id: 'biyo-solunum', subject: 'Biyoloji', name: 'Solunum Sistemi', difficulty: 'easy', sources: ['biyoloji-solunum'] },
+  { id: 'biyo-sindirim', subject: 'Biyoloji', name: 'Sindirim Sistemi', difficulty: 'easy', sources: ['biyoloji-sindirim'] },
+  { id: 'biyo-sinir', subject: 'Biyoloji', name: 'Sinir Sistemi ve Duyular', difficulty: 'medium', sources: ['biyoloji-sinir-sistemi'] },
+  { id: 'biyo-iskelet', subject: 'Biyoloji', name: 'İskelet ve Kas Sistemi', difficulty: 'easy', sources: ['biyoloji-iskelet-kas'] },
+  { id: 'biyo-ekosistem', subject: 'Biyoloji', name: 'Ekosistem ve Besin Zinciri', difficulty: 'easy', sources: ['biyoloji-ekosistem', 'biyoloji-besin-zinciri'] },
+  { id: 'biyo-siniflandirma', subject: 'Biyoloji', name: 'Canlıların Sınıflandırılması', difficulty: 'medium', sources: ['biyoloji-siniflandirma'] },
+  { id: 'biyo-mikroplar', subject: 'Biyoloji', name: 'Mikroorganizmalar ve Hijyen', difficulty: 'easy', sources: ['biyoloji-mikroplar'] },
+  { id: 'biyo-bitkiler', subject: 'Biyoloji', name: 'Bitkiler ve Fotosentez', difficulty: 'medium', sources: ['biyoloji-bitkiler'] },
+  {
+    id: 'biyo-biyoteknoloji', subject: 'Biyoloji', name: 'Biyoteknoloji ve Genetik Mühendisliği', difficulty: 'hard',
+    facts: F([
+      ['Gen aktarımı hangi amaçla yapılır?', 'İstenen özellikleri kazandırmak', 'Canlının yaşını artırmak', 'Yeni gezegen bulmak', 'Suyu arıtmak'],
+      ['DNA parmak izi hangi alanda kullanılır?', 'Adli tıp', 'Meteoroloji', 'Haritacılık', 'Maden arama'],
+      ['Klonlama nedir?', 'Genetik olarak aynı birey üretmek', 'Türleri yok etmek', 'Bitki sulamak', 'Aşı üretmek'],
+      ['Aşılar vücutta neyi oluşturur?', 'Bağışıklık', 'Baskı', 'Kırılganlık', 'Alışkanlık'],
+      ['Biyoteknolojinin tarımda kullanılmasına örnek hangisidir?', 'Daha verimli bitki geliştirme', 'Yağmur yağdırma', 'Maden çıkarma', 'Yol yapma'],
+      ['İnsan genomu projesi neyi amaçlamıştır?', 'İnsan DNA’sındaki genleri haritalamayı', 'Yeni bir gezegen bulmayı', 'Okyanusları temizlemeyi', 'Binaları güçlendirmeyi'],
+    ]),
+  },
+  /* ------------------------------- Tarih ------------------------------ */
+  { id: 'tarih-ilk-cag', subject: 'Tarih', name: 'İlk Çağ Uygarlıkları', difficulty: 'medium', sources: ['tarih-ilk-cag'] },
+  { id: 'tarih-orta-cag', subject: 'Tarih', name: 'Orta Çağ', difficulty: 'medium', sources: ['tarih-orta-cag'] },
+  { id: 'tarih-ilk-turk', subject: 'Tarih', name: 'İlk Türk Devletleri', difficulty: 'medium', sources: ['tarih-ilk-turk-devletleri'] },
+  { id: 'tarih-selcuklu', subject: 'Tarih', name: 'Büyük Selçuklu Devleti', difficulty: 'medium', sources: ['tarih-selcuklu'] },
+  { id: 'tarih-osmanli-kurulus', subject: 'Tarih', name: 'Osmanlı Kuruluş Dönemi', difficulty: 'medium', sources: ['tarih-osmanli-kurulus'] },
+  { id: 'tarih-osmanli-yukselis', subject: 'Tarih', name: 'Osmanlı Yükselme Dönemi', difficulty: 'medium', sources: ['tarih-osmanli-yukselis'] },
+  { id: 'tarih-osmanli-duraklama', subject: 'Tarih', name: 'Osmanlı Duraklama ve Gerileme', difficulty: 'medium', sources: ['tarih-osmanli-duraklama'] },
+  { id: 'tarih-kurtulus', subject: 'Tarih', name: 'Kurtuluş Savaşı', difficulty: 'medium', sources: ['tarih-kurtulus-savasi'] },
+  { id: 'tarih-cumhuriyet', subject: 'Tarih', name: 'Cumhuriyet Dönemi', difficulty: 'medium', sources: ['tarih-cumhuriyet', 'tarih-ataturk'] },
+  { id: 'tarih-dunya-savaslari', subject: 'Tarih', name: 'Dünya Savaşları', difficulty: 'hard', sources: ['tarih-dunya-savaslari'] },
+  { id: 'tarih-sanayi', subject: 'Tarih', name: 'Sanayi Devrimi', difficulty: 'medium', sources: ['tarih-sanayi-devrimi'] },
+  {
+    id: 'tarih-cagdas', subject: 'Tarih', name: 'Çağdaş Türk ve Dünya Tarihi', difficulty: 'hard',
+    facts: F([
+      ['Soğuk Savaş hangi iki güç arasında yaşanmıştır?', 'ABD ve SSCB', 'Almanya ve Fransa', 'Çin ve Hindistan', 'İngiltere ve İspanya'],
+      ['Berlin Duvarı hangi yıl yıkılmıştır?', '1989', '1961', '1991', '1979'],
+      ['SSCB hangi yıl dağılmıştır?', '1991', '1989', '1990', '1993'],
+      ['NATO hangi yıl kurulmuştur?', '1949', '1955', '1945', '1961'],
+      ['Küba Füze Krizi hangi yıl yaşanmıştır?', '1962', '1956', '1968', '1972'],
+    ]),
+  },
+
+  /* ------------------ T.C. İnkılap Tarihi ve Atatürkçülük -------------- */
+  { id: 'inkilap-kurtulus', subject: 'T.C. İnkılap Tarihi', name: 'Kurtuluş Savaşı', difficulty: 'medium', sources: ['tarih-kurtulus-savasi'] },
+  { id: 'inkilap-inkilaplar', subject: 'T.C. İnkılap Tarihi', name: 'Atatürk İnkılapları', difficulty: 'medium', sources: ['tarih-cumhuriyet'] },
+  { id: 'inkilap-ataturk', subject: 'T.C. İnkılap Tarihi', name: 'Atatürk’ün Hayatı ve İlkeleri', difficulty: 'easy', sources: ['tarih-ataturk'] },
+  { id: 'inkilap-cagdas-turkiye', subject: 'T.C. İnkılap Tarihi', name: 'Çağdaş Türkiye', difficulty: 'medium', sources: ['tarih-cumhuriyet', 'tarih-ataturk', 'tarih-dunya-savaslari'] },
+
+  /* ------------------------------ Coğrafya ---------------------------- */
+  { id: 'cog-harita', subject: 'Coğrafya', name: 'Harita Bilgisi', difficulty: 'medium', sources: ['cografya-harita'] },
+  { id: 'cog-iklim', subject: 'Coğrafya', name: 'İklim Tipleri', difficulty: 'medium', sources: ['cografya-iklim-tipleri', 'cografya-turkiye-iklim'] },
+  { id: 'cog-nufus', subject: 'Coğrafya', name: 'Nüfus ve Yerleşme', difficulty: 'medium', sources: ['cografya-nufus'] },
+  { id: 'cog-ekonomi', subject: 'Coğrafya', name: 'Ekonomik Faaliyetler', difficulty: 'medium', sources: ['cografya-ekonomi'] },
+  { id: 'cog-turkiye-bolgeler', subject: 'Coğrafya', name: 'Türkiye’nin Coğrafi Bölgeleri', difficulty: 'medium', sources: ['cografya-turkiye-bolgeler'] },
+  { id: 'cog-turkiye-akarsular', subject: 'Coğrafya', name: 'Türkiye’nin Akarsuları', difficulty: 'medium', sources: ['cografya-turkiye-akarsular'] },
+  { id: 'cog-turkiye-goller', subject: 'Coğrafya', name: 'Türkiye’nin Gölleri', difficulty: 'medium', sources: ['cografya-turkiye-goller'] },
+  { id: 'cog-komsular', subject: 'Coğrafya', name: 'Türkiye’nin Komşuları', difficulty: 'easy', sources: ['cografya-komsular'] },
+  { id: 'cog-kitalar', subject: 'Coğrafya', name: 'Kıtalar ve Okyanuslar', difficulty: 'easy', sources: ['cografya-kitalar', 'cografya-okyanuslar'] },
+  { id: 'cog-afetler', subject: 'Coğrafya', name: 'Doğal Afetler', difficulty: 'medium', sources: ['cografya-afetler', 'cografya-dogal-afetler'] },
+  {
+    id: 'cog-yer-sekilleri', subject: 'Coğrafya', name: 'Yer Şekilleri', difficulty: 'medium',
+    facts: F([
+      ['Akarsuyun taşıdığı malzemeleri biriktirmesiyle oluşan düzlüğe ne denir?', 'Delta ovası', 'Plato', 'Vadi', 'Dağ'],
+      ['Yer altı sularının kireç taşını çözmesiyle oluşan mağaralara ne denir?', 'Karstik mağara', 'Buzul gölü', 'Kumul', 'Delta'],
+      ['Buzulların aşındırmasıyla oluşan çukurlara ne denir?', 'Sirk', 'Delta', 'Kanyon', 'Lagün'],
+      ['Rüzgârın taşıdığı kumların birikmesiyle oluşan tepeye ne denir?', 'Kumul', 'Moren', 'Sarkıt', 'Vaha'],
+      ['Denizin karaya doğru sokulduğu küçük koya ne denir?', 'Koy', 'Burun', 'Ada', 'Yarımada'],
+    ]),
+  },
+  { id: 'cog-cevre-sorunlari', subject: 'Coğrafya', name: 'Çevre Sorunları', difficulty: 'medium', sources: ['cevre-hava-kirliligi', 'cevre-su-kirliligi', 'cevre-iklim-degisikligi'] },
+
+  /* ------------------------------ Felsefe ----------------------------- */
+  { id: 'felsefe-giris', subject: 'Felsefe', name: 'Felsefeye Giriş', difficulty: 'easy', sources: ['felsefe-dusunme', 'felsefe-tarihi'] },
+  { id: 'felsefe-bilgi', subject: 'Felsefe', name: 'Bilgi Felsefesi', difficulty: 'medium', sources: ['felsefe-bilgi'] },
+  { id: 'felsefe-varlik', subject: 'Felsefe', name: 'Varlık Felsefesi', difficulty: 'medium', sources: ['felsefe-varlik'] },
+  { id: 'felsefe-ahlak', subject: 'Felsefe', name: 'Ahlak Felsefesi', difficulty: 'medium', sources: ['felsefe-ahlak', 'felsefe-etik', 'felsefe-egitim'] },
+  { id: 'felsefe-siyaset', subject: 'Felsefe', name: 'Siyaset Felsefesi', difficulty: 'medium', sources: ['felsefe-siyaset'] },
+  { id: 'felsefe-estetik', subject: 'Felsefe', name: 'Estetik', difficulty: 'medium', sources: ['felsefe-estetik'] },
+  { id: 'felsefe-mantik', subject: 'Felsefe', name: 'Mantık', difficulty: 'medium', sources: ['felsefe-mantik'] },
+  {
+    id: 'felsefe-din', subject: 'Felsefe', name: 'Din Felsefesi', difficulty: 'hard',
+    facts: F([
+      ['Din felsefesi neyi inceler?', 'Dinle ilgili felsefi soruları', 'Tapınak mimarisini', 'Dini törenleri', 'Kutsal metinlerin basımını'],
+      ['Tanrı’nın varlığını akılla savunan görüş hangisidir?', 'Teizm', 'Ateizm', 'Agnostisizm', 'Deizm'],
+      ['Evrenin bir yaratıcısı olduğunu söyleyen ama dinleri reddeden görüş hangisidir?', 'Deizm', 'Teizm', 'Ateizm', 'Panteizm'],
+      ['Tanrı’nın varlığının bilinemeyeceğini savunan görüş hangisidir?', 'Agnostisizm', 'Teizm', 'Deizm', 'Panteizm'],
+      ['Tanrı’nın varlığını reddeden görüş hangisidir?', 'Ateizm', 'Teizm', 'Deizm', 'Agnostisizm'],
+    ]),
+  },
+  {
+    id: 'felsefe-bilim', subject: 'Felsefe', name: 'Bilim Felsefesi', difficulty: 'hard',
+    facts: F([
+      ['Bilim felsefesi neyi inceler?', 'Bilimin yöntemini ve sınırlarını', 'Deney malzemelerini', 'Laboratuvar kurallarını', 'Bilim insanlarının maaşlarını'],
+      ['Bir teorinin yanlışlanabilir olması gerektiğini savunan düşünür kimdir?', 'Karl Popper', 'Platon', 'Descartes', 'Spinoza'],
+      ['Bilimsel bilginin temel özelliği hangisidir?', 'Kanıtlara dayanması', 'Kişisel olması', 'Değişmez olması', 'Gizli olması'],
+      ['Tümevarım nedir?', 'Özelden genele çıkarım', 'Genelden özele çıkarım', 'Hiçbir çıkarım yapmama', 'Duyguya dayanma'],
+      ['Bilimde deney ve gözlem hangi amaçla yapılır?', 'Kuramları test etmek için', 'Zaman geçirmek için', 'Tartışma çıkarmak için', 'Kural koymak için'],
+    ]),
+  },
+  {
+    id: 'felsefe-metafizik', subject: 'Felsefe', name: 'Metafizik', difficulty: 'hard',
+    facts: F([
+      ['Metafizik neyi inceler?', 'Varlığın temel ilkelerini', 'Gök cisimlerinin hareketini', 'Beden eğitimi kurallarını', 'Dil bilgisini'],
+      ['Varlık felsefesinin temel sorusu hangisidir?', 'Varlık nedir?', 'Nasıl hızlı yüzerim?', 'Kaç gezegen var?', 'Hangi dil kolay?'],
+      ['Değişimin olmadığını savunan düşünür kimdir?', 'Parmenides', 'Herakleitos', 'Aristoteles', 'Platon'],
+      ['Her şeyin sürekli değiştiğini savunan düşünür kimdir?', 'Herakleitos', 'Parmenides', 'Platon', 'Descartes'],
+      ['İdealizmin savunduğu temel görüş hangisidir?', 'Gerçekliğin temeli fikirdir', 'Gerçekliğin temeli maddedir', 'Gerçeklik yoktur', 'Gerçeklik yalnızca duygudur'],
+    ]),
+  },
+
+  /* ---------------------------- Din Kültürü --------------------------- */
+  { id: 'din-inanc', subject: 'Din Kültürü', name: 'İnanç', difficulty: 'easy', sources: ['din-kulturu-inanc', 'din-bilgisi-kutsal-kitaplar'] },
+  { id: 'din-ibadet', subject: 'Din Kültürü', name: 'İbadet', difficulty: 'easy', sources: ['din-kulturu-ibadet', 'din-kulturu-ibadetler', 'din-bilgisi-ibadetler'] },
+  { id: 'din-ahlak', subject: 'Din Kültürü', name: 'Ahlak ve Değerler', difficulty: 'easy', sources: ['din-kulturu-ahlak', 'din-bilgisi-ahlak'] },
+  { id: 'din-kuran', subject: 'Din Kültürü', name: 'Kur’an-ı Kerim', difficulty: 'easy', sources: ['din-kulturu-kuran', 'din-bilgisi-ozel-gunler', 'din-kulturu-kandiller'] },
+  { id: 'din-peygamberler', subject: 'Din Kültürü', name: 'Peygamberler', difficulty: 'easy', sources: ['din-kulturu-peygamberler', 'din-bilgisi-temel-bilgiler'] },
+  { id: 'din-medeniyet', subject: 'Din Kültürü', name: 'İslam Medeniyeti', difficulty: 'medium', sources: ['din-kulturu-kultur-medeniyet', 'din-kulturu-kultur', 'din-kulturu-cevre'] },
+  {
+    id: 'din-peygamberimizin-hayati', subject: 'Din Kültürü', name: 'Hz. Muhammed’in Hayatı', difficulty: 'easy',
+    facts: F([
+      ['Hz. Muhammed hangi şehirde doğmuştur?', 'Mekke', 'Medine', 'Taif', 'Kudüs'],
+      ['Hz. Muhammed’e vahyin ilk geldiği yer hangisidir?', 'Hira Mağarası', 'Sevr Mağarası', 'Kâbe', 'Mescid-i Nebi'],
+      ['Hicret hangi şehre yapılmıştır?', 'Medine', 'Mekke', 'Taif', 'Kudüs'],
+      ['Hz. Muhammed’in sütannesi kimdir?', 'Halime', 'Hatice', 'Fatıma', 'Amine'],
+      ['Hz. Muhammed kaç yaşında vefat etmiştir?', '63', '40', '53', '73'],
+      ['Hz. Muhammed’in ilk eşi kimdir?', 'Hz. Hatice', 'Hz. Aişe', 'Hz. Fatıma', 'Hz. Zeynep'],
+    ]),
+  },
+  {
+    id: 'din-temel-bilgiler', subject: 'Din Kültürü', name: 'Temel Dini Bilgiler', difficulty: 'easy',
+    facts: F([
+      ['İslam’da imanın şartı kaçtır?', '6', '5', '4', '7'],
+      ['İslam’da ibadetin şartı kaçtır?', '5', '6', '4', '7'],
+      ['Namaz kılmadan önce yapılan temizliğe ne denir?', 'Abdest', 'Gusül', 'Teyemmüm', 'Zekât'],
+      ['Oruç hangi ayda tutulur?', 'Ramazan', 'Şevval', 'Muharrem', 'Recep'],
+      ['Zekât hangi ibadet grubundadır?', 'Mali ibadet', 'Bedeni ibadet', 'Sözlü ibadet', 'Kalbi ibadet'],
+    ]),
+  },
+  /* --------------------------- Hayat Bilgisi -------------------------- */
+  { id: 'hayat-okul', subject: 'Hayat Bilgisi', name: 'Okul ve İletişim', difficulty: 'easy', sources: ['hayat-bilgisi-okul', 'hayat-bilgisi-iletisim'] },
+  { id: 'hayat-aile', subject: 'Hayat Bilgisi', name: 'Aile ve Toplum', difficulty: 'easy', sources: ['hayat-bilgisi-aile', 'hayat-bilgisi-meslekler', 'hayat-bilgisi-milli-gunler', 'hayat-bilgisi-duygular'] },
+  { id: 'hayat-doga', subject: 'Hayat Bilgisi', name: 'Doğa ve Sağlıklı Yaşam', difficulty: 'easy', sources: ['hayat-bilgisi-doga', 'hayat-bilgisi-saglikli-yasam'] },
+  { id: 'hayat-guvenlik', subject: 'Hayat Bilgisi', name: 'Güvenli Yaşam', difficulty: 'easy', sources: ['hayat-bilgisi-guvenlik', 'hayat-bilgisi-ev-guvenligi'] },
+
+  /* -------------------------- Sosyal Bilgiler ------------------------- */
+  { id: 'sosyal-kultur', subject: 'Sosyal Bilgiler', name: 'Kültür ve Miras', difficulty: 'easy', sources: ['sosyal-bilgiler-kultur', 'sosyal-bilgiler-tarih-miras'] },
+  { id: 'sosyal-cografya', subject: 'Sosyal Bilgiler', name: 'İnsan, Yer ve Çevre', difficulty: 'easy', sources: ['sosyal-bilgiler-cografya-insan'] },
+  { id: 'sosyal-vatandaslik', subject: 'Sosyal Bilgiler', name: 'Vatandaşlık ve Haklar', difficulty: 'easy', sources: ['sosyal-bilgiler-vatandaslik'] },
+  { id: 'sosyal-bilim-teknoloji', subject: 'Sosyal Bilgiler', name: 'Bilim, Teknoloji ve Toplum', difficulty: 'medium', sources: ['sosyal-bilgiler-cografya-insan', 'teknoloji-yapay-zeka', 'teknoloji-iletisim'] },
+  { id: 'sosyal-uretim-tuketim', subject: 'Sosyal Bilgiler', name: 'Üretim, Dağıtım ve Tüketim', difficulty: 'easy', sources: ['cografya-ekonomi', 'hayat-bilgisi-meslekler'] },
+  { id: 'sosyal-kuresel', subject: 'Sosyal Bilgiler', name: 'Küresel Bağlantılar', difficulty: 'medium', sources: ['cografya-kitalar', 'cografya-komsular', 'demokrasi-insan-haklari-belgeleri'] },
+
+  /* ---------------------------- Demokrasi ----------------------------- */
+  { id: 'demokrasi-temel', subject: 'Demokrasi', name: 'Demokrasi ve Temel Kavramlar', difficulty: 'medium', sources: ['demokrasi-temel-kavramlar', 'demokrasi-cocuk-haklari'] },
+  { id: 'demokrasi-haklar', subject: 'Demokrasi', name: 'İnsan Hakları', difficulty: 'medium', sources: ['demokrasi-insan-haklari', 'demokrasi-insan-haklari-belgeleri'] },
+  { id: 'demokrasi-hukuk', subject: 'Demokrasi', name: 'Hukuk Devleti', difficulty: 'medium', sources: ['demokrasi-hukuk-devleti', 'demokrasi-kuvvetler-ayriligi'] },
+  { id: 'demokrasi-katilim', subject: 'Demokrasi', name: 'Katılım ve Seçim', difficulty: 'medium', sources: ['demokrasi-katilim', 'demokrasi-secim', 'demokrasi-sivil-toplum'] },
+  { id: 'demokrasi-medya', subject: 'Demokrasi', name: 'Demokrasi ve Medya', difficulty: 'medium', sources: ['demokrasi-medya'] },
+
+  /* ------------------------------- Bilişim ---------------------------- */
+  { id: 'bilisim-donanim', subject: 'Bilişim', name: 'Donanım ve Yazılım', difficulty: 'easy', sources: ['bilisim-donanim-yazilim', 'bilisim-ofis'] },
+  { id: 'bilisim-ag', subject: 'Bilişim', name: 'Ağ, İnternet ve Güvenlik', difficulty: 'medium', sources: ['bilisim-ag-internet', 'bilisim-siber-guvenlik', 'bilisim-dijital-okuryazarlik'] },
+  { id: 'bilisim-algoritma', subject: 'Bilişim', name: 'Algoritma ve Kodlama', difficulty: 'medium', sources: ['bilisim-algoritma', 'bilisim-kodlama', 'bilisim-robotik'] },
+  { id: 'bilisim-veri', subject: 'Bilişim', name: 'Veri ve Yapay Zekâ', difficulty: 'medium', sources: ['bilisim-veri-bilgi', 'bilisim-yapay-zeka'] },
+  { id: 'bilisim-ikilik', subject: 'Bilişim', name: 'İkilik Sayı Sistemi', difficulty: 'medium', gen: 'binary' },
+  {
+    id: 'bilisim-etik', subject: 'Bilişim', name: 'Dijital Etik ve Güvenlik', difficulty: 'easy',
+    facts: F([
+      ['Başkasının hesabına izinsiz girmek hangi davranıştır?', 'Siber suç', 'Dijital okuryazarlık', 'Yazılım geliştirme', 'Veri yedekleme'],
+      ['İnternette paylaşılan bilgi nasıl kontrol edilir?', 'Birden fazla güvenilir kaynaktan', 'Yalnızca sosyal medyadan', 'Hiç kontrol edilmeden', 'Yalnızca yorumlardan'],
+      ['Kişisel veriler neden korunmalıdır?', 'Gizlilik ve güvenlik için', 'Dosyalar büyümesin diye', 'Ekran parlaklığı için', 'İnternet hızı için'],
+      ['Telif hakkı neyi korur?', 'Eser sahibinin hakkını', 'Bilgisayarın hızını', 'Kabloyu', 'Ekranı'],
+      ['Dijital ayak izi nedir?', 'İnternette bırakılan izler', 'Klavyedeki toz', 'Ekrandaki çizik', 'Kablodaki elektrik'],
+    ]),
+  },
+
+  /* ----------------------- Teknoloji ve Tasarım ----------------------- */
+  { id: 'teknoloji-tasarim', subject: 'Teknoloji', name: 'Tasarım Süreci', difficulty: 'medium', sources: ['teknoloji-3d-yazicilar', 'teknoloji-yazilim', 'teknoloji-bilgisayar-donanim'] },
+  { id: 'teknoloji-enerji', subject: 'Teknoloji', name: 'Enerji ve Çevre Teknolojileri', difficulty: 'medium', sources: ['teknoloji-enerji-teknolojileri', 'teknoloji-cevre-teknoloji'] },
+  { id: 'teknoloji-sehir', subject: 'Teknoloji', name: 'Akıllı Şehirler ve İletişim', difficulty: 'medium', sources: ['teknoloji-akilli-sehirler', 'teknoloji-iletisim'] },
+  { id: 'teknoloji-uzay', subject: 'Teknoloji', name: 'Uzay Teknolojileri', difficulty: 'medium', sources: ['teknoloji-uzay-teknolojisi'] },
+  { id: 'teknoloji-yapay-zeka', subject: 'Teknoloji', name: 'Yapay Zekâ', difficulty: 'medium', sources: ['teknoloji-yapay-zeka'] },
+  { id: 'teknoloji-guvenlik', subject: 'Teknoloji', name: 'İnternet ve Dijital Güvenlik', difficulty: 'medium', sources: ['teknoloji-internet-guvenlik'] },
+
+  /* ------------------------- Beden Eğitimi --------------------------- */
+  { id: 'beden-atletizm', subject: 'Beden Eğitimi', name: 'Atletizm ve Jimnastik', difficulty: 'easy', sources: ['beden-egitimi-atletizm', 'beden-egitimi-jimnastik'] },
+  { id: 'beden-takim', subject: 'Beden Eğitimi', name: 'Takım Sporları', difficulty: 'easy', sources: ['beden-egitimi-futbol', 'beden-egitimi-basketbol', 'beden-egitimi-voleybol'] },
+  { id: 'beden-yuzme', subject: 'Beden Eğitimi', name: 'Yüzme', difficulty: 'easy', sources: ['beden-egitimi-yuzme'] },
+  { id: 'beden-saglik', subject: 'Beden Eğitimi', name: 'Sağlıklı Yaşam ve Fair Play', difficulty: 'easy', sources: ['beden-egitimi-saglik', 'beden-egitimi-spor', 'beden-egitimi-fair-play'] },
+  { id: 'beden-ilkyardim', subject: 'Beden Eğitimi', name: 'Sporda İlk Yardım', difficulty: 'medium', sources: ['beden-egitimi-ilk-yardim-spor'] },
+
+  /* -------------------------- Görsel Sanatlar ------------------------- */
+  { id: 'sanat-renk', subject: 'Görsel Sanatlar', name: 'Renk ve Resim', difficulty: 'easy', sources: ['gorsel-sanatlar-renk', 'gorsel-sanatlar-resim', 'gorsel-sanatlar-sanat'] },
+  { id: 'sanat-akimlar', subject: 'Görsel Sanatlar', name: 'Sanat Akımları', difficulty: 'medium', sources: ['gorsel-sanatlar-akimlar', 'gorsel-sanatlar-sanat-tarihi', 'gorsel-sanatlar-sanat-turleri'] },
+  { id: 'sanat-geleneksel', subject: 'Görsel Sanatlar', name: 'Geleneksel Sanatlar ve Mimari', difficulty: 'medium', sources: ['gorsel-sanatlar-geleneksel', 'gorsel-sanatlar-heykel', 'gorsel-sanatlar-mimari', 'gorsel-sanatlar-muze'] },
+  {
+    id: 'sanat-dijital', subject: 'Görsel Sanatlar', name: 'Dijital Sanat', difficulty: 'medium',
+    facts: F([
+      ['Dijital sanat hangi araçlarla yapılır?', 'Bilgisayar ve yazılımlarla', 'Yalnızca fırça ve tuvalle', 'Yalnızca taşla', 'Yalnızca çekiçle'],
+      ['Piksel nedir?', 'Dijital görüntünün en küçük birimi', 'Boyanın kuruma süresi', 'Heykel malzemesi', 'Müzik notası'],
+      ['Animasyonun temel ilkesi nedir?', 'Hareketsiz görüntülerin ardışık gösterimi', 'Tek kare çizmek', 'Ses eklememek', 'Renkleri karıştırmak'],
+      ['3 boyutlu modelleme hangi alanda kullanılır?', 'Oyun, film ve tasarım', 'Yalnızca mutfakta', 'Yalnızca bahçede', 'Yalnızca müzikte'],
+      ['Dijital fotoğrafçılıkta ışık miktarını ayarlayan ayar hangisidir?', 'Pozlama', 'Odak', 'Çözünürlük', 'Kontrast'],
+    ]),
+  },
+  { id: 'gorsel-okuma', subject: 'Görsel Beceriler', name: 'Görsel Okuma ve Yorumlama', difficulty: 'easy', sources: ['gorsel-okuma', 'gorsel-beceriler-*'] },
+
+  /* -------------------------------- Müzik ----------------------------- */
+  { id: 'muzik-nota', subject: 'Müzik', name: 'Nota, Ölçü ve Ritim', difficulty: 'easy', sources: ['muzik-nota-bilgisi', 'muzik-temel-notalar', 'muzik-temel', 'muzik-ritim', 'muzik-ses-ozellikleri'] },
+  { id: 'muzik-calgilar', subject: 'Müzik', name: 'Çalgılar', difficulty: 'easy', sources: ['muzik-calgilar'] },
+  { id: 'muzik-turk', subject: 'Müzik', name: 'Türk Müziği', difficulty: 'medium', sources: ['muzik-turk-muzigi', 'muzik-turk-halk', 'muzik-sanatcilar'] },
+  { id: 'muzik-bati', subject: 'Müzik', name: 'Klasik Batı Müziği', difficulty: 'medium', sources: ['muzik-klasik-bati'] },
+
+  /* ------------------------------ Edebiyat ---------------------------- */
+  { id: 'edebiyat-hikaye-roman', subject: 'Edebiyat', name: 'Hikâye ve Roman', difficulty: 'medium', sources: ['edebiyat-hikaye', 'edebiyat-roman'] },
+  { id: 'edebiyat-siir', subject: 'Edebiyat', name: 'Şiir ve Edebî Sanatlar', difficulty: 'medium', sources: ['edebiyat-siir', 'edebiyat-sanatlar'] },
+  { id: 'edebiyat-tiyatro-masal', subject: 'Edebiyat', name: 'Tiyatro, Masal ve Efsane', difficulty: 'easy', sources: ['edebiyat-tiyatro', 'edebiyat-masal'] },
+  { id: 'edebiyat-donemler', subject: 'Edebiyat', name: 'Edebiyat Dönemleri', difficulty: 'medium', sources: ['edebiyat-donemler'] },
+  {
+    id: 'edebiyat-dunya', subject: 'Edebiyat', name: 'Dünya Edebiyatı', difficulty: 'medium',
+    facts: F([
+      ['“Romeo ve Juliet” kimin eseridir?', 'William Shakespeare', 'Victor Hugo', 'Charles Dickens', 'Molière'],
+      ['“Don Kişot” romanının yazarı kimdir?', 'Miguel de Cervantes', 'Dante Alighieri', 'Franz Kafka', 'Lev Tolstoy'],
+      ['“Sefiller” romanının yazarı kimdir?', 'Victor Hugo', 'Emile Zola', 'Honoré de Balzac', 'Gustave Flaubert'],
+      ['“Savaş ve Barış” romanının yazarı kimdir?', 'Lev Tolstoy', 'Dostoyevski', 'Çehov', 'Gorki'],
+      ['“Küçük Prens” kimin eseridir?', 'Antoine de Saint-Exupéry', 'Jules Verne', 'Alexandre Dumas', 'Albert Camus'],
+    ]),
+  },
+
+  /* --------------------------- Yabancı Diller ------------------------- */
+  { id: 'ingilizce-kelime', subject: 'İngilizce', name: 'Kelime ve Günlük İfadeler', difficulty: 'easy', sources: ['ingilizce-temel-kelimeler', 'ingilizce-okul', 'ingilizce-gunluk-ifadeler'] },
+  { id: 'ingilizce-zamanlar', subject: 'İngilizce', name: 'Zamanlar', difficulty: 'medium', sources: ['ingilizce-zamanlar'] },
+  { id: 'almanca', subject: 'Almanca', name: 'Almanca Temel Bilgiler', difficulty: 'easy', sources: ['almanca-*'] },
+  { id: 'fransizca', subject: 'Fransızca', name: 'Fransızca Temel Bilgiler', difficulty: 'easy', sources: ['fransizca-*'] },
+  { id: 'ispanyolca', subject: 'İspanyolca', name: 'İspanyolca Temel Bilgiler', difficulty: 'easy', sources: ['ispanyolca-*'] },
+  {
+    id: 'ingilizce-dilbilgisi', subject: 'İngilizce', name: 'İngilizce Dil Bilgisi', difficulty: 'medium',
+    facts: F([
+      ['“I ___ a student.” cümlesini doğru tamamlayan kelime hangisidir?', 'am', 'is', 'are', 'be'],
+      ['“She ___ to school every day.” cümlesinde boşluğa hangisi gelir?', 'goes', 'go', 'going', 'went'],
+      ['“They ___ playing football now.” cümlesinde boşluğa hangisi gelir?', 'are', 'is', 'am', 'was'],
+      ['“This” kelimesi hangi anlamda kullanılır?', 'Tekil ve yakın', 'Çoğul ve uzak', 'Tekil ve uzak', 'Çoğul ve yakın'],
+      ['“How many” sorusu neyi sorar?', 'Sayılabilen miktarı', 'Yeri', 'Zamanı', 'Rengi'],
+    ]),
+  },
+  /* ---------------------- Diğer Dersler ve Seçmeliler ---------------- */
+  {
+    id: 'psikoloji', subject: 'Psikoloji', name: 'Psikolojiye Giriş', difficulty: 'medium',
+    facts: F([
+      ['İnsan davranışını ve zihinsel süreçleri inceleyen bilim dalı hangisidir?', 'Psikoloji', 'Sosyoloji', 'Antropoloji', 'Ekonomi'],
+      ['Bilgiyi zihne alma sürecine ne denir?', 'Kayıt (kodlama)', 'Hatırlama', 'Unutma', 'Karıştırma'],
+      ['Maslow ihtiyaçlar hiyerarşisinin en üst basamağı hangisidir?', 'Kendini gerçekleştirme', 'Fizyolojik ihtiyaçlar', 'Güvenlik', 'Sevgi'],
+      ['Koşullanmayı klasik deneylerle inceleyen bilim insanı kimdir?', 'Ivan Pavlov', 'Sigmund Freud', 'Jean Piaget', 'B. F. Skinner'],
+      ['Duyguları yüz ifadelerinden tanıma hangi alanla ilgilidir?', 'Psikoloji', 'Kimya', 'Coğrafya', 'Mühendislik'],
+      ['Çocukların bilişsel gelişimini evrelerle açıklayan bilim insanı kimdir?', 'Jean Piaget', 'Ivan Pavlov', 'Wilhelm Wundt', 'Abraham Maslow'],
+    ]),
+  },
+  {
+    id: 'sosyoloji', subject: 'Sosyoloji', name: 'Sosyolojiye Giriş', difficulty: 'medium',
+    facts: F([
+      ['Toplum ve toplumsal ilişkileri inceleyen bilim dalı hangisidir?', 'Sosyoloji', 'Psikoloji', 'Biyoloji', 'Fizik'],
+      ['Sosyolojinin kurucusu sayılan düşünür kimdir?', 'Auguste Comte', 'Karl Marx', 'Max Weber', 'Emile Durkheim'],
+      ['Aile, okul ve din hangi kavram altında incelenir?', 'Toplumsal kurumlar', 'Toplumsal sınıflar', 'Toplumsal hareketler', 'Toplumsal cinsiyet'],
+      ['Bireylerin topluma uyum sağlama sürecine ne denir?', 'Sosyalleşme', 'Yabancılaşma', 'Göç', 'Kentleşme'],
+      ['Nüfusun kırdan kente gitmesine ne denir?', 'Kentleşme', 'Sanayileşme', 'Küreselleşme', 'Modernleşme'],
+    ]),
+  },
+  {
+    id: 'ekonomi', subject: 'Ekonomi', name: 'Ekonomiye Giriş', difficulty: 'medium',
+    facts: F([
+      ['Bir ülkede belirli dönemde üretilen mal ve hizmetlerin toplam değeri hangisidir?', 'GSYH', 'Enflasyon', 'İşsizlik', 'Bütçe açığı'],
+      ['Fiyatların genel düzeyinin sürekli artmasına ne denir?', 'Enflasyon', 'Deflasyon', 'Devalüasyon', 'Resesyon'],
+      ['Arz ve talep dengesini inceleyen bilim dalı hangisidir?', 'Ekonomi', 'Coğrafya', 'Hukuk', 'Tarih'],
+      ['Bir ülkenin para biriminin değerinin düşmesine ne denir?', 'Devalüasyon', 'Enflasyon', 'Deflasyon', 'Sübvansiyon'],
+      ['Üretim için kullanılan doğal kaynaklara ne denir?', 'Hammadde', 'Sermaye', 'Emek', 'Girişim'],
+    ]),
+  },
+  {
+    id: 'girisimcilik', subject: 'Girişimcilik', name: 'Girişimcilik Temelleri', difficulty: 'medium',
+    facts: F([
+      ['Yeni bir iş fikrini hayata geçirip risk alan kişiye ne denir?', 'Girişimci', 'Yatırımcı', 'Müşteri', 'Çalışan'],
+      ['Hedef kitleye ulaşmak için yapılan tanıtım faaliyetine ne denir?', 'Pazarlama', 'Muhasebe', 'Üretim', 'Depolama'],
+      ['İş planının ilk bölümlerinden biri hangisidir?', 'Yönetici özeti', 'Vergi levhası', 'Kira sözleşmesi', 'Bordro'],
+      ['Girişimciliğin temel özelliği hangisidir?', 'Risk almak', 'Riskten kaçmak', 'Sadece maaşla çalışmak', 'Rekabetten korkmak'],
+      ['Yenilikçi ürün geliştirmeye ne denir?', 'İnovasyon', 'Enflasyon', 'İhracat', 'İthalat'],
+    ]),
+  },
+  {
+    id: 'saglik-bilgisi', subject: 'Sağlık Bilgisi', name: 'Sağlıklı Yaşam', difficulty: 'easy',
+    facts: F([
+      ['Vücut sıcaklığını ölçen araç hangisidir?', 'Termometre', 'Tansiyon aleti', 'Stetoskop', 'Tartı'],
+      ['Sağlıklı bir yetişkinde nabız dakikada yaklaşık kaçtır?', '60-80', '20-30', '120-150', '200-250'],
+      ['Bulaşıcı hastalıklardan korunmada etkili yollardan biri hangisidir?', 'Aşı olmak', 'Paylaşımı artırmak', 'Uyumamak', 'Az su içmek'],
+      ['Karbonhidratlar vücutta hangi amaçla kullanılır?', 'Enerji sağlamak', 'Kemik sertleştirmek', 'Görme sağlamak', 'Kan pıhtılaştırmak'],
+      ['Okul çağı çocukları için günde kaç saat uyku önerilir?', '9-11', '2-3', '4-5', '15-16'],
+    ]),
+  },
+  {
+    id: 'trafik-guvenligi', subject: 'Trafik ve İlk Yardım', name: 'Trafik Kuralları ve Güvenlik', difficulty: 'easy',
+    facts: F([
+      ['Yayaların karşıdan karşıya geçtiği boyalı alana ne denir?', 'Yaya geçidi', 'Şerit', 'Kavşak', 'Otoban'],
+      ['Araçta ön koltukta oturan kişi ne takmalıdır?', 'Emniyet kemeri', 'Kask', 'Gözlük', 'Eldiven'],
+      ['Kırmızı ışıkta sürücü ne yapmalıdır?', 'Durmalıdır', 'Hızlanmalıdır', 'Yavaşça geçmelidir', 'Korna çalmalıdır'],
+      ['Okul önlerinde hangi hız sınırı uygulanır?', 'Düşük hız', 'En yüksek hız', 'Hız sınırı yoktur', 'Yalnızca gece sınırı'],
+      ['Trafikte bisiklet kullananlar için başlıca koruyucu ekipman hangisidir?', 'Kask', 'Şemsiye', 'Gözlük', 'Kemer'],
+    ]),
+  },
+  { id: 'ilk-yardim', subject: 'Trafik ve İlk Yardım', name: 'İlk Yardım', difficulty: 'medium', sources: ['afet-bilinci-ilk-yardim', 'beden-egitimi-ilk-yardim-spor'] },
+  { id: 'astronomi', subject: 'Astronomi', name: 'Astronomi ve Uzay Bilimleri', difficulty: 'medium', sources: ['astronomi-*'] },
+  { id: 'cevre', subject: 'Çevre ve Afet', name: 'Çevre ve Geri Dönüşüm', difficulty: 'easy', sources: ['cevre-*'] },
+  { id: 'afet', subject: 'Çevre ve Afet', name: 'Afet Bilinci ve Güvenlik', difficulty: 'easy', sources: ['afet-*'] },
+  { id: 'oyunlar', subject: 'Oyunlar', name: 'Oyun Kültürü', difficulty: 'easy', sources: ['oyunlar-*'] },
+  { id: 'genel-kultur', subject: 'Genel Kültür', name: 'Genel Kültür', difficulty: 'easy', sources: ['genel-kultur-*'] },
+  { id: 'bilim-tarihi', subject: 'Genel Kültür', name: 'Bilim ve Teknoloji Tarihi', difficulty: 'medium', sources: ['astronomi-uzay-tarihi', 'tarih-sanayi-devrimi', 'teknoloji-uzay-teknolojisi'] },
+  { id: 'sanat-tarihi', subject: 'Görsel Sanatlar', name: 'Sanat Tarihi', difficulty: 'medium', sources: ['gorsel-sanatlar-sanat-tarihi', 'gorsel-sanatlar-akimlar'] },
+  { id: 'medya-okuryazarligi', subject: 'Medya', name: 'Medya Okuryazarlığı', difficulty: 'medium', sources: ['demokrasi-medya', 'bilisim-dijital-okuryazarlik', 'gorsel-beceriler-reklam'] },
+  { id: 'dijital-vatandaslik', subject: 'Demokrasi', name: 'Dijital Vatandaşlık', difficulty: 'medium', sources: ['bilisim-dijital-okuryazarlik', 'bilisim-siber-guvenlik', 'demokrasi-insan-haklari'] },
+  { id: 'kariyer-planlama', subject: 'Kariyer', name: 'Kariyer ve Meslek Seçimi', difficulty: 'easy', sources: ['hayat-bilgisi-meslekler', 'sosyal-bilgiler-vatandaslik'] },
+  { id: 'kulturel-miras', subject: 'Sosyal Bilgiler', name: 'Kültürel Miras ve Değerler', difficulty: 'easy', sources: ['sosyal-bilgiler-kultur', 'sosyal-bilgiler-tarih-miras'] },
+  { id: 'turizm', subject: 'Coğrafya', name: 'Turizm ve Kültür Coğrafyası', difficulty: 'medium', sources: ['cografya-turkiye-bolgeler', 'cografya-ekonomi', 'gorsel-sanatlar-muze'] },
+  { id: 'enerji-kaynaklari', subject: 'Fen Bilimleri', name: 'Enerji Kaynakları', difficulty: 'medium', sources: ['teknoloji-enerji-teknolojileri', 'teknoloji-cevre-teknoloji', 'fizik-enerji-donusumu'] },
+  { id: 'iklim-degisikligi', subject: 'Çevre ve Afet', name: 'İklim Değişikliği', difficulty: 'medium', sources: ['cevre-iklim-degisikligi', 'cevre-sifir-atik'] },
+  { id: 'geri-donusum', subject: 'Çevre ve Afet', name: 'Geri Dönüşüm ve Atık Yönetimi', difficulty: 'easy', sources: ['cevre-geri-donusum', 'cevre-hava-kirliligi', 'cevre-su-kirliligi'] },
+  { id: 'gorsel-beceriler', subject: 'Görsel Beceriler', name: 'Görsel Beceriler', difficulty: 'easy', sources: ['gorsel-beceriler-*'] },
+];

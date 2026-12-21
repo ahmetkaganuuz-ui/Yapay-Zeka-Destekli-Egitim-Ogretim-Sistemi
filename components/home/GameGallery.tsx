@@ -175,6 +175,51 @@ const SUBJECT_STYLE: Record<string, SubjectStyle> = {
     cover: 'from-green-500/70 via-sky-800/50 to-slate-900',
     desc: 'Toplum, kültür ve yurttaşlık.',
   },
+  'T.C. İnkılap Tarihi': {
+    emoji: '🇹🇷',
+    cover: 'from-red-500/70 via-rose-800/50 to-slate-900',
+    desc: 'Kurtuluş Savaşı, inkılaplar ve Atatürk ilkeleri.',
+  },
+  Psikoloji: {
+    emoji: '🧠',
+    cover: 'from-fuchsia-500/70 via-purple-800/50 to-slate-900',
+    desc: 'Davranış, öğrenme ve zihinsel süreçler.',
+  },
+  Sosyoloji: {
+    emoji: '👥',
+    cover: 'from-teal-500/70 via-cyan-800/50 to-slate-900',
+    desc: 'Toplum, kurumlar ve sosyalleşme.',
+  },
+  Ekonomi: {
+    emoji: '📈',
+    cover: 'from-emerald-500/70 via-green-800/50 to-slate-900',
+    desc: 'Üretim, enflasyon ve temel ekonomi.',
+  },
+  Girişimcilik: {
+    emoji: '🚀',
+    cover: 'from-orange-500/70 via-amber-800/50 to-slate-900',
+    desc: 'İş fikri, risk ve yenilikçilik.',
+  },
+  'Sağlık Bilgisi': {
+    emoji: '🩺',
+    cover: 'from-rose-500/70 via-pink-800/50 to-slate-900',
+    desc: 'Sağlıklı yaşam ve ilk yardım bilgileri.',
+  },
+  'Trafik ve İlk Yardım': {
+    emoji: '🚦',
+    cover: 'from-amber-500/70 via-red-800/50 to-slate-900',
+    desc: 'Trafik kuralları ve ilk yardım.',
+  },
+  Medya: {
+    emoji: '📰',
+    cover: 'from-sky-500/70 via-indigo-800/50 to-slate-900',
+    desc: 'Medya okuryazarlığı ve bilgi kontrolü.',
+  },
+  Kariyer: {
+    emoji: '🧭',
+    cover: 'from-amber-500/70 via-teal-800/50 to-slate-900',
+    desc: 'Meslek seçimi ve kariyer planlama.',
+  },
 };
 
 const FALLBACK_STYLE: SubjectStyle = {
@@ -231,7 +276,7 @@ export function GameGallery() {
 
   useEffect(() => {
     let alive = true;
-    fetch('/api/catalog')
+    fetch('/api/catalog?limit=500')
       .then((response) => response.json())
       .then((data: { quizzes?: CatalogSummary[] } | null) => {
         if (!alive) return;

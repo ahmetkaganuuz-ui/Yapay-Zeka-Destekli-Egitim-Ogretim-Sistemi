@@ -35,6 +35,14 @@ import {
   normalizeText,
   searchCatalog,
 } from '@/lib/catalog';
+import { MAARIF_TOPICS } from '@/lib/maarifTopics';
+import {
+  MAARIF_QUESTION_COUNT,
+  MAARIF_TEST_COUNT,
+  MAARIF_TESTS_PER_TOPIC,
+  getMaarifQuiz,
+  searchMaarifSummaries,
+} from '@/lib/maarifCatalog';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -375,5 +383,61 @@ describe('karakter ve jeton ayrıntıları', () => {
     expect(verifyPlayerToken('host', 's1', 'p1', `${token}0`)).toBe(false);
     expect(verifyPlayerToken('host', 's1', 'p1', 'kisa')).toBe(false);
     expect(verifyPlayerToken('host', 's1', 'p1', 123)).toBe(false);
+  });
+});
+
+describe('Maarif Modeli kataloğu', () => {
+  test('en az 1 milyon soru ve 19 binden çok test üretir', () => {
+    expect(MAARIF_TOPICS.length).toBeGreaterThanOrEqual(200);
+    expect(MAARIF_TEST_COUNT).toBeGreaterThanOrEqual(19_000);
+    expect(MAARIF_QUESTION_COUNT).toBeGreaterThanOrEqual(1_000_000);
+    expect(MAARIF_TEST_COUNT * 5).toBe(MAARIF_QUESTION_COUNT);
+    expect(MAARIF_TESTS_PER_TOPIC * MAARIF_TOPICS.length).toBe(MAARIF_TEST_COUNT);
+  });
+
+  test('her Maarif konusunun 5 soruluk geçerli testi vardır', () => {
+    const ids = new Set(MAARIF_TOPICS.map((topic) => topic.id));
+    expect(ids.size).toBe(MAARIF_TOPICS.length);
+    for (const topic of MAARIF_TOPICS) {
+      expect(topic.name.length).toBeGreaterThan(0);
+      expect(topic.subject.length).toBeGreaterThan(0);
+      const quiz = getMaarifQuiz(`maarif-${topic.id}-1`);
+      expect(quiz).not.toBeNull();
+      expect(quiz!.questions.length).toBe(5);
+      for (const question of quiz!.questions) {
+        expect(question.questionText.length).toBeGreaterThan(0);
+        expect(question.options.length).toBe(4);
+        expect(new Set(question.options).size).toBe(4);
+        expect(question.correctOptionIndex).toBeGreaterThanOrEqual(0);
+        expect(question.correctOptionIndex).toBeLessThan(4);
+      }
+    }
+    expect(getMaarifQuiz('maarif-olmayan-konu-1')).toBeNull();
+    expect(getMaarifQuiz('maarif-mat-kesirler-0')).toBeNull();
+  });
+
+  test('Maarif Modeli derslerinin tamamı katalogda kapsanır', () => {
+    const subjects = new Set(MAARIF_TOPICS.map((topic) => topic.subject));
+    for (const subject of [
+      'Türkçe', 'Matematik', 'Hayat Bilgisi', 'Fen Bilimleri', 'Sosyal Bilgiler',
+      'T.C. İnkılap Tarihi', 'Din Kültürü', 'İngilizce', 'Beden Eğitimi', 'Görsel Sanatlar',
+      'Müzik', 'Teknoloji', 'Bilişim', 'Tarih', 'Coğrafya', 'Fizik', 'Kimya', 'Biyoloji',
+      'Felsefe', 'Demokrasi', 'Psikoloji', 'Sosyoloji', 'Ekonomi', 'Girişimcilik',
+      'Sağlık Bilgisi', 'Trafik ve İlk Yardım', 'Çevre ve Afet',
+    ]) {
+      expect(subjects.has(subject)).toBe(true);
+    }
+  });
+
+  test('Maarif kataloğu aranır ve sayfalanır', () => {
+    const all = searchMaarifSummaries({ limit: 10 });
+    expect(all.quizzes.length).toBe(10);
+    expect(all.total).toBe(MAARIF_TEST_COUNT);
+    const found = searchMaarifSummaries({ query: 'psikoloji', limit: 5 });
+    expect(found.total).toBeGreaterThan(0);
+    expect(found.quizzes[0].subject).toBe('Psikoloji');
+    const math = searchMaarifSummaries({ subject: 'Matematik', limit: 5 });
+    expect(math.total).toBeGreaterThan(0);
+    expect(math.quizzes.every((quiz) => quiz.subject === 'Matematik')).toBe(true);
   });
 });

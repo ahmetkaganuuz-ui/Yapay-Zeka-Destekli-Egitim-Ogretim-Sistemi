@@ -78,6 +78,9 @@ export default function TeacherPage() {
   const [message, setMessage] = useState<{ type: 'error' | 'info'; text: string } | null>(null);
   const [aiConfigured, setAiConfigured] = useState<boolean | null>(null);
   const [catalog, setCatalog] = useState<CatalogEntry[]>([]);
+  const [catalogTotal, setCatalogTotal] = useState(0);
+  const [catalogQuestionTotal, setCatalogQuestionTotal] = useState(0);
+  const [catalogSubjects, setCatalogSubjects] = useState<string[]>([]);
   const [catalogQuery, setCatalogQuery] = useState('');
   const [catalogSubject, setCatalogSubject] = useState('all');
   const [catalogBusyId, setCatalogBusyId] = useState<string | null>(null);
@@ -102,11 +105,30 @@ export default function TeacherPage() {
   }, []);
 
   useEffect(() => {
-    fetch('/api/catalog')
-      .then((r) => r.json())
-      .then((data) => setCatalog(Array.isArray(data.quizzes) ? (data.quizzes as CatalogEntry[]) : []))
-      .catch(() => setCatalog([]));
-  }, []);
+    let alive = true;
+    const timer = window.setTimeout(() => {
+      const params = new URLSearchParams();
+      params.set('limit', '80');
+      if (catalogQuery.trim()) params.set('q', catalogQuery.trim());
+      if (catalogSubject !== 'all') params.set('subject', catalogSubject);
+      fetch(`/api/catalog?${params.toString()}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (!alive) return;
+          setCatalog(Array.isArray(data.quizzes) ? (data.quizzes as CatalogEntry[]) : []);
+          setCatalogTotal(Number(data.total) || 0);
+          setCatalogQuestionTotal(Number(data.questionTotal) || 0);
+          if (Array.isArray(data.subjects)) setCatalogSubjects(data.subjects as string[]);
+        })
+        .catch(() => {
+          if (alive) setCatalog([]);
+        });
+    }, 200);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [catalogQuery, catalogSubject]);
 
   const totalTime = useMemo(
     () => questions.reduce((sum, q) => sum + q.timeLimit, 0),
@@ -365,11 +387,6 @@ export default function TeacherPage() {
     }
   }
 
-  const catalogSubjects = useMemo(
-    () => Array.from(new Set(catalog.map((entry) => entry.subject))).sort((a, b) => a.localeCompare(b, 'tr')),
-    [catalog],
-  );
-
   const filteredCatalog = useMemo(() => {
     const needle = normalizeSearch(catalogQuery.trim());
     return catalog.filter((entry) => {
@@ -627,7 +644,8 @@ export default function TeacherPage() {
           <div className="card space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold uppercase tracking-widest text-white/45">
-                📚 Hazır Oyun Kütüphanesi · {catalog.length}
+                📚 Hazır Oyun Kütüphanesi · {catalogTotal.toLocaleString('tr-TR')} test ·{' '}
+                {catalogQuestionTotal.toLocaleString('tr-TR')} soru
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <select

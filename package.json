@@ -11,6 +11,7 @@
     "test:load": "bun scripts/load-test.mjs",
     "test:e2e": "bun scripts/e2e-public.mjs",
     "validate:quizzes": "bun scripts/validate-quizzes.mjs",
+    "validate:maarif": "bun scripts/validate-maarif.ts",
     "pages": "bash scripts/pages.sh"
 
   },
