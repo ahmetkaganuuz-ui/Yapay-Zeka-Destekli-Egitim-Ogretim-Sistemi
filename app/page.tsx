@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { GameGallery } from '@/components/home/GameGallery';
+import { ModeGallery } from '@/components/home/ModeGallery';
 import { TestGameButtons } from '@/components/home/TestGameButtons';
 import { AppearanceMenu } from '@/components/settings/AppearanceMenu';
 import { useI18n } from '@/lib/i18n';
@@ -70,6 +71,8 @@ export default function HomePage() {
       </section>
 
       <GameGallery />
+
+      <ModeGallery />
 
       <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-5 text-xs text-white/35">
         <span>{t('home.footer1')}</span>
