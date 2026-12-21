@@ -45,6 +45,7 @@ import {
 } from '@/lib/maarifCatalog';
 import { analyzeQuestionTime } from '@/lib/questionTime';
 import { questionTimeLimitFor } from '@/lib/gameplay';
+import { LANG_CODES, LANG_LABELS, RTL_LANGS, isLang } from '@/lib/i18n';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -489,5 +490,22 @@ describe('soru süresi analizi', () => {
     );
     expect(sampleTimes.every((time) => time >= 5 && time <= 180)).toBe(true);
     expect(new Set(sampleTimes).size).toBeGreaterThan(3);
+  });
+});
+
+describe('dil desteği', () => {
+  test('en az 25 yaygın dil desteklenir', () => {
+    expect(LANG_CODES.length).toBeGreaterThanOrEqual(25);
+    for (const code of ['tr', 'en', 'de', 'fr', 'es', 'pt', 'ru', 'ar', 'zh', 'ja', 'ko', 'hi', 'id']) {
+      expect(LANG_CODES).toContain(code as (typeof LANG_CODES)[number]);
+    }
+    for (const code of LANG_CODES) {
+      expect(LANG_LABELS[code].length).toBeGreaterThan(0);
+      expect(isLang(code)).toBe(true);
+    }
+    expect(isLang('xx')).toBe(false);
+    expect(isLang(null)).toBe(false);
+    expect(RTL_LANGS).toContain('ar');
+    expect(RTL_LANGS).toContain('he');
   });
 });

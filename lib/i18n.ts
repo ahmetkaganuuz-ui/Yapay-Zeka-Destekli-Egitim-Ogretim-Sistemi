@@ -2,13 +2,53 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-export type Lang = 'tr' | 'en' | 'de';
+export const LANG_CODES = [
+  'tr', 'en', 'de', 'fr', 'es', 'pt', 'it', 'nl', 'ru', 'ar',
+  'zh', 'ja', 'ko', 'hi', 'bn', 'id', 'ur', 'fa', 'vi', 'th',
+  'pl', 'uk', 'el', 'sv', 'no', 'da', 'fi', 'cs', 'ro', 'hu',
+  'he', 'ms', 'az', 'sw',
+] as const;
+
+export type Lang = (typeof LANG_CODES)[number];
 
 export const LANG_LABELS: Record<Lang, string> = {
   tr: 'Türkçe',
   en: 'English',
   de: 'Deutsch',
+  fr: 'Français',
+  es: 'Español',
+  pt: 'Português',
+  it: 'Italiano',
+  nl: 'Nederlands',
+  ru: 'Русский',
+  ar: 'العربية',
+  zh: '中文',
+  ja: '日本語',
+  ko: '한국어',
+  hi: 'हिन्दी',
+  bn: 'বাংলা',
+  id: 'Bahasa Indonesia',
+  ur: 'اردو',
+  fa: 'فارسی',
+  vi: 'Tiếng Việt',
+  th: 'ไทย',
+  pl: 'Polski',
+  uk: 'Українська',
+  el: 'Ελληνικά',
+  sv: 'Svenska',
+  no: 'Norsk',
+  da: 'Dansk',
+  fi: 'Suomi',
+  cs: 'Čeština',
+  ro: 'Română',
+  hu: 'Magyar',
+  he: 'עברית',
+  ms: 'Bahasa Melayu',
+  az: 'Azərbaycan',
+  sw: 'Kiswahili',
 };
+
+export const RTL_LANGS: Lang[] = ['ar', 'ur', 'fa', 'he'];
 
 const STORAGE_KEY = 'yorunge:lang';
 const EVENT = 'yorunge:lang';
@@ -485,10 +525,324 @@ const de: Dict = {
   'account.sub': 'Deine gewonnenen Spiele, deine gezeichnete Figur und dieselbe Identität auf allen Geräten.',
 };
 
-const DICTS: Record<Lang, Dict> = { tr, en, de };
+const DICTS: Record<Lang, Partial<Dict>> = {
+  tr,
+  en,
+  de,
+  fr: {
+    'nav.home': 'Accueil', 'nav.games': 'Jeux', 'nav.settings': 'Paramètres', 'nav.account': 'Mon compte', 'nav.teacher': 'Enseignant', 'nav.join': 'Rejoindre',
+    'home.brandSub': 'TÜBİTAK · Concours de quiz 3D', 'home.h1a': 'Le concours de quiz,', 'home.h1b': 'sur scène 3D',
+    'home.desc': 'L’enseignant ajoute un sujet ou un document, l’IA prépare les questions. Les élèves entrent avec un code PIN, choisissent leur personnage et s’affrontent dans la tour, la course spatiale ou la défense du château.',
+    'home.create': 'Créer un concours', 'home.joinPin': 'Rejoindre avec un code PIN à 6 chiffres', 'home.gallery': 'Galerie de jeux', 'home.galleryHint': 'Fais défiler les jeux, clique sur celui qui te plaît et joue.',
+    'settings.title': 'Paramètres', 'settings.lang': 'Langue', 'settings.theme': 'Thème', 'settings.dark': '🌙 Sombre', 'settings.light': '☀️ Clair',
+    'common.start': '▶ Démarrer le jeu', 'common.next': 'Question suivante →', 'common.finished': '🏁 Terminer le jeu', 'common.loading': 'Chargement…',
+    'play.title': 'Rejoindre la partie', 'play.pin': 'Code PIN', 'play.nick': 'Pseudo', 'play.enter': 'Entrer dans le lobby →',
+    'room.step': 'Marche', 'room.score': 'Points', 'host.pin': 'Code PIN',
+  },
+  es: {
+    'nav.home': 'Inicio', 'nav.games': 'Juegos', 'nav.settings': 'Ajustes', 'nav.account': 'Mi cuenta', 'nav.teacher': 'Profesor', 'nav.join': 'Unirse',
+    'home.brandSub': 'TÜBİTAK · Concurso de preguntas 3D', 'home.h1a': 'El concurso de preguntas,', 'home.h1b': 'en escena 3D',
+    'home.desc': 'El profesor añade un tema o documento y la IA prepara las preguntas. Los alumnos entran con un PIN, eligen su personaje y compiten en la torre, la carrera espacial o la defensa del castillo.',
+    'home.create': 'Crear concurso', 'home.joinPin': 'Unirse con PIN de 6 dígitos', 'home.gallery': 'Galería de juegos', 'home.galleryHint': 'Desliza para ver los juegos, elige uno y juega.',
+    'settings.title': 'Ajustes', 'settings.lang': 'Idioma', 'settings.theme': 'Tema', 'settings.dark': '🌙 Oscuro', 'settings.light': '☀️ Claro',
+    'common.start': '▶ Iniciar juego', 'common.next': 'Siguiente pregunta →', 'common.finished': '🏁 Finalizar juego', 'common.loading': 'Cargando…',
+    'play.title': 'Unirse a la partida', 'play.pin': 'PIN de la partida', 'play.nick': 'Apodo', 'play.enter': 'Entrar al lobby →',
+    'room.step': 'Escalón', 'room.score': 'Puntos', 'host.pin': 'PIN de la partida',
+  },
+  pt: {
+    'nav.home': 'Início', 'nav.games': 'Jogos', 'nav.settings': 'Configurações', 'nav.account': 'Minha conta', 'nav.teacher': 'Professor', 'nav.join': 'Entrar no jogo',
+    'home.brandSub': 'TÜBİTAK · Competição de quiz 3D', 'home.h1a': 'A competição de quiz,', 'home.h1b': 'no palco 3D',
+    'home.desc': 'O professor adiciona um tema ou documento e a IA prepara as perguntas. Os alunos entram com um PIN, escolhem o personagem e competem na torre, na corrida espacial ou na defesa do castelo.',
+    'home.create': 'Criar competição', 'home.joinPin': 'Entrar com PIN de 6 dígitos', 'home.gallery': 'Galeria de jogos', 'home.galleryHint': 'Deslize para ver os jogos, escolha um e jogue.',
+    'settings.title': 'Configurações', 'settings.lang': 'Idioma', 'settings.theme': 'Tema', 'settings.dark': '🌙 Escuro', 'settings.light': '☀️ Claro',
+    'common.start': '▶ Iniciar jogo', 'common.next': 'Próxima pergunta →', 'common.finished': '🏁 Encerrar jogo', 'common.loading': 'Carregando…',
+    'play.title': 'Entrar na partida', 'play.pin': 'PIN da partida', 'play.nick': 'Apelido', 'play.enter': 'Entrar no lobby →',
+    'room.step': 'Degrau', 'room.score': 'Pontos', 'host.pin': 'PIN da partida',
+  },
+  it: {
+    'nav.home': 'Home', 'nav.games': 'Giochi', 'nav.settings': 'Impostazioni', 'nav.account': 'Il mio account', 'nav.teacher': 'Insegnante', 'nav.join': 'Unisciti',
+    'home.brandSub': 'TÜBİTAK · Quiz 3D', 'home.h1a': 'Il quiz,', 'home.h1b': 'sulla scena 3D',
+    'home.desc': 'L’insegnante aggiunge un argomento o un documento e l’IA prepara le domande. Gli studenti entrano con un PIN, scelgono il personaggio e gareggiano nella torre, nella corsa spaziale o nella difesa del castello.',
+    'home.create': 'Crea una sfida', 'home.joinPin': 'Unisciti con PIN di 6 cifre', 'home.gallery': 'Galleria giochi', 'home.galleryHint': 'Scorri i giochi, scegli quello che preferisci e gioca.',
+    'settings.title': 'Impostazioni', 'settings.lang': 'Lingua', 'settings.theme': 'Tema', 'settings.dark': '🌙 Scuro', 'settings.light': '☀️ Chiaro',
+    'common.start': '▶ Inizia la partita', 'common.next': 'Domanda successiva →', 'common.finished': '🏁 Termina la partita', 'common.loading': 'Caricamento…',
+    'play.title': 'Unisciti alla partita', 'play.pin': 'PIN della partita', 'play.nick': 'Nickname', 'play.enter': 'Entra nella lobby →',
+    'room.step': 'Gradino', 'room.score': 'Punti', 'host.pin': 'PIN della partita',
+  },
+  nl: {
+    'nav.home': 'Home', 'nav.games': 'Spellen', 'nav.settings': 'Instellingen', 'nav.account': 'Mijn account', 'nav.teacher': 'Leraar', 'nav.join': 'Meedoen',
+    'home.brandSub': 'TÜBİTAK · 3D-quizwedstrijd', 'home.h1a': 'De quizwedstrijd,', 'home.h1b': 'op het 3D-podium',
+    'home.desc': 'De leraar voegt een onderwerp of document toe en de AI maakt de vragen. Leerlingen komen binnen met een PIN, kiezen hun personage en strijden in de toren, de ruimterace of de kasteelverdediging.',
+    'home.create': 'Wedstrijd maken', 'home.joinPin': 'Meedoen met 6-cijferige PIN', 'home.gallery': 'Spelgalerij', 'home.galleryHint': 'Blader door de spellen, kies er een en speel.',
+    'settings.title': 'Instellingen', 'settings.lang': 'Taal', 'settings.theme': 'Thema', 'settings.dark': '🌙 Donker', 'settings.light': '☀️ Licht',
+    'common.start': '▶ Spel starten', 'common.next': 'Volgende vraag →', 'common.finished': '🏁 Spel beëindigen', 'common.loading': 'Laden…',
+    'play.title': 'Meedoen aan het spel', 'play.pin': 'Spel-PIN', 'play.nick': 'Bijnaam', 'play.enter': 'Naar de lobby →',
+    'room.step': 'Trap', 'room.score': 'Punten', 'host.pin': 'Spel-PIN',
+  },
+  ru: {
+    'nav.home': 'Главная', 'nav.games': 'Игры', 'nav.settings': 'Настройки', 'nav.account': 'Мой аккаунт', 'nav.teacher': 'Учитель', 'nav.join': 'Присоединиться',
+    'home.brandSub': 'TÜBİTAK · 3D-викторина', 'home.h1a': 'Викторина,', 'home.h1b': 'на 3D-сцене',
+    'home.desc': 'Учитель добавляет тему или документ, а ИИ готовит вопросы. Ученики входят по PIN, выбирают персонажа и соревнуются на башне, в космической гонке или в защите замка.',
+    'home.create': 'Создать викторину', 'home.joinPin': 'Присоединиться по 6-значному PIN', 'home.gallery': 'Галерея игр', 'home.galleryHint': 'Листайте игры, выберите понравившуюся и играйте.',
+    'settings.title': 'Настройки', 'settings.lang': 'Язык', 'settings.theme': 'Тема', 'settings.dark': '🌙 Тёмная', 'settings.light': '☀️ Светлая',
+    'common.start': '▶ Начать игру', 'common.next': 'Следующий вопрос →', 'common.finished': '🏁 Завершить игру', 'common.loading': 'Загрузка…',
+    'play.title': 'Присоединиться к игре', 'play.pin': 'PIN игры', 'play.nick': 'Ник', 'play.enter': 'Войти в лобби →',
+    'room.step': 'Ступень', 'room.score': 'Очки', 'host.pin': 'PIN игры',
+  },
+  ar: {
+    'nav.home': 'الرئيسية', 'nav.games': 'الألعاب', 'nav.settings': 'الإعدادات', 'nav.account': 'حسابي', 'nav.teacher': 'المعلم', 'nav.join': 'انضم إلى اللعبة',
+    'home.brandSub': 'TÜBİTAK · مسابقة معلومات ثلاثية الأبعاد', 'home.h1a': 'مسابقة المعلومات،', 'home.h1b': 'على مسرح ثلاثي الأبعاد',
+    'home.desc': 'يضيف المعلم موضوعًا أو مستندًا، ويجهز الذكاء الاصطناعي الأسئلة. يدخل الطلاب برمز PIN، ويختارون شخصياتهم ويتنافسون في تسلق البرج أو سباق الفضاء أو الدفاع عن القلعة.',
+    'home.create': 'أنشئ مسابقة', 'home.joinPin': 'انضم برمز PIN من 6 أرقام', 'home.gallery': 'معرض الألعاب', 'home.galleryHint': 'اسحب لتصفح الألعاب، اختر ما يعجبك والعب فورًا.',
+    'settings.title': 'الإعدادات', 'settings.lang': 'اللغة', 'settings.theme': 'المظهر', 'settings.dark': '🌙 داكن', 'settings.light': '☀️ فاتح',
+    'common.start': '▶ ابدأ اللعبة', 'common.next': 'السؤال التالي ←', 'common.finished': '🏁 إنهاء اللعبة', 'common.loading': 'جارٍ التحميل…',
+    'play.title': 'انضم إلى اللعبة', 'play.pin': 'رمز PIN للعبة', 'play.nick': 'الاسم المستعار', 'play.enter': 'ادخل إلى اللوبي ←',
+    'room.step': 'الدرجة', 'room.score': 'النقاط', 'host.pin': 'رمز PIN للعبة',
+  },
+  zh: {
+    'nav.home': '首页', 'nav.games': '游戏', 'nav.settings': '设置', 'nav.account': '我的账户', 'nav.teacher': '教师', 'nav.join': '加入游戏',
+    'home.brandSub': 'TÜBİTAK · 3D 知识竞赛', 'home.h1a': '知识竞赛，', 'home.h1b': '在 3D 舞台上',
+    'home.desc': '教师添加主题或文档，AI 自动准备题目。学生输入 PIN 进入大厅，选择角色，在爬塔、太空竞速或城堡防御中一决高下。',
+    'home.create': '创建竞赛', 'home.joinPin': '用 6 位 PIN 加入', 'home.gallery': '游戏画廊', 'home.galleryHint': '滑动浏览游戏，点击喜欢的即可开始。',
+    'settings.title': '设置', 'settings.lang': '语言', 'settings.theme': '主题', 'settings.dark': '🌙 深色', 'settings.light': '☀️ 浅色',
+    'common.start': '▶ 开始游戏', 'common.next': '下一题 →', 'common.finished': '🏁 结束游戏', 'common.loading': '加载中…',
+    'play.title': '加入游戏', 'play.pin': '游戏 PIN', 'play.nick': '昵称', 'play.enter': '进入大厅 →',
+    'room.step': '台阶', 'room.score': '分数', 'host.pin': '游戏 PIN',
+  },
+  ja: {
+    'nav.home': 'ホーム', 'nav.games': 'ゲーム', 'nav.settings': '設定', 'nav.account': 'マイアカウント', 'nav.teacher': '先生', 'nav.join': '参加する',
+    'home.brandSub': 'TÜBİTAK · 3Dクイズ大会', 'home.h1a': 'クイズ大会、', 'home.h1b': '3Dステージで',
+    'home.desc': '先生がテーマや資料を追加すると、AIが問題を準備します。生徒はPINでロビーに入り、キャラクターを選んで、塔登り・宇宙レース・城の防衛で競います。',
+    'home.create': '大会を作成', 'home.joinPin': '6桁のPINで参加', 'home.gallery': 'ゲームギャラリー', 'home.galleryHint': '横にスクロールしてゲームを選び、すぐに遊べます。',
+    'settings.title': '設定', 'settings.lang': '言語', 'settings.theme': 'テーマ', 'settings.dark': '🌙 ダーク', 'settings.light': '☀️ ライト',
+    'common.start': '▶ ゲーム開始', 'common.next': '次の問題 →', 'common.finished': '🏁 ゲーム終了', 'common.loading': '読み込み中…',
+    'play.title': 'ゲームに参加', 'play.pin': 'ゲームPIN', 'play.nick': 'ニックネーム', 'play.enter': 'ロビーに入る →',
+    'room.step': '段', 'room.score': 'スコア', 'host.pin': 'ゲームPIN',
+  },
+  ko: {
+    'nav.home': '홈', 'nav.games': '게임', 'nav.settings': '설정', 'nav.account': '내 계정', 'nav.teacher': '교사', 'nav.join': '참여하기',
+    'home.brandSub': 'TÜBİTAK · 3D 퀴즈 대회', 'home.h1a': '퀴즈 대회,', 'home.h1b': '3D 무대에서',
+    'home.desc': '교사가 주제나 문서를 추가하면 AI가 문제를 준비합니다. 학생들은 PIN으로 로비에 들어가 캐릭터를 고르고 탑 등반, 우주 경주, 성 방어에서 겨룹니다.',
+    'home.create': '대회 만들기', 'home.joinPin': '6자리 PIN으로 참여', 'home.gallery': '게임 갤러리', 'home.galleryHint': '옆으로 넘기며 게임을 고르고 바로 플레이하세요.',
+    'settings.title': '설정', 'settings.lang': '언어', 'settings.theme': '테마', 'settings.dark': '🌙 어둡게', 'settings.light': '☀️ 밝게',
+    'common.start': '▶ 게임 시작', 'common.next': '다음 문제 →', 'common.finished': '🏁 게임 종료', 'common.loading': '불러오는 중…',
+    'play.title': '게임 참여', 'play.pin': '게임 PIN', 'play.nick': '닉네임', 'play.enter': '로비 입장 →',
+    'room.step': '계단', 'room.score': '점수', 'host.pin': '게임 PIN',
+  },
+  hi: {
+    'nav.home': 'होम', 'nav.games': 'खेल', 'nav.settings': 'सेटिंग्स', 'nav.account': 'मेरा खाता', 'nav.teacher': 'शिक्षक', 'nav.join': 'शामिल हों',
+    'home.brandSub': 'TÜBİTAK · 3D क्विज़ प्रतियोगिता', 'home.h1a': 'क्विज़ प्रतियोगिता,', 'home.h1b': '3D मंच पर',
+    'home.desc': 'शिक्षक विषय या दस्तावेज़ जोड़ते हैं और AI प्रश्न तैयार करता है। विद्यार्थी PIN से लॉबी में आते हैं, अपना पात्र चुनते हैं और टॉवर, अंतरिक्ष दौड़ या महल रक्षा में मुकाबला करते हैं।',
+    'home.create': 'प्रतियोगिता बनाएं', 'home.joinPin': '6 अंकों के PIN से शामिल हों', 'home.gallery': 'खेल गैलरी', 'home.galleryHint': 'खेलों को स्क्रॉल करें, पसंदीदा चुनें और तुरंत खेलें।',
+    'settings.title': 'सेटिंग्स', 'settings.lang': 'भाषा', 'settings.theme': 'थीम', 'settings.dark': '🌙 डार्क', 'settings.light': '☀️ लाइट',
+    'common.start': '▶ खेल शुरू करें', 'common.next': 'अगला प्रश्न →', 'common.finished': '🏁 खेल समाप्त करें', 'common.loading': 'लोड हो रहा है…',
+    'play.title': 'खेल में शामिल हों', 'play.pin': 'गेम PIN', 'play.nick': 'उपनाम', 'play.enter': 'लॉबी में प्रवेश करें →',
+    'room.step': 'सीढ़ी', 'room.score': 'अंक', 'host.pin': 'गेम PIN',
+  },
+  bn: {
+    'nav.home': 'হোম', 'nav.games': 'খেলা', 'nav.settings': 'সেটিংস', 'nav.account': 'আমার অ্যাকাউন্ট', 'nav.teacher': 'শিক্ষক', 'nav.join': 'যোগ দিন',
+    'home.brandSub': 'TÜBİTAK · 3D কুইজ প্রতিযোগিতা', 'home.h1a': 'কুইজ প্রতিযোগিতা,', 'home.h1b': '3D মঞ্চে',
+    'home.desc': 'শিক্ষক বিষয় বা নথি যোগ করেন, AI প্রশ্ন প্রস্তুত করে। শিক্ষার্থীরা PIN দিয়ে লবিতে ঢোকে, চরিত্র বেছে নেয় এবং টাওয়ার, মহাকাশ দৌড় বা দুর্গ রক্ষায় প্রতিদ্বন্দ্বিতা করে।',
+    'home.create': 'প্রতিযোগিতা তৈরি করুন', 'home.joinPin': '৬ অঙ্কের PIN দিয়ে যোগ দিন', 'home.gallery': 'গেম গ্যালারি', 'home.galleryHint': 'গেমগুলো স্ক্রল করুন, পছন্দেরটি বেছে নিন এবং খেলুন।',
+    'settings.title': 'সেটিংস', 'settings.lang': 'ভাষা', 'settings.theme': 'থিম', 'settings.dark': '🌙 ডার্ক', 'settings.light': '☀️ লাইট',
+    'common.start': '▶ খেলা শুরু করুন', 'common.next': 'পরবর্তী প্রশ্ন →', 'common.finished': '🏁 খেলা শেষ করুন', 'common.loading': 'লোড হচ্ছে…',
+    'play.title': 'খেলায় যোগ দিন', 'play.pin': 'গেম PIN', 'play.nick': 'ডাকনাম', 'play.enter': 'লবিতে প্রবেশ করুন →',
+    'room.step': 'ধাপ', 'room.score': 'পয়েন্ট', 'host.pin': 'গেম PIN',
+  },
+  id: {
+    'nav.home': 'Beranda', 'nav.games': 'Game', 'nav.settings': 'Pengaturan', 'nav.account': 'Akun saya', 'nav.teacher': 'Guru', 'nav.join': 'Gabung',
+    'home.brandSub': 'TÜBİTAK · Kuis 3D', 'home.h1a': 'Kuis pengetahuan,', 'home.h1b': 'di panggung 3D',
+    'home.desc': 'Guru menambahkan topik atau dokumen, AI menyiapkan soal. Siswa masuk dengan PIN, memilih karakter, dan bertanding di menara, balap antariksa, atau pertahanan kastel.',
+    'home.create': 'Buat kompetisi', 'home.joinPin': 'Gabung dengan PIN 6 digit', 'home.gallery': 'Galeri game', 'home.galleryHint': 'Geser untuk melihat game, pilih yang disukai, dan mainkan.',
+    'settings.title': 'Pengaturan', 'settings.lang': 'Bahasa', 'settings.theme': 'Tema', 'settings.dark': '🌙 Gelap', 'settings.light': '☀️ Terang',
+    'common.start': '▶ Mulai game', 'common.next': 'Soal berikutnya →', 'common.finished': '🏁 Selesaikan game', 'common.loading': 'Memuat…',
+    'play.title': 'Gabung ke permainan', 'play.pin': 'PIN permainan', 'play.nick': 'Nama panggilan', 'play.enter': 'Masuk lobi →',
+    'room.step': 'Tangga', 'room.score': 'Skor', 'host.pin': 'PIN permainan',
+  },
+  ur: {
+    'nav.home': 'ہوم', 'nav.games': 'گیمز', 'nav.settings': 'ترتیبات', 'nav.account': 'میرا اکاؤنٹ', 'nav.teacher': 'استاد', 'nav.join': 'شامل ہوں',
+    'home.brandSub': 'TÜBİTAK · 3D کوئز مقابلہ', 'home.h1a': 'کوئز مقابلہ،', 'home.h1b': '3D اسٹیج پر',
+    'home.desc': 'استاد موضوع یا دستاویز شامل کرتا ہے اور AI سوالات تیار کرتا ہے۔ طلبہ PIN سے لابی میں آتے ہیں، کردار چنتے ہیں اور ٹاور، خلائی ریس یا قلعہ دفاع میں مقابلہ کرتے ہیں۔',
+    'home.create': 'مقابلہ بنائیں', 'home.joinPin': '6 ہندسوں کے PIN سے شامل ہوں', 'home.gallery': 'گیم گیلری', 'home.galleryHint': 'گیمز دیکھنے کے لیے اسکرول کریں، پسندیدہ منتخب کریں اور کھیلیں۔',
+    'settings.title': 'ترتیبات', 'settings.lang': 'زبان', 'settings.theme': 'تھیم', 'settings.dark': '🌙 ڈارک', 'settings.light': '☀️ لائٹ',
+    'common.start': '▶ گیم شروع کریں', 'common.next': 'اگلا سوال ←', 'common.finished': '🏁 گیم ختم کریں', 'common.loading': 'لوڈ ہو رہا ہے…',
+    'play.title': 'گیم میں شامل ہوں', 'play.pin': 'گیم PIN', 'play.nick': 'عرفیت', 'play.enter': 'لابی میں داخل ہوں ←',
+    'room.step': 'سیڑھی', 'room.score': 'پوائنٹس', 'host.pin': 'گیم PIN',
+  },
+  fa: {
+    'nav.home': 'خانه', 'nav.games': 'بازی‌ها', 'nav.settings': 'تنظیمات', 'nav.account': 'حساب من', 'nav.teacher': 'معلم', 'nav.join': 'پیوستن',
+    'home.brandSub': 'TÜBİTAK · مسابقه اطلاعات سه‌بعدی', 'home.h1a': 'مسابقه اطلاعات،', 'home.h1b': 'روی صحنه سه‌بعدی',
+    'home.desc': 'معلم موضوع یا سند را اضافه می‌کند و هوش مصنوعی سوال‌ها را آماده می‌کند. دانش‌آموزان با PIN وارد لابی می‌شوند، شخصیت خود را انتخاب می‌کنند و در برج، مسابقه فضایی یا دفاع از قلعه رقابت می‌کنند.',
+    'home.create': 'ساخت مسابقه', 'home.joinPin': 'پیوستن با PIN شش‌رقمی', 'home.gallery': 'گالری بازی‌ها', 'home.galleryHint': 'بازی‌ها را ورق بزنید، مورد دلخواه را انتخاب کنید و بازی کنید.',
+    'settings.title': 'تنظیمات', 'settings.lang': 'زبان', 'settings.theme': 'پوسته', 'settings.dark': '🌙 تیره', 'settings.light': '☀️ روشن',
+    'common.start': '▶ شروع بازی', 'common.next': 'سوال بعدی ←', 'common.finished': '🏁 پایان بازی', 'common.loading': 'در حال بارگذاری…',
+    'play.title': 'پیوستن به بازی', 'play.pin': 'PIN بازی', 'play.nick': 'نام مستعار', 'play.enter': 'ورود به لابی ←',
+    'room.step': 'پله', 'room.score': 'امتیاز', 'host.pin': 'PIN بازی',
+  },
+  vi: {
+    'nav.home': 'Trang chủ', 'nav.games': 'Trò chơi', 'nav.settings': 'Cài đặt', 'nav.account': 'Tài khoản', 'nav.teacher': 'Giáo viên', 'nav.join': 'Tham gia',
+    'home.brandSub': 'TÜBİTAK · Cuộc thi kiến thức 3D', 'home.h1a': 'Cuộc thi kiến thức,', 'home.h1b': 'trên sân khấu 3D',
+    'home.desc': 'Giáo viên thêm chủ đề hoặc tài liệu, AI chuẩn bị câu hỏi. Học sinh vào sảnh bằng mã PIN, chọn nhân vật và thi đấu ở tháp, đường đua không gian hoặc bảo vệ lâu đài.',
+    'home.create': 'Tạo cuộc thi', 'home.joinPin': 'Tham gia bằng PIN 6 số', 'home.gallery': 'Thư viện trò chơi', 'home.galleryHint': 'Vuốt để xem trò chơi, chọn trò yêu thích và chơi ngay.',
+    'settings.title': 'Cài đặt', 'settings.lang': 'Ngôn ngữ', 'settings.theme': 'Giao diện', 'settings.dark': '🌙 Tối', 'settings.light': '☀️ Sáng',
+    'common.start': '▶ Bắt đầu trò chơi', 'common.next': 'Câu tiếp theo →', 'common.finished': '🏁 Kết thúc trò chơi', 'common.loading': 'Đang tải…',
+    'play.title': 'Tham gia trò chơi', 'play.pin': 'PIN trò chơi', 'play.nick': 'Biệt danh', 'play.enter': 'Vào sảnh →',
+    'room.step': 'Bậc', 'room.score': 'Điểm', 'host.pin': 'PIN trò chơi',
+  },
+  th: {
+    'nav.home': 'หน้าแรก', 'nav.games': 'เกม', 'nav.settings': 'ตั้งค่า', 'nav.account': 'บัญชีของฉัน', 'nav.teacher': 'ครู', 'nav.join': 'เข้าร่วม',
+    'home.brandSub': 'TÜBİTAK · แข่งขันตอบคำถาม 3D', 'home.h1a': 'การแข่งขันตอบคำถาม,', 'home.h1b': 'บนเวที 3D',
+    'home.desc': 'ครูเพิ่มหัวข้อหรือเอกสาร AI จะเตรียมคำถาม นักเรียนเข้าล็อบบี้ด้วย PIN เลือกตัวละคร แล้วแข่งขันปีนหอคอย แข่งอวกาศ หรือป้องกันปราสาท',
+    'home.create': 'สร้างการแข่งขัน', 'home.joinPin': 'เข้าร่วมด้วย PIN 6 หลัก', 'home.gallery': 'แกลเลอรีเกม', 'home.galleryHint': 'เลื่อนดูเกม เลือกเกมที่ชอบแล้วเล่นได้ทันที',
+    'settings.title': 'ตั้งค่า', 'settings.lang': 'ภาษา', 'settings.theme': 'ธีม', 'settings.dark': '🌙 มืด', 'settings.light': '☀️ สว่าง',
+    'common.start': '▶ เริ่มเกม', 'common.next': 'ข้อถัดไป →', 'common.finished': '🏁 จบเกม', 'common.loading': 'กำลังโหลด…',
+    'play.title': 'เข้าร่วมเกม', 'play.pin': 'PIN เกม', 'play.nick': 'ชื่อเล่น', 'play.enter': 'เข้าล็อบบี้ →',
+    'room.step': 'ขั้นบันได', 'room.score': 'คะแนน', 'host.pin': 'PIN เกม',
+  },
+  pl: {
+    'nav.home': 'Start', 'nav.games': 'Gry', 'nav.settings': 'Ustawienia', 'nav.account': 'Moje konto', 'nav.teacher': 'Nauczyciel', 'nav.join': 'Dołącz',
+    'home.brandSub': 'TÜBİTAK · Konkurs wiedzy 3D', 'home.h1a': 'Konkurs wiedzy,', 'home.h1b': 'na scenie 3D',
+    'home.desc': 'Nauczyciel dodaje temat lub dokument, a AI przygotowuje pytania. Uczniowie wchodzą z kodem PIN, wybierają postać i rywalizują na wieży, w wyścigu kosmicznym lub w obronie zamku.',
+    'home.create': 'Utwórz konkurs', 'home.joinPin': 'Dołącz z 6-cyfrowym PIN', 'home.gallery': 'Galeria gier', 'home.galleryHint': 'Przewiń gry, wybierz ulubioną i zagraj.',
+    'settings.title': 'Ustawienia', 'settings.lang': 'Język', 'settings.theme': 'Motyw', 'settings.dark': '🌙 Ciemny', 'settings.light': '☀️ Jasny',
+    'common.start': '▶ Rozpocznij grę', 'common.next': 'Następne pytanie →', 'common.finished': '🏁 Zakończ grę', 'common.loading': 'Ładowanie…',
+    'play.title': 'Dołącz do gry', 'play.pin': 'PIN gry', 'play.nick': 'Pseudonim', 'play.enter': 'Wejdź do poczekalni →',
+    'room.step': 'Stopień', 'room.score': 'Punkty', 'host.pin': 'PIN gry',
+  },
+  uk: {
+    'nav.home': 'Головна', 'nav.games': 'Ігри', 'nav.settings': 'Налаштування', 'nav.account': 'Мій акаунт', 'nav.teacher': 'Учитель', 'nav.join': 'Приєднатися',
+    'home.brandSub': 'TÜBİTAK · 3D-вікторина', 'home.h1a': 'Вікторина,', 'home.h1b': 'на 3D-сцені',
+    'home.desc': 'Учитель додає тему або документ, а ШІ готує запитання. Учні входять за PIN, обирають персонажа й змагаються на вежі, в космічних перегонах або в обороні замку.',
+    'home.create': 'Створити вікторину', 'home.joinPin': 'Приєднатися за 6-значним PIN', 'home.gallery': 'Галерея ігор', 'home.galleryHint': 'Гортайте ігри, оберіть улюблену та грайте.',
+    'settings.title': 'Налаштування', 'settings.lang': 'Мова', 'settings.theme': 'Тема', 'settings.dark': '🌙 Темна', 'settings.light': '☀️ Світла',
+    'common.start': '▶ Почати гру', 'common.next': 'Наступне запитання →', 'common.finished': '🏁 Завершити гру', 'common.loading': 'Завантаження…',
+    'play.title': 'Приєднатися до гри', 'play.pin': 'PIN гри', 'play.nick': 'Нік', 'play.enter': 'Увійти до лобі →',
+    'room.step': 'Сходинка', 'room.score': 'Очки', 'host.pin': 'PIN гри',
+  },
+  el: {
+    'nav.home': 'Αρχική', 'nav.games': 'Παιχνίδια', 'nav.settings': 'Ρυθμίσεις', 'nav.account': 'Ο λογαριασμός μου', 'nav.teacher': 'Εκπαιδευτικός', 'nav.join': 'Συμμετοχή',
+    'home.brandSub': 'TÜBİTAK · Διαγωνισμός γνώσεων 3D', 'home.h1a': 'Ο διαγωνισμός γνώσεων,', 'home.h1b': 'στη 3D σκηνή',
+    'home.desc': 'Ο εκπαιδευτικός προσθέτει θέμα ή έγγραφο και η τεχνητή νοημοσύνη ετοιμάζει τις ερωτήσεις. Οι μαθητές μπαίνουν με PIN, διαλέγουν χαρακτήρα και αγωνίζονται στον πύργο, στην κούρσα του διαστήματος ή στην άμυνα του κάστρου.',
+    'home.create': 'Δημιουργία διαγωνισμού', 'home.joinPin': 'Συμμετοχή με PIN 6 ψηφίων', 'home.gallery': 'Συλλογή παιχνιδιών', 'home.galleryHint': 'Κύλισε για να δεις παιχνίδια, διάλεξε ένα και παίξε.',
+    'settings.title': 'Ρυθμίσεις', 'settings.lang': 'Γλώσσα', 'settings.theme': 'Θέμα', 'settings.dark': '🌙 Σκοτεινό', 'settings.light': '☀️ Φωτεινό',
+    'common.start': '▶ Έναρξη παιχνιδιού', 'common.next': 'Επόμενη ερώτηση →', 'common.finished': '🏁 Τερματισμός παιχνιδιού', 'common.loading': 'Φόρτωση…',
+    'play.title': 'Συμμετοχή στο παιχνίδι', 'play.pin': 'PIN παιχνιδιού', 'play.nick': 'Ψευδώνυμο', 'play.enter': 'Είσοδος στο λόμπι →',
+    'room.step': 'Σκαλί', 'room.score': 'Πόντοι', 'host.pin': 'PIN παιχνιδιού',
+  },
+  sv: {
+    'nav.home': 'Hem', 'nav.games': 'Spel', 'nav.settings': 'Inställningar', 'nav.account': 'Mitt konto', 'nav.teacher': 'Lärare', 'nav.join': 'Gå med',
+    'home.brandSub': 'TÜBİTAK · 3D-quiztävling', 'home.h1a': 'Quiztävlingen,', 'home.h1b': 'på 3D-scenen',
+    'home.desc': 'Läraren lägger till ett ämne eller dokument och AI:n förbereder frågorna. Eleverna går in med PIN, väljer karaktär och tävlar i tornet, rymdloppet eller slottsförsvaret.',
+    'home.create': 'Skapa tävling', 'home.joinPin': 'Gå med med 6-siffrig PIN', 'home.gallery': 'Spelgalleri', 'home.galleryHint': 'Bläddra bland spelen, välj ett du gillar och spela.',
+    'settings.title': 'Inställningar', 'settings.lang': 'Språk', 'settings.theme': 'Tema', 'settings.dark': '🌙 Mörkt', 'settings.light': '☀️ Ljust',
+    'common.start': '▶ Starta spelet', 'common.next': 'Nästa fråga →', 'common.finished': '🏁 Avsluta spelet', 'common.loading': 'Laddar…',
+    'play.title': 'Gå med i spelet', 'play.pin': 'Spel-PIN', 'play.nick': 'Smeknamn', 'play.enter': 'Gå in i lobbyn →',
+    'room.step': 'Steg', 'room.score': 'Poäng', 'host.pin': 'Spel-PIN',
+  },
+  no: {
+    'nav.home': 'Hjem', 'nav.games': 'Spill', 'nav.settings': 'Innstillinger', 'nav.account': 'Min konto', 'nav.teacher': 'Lærer', 'nav.join': 'Bli med',
+    'home.brandSub': 'TÜBİTAK · 3D-quizkonkurranse', 'home.h1a': 'Quizkonkurransen,', 'home.h1b': 'på 3D-scenen',
+    'home.desc': 'Læreren legger til et tema eller dokument, og AI-en forbereder spørsmålene. Elevene går inn med PIN, velger karakter og konkurrerer i tårnet, romløpet eller borgforsvaret.',
+    'home.create': 'Lag konkurranse', 'home.joinPin': 'Bli med med 6-sifret PIN', 'home.gallery': 'Spillgalleri', 'home.galleryHint': 'Bla gjennom spillene, velg et du liker og spill.',
+    'settings.title': 'Innstillinger', 'settings.lang': 'Språk', 'settings.theme': 'Tema', 'settings.dark': '🌙 Mørkt', 'settings.light': '☀️ Lyst',
+    'common.start': '▶ Start spillet', 'common.next': 'Neste spørsmål →', 'common.finished': '🏁 Avslutt spillet', 'common.loading': 'Laster…',
+    'play.title': 'Bli med i spillet', 'play.pin': 'Spill-PIN', 'play.nick': 'Kallenavn', 'play.enter': 'Gå inn i lobbyen →',
+    'room.step': 'Trinn', 'room.score': 'Poeng', 'host.pin': 'Spill-PIN',
+  },
+  da: {
+    'nav.home': 'Forside', 'nav.games': 'Spil', 'nav.settings': 'Indstillinger', 'nav.account': 'Min konto', 'nav.teacher': 'Lærer', 'nav.join': 'Deltag',
+    'home.brandSub': 'TÜBİTAK · 3D-quizkonkurrence', 'home.h1a': 'Quizkonkurrencen,', 'home.h1b': 'på 3D-scenen',
+    'home.desc': 'Læreren tilføjer et emne eller dokument, og AI’en forbereder spørgsmålene. Eleverne går ind med PIN, vælger karakter og konkurrerer i tårnet, rumløbet eller borgforsvaret.',
+    'home.create': 'Opret konkurrence', 'home.joinPin': 'Deltag med 6-cifret PIN', 'home.gallery': 'Spilgalleri', 'home.galleryHint': 'Rul gennem spillene, vælg et du kan lide, og spil.',
+    'settings.title': 'Indstillinger', 'settings.lang': 'Sprog', 'settings.theme': 'Tema', 'settings.dark': '🌙 Mørkt', 'settings.light': '☀️ Lyst',
+    'common.start': '▶ Start spillet', 'common.next': 'Næste spørgsmål →', 'common.finished': '🏁 Afslut spillet', 'common.loading': 'Indlæser…',
+    'play.title': 'Deltag i spillet', 'play.pin': 'Spil-PIN', 'play.nick': 'Kaldenavn', 'play.enter': 'Gå ind i lobbyen →',
+    'room.step': 'Trin', 'room.score': 'Point', 'host.pin': 'Spil-PIN',
+  },
+  fi: {
+    'nav.home': 'Etusivu', 'nav.games': 'Pelit', 'nav.settings': 'Asetukset', 'nav.account': 'Oma tili', 'nav.teacher': 'Opettaja', 'nav.join': 'Liity',
+    'home.brandSub': 'TÜBİTAK · 3D-tietokilpailu', 'home.h1a': 'Tietokilpailu,', 'home.h1b': '3D-näyttämöllä',
+    'home.desc': 'Opettaja lisää aiheen tai asiakirjan, ja tekoäly valmistelee kysymykset. Oppilaat liittyvät PIN-koodilla, valitsevat hahmon ja kilpailevat tornissa, avaruuskilpailussa tai linnan puolustuksessa.',
+    'home.create': 'Luo kilpailu', 'home.joinPin': 'Liity 6-numeroisella PIN-koodilla', 'home.gallery': 'Pelivalikoima', 'home.galleryHint': 'Selaa pelejä, valitse suosikkisi ja pelaa.',
+    'settings.title': 'Asetukset', 'settings.lang': 'Kieli', 'settings.theme': 'Teema', 'settings.dark': '🌙 Tumma', 'settings.light': '☀️ Vaalea',
+    'common.start': '▶ Aloita peli', 'common.next': 'Seuraava kysymys →', 'common.finished': '🏁 Lopeta peli', 'common.loading': 'Ladataan…',
+    'play.title': 'Liity peliin', 'play.pin': 'Pelin PIN', 'play.nick': 'Nimimerkki', 'play.enter': 'Siirry aulaan →',
+    'room.step': 'Porras', 'room.score': 'Pisteet', 'host.pin': 'Pelin PIN',
+  },
+  cs: {
+    'nav.home': 'Domů', 'nav.games': 'Hry', 'nav.settings': 'Nastavení', 'nav.account': 'Můj účet', 'nav.teacher': 'Učitel', 'nav.join': 'Připojit se',
+    'home.brandSub': 'TÜBİTAK · 3D vědomostní soutěž', 'home.h1a': 'Vědomostní soutěž,', 'home.h1b': 'na 3D scéně',
+    'home.desc': 'Učitel přidá téma nebo dokument a AI připraví otázky. Žáci vstoupí pomocí PIN, vyberou postavu a soutěží na věži, v kosmickém závodě nebo při obraně hradu.',
+    'home.create': 'Vytvořit soutěž', 'home.joinPin': 'Připojit se 6místným PIN', 'home.gallery': 'Galerie her', 'home.galleryHint': 'Procházej hry, vyber si oblíbenou a hraj.',
+    'settings.title': 'Nastavení', 'settings.lang': 'Jazyk', 'settings.theme': 'Motiv', 'settings.dark': '🌙 Tmavý', 'settings.light': '☀️ Světlý',
+    'common.start': '▶ Spustit hru', 'common.next': 'Další otázka →', 'common.finished': '🏁 Ukončit hru', 'common.loading': 'Načítání…',
+    'play.title': 'Připojit se ke hře', 'play.pin': 'PIN hry', 'play.nick': 'Přezdívka', 'play.enter': 'Vstoupit do lobby →',
+    'room.step': 'Stupeň', 'room.score': 'Body', 'host.pin': 'PIN hry',
+  },
+  ro: {
+    'nav.home': 'Acasă', 'nav.games': 'Jocuri', 'nav.settings': 'Setări', 'nav.account': 'Contul meu', 'nav.teacher': 'Profesor', 'nav.join': 'Alătură-te',
+    'home.brandSub': 'TÜBİTAK · Concurs de cunoștințe 3D', 'home.h1a': 'Concursul de cunoștințe,', 'home.h1b': 'pe scena 3D',
+    'home.desc': 'Profesorul adaugă o temă sau un document, iar AI-ul pregătește întrebările. Elevii intră cu PIN, își aleg personajul și concurează la turn, în cursa spațială sau la apărarea castelului.',
+    'home.create': 'Creează concurs', 'home.joinPin': 'Alătură-te cu PIN de 6 cifre', 'home.gallery': 'Galeria jocurilor', 'home.galleryHint': 'Derulează jocurile, alege unul preferat și joacă.',
+    'settings.title': 'Setări', 'settings.lang': 'Limbă', 'settings.theme': 'Temă', 'settings.dark': '🌙 Întunecat', 'settings.light': '☀️ Luminos',
+    'common.start': '▶ Începe jocul', 'common.next': 'Următoarea întrebare →', 'common.finished': '🏁 Termină jocul', 'common.loading': 'Se încarcă…',
+    'play.title': 'Alătură-te jocului', 'play.pin': 'PIN joc', 'play.nick': 'Poreclă', 'play.enter': 'Intră în lobby →',
+    'room.step': 'Treaptă', 'room.score': 'Puncte', 'host.pin': 'PIN joc',
+  },
+  hu: {
+    'nav.home': 'Kezdőlap', 'nav.games': 'Játékok', 'nav.settings': 'Beállítások', 'nav.account': 'Fiókom', 'nav.teacher': 'Tanár', 'nav.join': 'Csatlakozás',
+    'home.brandSub': 'TÜBİTAK · 3D vetélkedő', 'home.h1a': 'A tudásvetélkedő,', 'home.h1b': '3D színpadon',
+    'home.desc': 'A tanár témát vagy dokumentumot ad hozzá, az AI pedig előkészíti a kérdéseket. A diákok PIN-nel belépnek, karaktert választanak, és a toronyban, űrversenyen vagy várvédelemben versenyeznek.',
+    'home.create': 'Vetélkedő létrehozása', 'home.joinPin': 'Csatlakozás 6 jegyű PIN-nel', 'home.gallery': 'Játékgaléria', 'home.galleryHint': 'Görgess a játékok között, válaszd a kedvenced, és játssz.',
+    'settings.title': 'Beállítások', 'settings.lang': 'Nyelv', 'settings.theme': 'Téma', 'settings.dark': '🌙 Sötét', 'settings.light': '☀️ Világos',
+    'common.start': '▶ Játék indítása', 'common.next': 'Következő kérdés →', 'common.finished': '🏁 Játék befejezése', 'common.loading': 'Betöltés…',
+    'play.title': 'Csatlakozás a játékhoz', 'play.pin': 'Játék PIN', 'play.nick': 'Becenév', 'play.enter': 'Belépés a lobbiba →',
+    'room.step': 'Fok', 'room.score': 'Pontok', 'host.pin': 'Játék PIN',
+  },
+  he: {
+    'nav.home': 'בית', 'nav.games': 'משחקים', 'nav.settings': 'הגדרות', 'nav.account': 'החשבון שלי', 'nav.teacher': 'מורה', 'nav.join': 'הצטרפות',
+    'home.brandSub': 'TÜBİTAK · חידון ידע 3D', 'home.h1a': 'חידון הידע,', 'home.h1b': 'על הבמה ב-3D',
+    'home.desc': 'המורה מוסיף נושא או מסמך, וה-AI מכין את השאלות. התלמידים נכנסים עם PIN, בוחרים דמות ומתחרים במגדל, במרוץ החלל או בהגנה על הטירה.',
+    'home.create': 'יצירת חידון', 'home.joinPin': 'הצטרפות עם PIN בן 6 ספרות', 'home.gallery': 'גלריית משחקים', 'home.galleryHint': 'גלול בין המשחקים, בחר את החביב עליך ושחק.',
+    'settings.title': 'הגדרות', 'settings.lang': 'שפה', 'settings.theme': 'ערכת נושא', 'settings.dark': '🌙 כהה', 'settings.light': '☀️ בהיר',
+    'common.start': '▶ התחל משחק', 'common.next': 'השאלה הבאה →', 'common.finished': '🏁 סיים משחק', 'common.loading': 'טוען…',
+    'play.title': 'הצטרפות למשחק', 'play.pin': 'PIN משחק', 'play.nick': 'כינוי', 'play.enter': 'כניסה ללובי →',
+    'room.step': 'מדרגה', 'room.score': 'ניקוד', 'host.pin': 'PIN משחק',
+  },
+  ms: {
+    'nav.home': 'Utama', 'nav.games': 'Permainan', 'nav.settings': 'Tetapan', 'nav.account': 'Akaun saya', 'nav.teacher': 'Guru', 'nav.join': 'Sertai',
+    'home.brandSub': 'TÜBİTAK · Kuiz 3D', 'home.h1a': 'Pertandingan kuiz,', 'home.h1b': 'di pentas 3D',
+    'home.desc': 'Guru menambah topik atau dokumen dan AI menyediakan soalan. Murid masuk dengan PIN, memilih watak dan bersaing di menara, perlumbaan angkasa atau pertahanan istana.',
+    'home.create': 'Cipta pertandingan', 'home.joinPin': 'Sertai dengan PIN 6 digit', 'home.gallery': 'Galeri permainan', 'home.galleryHint': 'Tatal untuk melihat permainan, pilih yang diminati dan main.',
+    'settings.title': 'Tetapan', 'settings.lang': 'Bahasa', 'settings.theme': 'Tema', 'settings.dark': '🌙 Gelap', 'settings.light': '☀️ Cerah',
+    'common.start': '▶ Mulakan permainan', 'common.next': 'Soalan seterusnya →', 'common.finished': '🏁 Tamatkan permainan', 'common.loading': 'Memuatkan…',
+    'play.title': 'Sertai permainan', 'play.pin': 'PIN permainan', 'play.nick': 'Nama samaran', 'play.enter': 'Masuk ke lobi →',
+    'room.step': 'Tangga', 'room.score': 'Skor', 'host.pin': 'PIN permainan',
+  },
+  az: {
+    'nav.home': 'Ana səhifə', 'nav.games': 'Oyunlar', 'nav.settings': 'Parametrlər', 'nav.account': 'Hesabım', 'nav.teacher': 'Müəllim', 'nav.join': 'Qoşul',
+    'home.brandSub': 'TÜBİTAK · 3D bilik yarışması', 'home.h1a': 'Bilik yarışması,', 'home.h1b': '3D səhnədə',
+    'home.desc': 'Müəllim mövzu və ya sənəd əlavə edir, süni intellekt sualları hazırlayır. Şagirdlər PIN ilə lobiyə girir, personaj seçir və qüllədə, kosmik yarışda və ya qala müdafiəsində yarışır.',
+    'home.create': 'Yarışma yarat', 'home.joinPin': '6 rəqəmli PIN ilə qoşul', 'home.gallery': 'Oyun qalereyası', 'home.galleryHint': 'Oyunları sürüşdür, bəyəndiyini seç və oyna.',
+    'settings.title': 'Parametrlər', 'settings.lang': 'Dil', 'settings.theme': 'Mövzu', 'settings.dark': '🌙 Qaranlıq', 'settings.light': '☀️ İşıqlı',
+    'common.start': '▶ Oyunu başlat', 'common.next': 'Növbəti sual →', 'common.finished': '🏁 Oyunu bitir', 'common.loading': 'Yüklənir…',
+    'play.title': 'Oyuna qoşul', 'play.pin': 'Oyun PIN', 'play.nick': 'Ləqəb', 'play.enter': 'Lobiyə daxil ol →',
+    'room.step': 'Pilləkən', 'room.score': 'Xal', 'host.pin': 'Oyun PIN',
+  },
+  sw: {
+    'nav.home': 'Nyumbani', 'nav.games': 'Michezo', 'nav.settings': 'Mipangilio', 'nav.account': 'Akaunti yangu', 'nav.teacher': 'Mwalimu', 'nav.join': 'Jiunge',
+    'home.brandSub': 'TÜBİTAK · Mashindano ya maswali 3D', 'home.h1a': 'Mashindano ya maswali,', 'home.h1b': 'kwenye jukwaa la 3D',
+    'home.desc': 'Mwalimu huongeza mada au hati, na AI huandaa maswali. Wanafunzi huingia kwa PIN, huchagua mhusika na hushindana kwenye mnara, mbio za anga au ulinzi wa ngome.',
+    'home.create': 'Unda mashindano', 'home.joinPin': 'Jiunge kwa PIN ya tarakimu 6', 'home.gallery': 'Matunzio ya michezo', 'home.galleryHint': 'Sogeza uone michezo, chagua unaopenda na ucheze.',
+    'settings.title': 'Mipangilio', 'settings.lang': 'Lugha', 'settings.theme': 'Mandhari', 'settings.dark': '🌙 Giza', 'settings.light': '☀️ Mwanga',
+    'common.start': '▶ Anza mchezo', 'common.next': 'Swali linalofuata →', 'common.finished': '🏁 Maliza mchezo', 'common.loading': 'Inapakia…',
+    'play.title': 'Jiunge na mchezo', 'play.pin': 'PIN ya mchezo', 'play.nick': 'Jina la utani', 'play.enter': 'Ingia kwenye ukumbi →',
+    'room.step': 'Hatua', 'room.score': 'Alama', 'host.pin': 'PIN ya mchezo',
+  },
+};
 
 export function isLang(value: unknown): value is Lang {
-  return value === 'tr' || value === 'en' || value === 'de';
+  return typeof value === 'string' && (LANG_CODES as readonly string[]).includes(value);
 }
 
 export function getStoredLang(): Lang {
@@ -502,7 +856,9 @@ export function getStoredLang(): Lang {
 }
 
 export function applyLang(lang: Lang) {
-  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  if (typeof document === 'undefined') return;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = RTL_LANGS.includes(lang) ? 'rtl' : 'ltr';
 }
 
 export function setStoredLang(lang: Lang) {
@@ -535,7 +891,7 @@ export function useI18n() {
 
   const t = useCallback(
     (key: string, vars?: Record<string, string | number>) => {
-      let text = DICTS[lang][key] ?? tr[key] ?? key;
+      let text = DICTS[lang]?.[key] ?? en[key] ?? tr[key] ?? key;
       if (vars) {
         for (const [name, value] of Object.entries(vars)) {
           text = text.replace(`{${name}}`, String(value));

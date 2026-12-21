@@ -1,11 +1,11 @@
 'use client';
 
-import { LANG_LABELS, setStoredLang, useI18n, type Lang } from '@/lib/i18n';
+import { LANG_CODES, LANG_LABELS, setStoredLang, useI18n, type Lang } from '@/lib/i18n';
 import { useTheme } from '@/lib/theme';
 import { useGraphics } from '@/lib/graphics';
 import { useSoundEnabled } from '@/lib/sounds';
 
-/** Tema (karanlık/parlak) ve dil (TR/EN/DE) seçicileri. */
+/** Tema (karanlık/parlak) ve dil seçicileri (34 dil). */
 export function AppearanceMenu({ compact = false }: { compact?: boolean }) {
   const { theme, setTheme } = useTheme();
   const { highContrast, fpsMode, setHighContrast, setFpsMode } = useGraphics();
@@ -21,7 +21,7 @@ export function AppearanceMenu({ compact = false }: { compact?: boolean }) {
           value={lang}
           onChange={(event) => setStoredLang(event.target.value as Lang)}
         >
-          {(['tr', 'en', 'de'] as Lang[]).map((code) => (
+          {LANG_CODES.map((code) => (
             <option key={code} value={code}>
               {code.toUpperCase()}
             </option>
@@ -78,7 +78,7 @@ export function AppearanceMenu({ compact = false }: { compact?: boolean }) {
             value={lang}
             onChange={(event) => setStoredLang(event.target.value as Lang)}
           >
-            {(['tr', 'en', 'de'] as Lang[]).map((code) => (
+            {LANG_CODES.map((code) => (
               <option key={code} value={code}>
                 {LANG_LABELS[code]}
               </option>
