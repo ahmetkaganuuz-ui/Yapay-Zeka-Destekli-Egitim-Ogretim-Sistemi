@@ -12,6 +12,11 @@ const TEST_MODES: Array<{ mode: GameMode; icon: string }> = [
   { mode: 'tower', icon: '🏗️' },
   { mode: 'race', icon: '🚀' },
   { mode: 'defense', icon: '🏰' },
+  { mode: 'volcano', icon: '🌋' },
+  { mode: 'submarine', icon: '🌊' },
+  { mode: 'ice', icon: '❄️' },
+  { mode: 'cloud', icon: '☁️' },
+  { mode: 'desert', icon: '🐪' },
 ];
 
 /** Katalogdaki hazır testle anında oyun kurar, demo oyuncu ekler ve tek sekmede oynanabilir odayı açar. */

@@ -1,5 +1,14 @@
 export type Difficulty = 'easy' | 'medium' | 'hard';
-export type GameMode = 'tower' | 'race' | 'defense' | 'station';
+export type GameMode =
+  | 'tower'
+  | 'race'
+  | 'defense'
+  | 'station'
+  | 'volcano'
+  | 'submarine'
+  | 'ice'
+  | 'cloud'
+  | 'desert';
 export type SessionStatus = 'waiting' | 'active' | 'finished';
 /** Lobi görünümü: güneş sistemi keşfi veya eski klasik lobi. */
 export type LobbyStyle = 'solar' | 'classic';
@@ -250,4 +259,9 @@ export const GAME_MODE_LABELS: Record<GameMode, string> = {
   race: '3D Uzay Pist Yarışı',
   defense: '3D Kale Savunması',
   station: '🤝 Uzay İstasyonu (Takım)',
+  volcano: '🌋 3D Volkan Kaçışı',
+  submarine: '🌊 3D Denizaltı Dalışı',
+  ice: '❄️ 3D Buzul Tırmanışı',
+  cloud: '☁️ 3D Bulut Koşusu',
+  desert: '🐪 3D Çöl Kervanı',
 };

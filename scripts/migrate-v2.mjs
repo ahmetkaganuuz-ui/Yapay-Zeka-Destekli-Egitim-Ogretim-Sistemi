@@ -19,13 +19,13 @@ await sql`alter table public.quizzes drop constraint if exists quizzes_game_mode
 await sql`
   alter table public.quizzes
   add constraint quizzes_game_mode_check
-  check (game_mode in ('tower', 'race', 'defense', 'station'))
+  check (game_mode in ('tower', 'race', 'defense', 'station', 'volcano', 'submarine', 'ice', 'cloud', 'desert'))
 `;
 await sql`alter table public.game_sessions drop constraint if exists game_sessions_game_mode_check`;
 await sql`
   alter table public.game_sessions
   add constraint game_sessions_game_mode_check
-  check (game_mode in ('tower', 'race', 'defense', 'station'))
+  check (game_mode in ('tower', 'race', 'defense', 'station', 'volcano', 'submarine', 'ice', 'cloud', 'desert'))
 `;
 await sql`alter table public.players add column if not exists real_name text not null default ''`;
 await sql`alter table public.players add column if not exists answer_ms jsonb not null default '{}'::jsonb`;

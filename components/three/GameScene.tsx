@@ -8,6 +8,11 @@ import { RaceScene } from './RaceScene';
 import { DefenseScene } from './DefenseScene';
 import { PodiumScene } from './PodiumScene';
 import { StationScene } from './StationScene';
+import { VolcanoScene } from './VolcanoScene';
+import { SubmarineScene } from './SubmarineScene';
+import { IceScene } from './IceScene';
+import { CloudScene } from './CloudScene';
+import { DesertScene } from './DesertScene';
 import type { GameMode, LobbyStyle, PublicPlayer, SessionStatus, TeamState } from '@/lib/types';
 
 interface GameSceneProps {
@@ -100,6 +105,16 @@ export const GameScene = memo(function GameScene({ mode, status, lobbyStyle, pla
       return <RaceScene players={players} />;
     case 'defense':
       return <DefenseScene players={players} />;
+    case 'volcano':
+      return <VolcanoScene players={players} />;
+    case 'submarine':
+      return <SubmarineScene players={players} />;
+    case 'ice':
+      return <IceScene players={players} />;
+    case 'cloud':
+      return <CloudScene players={players} />;
+    case 'desert':
+      return <DesertScene players={players} />;
     case 'tower':
     default:
       return <TowerClimbScene players={players} />;

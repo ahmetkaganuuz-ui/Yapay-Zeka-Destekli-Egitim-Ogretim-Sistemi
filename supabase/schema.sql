@@ -36,7 +36,7 @@ create table if not exists public.quizzes (
   title text not null,
   subject text not null default 'Genel',
   difficulty text not null default 'medium' check (difficulty in ('easy', 'medium', 'hard')),
-  game_mode text not null default 'tower' check (game_mode in ('tower', 'race', 'defense', 'station')),
+  game_mode text not null default 'tower' check (game_mode in ('tower', 'race', 'defense', 'station', 'volcano', 'submarine', 'ice', 'cloud', 'desert')),
   created_at timestamptz not null default now()
 );
 
@@ -66,7 +66,7 @@ create table if not exists public.game_sessions (
   id uuid primary key default gen_random_uuid(),
   quiz_id uuid not null references public.quizzes (id) on delete cascade,
   pin_code text not null unique check (pin_code ~ '^[0-9]{6}$'),
-  game_mode text not null default 'tower' check (game_mode in ('tower', 'race', 'defense', 'station')),
+  game_mode text not null default 'tower' check (game_mode in ('tower', 'race', 'defense', 'station', 'volcano', 'submarine', 'ice', 'cloud', 'desert')),
   lobby_style text not null default 'solar' check (lobby_style in ('solar', 'classic')),
   status text not null default 'waiting' check (status in ('waiting', 'active', 'finished')),
   current_question_index integer not null default 0,

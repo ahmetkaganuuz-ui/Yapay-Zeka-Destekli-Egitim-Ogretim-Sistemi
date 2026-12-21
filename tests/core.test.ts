@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { calculateScore, mapPlayerRow } from '@/lib/scoring';
+import { assertGameMode, calculateScore, mapPlayerRow } from '@/lib/scoring';
 import {
   METEOR_MULTIPLIER,
   meteorIndexFor,
@@ -298,6 +298,14 @@ describe('oyun ilerlemesi ayrıntıları', () => {
     expect(questionSecondsFor('medium')).toBe(15);
     expect(questionSecondsFor('hard')).toBe(12);
     expect(questionSecondsFor(null)).toBe(15);
+  });
+
+  test('tüm oyun modları kabul edilir, bilinmeyen mod tower olur', () => {
+    for (const mode of ['tower', 'race', 'defense', 'station', 'volcano', 'submarine', 'ice', 'cloud', 'desert']) {
+      expect(assertGameMode(mode)).toBe(mode);
+    }
+    expect(assertGameMode('yok')).toBe('tower');
+    expect(assertGameMode(null)).toBe('tower');
   });
 
   test('kayıtlı basamak güvenli okunur ve sınırda kalır', () => {

@@ -118,8 +118,22 @@ export function assertDifficulty(value: unknown): Difficulty {
   return value === 'easy' || value === 'medium' || value === 'hard' ? value : 'medium';
 }
 
+const GAME_MODES: GameMode[] = [
+  'tower',
+  'race',
+  'defense',
+  'station',
+  'volcano',
+  'submarine',
+  'ice',
+  'cloud',
+  'desert',
+];
+
 export function assertGameMode(value: unknown): GameMode {
-  return value === 'tower' || value === 'race' || value === 'defense' || value === 'station' ? value : 'tower';
+  return typeof value === 'string' && (GAME_MODES as string[]).includes(value)
+    ? (value as GameMode)
+    : 'tower';
 }
 
 export function assertLobbyStyle(value: unknown): LobbyStyle {
