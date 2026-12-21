@@ -52,7 +52,7 @@ create table if not exists public.questions (
   image_url text,
   options jsonb not null default '[]'::jsonb,
   correct_option_index integer not null default 0 check (correct_option_index >= 0),
-  time_limit integer not null default 20 check (time_limit between 5 and 120),
+  time_limit integer not null default 20 check (time_limit between 5 and 180),
   sort_order integer not null default 0,
   created_at timestamptz not null default now()
 );

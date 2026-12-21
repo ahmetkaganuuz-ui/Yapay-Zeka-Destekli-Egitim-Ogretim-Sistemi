@@ -52,6 +52,20 @@ export function questionSecondsFor(difficulty: string | null | undefined): numbe
   return QUESTION_SECONDS_BY_DIFFICULTY.medium;
 }
 
+/** Soruya özel süre sınırları (saniye). */
+export const QUESTION_TIME_MIN = 5;
+export const QUESTION_TIME_MAX = 180;
+
+/** Sorunun kendi süresini güvenli biçimde döndürür; yoksa yedek süreyi kullanır. */
+export function questionTimeLimitFor(
+  question: { timeLimit?: number } | null | undefined,
+  fallback: number = PLAY.questionSeconds,
+): number {
+  const value = Number(question?.timeLimit);
+  if (!Number.isFinite(value) || value <= 0) return fallback;
+  return Math.min(QUESTION_TIME_MAX, Math.max(QUESTION_TIME_MIN, Math.round(value)));
+}
+
 export function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }

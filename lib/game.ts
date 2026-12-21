@@ -1,6 +1,6 @@
 import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
-import { PLAY, meteorIndexFor, progressForStep, questionSecondsFor, readStep } from '@/lib/gameplay';
+import { PLAY, meteorIndexFor, progressForStep, questionSecondsFor, questionTimeLimitFor, readStep } from '@/lib/gameplay';
 import { clearSessionCache, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
 import { buildTeams, pickWinnerTeams } from '@/lib/teams';
 import { buildTeacherReport } from '@/lib/report';
@@ -27,8 +27,8 @@ export function toPublicPlayer(player: Player) {
 }
 
 /**
- * Soruları zamanla otomatik ilerletir: her soru, testin zorluğuna göre belirlenen
- * süre kadar ekranda kalır (kolay 20, orta 15, zor 12 sn), sonra sıradaki gelir.
+ * Soruları zamanla otomatik ilerletir: her soru kendi süresi kadar ekranda kalır,
+ * sonra sıradaki gelir. Süre soruda yoksa testin zorluğuna göre yedek süre kullanılır.
  * Hesaplama mutlak olduğu için aynı anda gelen istekler aynı sonucu üretir.
  *
  * Eşzamanlı istekler aynı ilerletmeyi tetiklediğinde yazma bir kez yapılır ve
@@ -66,24 +66,31 @@ async function runAdvanceOnce(key: string, work: () => Promise<void>): Promise<v
 
 async function advanceOnSchedule(
   session: GameSession,
-  totalQuestions: number,
+  questions: Question[],
+  fallbackSeconds: number,
   store: DataStore,
-  seconds: number,
 ): Promise<GameSession> {
-  if (session.status !== 'active' || !session.questionStartedAt || totalQuestions === 0) {
+  if (session.status !== 'active' || !session.questionStartedAt || questions.length === 0) {
     return session;
   }
 
   const started = new Date(session.questionStartedAt).getTime();
   if (!Number.isFinite(started)) return session;
 
-  const perQuestionMs = seconds * 1000;
-  const due = Math.floor((Date.now() - started) / perQuestionMs);
-  if (due < 1) return session;
+  const elapsedMs = Math.max(0, Date.now() - started);
+  let index = session.currentQuestionIndex;
+  let consumedMs = 0;
+  while (index < questions.length) {
+    const seconds = questionTimeLimitFor(questions[index], fallbackSeconds);
+    const limitMs = seconds * 1000;
+    if (elapsedMs - consumedMs < limitMs) break;
+    consumedMs += limitMs;
+    index += 1;
+  }
+  if (index === session.currentQuestionIndex) return session;
 
-  const target = session.currentQuestionIndex + due;
-  const advanceKey = `${session.id}:${session.questionStartedAt}:${due}:${seconds}`;
-  if (target >= totalQuestions) {
+  const advanceKey = `${session.id}:${session.questionStartedAt}:${index}`;
+  if (index >= questions.length) {
     await runAdvanceOnce(advanceKey, async () => {
       await store.updateSession(session.id, { status: 'finished' });
       clearSessionCache(session.id);
@@ -91,15 +98,15 @@ async function advanceOnSchedule(
     return { ...session, status: 'finished' };
   }
 
-  const nextStartedAt = new Date(started + due * perQuestionMs).toISOString();
+  const nextStartedAt = new Date(started + consumedMs).toISOString();
   await runAdvanceOnce(advanceKey, async () => {
     await store.updateSession(session.id, {
-      currentQuestionIndex: target,
+      currentQuestionIndex: index,
       questionStartedAt: nextStartedAt,
     });
     clearSessionCache(session.id);
   });
-  return { ...session, currentQuestionIndex: target, questionStartedAt: nextStartedAt };
+  return { ...session, currentQuestionIndex: index, questionStartedAt: nextStartedAt };
 }
 
 /**
@@ -127,9 +134,9 @@ export async function buildGameState(
   if (!snapshot) return null;
 
   const { quiz, questions } = await getQuizBundle(store, snapshot.session.quizId);
-  // Soru süresi testin zorluğuna göre belirlenir.
-  const questionSeconds = questionSecondsFor(quiz?.difficulty);
-  const session = await advanceOnSchedule(snapshot.session, questions.length, store, questionSeconds);
+  // Her sorunun kendi süresi vardır; yoksa testin zorluğuna göre yedek süre kullanılır.
+  const fallbackSeconds = questionSecondsFor(quiz?.difficulty);
+  const session = await advanceOnSchedule(snapshot.session, questions, fallbackSeconds, store);
   // Soru ilerlese de oyuncu listesi değişmez; önbellekteki listeyi kullanabiliriz.
   const players = snapshot.players;
 
@@ -185,8 +192,8 @@ export async function buildGameState(
             text: question.questionText,
             imageUrl: question.imageUrl,
             options: question.options,
-            // Soru süresi oyun kuralından gelir: her 15 saniyede yeni soru.
-            timeLimit: questionSeconds,
+            // Süre soruya özeldir (zorluk, okuma ve hesaplama yüküne göre).
+            timeLimit: questionTimeLimitFor(question, fallbackSeconds),
             meteor: session.currentQuestionIndex === meteorIndex,
           }
         : null,
@@ -198,7 +205,7 @@ export async function buildGameState(
     winner: winnerPlayer ? toPublicPlayer(winnerPlayer) : null,
     winners: winnerPlayers.map(toPublicPlayer),
     play: {
-      questionSeconds,
+      questionSeconds: question ? questionTimeLimitFor(question, fallbackSeconds) : fallbackSeconds,
       summitSteps: PLAY.summitSteps,
       stepsPerCorrect: PLAY.stepsPerCorrect,
       fastStepBonus: PLAY.fastStepBonus,

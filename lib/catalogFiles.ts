@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Difficulty } from '@/lib/types';
 import type { CatalogQuestion, CatalogQuiz } from '@/lib/catalog';
+import { analyzeQuestionTime } from '@/lib/questionTime';
 
 /**
  * Dosya tabanlı soru bankası.
@@ -62,7 +63,13 @@ interface QuizFile {
   questions?: unknown;
 }
 
-function buildQuestion(row: unknown, quizId: string, index: number): CatalogQuestion | null {
+function buildQuestion(
+  row: unknown,
+  quizId: string,
+  index: number,
+  difficulty: Difficulty,
+  subject: string,
+): CatalogQuestion | null {
   if (!Array.isArray(row) || row.length < 5) return null;
   const [text, correct, ...others] = row.map((value) => String(value ?? '').trim());
   if (!text || !correct) return null;
@@ -74,12 +81,13 @@ function buildQuestion(row: unknown, quizId: string, index: number): CatalogQues
   const correctOptionIndex = options.indexOf(correct);
   if (correctOptionIndex < 0) return null;
 
+  const validImage = imageUrl.startsWith('/') ? imageUrl : null;
   return {
     questionText: text,
     options,
     correctOptionIndex,
-    timeLimit: 20,
-    ...(imageUrl.startsWith('/') ? { imageUrl } : {}),
+    timeLimit: analyzeQuestionTime({ text, options, difficulty, subject, imageUrl: validImage }),
+    ...(validImage ? { imageUrl: validImage } : {}),
   };
 }
 
@@ -105,7 +113,7 @@ function parseQuiz(fileName: string, raw: string): CatalogQuiz | null {
     : 'medium';
 
   const questions = (data.questions as unknown[])
-    .map((row, index) => buildQuestion(row, id, index))
+    .map((row, index) => buildQuestion(row, id, index, difficulty, subject))
     .filter((question): question is CatalogQuestion => question !== null);
 
   if (questions.length === 0) {

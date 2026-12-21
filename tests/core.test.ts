@@ -43,6 +43,8 @@ import {
   getMaarifQuiz,
   searchMaarifSummaries,
 } from '@/lib/maarifCatalog';
+import { analyzeQuestionTime } from '@/lib/questionTime';
+import { questionTimeLimitFor } from '@/lib/gameplay';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -439,5 +441,53 @@ describe('Maarif Modeli kataloğu', () => {
     const math = searchMaarifSummaries({ subject: 'Matematik', limit: 5 });
     expect(math.total).toBeGreaterThan(0);
     expect(math.quizzes.every((quiz) => quiz.subject === 'Matematik')).toBe(true);
+  });
+});
+
+describe('soru süresi analizi', () => {
+  test('aynı zorluktaki farklı sorular farklı süre alır', () => {
+    const easyShort = analyzeQuestionTime({
+      text: 'Türkiye’nin başkenti hangi ildir?',
+      options: ['Ankara', 'İstanbul', 'İzmir', 'Bursa'],
+      difficulty: 'easy',
+      subject: 'Sosyal Bilgiler',
+    });
+    const easyLong = analyzeQuestionTime({
+      text: 'Bir sınıfta öğrenciler her gün düzenli olarak kitap okumakta ve okudukları kitapları arkadaşlarına anlatmaktadır. Bu davranışın öğrencilere kazandırdığı en önemli özellik hangisidir?',
+      options: ['Okuma alışkanlığı kazanmak', 'Hızlı yazı yazmak', 'Yüksek sesle konuşmak', 'Ezber yapmak'],
+      difficulty: 'easy',
+      subject: 'Türkçe',
+    });
+    expect(easyShort).not.toBe(easyLong);
+    expect(easyLong).toBeGreaterThan(easyShort);
+
+    const hardNumeric = analyzeQuestionTime({
+      text: 'Kısa kenarı 12 cm, uzun kenarı 18 cm olan dikdörtgenin alanı 3 katına çıkarılırsa yeni alan kaç cm² olur?',
+      options: ['648', '216', '432', '324'],
+      difficulty: 'hard',
+      subject: 'Matematik',
+    });
+    expect(hardNumeric).toBeGreaterThan(easyShort);
+  });
+
+  test('süre 5-180 saniye aralığında kalır ve katalogda çeşitlilik vardır', () => {
+    expect(analyzeQuestionTime({ text: '', options: [], difficulty: 'easy' })).toBeGreaterThanOrEqual(5);
+    const longText = Array.from({ length: 300 }, () => 'değerlendirme').join(' ');
+    const longTime = analyzeQuestionTime({ text: longText, options: ['a', 'b', 'c', 'd'], difficulty: 'hard' });
+    expect(longTime).toBeLessThanOrEqual(180);
+    expect(longTime).toBeGreaterThanOrEqual(5);
+    expect(questionTimeLimitFor({ timeLimit: 300 }, 15)).toBe(180);
+    expect(questionTimeLimitFor({ timeLimit: 1 }, 15)).toBe(5);
+    expect(questionTimeLimitFor(null, 15)).toBe(15);
+
+    const times = CATALOG.flatMap((quiz) => quiz.questions.map((question) => question.timeLimit));
+    expect(times.every((time) => time >= 5 && time <= 180)).toBe(true);
+    expect(new Set(times).size).toBeGreaterThan(15);
+
+    const sampleTimes = MAARIF_TOPICS.slice(0, 25).map(
+      (topic) => getMaarifQuiz(`maarif-${topic.id}-1`)!.questions[0].timeLimit,
+    );
+    expect(sampleTimes.every((time) => time >= 5 && time <= 180)).toBe(true);
+    expect(new Set(sampleTimes).size).toBeGreaterThan(3);
   });
 });

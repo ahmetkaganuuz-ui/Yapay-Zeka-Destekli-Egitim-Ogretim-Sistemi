@@ -583,7 +583,7 @@ export default function TeacherPage() {
                   value={questions[0]?.timeLimit ?? 20}
                   onChange={(event) =>
                     setQuestions((prev) =>
-                      prev.map((q) => ({ ...q, timeLimit: Math.min(120, Math.max(5, Number(event.target.value))) })),
+                      prev.map((q) => ({ ...q, timeLimit: Math.min(180, Math.max(5, Number(event.target.value))) })),
                     )
                   }
                 />

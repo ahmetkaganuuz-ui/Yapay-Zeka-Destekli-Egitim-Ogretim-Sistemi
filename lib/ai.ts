@@ -1,4 +1,5 @@
 import type { Difficulty, GameMode } from '@/lib/types';
+import { analyzeQuestionTime } from '@/lib/questionTime';
 
 /**
  * OpenAI uyumlu herhangi bir sağlayıcıyla konuşan ince istemci.
@@ -183,11 +184,17 @@ export async function generateQuestions(input: GenerateQuestionsInput): Promise<
       : [];
     while (options.length < 4) options.push(`Seçenek ${options.length + 1}`);
     const idx = Number(raw.correctOptionIndex);
+    const questionText = String(raw.questionText ?? 'Soru');
     return {
-      questionText: String(raw.questionText ?? 'Soru'),
+      questionText,
       options,
       correctOptionIndex: Number.isInteger(idx) && idx >= 0 && idx < 4 ? idx : 0,
-      timeLimit: Math.min(60, Math.max(10, Number(raw.timeLimit) || 20)),
+      timeLimit: analyzeQuestionTime({
+        text: questionText,
+        options,
+        difficulty: input.difficulty,
+        subject: input.subject,
+      }),
       imagePrompt: typeof raw.imagePrompt === 'string' ? raw.imagePrompt : undefined,
     };
   });

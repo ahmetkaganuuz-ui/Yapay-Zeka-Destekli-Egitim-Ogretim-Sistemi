@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
       imageUrl: q.imageUrl ? String(q.imageUrl) : null,
       options,
       correctOptionIndex: correct,
-      timeLimit: Math.min(120, Math.max(5, Number(q.timeLimit) || 20)),
+      timeLimit: Math.min(180, Math.max(5, Number(q.timeLimit) || 20)),
     };
   });
 

@@ -27,6 +27,12 @@ await sql`
   add constraint game_sessions_game_mode_check
   check (game_mode in ('tower', 'race', 'defense', 'station', 'volcano', 'submarine', 'ice', 'cloud', 'desert'))
 `;
+await sql`alter table public.questions drop constraint if exists questions_time_limit_check`;
+await sql`
+  alter table public.questions
+  add constraint questions_time_limit_check
+  check (time_limit between 5 and 180)
+`;
 await sql`alter table public.players add column if not exists real_name text not null default ''`;
 await sql`alter table public.players add column if not exists answer_ms jsonb not null default '{}'::jsonb`;
 await sql`alter table public.game_sessions add column if not exists lobby_style text not null default 'solar'`;

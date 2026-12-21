@@ -1,6 +1,7 @@
 import type { Difficulty } from '@/lib/types';
 import { loadFileQuizzes } from '@/lib/catalogFiles';
 import { findMaarifQuizForQuery, getMaarifQuiz } from '@/lib/maarifCatalog';
+import { analyzeQuestionTime } from '@/lib/questionTime';
 
 /**
  * Yerel oyun kütüphanesi.
@@ -121,17 +122,20 @@ function curated(
   subject: string,
   difficulty: Difficulty,
   rows: CuratedRow[],
-  timeLimit = 20,
+  _timeLimit = 20,
 ): CatalogQuiz {
   return {
     id,
     title,
     subject,
     difficulty,
-    questions: rows.map(([text, correct, w1, w2, w3], index) => ({
-      ...question(text, correct, [w1, w2, w3], `${id}-${index}`),
-      timeLimit,
-    })),
+    questions: rows.map(([text, correct, w1, w2, w3], index) => {
+      const built = question(text, correct, [w1, w2, w3], `${id}-${index}`);
+      return {
+        ...built,
+        timeLimit: analyzeQuestionTime({ text, options: built.options, difficulty, subject }),
+      };
+    }),
   };
 }
 
@@ -837,7 +841,15 @@ const math = (id: string, title: string, questions: CatalogQuestion[], difficult
   title,
   subject: 'Matematik',
   difficulty,
-  questions,
+  questions: questions.map((item) => ({
+    ...item,
+    timeLimit: analyzeQuestionTime({
+      text: item.questionText,
+      options: item.options,
+      difficulty,
+      subject: 'Matematik',
+    }),
+  })),
 });
 
 function multiplicationQuizzes(): CatalogQuiz[] {

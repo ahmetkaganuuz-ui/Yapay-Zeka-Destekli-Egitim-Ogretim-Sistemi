@@ -16,6 +16,7 @@ import {
   meteorIndexFor,
   progressForStep,
   questionSecondsFor,
+  questionTimeLimitFor,
   readStep,
   rewardForCorrect,
   stepPosition,
@@ -254,7 +255,7 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
       }
 
       const now = Date.now();
-      const limitSec = questionSecondsFor(quiz?.difficulty);
+      const limitSec = questionTimeLimitFor(question, questionSecondsFor(quiz?.difficulty));
       const startedAt = session.questionStartedAt ? new Date(session.questionStartedAt).getTime() : now;
       const elapsedMs = Math.max(0, now - startedAt);
       const graceMs = 1200;

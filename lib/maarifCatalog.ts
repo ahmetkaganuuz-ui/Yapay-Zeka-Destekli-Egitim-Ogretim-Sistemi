@@ -1,6 +1,7 @@
 import { loadFileQuizzes } from '@/lib/catalogFiles';
 import type { CatalogQuestion, CatalogQuiz } from '@/lib/catalog';
 import type { Difficulty } from '@/lib/types';
+import { analyzeQuestionTime } from '@/lib/questionTime';
 import { MAARIF_TOPICS, type FactRow, type MaarifGen, type MaarifTopicDef } from '@/lib/maarifTopics';
 
 /**
@@ -557,7 +558,15 @@ function buildQuiz(topic: MaarifTopicDef, testNo: number): CatalogQuiz {
     title: `${topic.name} · Test ${testNo}`,
     subject: topic.subject,
     difficulty: topic.difficulty as Difficulty,
-    questions,
+    questions: questions.map((question) => ({
+      ...question,
+      timeLimit: analyzeQuestionTime({
+        text: question.questionText,
+        options: question.options,
+        difficulty: topic.difficulty,
+        subject: topic.subject,
+      }),
+    })),
   };
 }
 
