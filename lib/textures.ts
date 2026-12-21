@@ -202,6 +202,224 @@ export function grassTexture(base = '#123a2a', accent = '#1f6b48', repeat = 3): 
   return texture;
 }
 
+/** Kaya / dağ dokusu: koyu zemin üzerinde benekler ve çatlak çizgileri. */
+export function rockTexture(base: string, accent: string, repeat = 2): THREE.CanvasTexture | null {
+  const key = `rock:${base}:${accent}:${repeat}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const canvas = makeCanvas(256, 256);
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 256, 256);
+
+  for (let i = 0; i < 140; i += 1) {
+    const x = Math.random() * 256;
+    const y = Math.random() * 256;
+    const r = 4 + Math.random() * 18;
+    ctx.globalAlpha = 0.08 + Math.random() * 0.14;
+    ctx.fillStyle = Math.random() > 0.5 ? accent : '#000000';
+    for (const ox of [0, -256, 256]) {
+      for (const oy of [0, -256, 256]) {
+        ctx.beginPath();
+        ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  ctx.globalAlpha = 0.35;
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 14; i += 1) {
+    let x = Math.random() * 256;
+    let y = Math.random() * 256;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    for (let s = 0; s < 5; s += 1) {
+      x += (Math.random() - 0.5) * 60;
+      y += (Math.random() - 0.5) * 60;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  const texture = finish(canvas, repeat, repeat);
+  cache.set(key, texture);
+  return texture;
+}
+
+/** Lav dokusu: koyu kabuk lekeleri üzerinde parlayan çatlaklar. */
+export function lavaTexture(base = '#3a0d05', accent = '#ff7a18', repeat = 4): THREE.CanvasTexture | null {
+  const key = `lava:${base}:${accent}:${repeat}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const canvas = makeCanvas(256, 256);
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 256, 256);
+
+  // koyu soğumuş kabuk adaları
+  for (let i = 0; i < 60; i += 1) {
+    const x = Math.random() * 256;
+    const y = Math.random() * 256;
+    const r = 8 + Math.random() * 16;
+    ctx.globalAlpha = 0.75;
+    ctx.fillStyle = i % 3 === 0 ? '#1a0703' : '#2a0b05';
+    for (const ox of [0, -256, 256]) {
+      for (const oy of [0, -256, 256]) {
+        ctx.beginPath();
+        ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // parlayan çatlak ağı
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 22; i += 1) {
+    let x = Math.random() * 256;
+    let y = Math.random() * 256;
+    ctx.strokeStyle = i % 2 ? accent : '#ffb020';
+    ctx.lineWidth = 1.5 + Math.random() * 2;
+    ctx.globalAlpha = 0.55 + Math.random() * 0.4;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    for (let s = 0; s < 4; s += 1) {
+      x += (Math.random() - 0.5) * 70;
+      y += (Math.random() - 0.5) * 70;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  const texture = finish(canvas, repeat, repeat);
+  cache.set(key, texture);
+  return texture;
+}
+
+/** Kar / buz dokusu: açık zemin üzerinde parıltı benekleri. */
+export function snowTexture(base = '#e8f6ff', accent = '#ffffff', repeat = 4): THREE.CanvasTexture | null {
+  const key = `snow:${base}:${accent}:${repeat}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const canvas = makeCanvas(256, 256);
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 256, 256);
+
+  for (let i = 0; i < 120; i += 1) {
+    const x = Math.random() * 256;
+    const y = Math.random() * 256;
+    const r = 6 + Math.random() * 20;
+    ctx.globalAlpha = 0.18;
+    ctx.fillStyle = i % 3 === 0 ? accent : '#bfe9ff';
+    for (const ox of [0, -256, 256]) {
+      for (const oy of [0, -256, 256]) {
+        ctx.beginPath();
+        ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  ctx.globalAlpha = 0.85;
+  ctx.fillStyle = accent;
+  for (let i = 0; i < 160; i += 1) {
+    const x = Math.random() * 256;
+    const y = Math.random() * 256;
+    ctx.fillRect(x, y, 2, 2);
+  }
+  ctx.globalAlpha = 1;
+
+  const texture = finish(canvas, repeat, repeat);
+  cache.set(key, texture);
+  return texture;
+}
+
+/** Kum dokusu: kum taneleri ve rüzgâr dalgaları. */
+export function sandTexture(base = '#c98b3a', accent = '#e0a654', repeat = 4): THREE.CanvasTexture | null {
+  const key = `sand:${base}:${accent}:${repeat}`;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const canvas = makeCanvas(256, 256);
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 256, 256);
+
+  for (let i = 0; i < 600; i += 1) {
+    ctx.fillStyle = Math.random() > 0.5 ? accent : '#a86f29';
+    ctx.globalAlpha = Math.random() * 0.35;
+    ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+  }
+
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 3;
+  ctx.globalAlpha = 0.3;
+  for (let row = 0; row < 6; row += 1) {
+    const y = row * 42 + 20;
+    ctx.beginPath();
+    for (let x = 0; x <= 256; x += 8) {
+      const wy = y + Math.sin((x / 256) * Math.PI * 2 + row * 1.3) * 6;
+      if (x === 0) ctx.moveTo(x, wy);
+      else ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  const texture = finish(canvas, repeat, repeat);
+  cache.set(key, texture);
+  return texture;
+}
+
+/** Gökyüzü dokusu: mavi gradyan üzerinde yumuşak bulutlar (Bulut Koşusu için). */
+export function cloudSkyTexture(): THREE.CanvasTexture | null {
+  const key = 'cloud-sky';
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const canvas = makeCanvas(512, 512);
+  if (!canvas) return null;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, 512);
+  gradient.addColorStop(0, '#3f7fe0');
+  gradient.addColorStop(0.55, '#7fb4f2');
+  gradient.addColorStop(1, '#d8ecff');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 512, 512);
+
+  for (let i = 0; i < 26; i += 1) {
+    const x = Math.random() * 512;
+    const y = 120 + Math.random() * 320;
+    const r = 26 + Math.random() * 46;
+    for (const ox of [0, -512, 512]) {
+      const glow = ctx.createRadialGradient(x + ox, y, 0, x + ox, y, r);
+      glow.addColorStop(0, 'rgba(255,255,255,0.85)');
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(x + ox - r, y - r, r * 2, r * 2);
+    }
+  }
+
+  const texture = finish(canvas, 1, 1);
+  cache.set(key, texture);
+  return texture;
+}
+
 /** Karakter gövdesi için yumuşak çizgili desen. */
 export function characterTexture(color: string, accent: string): THREE.CanvasTexture | null {
   const key = `char:${color}:${accent}`;

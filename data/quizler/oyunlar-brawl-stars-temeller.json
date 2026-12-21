@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-brawl-stars-temeller",
+  "title": "Brawl Stars: Temeller",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Brawl Stars oyununu yapan şirket hangisidir?", "Supercell", "Epic Games", "Mojang", "Valve"],
+    ["Brawl Stars'ta brawler'ları yükseltmek için ne toplanır?", "Güç Puanları", "Elmas", "Zümrüt", "Redstone"],
+    ["Brawl Stars'ta oyuncunun sıralamasını gösteren şey nedir?", "Kupalar", "Altınlar", "Seviyeler", "Yıldızlar"],
+    ["Brawl Stars'ta sezonluk ödülleri açmak için hangi sistem kullanılır?", "Brawl Pass", "Battle Pass", "Koleksiyon", "Sıralama"],
+    ["Brawl Stars'ta çoğu oyun modu kaç kişilik takımlarla oynanır?", "3'e 3", "1'e 1", "5'e 5", "2'ye 2"]
+  ]
+}

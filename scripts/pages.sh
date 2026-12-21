@@ -25,7 +25,7 @@ cat > "$TMP/index.html" <<HTML
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yörünge — 3D Güneş Sistemi Bilgi Yarışması</title>
+<title>Yörünge — 3D Bilgi Yarışması</title>
 <meta http-equiv="refresh" content="0; url=$URL">
 <style>
   body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
@@ -39,7 +39,7 @@ cat > "$TMP/index.html" <<HTML
 </head>
 <body>
   <h1>YÖRÜNGE</h1>
-  <p>TÜBİTAK 3D Güneş Sistemi Bilgi Yarışması</p>
+  <p>TÜBİTAK 3D Bilgi Yarışması</p>
   <a href="$URL">Oyuna gir →</a>
   <p style="font-size:12px;opacity:.6">Yönlendirilmiyorsan yukarıdaki düğmeye bas.</p>
   <script>location.replace("$URL");</script>

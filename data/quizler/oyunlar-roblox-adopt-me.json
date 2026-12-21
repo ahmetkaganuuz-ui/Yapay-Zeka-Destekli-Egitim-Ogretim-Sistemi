@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-roblox-adopt-me",
+  "title": "Roblox: Adopt Me!",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Adopt Me! oyununda yumurtaları ne yapar?", "Evcil hayvan çıkarır", "Yemek pişirir", "Ev inşa eder", "Araba üretir"],
+    ["Adopt Me!'de evcil hayvanlar nasıl büyür?", "Zamanla yaşlanarak", "Su içerek", "Para harcamadan", "Uyuyarak"],
+    ["Adopt Me!'de oyuncular arasında yapılan en yaygın işlem nedir?", "Evcil hayvan takası", "Araba yarışı", "Mağara kazma", "Kule tırmanma"],
+    ["Adopt Me!'de evcil hayvanları beslemek için ne kullanılır?", "Evcil hayvan yemi", "Elmas kazma", "Redstone", "Balık ağı"],
+    ["Adopt Me! hangi platformdaki oyunlar arasındadır?", "Roblox", "Minecraft", "Fortnite", "Among Us"]
+  ]
+}

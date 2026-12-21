@@ -6,7 +6,7 @@ import { Html, Sparkles } from '@react-three/drei';
 import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
-import { grassTexture, waveTexture } from '@/lib/textures';
+import { sandTexture, waveTexture } from '@/lib/textures';
 import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
 
@@ -83,7 +83,7 @@ function Traveler({
 export function DesertScene({ players }: { players: PublicPlayer[] }) {
   const laneWidth = 1.45;
   const totalWidth = Math.max(4, players.length * laneWidth);
-  const sand = useMemo(() => grassTexture('#c98b3a', '#e0a654', 4), []);
+  const sand = useMemo(() => sandTexture('#c98b3a', '#e0a654', 4), []);
   const water = useMemo(() => waveTexture('#0d6b7a', '#2de2ff', 4), []);
   const fps = useFpsMode();
 

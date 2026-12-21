@@ -6,7 +6,7 @@ import { Html, Sparkles } from '@react-three/drei';
 import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
-import { panelTexture, waveTexture } from '@/lib/textures';
+import { rockTexture, waveTexture } from '@/lib/textures';
 import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
 
@@ -104,7 +104,7 @@ export function SubmarineScene({ players }: { players: PublicPlayer[] }) {
   const laneWidth = 1.6;
   const totalWidth = Math.max(4, players.length * laneWidth);
   const sea = useMemo(() => waveTexture('#06203a', '#2de2ff', 6), []);
-  const floor = useMemo(() => panelTexture('#0a2a3a', '#1f6b6b', 3), []);
+  const floor = useMemo(() => rockTexture('#0a2a3a', '#1f8f8f', 4), []);
   const fps = useFpsMode();
 
   return (

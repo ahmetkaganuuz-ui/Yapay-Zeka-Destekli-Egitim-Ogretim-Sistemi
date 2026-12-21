@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-counter-strike",
+  "title": "Counter-Strike: Temel Bilgiler",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Counter-Strike oyunlarını yapan şirket hangisidir?", "Valve", "Riot Games", "Epic Games", "Blizzard"],
+    ["Counter-Strike'da iki takımın adı nedir?", "Teröristler ve Anti-Teröristler", "Kırmızılar ve Maviler", "Saldıranlar ve Savunanlar", "Avcılar ve Kaçaklar"],
+    ["Bombalı senaryoda saldıran takım ne taşır?", "C4 bombası", "Bayrak", "Hazine sandığı", "Anahtar"],
+    ["Anti-Teröristler bombayı daha hızlı etkisiz hale getirmek için ne alır?", "Telli kesici (kit)", "Kalkan", "Kask", "El bombası"],
+    ["Counter-Strike'ın güncel sürümü hangisidir?", "Counter-Strike 2", "Counter-Strike 1.6", "Counter-Strike Source", "Counter-Strike 3"]
+  ]
+}

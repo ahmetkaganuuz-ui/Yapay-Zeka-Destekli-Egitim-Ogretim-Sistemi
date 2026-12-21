@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-minecraft-nether-end",
+  "title": "Minecraft: Nether ve End",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Nether'a geçmek için hangi blok inşa edilir?", "Obsidyen çerçeve", "Elmas blok", "Taş duvar", "Demir kapı"],
+    ["Nether portalinin içini ne ile yakmak gerekir?", "Çakmak taşı ve çelik", "Meşale", "Kıvılcım iksiri", "Su kovası"],
+    ["Nether'da yaşayan ünlü yaratık hangisidir?", "Ghast", "Creeper", "Enderman", "Köylü"],
+    ["Ender Ejderi'nin yaşadığı boyut hangisidir?", "End", "Nether", "Aether", "Ay"],
+    ["Ejderhayı yendikten sonra açılan yumurtaya ne denir?", "Ejderha yumurtası", "Altın yumurta", "Zümrüt yumurta", "Kırmızı yumurta"]
+  ]
+}

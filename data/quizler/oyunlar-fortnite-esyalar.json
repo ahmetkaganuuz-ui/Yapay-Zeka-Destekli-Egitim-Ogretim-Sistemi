@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-fortnite-esyalar",
+  "title": "Fortnite: Eşyalar ve Yapılar",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Fortnite'ta oyun içi para birimi nedir?", "V-Bucks", "Robux", "Elmas", "Zümrüt"],
+    ["Fortnite'ta eşya toplamak için kullanılan temel alet hangisidir?", "Kazma", "Kılıç", "Yay", "Kalkan"],
+    ["Fortnite'ta silahın nadirliğini gösteren en yüksek renk hangisidir?", "Altın", "Mor", "Mavi", "Yeşil"],
+    ["Fortnite'ta sezonluk görevleri tamamlayınca hangi sistem ilerler?", "Battle Pass", "Brawl Pass", "Kupa Yolu", "Sıralama"],
+    ["Fortnite'ta maçın sonunda kalan oyuncu sayısı kaçtır?", "1", "2", "5", "10"]
+  ]
+}

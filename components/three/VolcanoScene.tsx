@@ -6,7 +6,7 @@ import { Html, Sparkles } from '@react-three/drei';
 import type { Mesh } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
-import { panelTexture, waveTexture } from '@/lib/textures';
+import { lavaTexture, rockTexture } from '@/lib/textures';
 import { PLAY } from '@/lib/gameplay';
 import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
@@ -52,8 +52,8 @@ function LavaGlow() {
  */
 export function VolcanoScene({ players }: { players: PublicPlayer[] }) {
   const sorted = [...players].sort((a, b) => b.progress - a.progress);
-  const lava = useMemo(() => waveTexture('#3a0d05', '#ff7a18', 6), []);
-  const rock = useMemo(() => panelTexture('#2a1a18', '#ff7a18', 2), []);
+  const lava = useMemo(() => lavaTexture('#3a0d05', '#ff7a18', 3), []);
+  const rock = useMemo(() => rockTexture('#2a1a18', '#ff7a18', 3), []);
   const fps = useFpsMode();
 
   return (

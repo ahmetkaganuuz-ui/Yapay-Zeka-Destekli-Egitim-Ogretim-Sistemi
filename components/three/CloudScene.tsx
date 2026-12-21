@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { Group } from 'three';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
-import { starTexture } from '@/lib/textures';
+import { cloudSkyTexture } from '@/lib/textures';
 import { PLAY } from '@/lib/gameplay';
 import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
@@ -67,7 +67,7 @@ function GoalStar() {
  */
 export function CloudScene({ players }: { players: PublicPlayer[] }) {
   const sorted = [...players].sort((a, b) => b.progress - a.progress);
-  const sky = useMemo(() => starTexture(), []);
+  const sky = useMemo(() => cloudSkyTexture(), []);
   const fps = useFpsMode();
 
   return (

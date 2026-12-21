@@ -1,4 +1,4 @@
-# Yörünge — 3D Güneş Sistemi Bilgi Yarışması
+# Yörünge — 3D Bilgi Yarışması
 
 ## 🚀 Siteyi kullan: <https://yorunge-mu.vercel.app>
 

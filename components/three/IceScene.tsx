@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { Html, Sparkles } from '@react-three/drei';
 import { SkinCharacter } from './SkinCharacter';
 import { SceneCanvas } from './SceneCanvas';
-import { panelTexture, waveTexture } from '@/lib/textures';
+import { rockTexture, snowTexture } from '@/lib/textures';
 import { PLAY } from '@/lib/gameplay';
 import { useFpsMode } from '@/lib/graphics';
 import type { PublicPlayer } from '@/lib/types';
@@ -27,8 +27,8 @@ function iceStep(index: number): [number, number, number] {
  */
 export function IceScene({ players }: { players: PublicPlayer[] }) {
   const sorted = [...players].sort((a, b) => b.progress - a.progress);
-  const ice = useMemo(() => panelTexture('#123a5c', '#9ff3ff', 2), []);
-  const snow = useMemo(() => waveTexture('#e8f6ff', '#9ff3ff', 4), []);
+  const ice = useMemo(() => rockTexture('#123a5c', '#9ff3ff', 3), []);
+  const snow = useMemo(() => snowTexture('#e8f6ff', '#ffffff', 4), []);
   const fps = useFpsMode();
 
   return (

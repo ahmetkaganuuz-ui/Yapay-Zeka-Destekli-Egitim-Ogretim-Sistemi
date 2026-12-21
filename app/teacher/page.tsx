@@ -475,7 +475,7 @@ export default function TeacherPage() {
                 className="input"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="Güneş Sistemi Bilgi Yarışması"
+                placeholder="Genel Bilgi Yarışması"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">

@@ -3,7 +3,7 @@ import './globals.css';
 import { ErrorMonitor } from '@/components/ErrorMonitor';
 
 export const metadata: Metadata = {
-  title: 'Yörünge — 3D Güneş Sistemi Bilgi Yarışması',
+  title: 'Yörünge — 3D Bilgi Yarışması',
   description:
     'Öğretmenlerin yapay zekâ ile saniyeler içinde yarışma hazırladığı, öğrencilerin 3D karakterlerle yarıştığı bilgi platformu.',
 };

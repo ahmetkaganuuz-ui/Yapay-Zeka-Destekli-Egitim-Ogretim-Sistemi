@@ -1,12 +1,14 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { startDemoGame } from '@/lib/demoGame';
 import { useI18n } from '@/lib/i18n';
 import type { GameMode } from '@/lib/types';
 
 const TEST_QUIZ_ID = 'gunes-sistemi';
+/** Kart şeridinin her saniye sağa kaydırılma süresi. */
+const AUTO_SCROLL_MS = 1000;
 
 interface ModeCard {
   mode: GameMode;
@@ -34,8 +36,26 @@ export function ModeGallery() {
   const { t } = useI18n();
   const router = useRouter();
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
   const [busyMode, setBusyMode] = useState<GameMode | null>(null);
   const [error, setError] = useState(false);
+
+  // Şeridi her saniyede bir karta sağa kaydır; sona gelince başa döner.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      const el = scrollerRef.current;
+      if (!el || pausedRef.current) return;
+      const maxLeft = el.scrollWidth - el.clientWidth;
+      if (maxLeft <= 4) return;
+      const firstCard = el.firstElementChild as HTMLElement | null;
+      const step = firstCard ? firstCard.offsetWidth + 16 : 210;
+      const next = el.scrollLeft >= maxLeft - 8 ? 0 : Math.min(maxLeft, el.scrollLeft + step);
+      el.scrollTo({ left: next, behavior: 'smooth' });
+    }, AUTO_SCROLL_MS);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const scrollBy = useCallback((direction: 1 | -1) => {
     const el = scrollerRef.current;
@@ -93,6 +113,18 @@ export function ModeGallery() {
 
       <div
         ref={scrollerRef}
+        onPointerEnter={() => {
+          pausedRef.current = true;
+        }}
+        onPointerLeave={() => {
+          pausedRef.current = false;
+        }}
+        onTouchStart={() => {
+          pausedRef.current = true;
+        }}
+        onTouchEnd={() => {
+          pausedRef.current = false;
+        }}
         className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 pr-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         {MODE_CARDS.map((item) => {
