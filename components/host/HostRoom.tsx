@@ -65,16 +65,16 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
         });
         const payload = await readJson<{ error?: string }>(response);
         if (!response.ok) {
-          throw new Error(payload?.error ?? `İşlem başarısız (HTTP ${response.status}).`);
+          throw new Error(payload?.error ?? t('host.failHttp', { status: response.status }));
         }
         await refresh();
       } catch (err) {
-        setActionError(err instanceof Error ? err.message : 'İşlem başarısız.');
+        setActionError(err instanceof Error ? err.message : t('host.actionFail'));
       } finally {
         setBusy(false);
       }
     },
-    [pin, hostToken, refresh],
+    [pin, hostToken, refresh, t],
   );
 
   if (error && !state) {
@@ -100,13 +100,19 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
   const winnerTeams = state.winnerTeams ?? (state.winnerTeam ? [state.winnerTeam] : []);
   const resultLine =
     winnerTeams.length > 1
-      ? `🤝 Berabere: ${winnerTeams.map((team) => team.name).join(', ')} · ${winnerTeams[0].score} puan`
+      ? t('host.tieLine', {
+          names: winnerTeams.map((team) => team.name).join(', '),
+          score: winnerTeams[0].score,
+        })
       : winnerTeams.length === 1
-        ? `🏆 Kazanan takım: ${winnerTeams[0].name} · ${winnerTeams[0].score} puan`
+        ? t('host.winnerTeam', { name: winnerTeams[0].name, score: winnerTeams[0].score })
         : winners.length > 1
-          ? `🤝 Berabere: ${winners.map((w) => w.nickname).join(', ')} · ${winners[0].score} puan`
+          ? t('host.tieLine', {
+              names: winners.map((w) => w.nickname).join(', '),
+              score: winners[0].score,
+            })
           : winners.length === 1
-            ? `🏆 Kazanan: ${winners[0].nickname} · ${winners[0].score} puan`
+            ? t('host.winnerLine', { name: winners[0].nickname, score: winners[0].score })
             : null;
 
   return (
@@ -136,7 +142,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
 
       {(!online || error) && (
         <p className="mt-4 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3 text-xs font-semibold text-neon-amber">
-          ⚠️ {online ? 'Sunucuya ulaşılamıyor, tekrar deneniyor…' : 'İnternet bağlantısı koptu. Bağlantı dönünce ekran kendini yeniler.'}
+          ⚠️ {online ? t('host.offline') : t('host.noInternet')}
         </p>
       )}
 
@@ -169,7 +175,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
               </p>
               {session.totalQuestions >= 2 && (
                 <p className="mt-2 rounded-lg border border-neon-amber/30 bg-neon-amber/10 px-3 py-2 text-[11px] font-semibold text-neon-amber">
-                  ☄️ Bu oyunda rastgele bir soru meteor sorusu: doğru cevabı 2 kat puan kazandırır.
+                  {t('host.meteorNote')}
                 </p>
               )}
               <button
@@ -241,7 +247,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                   </span>
                   {question.meteor && (
                     <span className="rounded-full border border-neon-amber/60 bg-neon-amber/15 px-2.5 py-0.5 text-[11px] font-black text-neon-amber">
-                      ☄️ Meteor sorusu · 2× puan
+                      {t('host.meteorQuestion')}
                     </span>
                   )}
                 </div>
@@ -258,7 +264,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={question.imageUrl}
-                  alt="Soru görseli"
+                  alt={t('host.imageAlt')}
                   className="mx-auto mt-3 max-h-64 w-auto max-w-full rounded-xl border border-white/10 bg-white p-1 object-contain"
                 />
               )}
@@ -323,7 +329,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                       {team.name}
                     </span>
                     <span className="text-[11px] font-semibold" style={{ color: team.color }}>
-                      {team.modules} modül · {team.score}
+                      {t('host.modules', { n: team.modules })} · {team.score}
                     </span>
                   </li>
                 ))}
@@ -371,37 +377,46 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
             {winnerTeams.length > 1 && (
               <div className="mb-4 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-4">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-neon-amber">
-                  🤝 Berabere kalan takımlar
+                  {t('host.tieTeams')}
                 </p>
                 <p className="mt-0.5 text-lg font-black text-white">
                   {winnerTeams.map((team) => team.name).join(' · ')}
                 </p>
                 <p className="text-[11px] font-semibold text-neon-amber">
-                  {winnerTeams[0].score} takım puanı · {winnerTeams[0].modules} modül · berabere
+                  {t('host.teamPoints', {
+                    score: winnerTeams[0].score,
+                    modules: winnerTeams[0].modules,
+                  })}
                 </p>
               </div>
             )}
             {winnerTeams.length === 1 && (
               <div className="mb-4 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-4">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-neon-amber">
-                  🏆 Kazanan takım
+                  {t('host.teamWinner')}
                 </p>
                 <p className="mt-0.5 text-lg font-black text-white">
-                  {winnerTeams[0].name} · {winnerTeams[0].modules} modül
+                  {t('host.winnerTeamLine', {
+                    name: winnerTeams[0].name,
+                    n: winnerTeams[0].modules,
+                  })}
                 </p>
                 <p className="text-[11px] font-semibold text-neon-amber">
-                  {winnerTeams[0].score} takım puanı · {winnerTeams[0].correctCount} doğru cevap
+                  {t('host.teamPointsCorrect', {
+                    score: winnerTeams[0].score,
+                    correct: winnerTeams[0].correctCount,
+                  })}
                 </p>
               </div>
             )}
             {winners.length > 1 && (
               <div className="mb-4 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-4">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-neon-amber">
-                  🤝 Berabere · {winners.length} oyuncu aynı puanda
+                  {t('host.tieMany', { n: winners.length })}
                 </p>
                 <p className="mt-0.5 text-lg font-black text-white">
                   {winners.slice(0, 20).map((w) => w.nickname).join(' · ')}
-                  {winners.length > 20 ? ` +${winners.length - 20} oyuncu` : ''}
+                  {winners.length > 20 ? t('host.morePlayers', { n: winners.length - 20 }) : ''}
                 </p>
                 <p className="text-[11px] text-white/55">
                   {winners[0].score} {t('room.score')} · {winners[0].step}/{state.play.summitSteps}{' '}

@@ -87,16 +87,16 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
         });
         const payload = await readJson<{ error?: string }>(response);
         if (!response.ok) {
-          throw new Error(payload?.error ?? `İşlem başarısız (HTTP ${response.status}).`);
+          throw new Error(payload?.error ?? t('room.hostFail', { status: response.status }));
         }
         await refresh();
       } catch (err) {
-        setHostError(err instanceof Error ? err.message : 'İşlem başarısız.');
+        setHostError(err instanceof Error ? err.message : t('room.hostFailShort'));
       } finally {
         setHostBusy(false);
       }
     },
-    [pin, hostToken, hostBusy, refresh],
+    [pin, hostToken, hostBusy, refresh, t],
   );
 
   const question = state?.session.question ?? null;
@@ -137,7 +137,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             });
             const parsed = await readJson<AnswerResult & { error?: string }>(response);
             if (!response.ok || !parsed) {
-              const message = parsed?.error ?? `Cevap gönderilemedi (HTTP ${response.status}).`;
+              const message = parsed?.error ?? t('room.answerErr', { status: response.status });
               // 5xx geçici olabilir; 4xx (süre doldu, zaten cevaplandı...) tekrar denenmez.
               if (response.status >= 500 && attempt < 2) {
                 lastError = new Error(message);
@@ -154,7 +154,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             throw err;
           }
         }
-        if (!payload) throw lastError instanceof Error ? lastError : new Error('Cevap gönderilemedi.');
+        if (!payload) throw lastError instanceof Error ? lastError : new Error(t('room.answerErr', { status: 0 }));
         setAnswer(payload);
         if (payload.correct) playCorrect();
         else playWrong();
@@ -162,12 +162,12 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
         if (payload.duplicate) void refresh();
       } catch (err) {
         setChosenIndex(null);
-        setAnswerError(err instanceof Error ? err.message : 'Cevap gönderilemedi.');
+        setAnswerError(err instanceof Error ? err.message : t('room.answerErr', { status: 0 }));
       } finally {
         setSending(false);
       }
     },
-    [pin, stored, sending, refresh],
+    [pin, stored, sending, refresh, t],
   );
 
   // Lobide karakter değiştir: hemen göster, sunucuya jetonla kaydet.
@@ -191,15 +191,15 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
           }),
         });
         const payload = await readJson<{ error?: string }>(response);
-        if (!response.ok) throw new Error(payload?.error ?? 'Karakter değiştirilemedi.');
+        if (!response.ok) throw new Error(payload?.error ?? t('room.skinErr'));
         await refresh();
       } catch (err) {
         setStored(previous);
         saveStoredPlayer(pin, previous);
-        setSkinError(err instanceof Error ? err.message : 'Karakter değiştirilemedi.');
+        setSkinError(err instanceof Error ? err.message : t('room.skinErr'));
       }
     },
-    [pin, stored, refresh],
+    [pin, stored, refresh, t],
   );
 
   if (!checked) {
@@ -246,7 +246,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
       {(!online || error) && (
         <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 px-3 py-2 text-xs font-semibold text-neon-amber">
-          ⚠️ {online ? 'Sunucuya ulaşılamıyor, tekrar deneniyor…' : 'İnternet bağlantısı koptu. Bağlantı dönünce oyun kaldığı yerden sürer.'}
+          ⚠️ {online ? t('room.offline') : t('room.noInternet')}
         </div>
       )}
       <header className="flex items-center justify-between gap-3">
@@ -279,7 +279,8 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] font-bold uppercase tracking-widest text-neon-cyan">
               {t('room.demo')}
-              {state.session.gameMode !== 'station' ? ' · WASD ile yürü' : ' · Uzay İstasyonu takım modu'}
+              {' · '}
+              {state.session.gameMode !== 'station' ? t('room.walkHint') : t('room.teamMode')}
             </p>
             {status === 'waiting' ? (
               <button
@@ -345,7 +346,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               </p>
               {state.session.totalQuestions >= 2 && (
                 <p className="mt-1 text-[11px] font-semibold text-neon-amber">
-                  ☄️ Bu oyunda bir meteor sorusu var: 2 kat puan!
+                  {t('room.meteor')}
                 </p>
               )}
             </div>
@@ -394,7 +395,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
           {state.teams && state.teams.length > 0 && (
             <div className="card">
               <p className="text-[11px] font-bold uppercase tracking-widest text-white/45">
-                🤝 Uzay İstasyonu · Takım Sıralaması
+                {t('room.teamRanking')}
               </p>
               <ul className="mt-2 space-y-1.5">
                 {state.teams.map((team, index) => (
@@ -408,18 +409,17 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                       {team.leading ? '👑 ' : ''}
                       {team.name}
                       <span className="ml-1.5 text-[10px] font-normal text-white/45">
-                        ({team.members} kişi)
+                        {t('room.teamMembers', { n: team.members })}
                       </span>
                     </span>
                     <span className="text-[11px] font-semibold" style={{ color: team.color }}>
-                      {team.modules} modül · {team.score}
+                      {t('room.teamModules', { n: team.modules })} · {team.score}
                     </span>
                   </li>
                 ))}
               </ul>
               <p className="mt-2 text-[11px] leading-relaxed text-white/40">
-                Her 2 doğru cevap takım istasyonuna yeni bir modül ekler: güneş paneli, yaşam kapsülü,
-                anten ve laboratuvar. En çok modülü olan takım kazanır.
+                {t('room.teamRule')}
               </p>
             </div>
           )}
@@ -459,7 +459,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                 </span>
                 {question.meteor && (
                   <span className="rounded-full border border-neon-amber/60 bg-neon-amber/15 px-2.5 py-0.5 text-[11px] font-black text-neon-amber">
-                    ☄️ Meteor sorusu · 2× puan
+                    {t('room.meteorQuestion')}
                   </span>
                 )}
               </div>
@@ -485,7 +485,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={question.imageUrl}
-                alt="Soru görseli"
+                alt={t('room.imageAlt')}
                 className="mx-auto mt-2 max-h-52 w-auto max-w-full rounded-xl border border-white/10 bg-white p-1 object-contain"
               />
             )}
@@ -542,8 +542,8 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               >
                 {answer.duplicate
                   ? answer.correct
-                    ? '✓ Cevabın kaydedildi.'
-                    : 'Yanlış cevap kaydedildi.'
+                    ? t('room.dupSaved')
+                    : t('room.dupWrong')
                   : answer.correct
                     ? t('room.correct', {
                         pts: answer.gained,
@@ -552,7 +552,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                       })
                     : t('room.wrong')}
                 {answer.correct && answer.meteor && (
-                  <span className="mt-1 block font-black">☄️ Meteor bonusu: 2 kat puan!</span>
+                  <span className="mt-1 block font-black">{t('room.meteorBonus')}</span>
                 )}
               </div>
             )}
@@ -580,29 +580,31 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             {winnerTeams.length > 1 && (
               <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
                 <p className="text-sm font-black text-neon-amber">
-                  🤝 Berabere: {winnerTeams.map((team) => team.name).join(' · ')}
+                  {t('room.tieTeam', { names: winnerTeams.map((team) => team.name).join(' · ') })}
                 </p>
                 <p className="mt-0.5 text-[11px] text-white/50">
-                  {winnerTeams[0].score} puan · {winnerTeams[0].modules} modül · takımlar aynı sonucu aldı
+                  {t('room.tieTeamSub', { score: winnerTeams[0].score, modules: winnerTeams[0].modules })}
                 </p>
               </div>
             )}
             {winnerTeams.length === 1 && (
               <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
                 <p className="text-sm font-black text-neon-amber">
-                  🏆 {winnerTeams[0].name} kazandı!
+                  {t('room.winnerTeam', { name: winnerTeams[0].name })}
                 </p>
                 <p className="mt-0.5 text-[11px] text-white/50">
-                  {winnerTeams[0].modules} modül · {winnerTeams[0].score} puan ·{' '}
-                  {winnerTeams[0].correctCount} doğru cevap
+                  {t('room.winnerTeamSub', {
+                    modules: winnerTeams[0].modules,
+                    score: winnerTeams[0].score,
+                    correct: winnerTeams[0].correctCount,
+                  })}
                 </p>
               </div>
             )}
             {iTied && (
               <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
                 <p className="text-sm font-black text-neon-amber">
-                  🤝 Berabere kaldın! {winners[0].score} {t('room.score')} ile {winners.length} oyuncu
-                  aynı sonucu aldı.
+                  {t('room.tieYou', { score: winners[0].score, n: winners.length })}
                 </p>
                 <p className="mt-0.5 text-[11px] text-white/50">
                   {winners.slice(0, 10).map((w) => w.nickname).join(', ')}
@@ -613,7 +615,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             {winners.length > 1 && !iTied && (
               <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3">
                 <p className="text-sm font-black text-neon-amber">
-                  🤝 Berabere: {winners[0].score} {t('room.score')} ile {winners.length} kazanan
+                  {t('room.tieWinners', { score: winners[0].score, n: winners.length })}
                 </p>
                 <p className="mt-0.5 text-[11px] text-white/50">
                   {winners.slice(0, 10).map((w) => w.nickname).join(', ')}

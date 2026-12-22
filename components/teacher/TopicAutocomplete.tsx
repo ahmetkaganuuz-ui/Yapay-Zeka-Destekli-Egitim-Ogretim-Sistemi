@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useI18n } from '@/lib/i18n';
 
 export interface AutocompleteSuggestion {
   label: string;
@@ -30,6 +31,7 @@ export function AutocompleteInput({
   className = 'input',
   ariaLabel,
 }: AutocompleteInputProps) {
+  const { t } = useI18n();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [focused, setFocused] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -78,7 +80,7 @@ export function AutocompleteInput({
 
       {showPrompt && (
         <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-neon-cyan/35 bg-neon-cyan/10 px-3 py-2 text-[11px] text-white/80">
-          <span>Yazdığın konuya göre öneriler gösterilsin mi?</span>
+          <span>{t('teacher.suggestPrompt')}</span>
           <span className="flex gap-1.5">
             <button
               type="button"
@@ -86,7 +88,7 @@ export function AutocompleteInput({
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => decide(true)}
             >
-              İzin ver
+              {t('teacher.allow')}
             </button>
             <button
               type="button"
@@ -94,7 +96,7 @@ export function AutocompleteInput({
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => decide(false)}
             >
-              Şimdi değil
+              {t('teacher.notNow')}
             </button>
           </span>
         </div>
@@ -107,7 +109,7 @@ export function AutocompleteInput({
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => decide(true)}
         >
-          Önerileri aç
+          {t('teacher.enableSuggest')}
         </button>
       )}
 

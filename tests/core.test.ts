@@ -46,6 +46,8 @@ import {
 import { analyzeQuestionTime } from '@/lib/questionTime';
 import { questionTimeLimitFor } from '@/lib/gameplay';
 import { LANG_CODES, LANG_LABELS, RTL_LANGS, isLang } from '@/lib/i18n';
+import { LOCALE_EXTRAS } from '@/lib/locales';
+import { EXTRA_KEYS } from '@/lib/locales/extraKeys';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -507,5 +509,16 @@ describe('dil desteği', () => {
     expect(isLang(null)).toBe(false);
     expect(RTL_LANGS).toContain('ar');
     expect(RTL_LANGS).toContain('he');
+  });
+
+  test('yeni dillerde ayarlar, katılım ve lobi anahtarları tam çevrilidir', () => {
+    for (const code of LANG_CODES) {
+      if (code === 'tr' || code === 'en' || code === 'de') continue;
+      const dict = LOCALE_EXTRAS[code];
+      expect(dict).toBeDefined();
+      for (const key of EXTRA_KEYS) {
+        expect(dict?.[key]?.length ?? 0).toBeGreaterThan(0);
+      }
+    }
   });
 });

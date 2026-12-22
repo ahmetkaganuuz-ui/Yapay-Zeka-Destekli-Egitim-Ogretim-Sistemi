@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { SceneCanvas } from '@/components/three/SceneCanvas';
 import { SkinCharacter } from '@/components/three/SkinCharacter';
 import { readJson } from '@/lib/readJson';
+import { useI18n } from '@/lib/i18n';
 import {
   CUSTOM_SKIN_STORAGE_KEY,
   SKIN_HATS,
@@ -20,6 +21,7 @@ interface SkinEditorProps {
 
 /** Kendi karakterini çiz: gövde, renkler ve aksesuar; canlı 3B önizleme ile. */
 export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
+  const { t } = useI18n();
   const [skin, setSkin] = useState<CustomSkin>(initial);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -32,7 +34,7 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
     onSaved?.(encoded);
 
     if (!signedIn) {
-      setMessage('Karakter bu tarayıcıya kaydedildi. Hesap açarsan her cihazda görünür.');
+      setMessage(t('account.skinLocalSaved'));
       return;
     }
 
@@ -45,11 +47,11 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
       });
       const payload = await readJson<{ error?: string }>(response);
       if (!response.ok) {
-        throw new Error(payload?.error ?? `Karakter kaydedilemedi (HTTP ${response.status}).`);
+        throw new Error(payload?.error ?? t('account.skinSaveFailHttp', { status: response.status }));
       }
-      setMessage('Karakter hesabına kaydedildi.');
+      setMessage(t('account.skinAccountSaved'));
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Karakter kaydedilemedi.');
+      setMessage(error instanceof Error ? error.message : t('account.skinSaveFail'));
     } finally {
       setSaving(false);
     }
@@ -58,10 +60,8 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
   return (
     <section className="card space-y-4">
       <div>
-        <h2 className="text-lg font-black">Kendi karakterini çiz</h2>
-        <p className="mt-1 text-xs text-white/50">
-          Şekli, rengi ve aksesuarı seç; oyuna girerken “Kendi karakterim” olarak listede çıkar.
-        </p>
+        <h2 className="text-lg font-black">{t('account.skinTitle')}</h2>
+        <p className="mt-1 text-xs text-white/50">{t('account.skinSub')}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -73,7 +73,7 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
 
         <div className="space-y-3">
           <div>
-            <p className="label">Gövde şekli</p>
+            <p className="label">{t('account.skinShape')}</p>
             <div className="grid grid-cols-2 gap-2">
               {SKIN_SHAPES.map((shape) => (
                 <button
@@ -87,14 +87,14 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
                       : 'border-white/10 bg-space-900/40 text-white/70 hover:border-white/25'
                   }`}
                 >
-                  {shape.label}
+                  {t(`skin.shape.${shape.id}`)}
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <p className="label">Aksesuar</p>
+            <p className="label">{t('account.skinHat')}</p>
             <div className="grid grid-cols-2 gap-2">
               {SKIN_HATS.map((hat) => (
                 <button
@@ -108,7 +108,7 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
                       : 'border-white/10 bg-space-900/40 text-white/70 hover:border-white/25'
                   }`}
                 >
-                  {hat.label}
+                  {t(`skin.hat.${hat.id}`)}
                 </button>
               ))}
             </div>
@@ -116,7 +116,7 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
 
           <div className="grid grid-cols-2 gap-2">
             <label className="text-xs font-semibold text-white/60">
-              Gövde rengi
+              {t('account.skinBodyColor')}
               <input
                 type="color"
                 value={skin.color}
@@ -125,7 +125,7 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
               />
             </label>
             <label className="text-xs font-semibold text-white/60">
-              Detay rengi
+              {t('account.skinAccentColor')}
               <input
                 type="color"
                 value={skin.accent}
@@ -141,7 +141,7 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
             disabled={saving}
             onClick={() => void save()}
           >
-            {saving ? 'Kaydediliyor…' : 'Karakteri kaydet'}
+            {saving ? t('account.saving') : t('account.skinSave')}
           </button>
 
           {message && <p className="text-xs text-white/60">{message}</p>}

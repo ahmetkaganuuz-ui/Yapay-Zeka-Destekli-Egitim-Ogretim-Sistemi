@@ -81,7 +81,7 @@ export function JoinForm({ initialPin }: { initialPin: string }) {
         error?: string;
       }>(response);
       if (!response.ok || !payload) {
-        throw new Error(payload?.error ?? `Oyuna katılınamadı (HTTP ${response.status}).`);
+        throw new Error(payload?.error ?? `${t('play.errJoin')} (HTTP ${response.status})`);
       }
 
       saveStoredPlayer(pin, {

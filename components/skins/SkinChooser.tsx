@@ -11,27 +11,27 @@ const PNG_MAX_BYTES = 2 * 1024 * 1024;
 const PNG_SIZE = 128;
 
 /** PNG dosyasını 128x128 saydam tuvale sığdırır (orantı korunur). */
-async function resizePng(file: File): Promise<Blob> {
+async function resizePng(file: File, t: (key: string) => string): Promise<Blob> {
   const url = URL.createObjectURL(file);
   try {
     const image = await new Promise<HTMLImageElement>((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error('PNG okunamadı.'));
+      img.onerror = () => reject(new Error(t('skin.pngReadErr')));
       img.src = url;
     });
     const canvas = document.createElement('canvas');
     canvas.width = PNG_SIZE;
     canvas.height = PNG_SIZE;
     const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Görsel işlenemedi.');
+    if (!ctx) throw new Error(t('skin.imageErr'));
     const scale = Math.min(PNG_SIZE / image.width, PNG_SIZE / image.height);
     const width = Math.max(1, Math.round(image.width * scale));
     const height = Math.max(1, Math.round(image.height * scale));
     ctx.clearRect(0, 0, PNG_SIZE, PNG_SIZE);
     ctx.drawImage(image, (PNG_SIZE - width) / 2, (PNG_SIZE - height) / 2, width, height);
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-    if (!blob) throw new Error('Görsel dönüştürülemedi.');
+    if (!blob) throw new Error(t('skin.convertErr'));
     return blob;
   } finally {
     URL.revokeObjectURL(url);
@@ -69,7 +69,7 @@ export function SkinChooser({ skin, onChange, showDrawLink = true }: SkinChooser
     setUploading(true);
     setError(null);
     try {
-      const blob = await resizePng(file);
+      const blob = await resizePng(file, t);
       const form = new FormData();
       form.append('file', new File([blob], 'karakter.png', { type: 'image/png' }));
       const response = await fetch('/api/skins', { method: 'POST', body: form });

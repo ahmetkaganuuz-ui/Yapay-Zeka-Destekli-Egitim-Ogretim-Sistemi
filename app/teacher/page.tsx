@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { DIFFICULTY_LABELS, GAME_MODE_LABELS, LOBBY_STYLE_LABELS } from '@/lib/types';
+import { GAME_MODE_LABELS } from '@/lib/types';
 import type { Difficulty, GameMode, LobbyStyle } from '@/lib/types';
 import { ACCEPTED_DOCUMENT_TYPES, extractDocumentText } from '@/lib/extractText';
 import { AutocompleteInput, type AutocompleteSuggestion } from '@/components/teacher/TopicAutocomplete';
 import { ReportArchive } from '@/components/teacher/ReportArchive';
+import { useI18n } from '@/lib/i18n';
 
 interface Draft {
   id: string;
@@ -55,6 +56,8 @@ function emptyQuestion(): Draft {
 
 export default function TeacherPage() {
   const router = useRouter();
+  const { t, lang } = useI18n();
+  const locale = lang === 'tr' ? 'tr-TR' : lang;
 
   const [teacherEmail, setTeacherEmail] = useState('');
   const [title, setTitle] = useState('');
@@ -152,14 +155,19 @@ export default function TeacherPage() {
     setMessage(null);
     try {
       const text = await extractDocumentText(file);
-      if (!text.trim()) throw new Error('Dosyadan metin çıkarılamadı.');
+      if (!text.trim()) throw new Error(t('teacher.errDocExtract'));
       setSourceText(text.slice(0, 30000));
-      setDocumentName(`${file.name} · ${text.length.toLocaleString('tr-TR')} karakter`);
+      setDocumentName(
+        t('teacher.docMeta', {
+          name: file.name,
+          chars: text.length.toLocaleString(locale),
+        }),
+      );
       if (!subject) setSubject(file.name.replace(/\.[^.]+$/, ''));
     } catch (error) {
       setMessage({
         type: 'error',
-        text: error instanceof Error ? error.message : 'Dosya okunamadı.',
+        text: error instanceof Error ? error.message : t('teacher.errDocRead'),
       });
     } finally {
       setReadingDocument(false);
@@ -168,7 +176,7 @@ export default function TeacherPage() {
 
   async function handleGenerate() {
     if (!topic.trim() && !sourceText.trim()) {
-      setMessage({ type: 'error', text: 'Konu başlığı girin veya bir doküman yükleyin.' });
+      setMessage({ type: 'error', text: t('teacher.errNeedTopic') });
       return;
     }
     setGenerating(true);
@@ -181,7 +189,7 @@ export default function TeacherPage() {
           teacherEmail,
           title,
           topic,
-          subject: subject || 'Genel',
+          subject: subject || t('teacher.newQuiz'),
           difficulty,
           count,
           exampleFormat,
@@ -190,7 +198,7 @@ export default function TeacherPage() {
         }),
       });
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload?.error ?? 'Sorular üretilemedi.');
+      if (!response.ok) throw new Error(payload?.error ?? t('teacher.errGenerate'));
 
       const generated: Draft[] = (payload.questions as Array<{
         questionText: string;
@@ -209,12 +217,15 @@ export default function TeacherPage() {
       }));
 
       setQuestions(generated);
-      if (!title.trim()) setTitle(topic.trim() || subject || 'Yeni Yarışma');
-      setMessage({ type: 'info', text: `${generated.length} soru üretildi. Düzenleyip oyunu başlatabilirsin.` });
+      if (!title.trim()) setTitle(topic.trim() || subject || t('teacher.newQuiz'));
+      setMessage({
+        type: 'info',
+        text: t('teacher.generated', { n: generated.length }),
+      });
     } catch (error) {
       setMessage({
         type: 'error',
-        text: error instanceof Error ? error.message : 'Sorular üretilemedi.',
+        text: error instanceof Error ? error.message : t('teacher.errGenerate'),
       });
     } finally {
       setGenerating(false);
@@ -224,7 +235,7 @@ export default function TeacherPage() {
   async function handleAiImage(question: Draft) {
     const prompt = question.imagePrompt || question.questionText;
     if (!prompt.trim()) {
-      setMessage({ type: 'error', text: 'Önce soru metni veya görsel istemi girin.' });
+      setMessage({ type: 'error', text: t('teacher.errNeedPrompt') });
       return;
     }
     setImageLoadingId(question.id);
@@ -236,12 +247,12 @@ export default function TeacherPage() {
         body: JSON.stringify({ prompt, teacherEmail }),
       });
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload?.error ?? 'Görsel üretilemedi.');
+      if (!response.ok) throw new Error(payload?.error ?? t('teacher.errImageGen'));
       updateQuestion(question.id, { imageUrl: payload.url });
     } catch (error) {
       setMessage({
         type: 'error',
-        text: error instanceof Error ? error.message : 'Görsel üretilemedi.',
+        text: error instanceof Error ? error.message : t('teacher.errImageGen'),
       });
     } finally {
       setImageLoadingId(null);
@@ -250,7 +261,7 @@ export default function TeacherPage() {
 
   async function handleManualImage(question: Draft, file: File) {
     if (file.size > 5 * 1024 * 1024) {
-      setMessage({ type: 'error', text: 'Görsel en fazla 5 MB olabilir.' });
+      setMessage({ type: 'error', text: t('teacher.errImageMax') });
       return;
     }
     setImageUploadingId(question.id);
@@ -260,12 +271,12 @@ export default function TeacherPage() {
       form.append('file', file);
       const response = await fetch('/api/uploads', { method: 'POST', body: form });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok || !payload?.url) throw new Error(payload?.error ?? 'Görsel yüklenemedi.');
+      if (!response.ok || !payload?.url) throw new Error(payload?.error ?? t('teacher.errImageUpload'));
       updateQuestion(question.id, { imageUrl: payload.url });
     } catch (error) {
       setMessage({
         type: 'error',
-        text: error instanceof Error ? error.message : 'Görsel yüklenemedi.',
+        text: error instanceof Error ? error.message : t('teacher.errImageUpload'),
       });
     } finally {
       setImageUploadingId(null);
@@ -279,14 +290,14 @@ export default function TeacherPage() {
     questions: Draft[];
   }) {
     if (!input.title.trim()) {
-      setMessage({ type: 'error', text: 'Yarışma başlığı gerekli.' });
+      setMessage({ type: 'error', text: t('teacher.errNeedTitle') });
       return;
     }
     const invalid = input.questions.findIndex(
       (q) => !q.questionText.trim() || q.options.filter((o) => o.trim()).length < 2,
     );
     if (invalid !== -1) {
-      setMessage({ type: 'error', text: `${invalid + 1}. soru eksik. Soru metni ve en az iki seçenek girin.` });
+      setMessage({ type: 'error', text: t('teacher.errInvalidQuestion', { n: invalid + 1 }) });
       return;
     }
 
@@ -299,7 +310,7 @@ export default function TeacherPage() {
         body: JSON.stringify({
           teacherEmail,
           title: input.title,
-          subject: input.subject || 'Genel',
+          subject: input.subject || t('teacher.newQuiz'),
           difficulty: input.difficulty,
           gameMode,
           lobbyStyle,
@@ -320,12 +331,12 @@ export default function TeacherPage() {
         }),
       });
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload?.error ?? 'Yarışma kaydedilemedi.');
+      if (!response.ok) throw new Error(payload?.error ?? t('teacher.errSaveQuiz'));
       router.push(`/host/${payload.pinCode}?host=${payload.hostToken}`);
     } catch (error) {
       setMessage({
         type: 'error',
-        text: error instanceof Error ? error.message : 'Yarışma kaydedilemedi.',
+        text: error instanceof Error ? error.message : t('teacher.errSaveQuiz'),
       });
       setSaving(false);
     }
@@ -341,7 +352,7 @@ export default function TeacherPage() {
     try {
       const response = await fetch(`/api/catalog?id=${encodeURIComponent(entry.id)}`);
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload?.error ?? 'Oyun yüklenemedi.');
+      if (!response.ok) throw new Error(payload?.error ?? t('teacher.errLoadGame'));
 
       const drafts: Draft[] = (payload.questions as Array<{
         questionText: string;
@@ -366,7 +377,11 @@ export default function TeacherPage() {
       setDifficulty(payload.difficulty as Difficulty);
       setMessage({
         type: 'info',
-        text: `“${payload.title}” yüklendi (${drafts.length} soru). Mod: ${GAME_MODE_LABELS[gameMode]}.`,
+        text: t('teacher.loaded', {
+          title: payload.title,
+          n: drafts.length,
+          mode: t(`mode.${gameMode}`),
+        }),
       });
 
       if (start) {
@@ -380,7 +395,7 @@ export default function TeacherPage() {
     } catch (error) {
       setMessage({
         type: 'error',
-        text: error instanceof Error ? error.message : 'Oyun yüklenemedi.',
+        text: error instanceof Error ? error.message : t('teacher.errLoadGame'),
       });
     } finally {
       setCatalogBusyId(null);
@@ -415,7 +430,7 @@ export default function TeacherPage() {
       if (seen.has(subject)) continue;
       if (normalizeSearch(subject).includes(needle)) {
         seen.add(subject);
-        out.push({ label: subject, hint: 'Ders' });
+        out.push({ label: subject, hint: t('teacher.subjectHint') });
       }
     }
     return out;
@@ -441,13 +456,13 @@ export default function TeacherPage() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link href="/" className="text-xs font-semibold text-neon-cyan hover:underline">
-            ← Ana sayfa
+            ← {t('nav.home')}
           </Link>
-          <h1 className="mt-1 text-2xl font-black">Öğretmen Paneli</h1>
-          <p className="text-sm text-white/50">Yapay zekâ ile soru üret, 3D oyun modunu seç ve başlat.</p>
+          <h1 className="mt-1 text-2xl font-black">{t('teacher.title')}</h1>
+          <p className="text-sm text-white/50">{t('teacher.sub')}</p>
         </div>
         <div className="w-full max-w-xs">
-          <label className="label">Öğretmen e-postası (Pro kontrolü)</label>
+          <label className="label">{t('teacher.email')}</label>
           <input
             className="input"
             value={teacherEmail}
@@ -461,9 +476,7 @@ export default function TeacherPage() {
 
       {aiConfigured === false && (
         <div className="mt-5 rounded-xl border border-neon-amber/40 bg-neon-amber/10 p-3 text-sm text-neon-amber">
-          Yapay zekâ anahtarı yok — sorun değil: konu hazır oyun kütüphanesinde varsa sorular AI
-          olmadan gelir. Kütüphane dışı bir konu için <code className="font-mono">.env</code>{' '}
-          dosyasına <code className="font-mono">AI_API_KEY</code> eklenmeli.
+          {t('teacher.noAi')}
         </div>
       )}
 
@@ -484,86 +497,86 @@ export default function TeacherPage() {
         <section className="space-y-4">
           <div className="card space-y-4">
             <p className="text-xs font-bold uppercase tracking-widest text-white/45">
-              1 · Yarışma Bilgileri
+              {t('teacher.step1')}
             </p>
             <div>
-              <label className="label">Başlık</label>
+              <label className="label">{t('teacher.titleLabel')}</label>
               <input
                 className="input"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="Genel Bilgi Yarışması"
+                placeholder={t('teacher.titlePlaceholder')}
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="label">Ders / Konu</label>
+                <label className="label">{t('teacher.subject')}</label>
                 <input
                   className="input"
                   value={subject}
                   onChange={(event) => setSubject(event.target.value)}
-                  placeholder="Fen Bilimleri"
+                  placeholder={t('teacher.subjectPlaceholder')}
                 />
               </div>
               <div>
-                <label className="label">Zorluk</label>
+                <label className="label">{t('teacher.difficulty')}</label>
                 <select
                   className="input"
                   value={difficulty}
                   onChange={(event) => setDifficulty(event.target.value as Difficulty)}
                 >
-                  {Object.entries(DIFFICULTY_LABELS).map(([value, label]) => (
+                  {(['easy', 'medium', 'hard'] as Difficulty[]).map((value) => (
                     <option key={value} value={value}>
-                      {label}
+                      {t(`difficulty.${value}`)}
                     </option>
                   ))}
                 </select>
               </div>
             </div>
             <div>
-              <label className="label">Oyun modu</label>
+              <label className="label">{t('teacher.gameMode')}</label>
               <select
                 className="input"
                 value={gameMode}
                 onChange={(event) => setGameMode(event.target.value as GameMode)}
               >
-                {Object.entries(GAME_MODE_LABELS).map(([value, label]) => (
+                {Object.keys(GAME_MODE_LABELS).map((value) => (
                   <option key={value} value={value}>
-                    {label}
+                    {t(`mode.${value}`)}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="label">Lobi</label>
+              <label className="label">{t('teacher.lobby')}</label>
               <select
                 className="input"
                 value={lobbyStyle}
                 onChange={(event) => setLobbyStyle(event.target.value as LobbyStyle)}
               >
-                <option value="solar">🪐 {LOBBY_STYLE_LABELS.solar}</option>
-                <option value="classic">Normal (eski lobi)</option>
+                <option value="solar">{t('teacher.lobbySolar', { name: t('lobby.solar') })}</option>
+                <option value="classic">{t('teacher.lobbyClassic')}</option>
               </select>
             </div>
           </div>
 
           <div className="card space-y-4">
             <p className="text-xs font-bold uppercase tracking-widest text-white/45">
-              2 · Soru Üretici (hazır kütüphane + AI)
+              {t('teacher.step2')}
             </p>
             <div>
-              <label className="label">Konu başlığı</label>
+              <label className="label">{t('teacher.topic')}</label>
               <AutocompleteInput
                 value={topic}
                 onChange={setTopic}
                 suggestions={topicSuggestions}
-                placeholder="Güneş Sistemi ve Gezegenler"
-                ariaLabel="Konu başlığı"
+                placeholder={t('teacher.topicPlaceholder')}
+                ariaLabel={t('teacher.topic')}
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="label">Soru sayısı</label>
+                <label className="label">{t('teacher.count')}</label>
                 <input
                   type="number"
                   min={1}
@@ -574,7 +587,7 @@ export default function TeacherPage() {
                 />
               </div>
               <div>
-                <label className="label">Süre (sn/soru)</label>
+                <label className="label">{t('teacher.timePerQuestion')}</label>
                 <input
                   type="number"
                   min={5}
@@ -590,17 +603,17 @@ export default function TeacherPage() {
               </div>
             </div>
             <div>
-              <label className="label">Örnek soru formatı (isteğe bağlı)</label>
+              <label className="label">{t('teacher.exampleFormat')}</label>
               <textarea
                 className="input min-h-[70px]"
                 value={exampleFormat}
                 onChange={(event) => setExampleFormat(event.target.value)}
-                placeholder="Örnek: 'X gezegeni Güneş'e kaç km uzaklıktadır?' biçiminde sayısal sorular..."
+                placeholder={t('teacher.examplePlaceholder')}
               />
             </div>
 
             <div>
-              <label className="label">Dokümandan üret (PDF / DOCX / TXT)</label>
+              <label className="label">{t('teacher.fromDocument')}</label>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -618,12 +631,14 @@ export default function TeacherPage() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={readingDocument}
               >
-                {readingDocument ? 'Dosya okunuyor…' : '📄 Dosya Seç'}
+                {readingDocument ? t('teacher.readingDoc') : t('teacher.pickFile')}
               </button>
               {documentName && <p className="mt-2 text-[11px] text-neon-lime">{documentName}</p>}
               {sourceText && (
                 <p className="mt-1 text-[11px] text-white/40">
-                  Kaynak metin hazır ({sourceText.length.toLocaleString('tr-TR')} karakter).
+                  {t('teacher.sourceReady', {
+                    chars: sourceText.length.toLocaleString(locale),
+                  })}
                 </p>
               )}
             </div>
@@ -634,7 +649,7 @@ export default function TeacherPage() {
               onClick={handleGenerate}
               disabled={generating || readingDocument}
             >
-              {generating ? 'Sorular üretiliyor…' : '✨ Soruları Üret'}
+              {generating ? t('teacher.generating') : t('teacher.generate')}
             </button>
           </div>
         </section>
@@ -644,8 +659,10 @@ export default function TeacherPage() {
           <div className="card space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs font-bold uppercase tracking-widest text-white/45">
-                📚 Hazır Oyun Kütüphanesi · {catalogTotal.toLocaleString('tr-TR')} test ·{' '}
-                {catalogQuestionTotal.toLocaleString('tr-TR')} soru
+                {t('teacher.library', {
+                  tests: catalogTotal.toLocaleString(locale),
+                  questions: catalogQuestionTotal.toLocaleString(locale),
+                })}
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <select
@@ -653,7 +670,7 @@ export default function TeacherPage() {
                   value={catalogSubject}
                   onChange={(event) => setCatalogSubject(event.target.value)}
                 >
-                  <option value="all">Tüm dersler</option>
+                  <option value="all">{t('teacher.allSubjects')}</option>
                   {catalogSubjects.map((subject) => (
                     <option key={subject} value={subject}>
                       {subject}
@@ -666,16 +683,18 @@ export default function TeacherPage() {
                     value={catalogQuery}
                     onChange={setCatalogQuery}
                     suggestions={catalogSuggestions}
-                    placeholder="Oyun ara: güneş, çarpım…"
-                    ariaLabel="Oyun ara"
+                    placeholder={t('teacher.searchGames')}
+                    ariaLabel={t('teacher.searchGames')}
                   />
                 </div>
-                <span className="text-[11px] text-white/40">{filteredCatalog.length} oyun</span>
+                <span className="text-[11px] text-white/40">
+                  {t('teacher.gameCount', { n: filteredCatalog.length })}
+                </span>
               </div>
             </div>
             <p className="text-[11px] text-white/40">
-              Yapay zekâ gerekmez. “Başlat” seçili oyun modunu kullanır:{' '}
-              <span className="text-neon-cyan">{GAME_MODE_LABELS[gameMode]}</span>
+              {t('teacher.libraryNote')}{' '}
+              <span className="text-neon-cyan">{t(`mode.${gameMode}`)}</span>
             </p>
             <div className="max-h-64 space-y-1 overflow-y-auto pr-1">
               {filteredCatalog.map((entry) => (
@@ -686,7 +705,7 @@ export default function TeacherPage() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-white/85">{entry.title}</p>
                     <p className="text-[11px] text-white/40">
-                      {entry.subject} · {entry.questionCount} soru · {DIFFICULTY_LABELS[entry.difficulty]}
+                      {entry.subject} · {entry.questionCount} · {t(`difficulty.${entry.difficulty}`)}
                     </p>
                   </div>
                   <button
@@ -695,7 +714,7 @@ export default function TeacherPage() {
                     onClick={() => handleCatalog(entry, false)}
                     disabled={catalogBusyId === entry.id}
                   >
-                    Yükle
+                    {t('teacher.load')}
                   </button>
                   <button
                     type="button"
@@ -703,19 +722,22 @@ export default function TeacherPage() {
                     onClick={() => handleCatalog(entry, true)}
                     disabled={catalogBusyId === entry.id}
                   >
-                    {catalogBusyId === entry.id ? '…' : 'Başlat'}
+                    {catalogBusyId === entry.id ? '…' : t('teacher.launch')}
                   </button>
                 </div>
               ))}
               {filteredCatalog.length === 0 && (
-                <p className="py-3 text-center text-xs text-white/35">Eşleşen oyun yok.</p>
+                <p className="py-3 text-center text-xs text-white/35">{t('teacher.noMatch')}</p>
               )}
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-bold uppercase tracking-widest text-white/45">
-              3 · Sorular ({questions.length}) · {Math.round(totalTime / 60)} dk
+              {t('teacher.step3', {
+                n: questions.length,
+                min: Math.round(totalTime / 60),
+              })}
             </p>
             <div className="flex gap-2">
               <button
@@ -723,7 +745,7 @@ export default function TeacherPage() {
                 className="btn-secondary"
                 onClick={() => setQuestions((prev) => [...prev, emptyQuestion()])}
               >
-                + Soru Ekle
+                {t('teacher.addQuestion')}
               </button>
               <button
                 type="button"
@@ -731,7 +753,7 @@ export default function TeacherPage() {
                 onClick={handleSaveAndStart}
                 disabled={saving}
               >
-                {saving ? 'Kaydediliyor…' : '🚀 Oyunu Başlat'}
+                {saving ? t('teacher.saving') : t('teacher.saveStart')}
               </button>
             </div>
           </div>
@@ -749,7 +771,7 @@ export default function TeacherPage() {
                     onChange={(event) =>
                       updateQuestion(question.id, { questionText: event.target.value })
                     }
-                    placeholder="Soru metni"
+                    placeholder={t('teacher.questionPlaceholder')}
                   />
                   <button
                     type="button"
@@ -760,7 +782,7 @@ export default function TeacherPage() {
                       )
                     }
                   >
-                    Sil
+                    {t('teacher.delete')}
                   </button>
                 </div>
 
@@ -790,7 +812,7 @@ export default function TeacherPage() {
                         className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/25"
                         value={option}
                         onChange={(event) => updateOption(question.id, optionIndex, event.target.value)}
-                        placeholder={`${LETTERS[optionIndex]} seçeneği`}
+                        placeholder={t('teacher.optionPlaceholder', { letter: LETTERS[optionIndex] })}
                       />
                     </label>
                   ))}
@@ -804,12 +826,12 @@ export default function TeacherPage() {
                     disabled={imageLoadingId === question.id}
                   >
                     <span>👑</span>
-                    {imageLoadingId === question.id ? 'Görsel üretiliyor…' : 'AI Görsel Üret'}
+                    {imageLoadingId === question.id ? t('teacher.imageGenerating') : t('teacher.aiImage')}
                     <span className="pro-badge">PRO</span>
                   </button>
 
                   <label className="btn-secondary cursor-pointer text-xs">
-                    {imageUploadingId === question.id ? 'Görsel yükleniyor…' : '🖼️ Görsel Yükle'}
+                    {imageUploadingId === question.id ? t('teacher.imageUploading') : t('teacher.uploadImage')}
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/gif"
@@ -829,7 +851,7 @@ export default function TeacherPage() {
                     onChange={(event) =>
                       updateQuestion(question.id, { imagePrompt: event.target.value })
                     }
-                    placeholder="Görsel istemi (AI için)"
+                    placeholder={t('teacher.imagePrompt')}
                   />
 
                   {question.imageUrl && (
@@ -838,7 +860,7 @@ export default function TeacherPage() {
                       className="text-xs font-semibold text-white/35 hover:text-neon-pink"
                       onClick={() => updateQuestion(question.id, { imageUrl: null })}
                     >
-                      Görseli kaldır
+                      {t('teacher.removeImage')}
                     </button>
                   )}
                 </div>
@@ -847,7 +869,7 @@ export default function TeacherPage() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={question.imageUrl}
-                    alt={`Soru ${index + 1} görseli`}
+                    alt={t('teacher.questionImageAlt', { n: index + 1 })}
                     className="mt-3 max-h-44 rounded-xl border border-white/10 object-cover"
                   />
                 )}
@@ -861,7 +883,7 @@ export default function TeacherPage() {
             onClick={handleSaveAndStart}
             disabled={saving}
           >
-            {saving ? 'Kaydediliyor…' : '🚀 Kaydet ve Oyunu Başlat'}
+            {saving ? t('teacher.saving') : t('teacher.saveStartBottom')}
           </button>
         </section>
       </div>

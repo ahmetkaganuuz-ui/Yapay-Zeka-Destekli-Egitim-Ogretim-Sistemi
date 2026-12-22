@@ -3,12 +3,14 @@
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { readJson } from '@/lib/readJson';
+import { useI18n } from '@/lib/i18n';
 
 const MAX_BYTES = 512 * 1024;
 
 /** HTML kodunu içeren metin dosyasını seç, oyunu kaydet ve hemen oynat. */
 export function GameUploader() {
   const router = useRouter();
+  const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
   const [title, setTitle] = useState('');
   const [fileName, setFileName] = useState<string | null>(null);
@@ -20,12 +22,12 @@ export function GameUploader() {
     setError(null);
     if (!file) return;
     if (file.size > MAX_BYTES) {
-      setError('Dosya çok büyük (en fazla 512 KB).');
+      setError(t('games.errTooBig'));
       return;
     }
     const text = await file.text();
     if (text.trim().length === 0) {
-      setError('Dosya boş görünüyor.');
+      setError(t('games.errEmpty'));
       return;
     }
     setHtml(text);
@@ -35,11 +37,11 @@ export function GameUploader() {
 
   async function upload() {
     if (!html) {
-      setError('Önce bir dosya seç.');
+      setError(t('games.errPickFile'));
       return;
     }
     if (title.trim().length === 0) {
-      setError('Oyun adı gerekli.');
+      setError(t('games.errName'));
       return;
     }
 
@@ -53,11 +55,11 @@ export function GameUploader() {
       });
       const payload = await readJson<{ game?: { id: string }; error?: string }>(response);
       if (!response.ok || !payload?.game) {
-        throw new Error(payload?.error ?? `Oyun kaydedilemedi (HTTP ${response.status}).`);
+        throw new Error(payload?.error ?? t('games.errSaveHttp', { status: response.status }));
       }
       router.push(`/oyun/${payload.game.id}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Oyun kaydedilemedi.');
+      setError(err instanceof Error ? err.message : t('games.errSave'));
       setBusy(false);
     }
   }
@@ -65,17 +67,13 @@ export function GameUploader() {
   return (
     <section className="card space-y-4">
       <div>
-        <h2 className="text-lg font-black">Oyun ekle</h2>
-        <p className="mt-1 text-xs leading-relaxed text-white/50">
-          İçinde HTML kodun bulunduğu bir <code className="font-mono">.txt</code> veya{' '}
-          <code className="font-mono">.html</code> dosyası seç. Oyun, uygulamanın içinde izole bir
-          çerçevede açılır; oyuncular doğrudan oynayabilir.
-        </p>
+        <h2 className="text-lg font-black">{t('games.addTitle')}</h2>
+        <p className="mt-1 text-xs leading-relaxed text-white/50">{t('games.addSub')}</p>
       </div>
 
       <div>
         <label className="label" htmlFor="game-file">
-          Oyun dosyası
+          {t('games.file')}
         </label>
         <input
           ref={inputRef}
@@ -87,15 +85,17 @@ export function GameUploader() {
         />
         {fileName && (
           <p className="mt-1.5 text-[11px] text-white/45">
-            Seçilen dosya: <span className="font-semibold text-white/70">{fileName}</span> ·{' '}
-            {Math.round(new Blob([html]).size / 1024)} KB
+            {t('games.fileSelected', {
+              name: fileName,
+              kb: Math.round(new Blob([html]).size / 1024),
+            })}
           </p>
         )}
       </div>
 
       <div>
         <label className="label" htmlFor="game-title">
-          Oyun adı
+          {t('games.gameTitle')}
         </label>
         <input
           id="game-title"
@@ -103,7 +103,7 @@ export function GameUploader() {
           value={title}
           maxLength={80}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder="Örn: Gezegen Avı"
+          placeholder={t('games.gameTitlePlaceholder')}
         />
       </div>
 
@@ -114,7 +114,7 @@ export function GameUploader() {
           disabled={busy}
           onClick={() => void upload()}
         >
-          {busy ? 'Yükleniyor…' : 'Yükle ve oynat'}
+          {busy ? t('common.loading') : t('games.uploadPlay')}
         </button>
         <button
           type="button"
@@ -127,7 +127,7 @@ export function GameUploader() {
             if (inputRef.current) inputRef.current.value = '';
           }}
         >
-          Temizle
+          {t('games.clear')}
         </button>
       </div>
 

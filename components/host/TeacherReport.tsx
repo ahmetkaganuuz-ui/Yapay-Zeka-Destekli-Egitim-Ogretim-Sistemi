@@ -1,6 +1,7 @@
 'use client';
 
 import type { TeacherReport as TeacherReportData } from '@/lib/types';
+import { useI18n } from '@/lib/i18n';
 
 /**
  * Öğretmene özel bitiş özeti: zorlanılan sorular ısı haritası, kural tabanlı
@@ -20,9 +21,10 @@ export function TeacherReport({
   /** Oyun sonucu: kazanan veya beraberlik bilgisi. */
   resultLine?: string | null;
 }) {
+  const { t, lang } = useI18n();
   if (!report) return null;
 
-  const printedAt = new Date().toLocaleString('tr-TR');
+  const printedAt = new Date().toLocaleString(lang === 'tr' ? 'tr-TR' : lang);
   const { overview } = report;
   const hardest =
     overview.hardestQuestionIndex !== null ? report.questionStats[overview.hardestQuestionIndex] : null;
@@ -56,17 +58,22 @@ export function TeacherReport({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-widest text-neon-amber">
-            👩‍🏫 Öğretmene özel özet
+            {t('report.heading')}
           </p>
           <h2 className="mt-1 text-xl font-black text-white">{title}</h2>
           <p className="text-[11px] text-white/50">
-            PIN {pin} · {report.subject} · {report.totalPlayers} öğrenci ·{' '}
-            {report.totalQuestions} soru · genel doğruluk %{report.accuracy}
+            {t('report.meta', {
+              pin,
+              subject: report.subject,
+              players: report.totalPlayers,
+              questions: report.totalQuestions,
+              accuracy: report.accuracy,
+            })}
           </p>
-          <p className="text-[10px] text-white/35">Rapor tarihi: {printedAt}</p>
+          <p className="text-[10px] text-white/35">{t('report.date', { date: printedAt })}</p>
         </div>
         <button type="button" className="btn-primary no-print px-4 py-2 text-xs" onClick={handlePdf}>
-          📄 PDF olarak indir
+          {t('report.pdf')}
         </button>
       </div>
 
@@ -79,46 +86,55 @@ export function TeacherReport({
       {/* Sınıf geneli göstergeler */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">Doğruluk</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">{t('report.accuracy')}</p>
           <p className="mt-0.5 font-mono text-xl font-black text-neon-lime">%{report.accuracy}</p>
           <p className="text-[10px] text-white/45">
-            {overview.totalCorrect}/{overview.totalAnswered} cevap doğru
+            {t('report.answersCorrect', {
+              correct: overview.totalCorrect,
+              answered: overview.totalAnswered,
+            })}
           </p>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">Ortalama puan</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">{t('report.avgScore')}</p>
           <p className="mt-0.5 font-mono text-xl font-black text-neon-cyan">{overview.avgScore}</p>
-          <p className="text-[10px] text-white/45">{report.totalPlayers} öğrenci ortalaması</p>
+          <p className="text-[10px] text-white/45">{t('report.avgScoreSub', { n: report.totalPlayers })}</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">Ortalama süre</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">{t('report.avgTime')}</p>
           <p className="mt-0.5 font-mono text-xl font-black text-white">
-            {overview.avgMs > 0 ? `${(overview.avgMs / 1000).toFixed(1)} sn` : '—'}
+            {overview.avgMs > 0
+              ? t('report.sec', { sec: (overview.avgMs / 1000).toFixed(1) })
+              : '—'}
           </p>
-          <p className="text-[10px] text-white/45">cevap başına</p>
+          <p className="text-[10px] text-white/45">{t('report.perAnswer')}</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">En hızlı doğru</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">{t('report.fastest')}</p>
           <p className="mt-0.5 font-mono text-xl font-black text-neon-amber">
-            {overview.fastest ? `${(overview.fastest.ms / 1000).toFixed(1)} sn` : '—'}
+            {overview.fastest
+              ? t('report.sec', { sec: (overview.fastest.ms / 1000).toFixed(1) })
+              : '—'}
           </p>
           <p className="truncate text-[10px] text-white/45">
             {overview.fastest
               ? `${overview.fastest.realName}${
                   overview.fastest.questionIndex >= 0
-                    ? ` · ${overview.fastest.questionIndex + 1}. soru`
+                    ? ` · ${t('report.questionN', { n: overview.fastest.questionIndex + 1 })}`
                     : ''
                 }`
-              : 'veri yok'}
+              : t('report.noData')}
           </p>
         </div>
         <div className="col-span-2 rounded-xl border border-white/10 bg-white/5 p-3 sm:col-span-1">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">En zor soru</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/45">{t('report.hardest')}</p>
           <p className="mt-0.5 text-xl font-black text-neon-pink">
-            {hardest ? `${hardest.index + 1}. soru` : '—'}
+            {hardest ? t('report.questionN', { n: hardest.index + 1 }) : '—'}
           </p>
           <p className="text-[10px] text-white/45">
-            {hardest ? `${hardest.wrong}/${hardest.answered} yanlış` : 'henüz yok'}
+            {hardest
+              ? t('report.wrongOf', { wrong: hardest.wrong, answered: hardest.answered })
+              : t('report.notYet')}
           </p>
         </div>
       </div>
@@ -127,18 +143,18 @@ export function TeacherReport({
       {report.teams && report.teams.length > 0 && (
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-white/55">
-            🤝 Takım özeti · Uzay İstasyonu
+            {t('report.teamSummary')}
           </p>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[520px] border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-white/15 text-[10px] uppercase tracking-widest text-white/45">
-                  <th className="py-1.5 pr-2">Takım</th>
-                  <th className="py-1.5 pr-2">Üye</th>
-                  <th className="py-1.5 pr-2">Modül</th>
-                  <th className="py-1.5 pr-2">Puan</th>
-                  <th className="py-1.5 pr-2">Doğru</th>
-                  <th className="py-1.5">Doğruluk</th>
+                  <th className="py-1.5 pr-2">{t('report.team')}</th>
+                  <th className="py-1.5 pr-2">{t('report.members')}</th>
+                  <th className="py-1.5 pr-2">{t('report.modules')}</th>
+                  <th className="py-1.5 pr-2">{t('report.score')}</th>
+                  <th className="py-1.5 pr-2">{t('report.correct')}</th>
+                  <th className="py-1.5">{t('report.accuracyCol')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -165,7 +181,7 @@ export function TeacherReport({
       {/* Yapay zekâ destekli geri bildirim (kural tabanlı) */}
       <div className="rounded-xl border border-neon-cyan/35 p-3">
         <p className="text-xs font-bold uppercase tracking-widest text-neon-cyan">
-          🤖 Yapay zekâ geri bildirimi
+          {t('report.feedback')}
         </p>
         <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-white/80">
           {report.feedback.map((line, index) => (
@@ -177,11 +193,9 @@ export function TeacherReport({
       {/* Zorlanılan konu ısı haritası */}
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-white/55">
-          🔥 Zorlanılan sorular ısı haritası
+          {t('report.heatmap')}
         </p>
-        <p className="mt-0.5 text-[11px] text-white/45">
-          Çubuk uzunluğu sınıfın o sorudaki yanlış oranını gösterir. Kırmızı = çoğu yanlış, yeşil = az yanlış.
-        </p>
+        <p className="mt-0.5 text-[11px] text-white/45">{t('report.heatmapSub')}</p>
         <div className="mt-3 space-y-2">
           {report.questionStats.map((stat) => {
             const wrongNames = report.students
@@ -195,8 +209,12 @@ export function TeacherReport({
                   </p>
                   <p className="shrink-0 text-[11px] font-semibold text-white/55">
                     {stat.answered > 0
-                      ? `${stat.wrong}/${stat.answered} yanlış · ort. ${(stat.avgMs / 1000).toFixed(1)} sn`
-                      : 'cevapsız'}
+                      ? t('report.wrongAvg', {
+                          wrong: stat.wrong,
+                          answered: stat.answered,
+                          sec: (stat.avgMs / 1000).toFixed(1),
+                        })
+                      : t('report.unanswered')}
                   </p>
                 </div>
                 <div className="heat-bar mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
@@ -210,13 +228,16 @@ export function TeacherReport({
                 </div>
                 {stat.topWrong && (
                   <p className="mt-1 text-[10px] leading-relaxed text-white/60">
-                    En çok seçilen yanlış: “{stat.topWrong.text}” ({stat.topWrong.count} öğrenci) · doğru:
-                    “{stat.options[stat.correctOptionIndex] ?? '—'}”
+                    {t('report.topWrong', {
+                      wrong: stat.topWrong.text,
+                      n: stat.topWrong.count,
+                      correct: stat.options[stat.correctOptionIndex] ?? '—',
+                    })}
                   </p>
                 )}
                 {wrongNames.length > 0 && (
                   <p className="mt-1 text-[10px] leading-relaxed text-white/50">
-                    Yanlış yapanlar: {wrongNames.join(', ')}
+                    {t('report.wrongNames', { names: wrongNames.join(', ') })}
                   </p>
                 )}
                 {(() => {
@@ -225,7 +246,7 @@ export function TeacherReport({
                     .map((student) => student.realName);
                   return skippedNames.length > 0 ? (
                     <p className="mt-1 text-[10px] leading-relaxed text-white/45">
-                      Cevaplamayanlar: {skippedNames.join(', ')}
+                      {t('report.skippedNames', { names: skippedNames.join(', ') })}
                     </p>
                   ) : null;
                 })()}
@@ -238,18 +259,18 @@ export function TeacherReport({
       {/* Öğrenci dökümü: gerçek ad (takma ad) */}
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-white/55">
-          🧑‍🎓 Öğrenci dökümü · gerçek ad (takma ad)
+          {t('report.students')}
         </p>
         <div className="mt-2 overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-white/15 text-[10px] uppercase tracking-widest text-white/45">
-                <th className="py-1.5 pr-2">Öğrenci</th>
-                <th className="py-1.5 pr-2">Puan</th>
-                <th className="py-1.5 pr-2">Doğru</th>
-                <th className="py-1.5 pr-2">En iyi seri</th>
-                <th className="py-1.5 pr-2">Yanlış yaptığı sorular</th>
-                <th className="py-1.5">Ort. süre</th>
+                <th className="py-1.5 pr-2">{t('report.student')}</th>
+                <th className="py-1.5 pr-2">{t('report.score')}</th>
+                <th className="py-1.5 pr-2">{t('report.correct')}</th>
+                <th className="py-1.5 pr-2">{t('report.bestStreak')}</th>
+                <th className="py-1.5 pr-2">{t('report.wrongQuestions')}</th>
+                <th className="py-1.5">{t('report.avgTimeCol')}</th>
               </tr>
             </thead>
             <tbody>
@@ -274,12 +295,14 @@ export function TeacherReport({
                             stat?.options?.[stat.correctOptionIndex] ?? undefined;
                           return (
                             <li key={q}>
-                              <span className="font-semibold text-white/85">{q + 1}. soru</span>
+                              <span className="font-semibold text-white/85">
+                                {t('report.questionN', { n: q + 1 })}
+                              </span>
                               {chosenText !== undefined && (
-                                <span> · seçti: “{chosenText}”</span>
+                                <span> · {t('report.chosen', { text: chosenText })}</span>
                               )}
                               {correctText !== undefined && (
-                                <span> · doğru: “{correctText}”</span>
+                                <span> · {t('report.correctOpt', { text: correctText })}</span>
                               )}
                             </li>
                           );
@@ -290,16 +313,16 @@ export function TeacherReport({
                     )}
                   </td>
                   <td className="py-1.5 text-white/60">
-                    {student.avgMs > 0 ? `${(student.avgMs / 1000).toFixed(1)} sn` : '—'}
+                    {student.avgMs > 0
+                      ? t('report.sec', { sec: (student.avgMs / 1000).toFixed(1) })
+                      : '—'}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-[10px] text-white/40">
-          Bu özet yalnızca öğretmen ekranında görünür; öğrencilere gönderilmez.
-        </p>
+        <p className="mt-3 text-[10px] text-white/40">{t('report.privateNote')}</p>
       </div>
     </section>
   );
