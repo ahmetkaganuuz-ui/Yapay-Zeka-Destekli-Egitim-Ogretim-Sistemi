@@ -2,16 +2,18 @@
 /**
  * Maarif Modeli sanal kataloğu doğrulaması:
  *  - her konu benzersiz ve ders/ünite adı dolu mu
- *  - her konu en az bir geçerli test üretiyor mu (5 soru, 4 benzersiz seçenek)
+ *  - her konu 5, 10, 15, 20 ve 25 soruluk geçerli testler üretiyor mu
  *  - toplam soru sayısı en az 1.000.000 mu
  *  - Maarif Modeli derslerinin tamamı kapsanıyor mu
  */
 import { MAARIF_TOPICS } from '../lib/maarifTopics';
 import {
+  MAARIF_QUESTION_COUNTS,
   MAARIF_QUESTION_COUNT,
   MAARIF_TEST_COUNT,
   MAARIF_TESTS_PER_TOPIC,
   getMaarifQuiz,
+  maarifQuestionCountForTest,
 } from '../lib/maarifCatalog';
 
 const errors: string[] = [];
@@ -33,13 +35,16 @@ for (const topic of MAARIF_TOPICS) {
   if (!topic.subject.trim()) errors.push(`${topic.id}: ders adı boş`);
   subjectCounts.set(topic.subject, (subjectCounts.get(topic.subject) ?? 0) + 1);
 
-  for (const testNo of [1, MAARIF_TESTS_PER_TOPIC]) {
+  for (const testNo of [1, 2, 3, 4, 5, MAARIF_TESTS_PER_TOPIC]) {
     const quiz = getMaarifQuiz(`maarif-${topic.id}-${testNo}`);
     if (!quiz) {
       errors.push(`${topic.id}: test ${testNo} üretilemedi`);
       continue;
     }
-    if (quiz.questions.length !== 5) errors.push(`${topic.id}: test ${testNo} 5 soru değil`);
+    const expected = maarifQuestionCountForTest(testNo);
+    if (quiz.questions.length !== expected) {
+      errors.push(`${topic.id}: test ${testNo} ${expected} soru değil (${quiz.questions.length})`);
+    }
     quiz.questions.forEach((question, index) => {
       const label = `${topic.id} #${testNo}.${index + 1}`;
       if (!question.questionText.trim()) errors.push(`${label}: soru metni boş`);
@@ -71,7 +76,8 @@ if (errors.length > 0) {
 
 console.log(
   `✓ ${MAARIF_TOPICS.length} konu, ${MAARIF_TEST_COUNT.toLocaleString('tr-TR')} test, ` +
-    `${MAARIF_QUESTION_COUNT.toLocaleString('tr-TR')} soru (test başına 5 soru).`,
+    `${MAARIF_QUESTION_COUNT.toLocaleString('tr-TR')} soru ` +
+    `(test başına ${MAARIF_QUESTION_COUNTS.join(', ')} soru).`,
 );
 for (const [subject, count] of [...subjectCounts.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${subject.padEnd(24)} ${count} konu`);

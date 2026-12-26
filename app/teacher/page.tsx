@@ -29,6 +29,8 @@ interface CatalogEntry {
 }
 
 const LETTERS = ['A', 'B', 'C', 'D'];
+/** Üretilecek testin soru sayısı seçenekleri. */
+const QUESTION_COUNTS = [5, 10, 15, 20, 25];
 
 /** Arama için Türkçe karakterleri sadeleştirir ("gunes" → "güneş"). */
 function normalizeSearch(value: string): string {
@@ -577,14 +579,18 @@ export default function TeacherPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="label">{t('teacher.count')}</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={30}
+                <select
                   className="input"
                   value={count}
                   onChange={(event) => setCount(Number(event.target.value))}
-                />
+                >
+                  {!QUESTION_COUNTS.includes(count) && <option value={count}>{count}</option>}
+                  {QUESTION_COUNTS.map((value) => (
+                    <option key={value} value={value}>
+                      {value}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div>
                 <label className="label">{t('teacher.timePerQuestion')}</label>

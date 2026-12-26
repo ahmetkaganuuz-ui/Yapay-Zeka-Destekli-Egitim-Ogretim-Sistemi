@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-fortnite-insa",
+  "title": "Fortnite: İnşa Mekaniği",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Fortnite'ta inşa moduna geçmek için hangi tuş kullanılır?", "Q", "E", "R", "T"],
+    ["Fortnite'ta inşa etmek için hangi kaynağa ihtiyaç vardır?", "Tahta, tuğla ve metal", "Altın ve elmas", "Su ve hava", "Yiyecek ve içecek"],
+    ["Fortnite'ta bir yeri kapatmak için hangi inşa parçası seçilir?", "Duvar", "Rampa", "Tuzak", "Zıplama pedi"],
+    ["Fortnite'ta yüksek bir yere çıkmak için hangi inşa parçası kullanılır?", "Rampa", "Duvar", "Çatı", "Tuzak"],
+    ["Fortnite'ta inşa edilen yapıları yıkmak için ne kullanılır?", "Kazma", "Balık oltası", "Kalkan", "Kutu"]
+  ]
+}

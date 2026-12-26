@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { GameScene, DemoPlaygroundScene } from '@/components/three/LazyScenes';
+import { GameScene } from '@/components/three/LazyScenes';
 import { useGameState } from '@/lib/useGameState';
 import { useCountdown } from '@/lib/useCountdown';
 import { readJson } from '@/lib/readJson';
@@ -385,11 +385,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       {status === 'active' && question && (
         <section key={question.index} className="mt-4 space-y-3 animate-fade-up">
           <div className="card overflow-hidden p-0">
-            {hostToken && state.session.gameMode !== 'station' ? (
-              <DemoPlaygroundScene skin={stored.skin} />
-            ) : (
-              <GameScene mode={state.session.gameMode} status="active" players={state.players} teams={state.teams} />
-            )}
+            <GameScene mode={state.session.gameMode} status="active" players={state.players} teams={state.teams} />
           </div>
 
           {state.teams && state.teams.length > 0 && (

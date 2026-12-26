@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-lego-worlds",
+  "title": "LEGO Worlds: Yapı Kurma",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["LEGO parçalarının üstündeki yuvarlak çıkıntılara ne denir?", "Stud", "Tekerlek", "Mıknatıs", "Vida"],
+    ["LEGO parçaları birbirine nasıl bağlanır?", "Çıkıntılar yuvalara geçerek", "Vidalarla", "Mıknatıslarla", "Yapıştırıcıyla"],
+    ["LEGO Worlds oyununda amaç nedir?", "Keşfetmek ve yapı inşa etmek", "Sadece yarışmak", "Sadece şarkı söylemek", "Sadece boyama yapmak"],
+    ["LEGO Worlds'te bir ev inşa etmek için önce ne yapılır?", "Temel ve duvarlar kurulur", "Ev hazır gelir", "Ev satın alınır", "Ev yıkılır"],
+    ["LEGO tuğlalarıyla sağlam bir kule yapmak için nasıl dizmelisin?", "Geniş tabandan yukarı doğru", "En küçük parçayı en alta", "Parçaları havada bırakarak", "Sadece tek sıra dizerek"]
+  ]
+}

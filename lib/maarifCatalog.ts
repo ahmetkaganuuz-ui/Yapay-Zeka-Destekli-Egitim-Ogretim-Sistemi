@@ -7,16 +7,28 @@ import { MAARIF_TOPICS, type FactRow, type MaarifGen, type MaarifTopicDef } from
 /**
  * Maarif Modeli sanal kataloğu.
  *
- * 200.000 test × 5 soru = 1.000.000+ soru. Testler bellekte tutulmaz;
- * kimlikten (maarif-<konu>-<sıra>) istek anında deterministik üretilir.
+ * 200.000 test; her konuda 5, 10, 15, 20 ve 25 soruluk testler dönüşümlü
+ * gelir. Toplam 1.000.000+ soru. Testler bellekte tutulmaz; kimlikten
+ * (maarif-<konu>-<sıra>) istek anında deterministik üretilir.
  * Böylece liste/arama hızlı kalır ve sayfa yükü büyümez.
  */
 
-export const MAARIF_QUESTIONS_PER_TEST = 5;
+/** Desteklenen test soru sayıları; test sırasına göre sırayla döner. */
+export const MAARIF_QUESTION_COUNTS = [5, 10, 15, 20, 25] as const;
+
+export function maarifQuestionCountForTest(testNo: number): number {
+  const index = (Math.max(1, Math.trunc(testNo)) - 1) % MAARIF_QUESTION_COUNTS.length;
+  return MAARIF_QUESTION_COUNTS[index];
+}
+
 export const MAARIF_MIN_TESTS = 200_000;
 export const MAARIF_TESTS_PER_TOPIC = Math.ceil(MAARIF_MIN_TESTS / MAARIF_TOPICS.length);
 export const MAARIF_TEST_COUNT = MAARIF_TOPICS.length * MAARIF_TESTS_PER_TOPIC;
-export const MAARIF_QUESTION_COUNT = MAARIF_TEST_COUNT * MAARIF_QUESTIONS_PER_TEST;
+const MAARIF_QUESTIONS_PER_TOPIC = Array.from(
+  { length: MAARIF_TESTS_PER_TOPIC },
+  (_, index) => maarifQuestionCountForTest(index + 1),
+).reduce((sum, count) => sum + count, 0);
+export const MAARIF_QUESTION_COUNT = MAARIF_TOPICS.length * MAARIF_QUESTIONS_PER_TOPIC;
 
 const TOPIC_BY_ID = new Map(MAARIF_TOPICS.map((topic) => [topic.id, topic]));
 
@@ -504,11 +516,11 @@ function dedupeFacts(facts: PoolFact[]): PoolFact[] {
 
 const poolCache = new Map<string, PoolFact[]>();
 
-function poolFor(topic: MaarifTopicDef): PoolFact[] {
+function poolFor(topic: MaarifTopicDef, minimum = 5): PoolFact[] {
   const cached = poolCache.get(topic.id);
-  if (cached) return cached;
+  if (cached && cached.length >= minimum) return cached;
   let pool = dedupeFacts([...fromSources(topic.sources), ...fromFacts(topic.facts)]);
-  if (pool.length < 5) {
+  if (pool.length < minimum) {
     // Yedek: aynı dersteki diğer dosyalardan soru ekle (içerik yine doğrulanmış olur).
     const extra = fromSources(
       baseQuizzes()
@@ -517,8 +529,8 @@ function poolFor(topic: MaarifTopicDef): PoolFact[] {
     );
     pool = dedupeFacts([...pool, ...extra]);
   }
-  if (pool.length < 5) {
-    // Son çare: aynı dersteki farklı konuya ait tüm sorular.
+  if (pool.length < minimum) {
+    // Son çare: tüm kütüphanedeki sorulardan ekle; sorular tekrar etmesin.
     pool = dedupeFacts([
       ...pool,
       ...fromSources(baseQuizzes().map((quiz) => quiz.id)),
@@ -540,15 +552,16 @@ function poolQuestion(fact: PoolFact, seed: string): CatalogQuestion {
 
 function buildQuiz(topic: MaarifTopicDef, testNo: number): CatalogQuiz {
   const id = `maarif-${topic.id}-${testNo}`;
+  const questionCount = maarifQuestionCountForTest(testNo);
   let questions: CatalogQuestion[];
   if (topic.gen) {
-    questions = Array.from({ length: MAARIF_QUESTIONS_PER_TEST }, (_, q) =>
+    questions = Array.from({ length: questionCount }, (_, q) =>
       generateQuestion(topic.gen, `${id}-${q}`),
     );
   } else {
-    const pool = poolFor(topic);
+    const pool = poolFor(topic, questionCount);
     const order = shuffled(pool.map((_, index) => index), `${id}-shuffle`);
-    questions = Array.from({ length: MAARIF_QUESTIONS_PER_TEST }, (_, q) => {
+    questions = Array.from({ length: questionCount }, (_, q) => {
       const fact = pool[order[q % pool.length]];
       return poolQuestion(fact, `${id}-${q}`);
     });
@@ -576,7 +589,7 @@ function summaryFor(topic: MaarifTopicDef, testNo: number): MaarifSummary {
     title: `${topic.name} · Test ${testNo}`,
     subject: topic.subject,
     difficulty: topic.difficulty,
-    questionCount: MAARIF_QUESTIONS_PER_TEST,
+    questionCount: maarifQuestionCountForTest(testNo),
   };
 }
 

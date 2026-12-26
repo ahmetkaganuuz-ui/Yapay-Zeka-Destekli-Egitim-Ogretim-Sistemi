@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-roblox-obby",
+  "title": "Roblox: Obby ve Tırmanış",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Roblox'ta \"Obby\" ne demektir?", "Engelleri aşarak ilerlenen parkur oyunu", "Balık tutma oyunu", "Araba yarışı", "Kart oyunu"],
+    ["Roblox'ta karakterin zıplaması için hangi tuş kullanılır?", "Boşluk", "Shift", "Ctrl", "Tab"],
+    ["Roblox'ta merdiven veya kafes (truss) üzerinde nasıl tırmanılır?", "Karakteri kafese doğru yürütüp tırmanılır", "Fare tekerleği yukarı çevrilir", "Shift tuşu basılı tutulur", "Sohbete tırman yazılır"],
+    ["Roblox'ta düşünce karakter nereye geri döner?", "Başlangıç noktasına (spawn)", "Oyunun sonuna", "Mağazaya", "Arkadaş listesine"],
+    ["Roblox'ta kendi yapını kurmak için hangi araç kullanılır?", "Roblox Studio", "Excel", "Medya oynatıcı", "Tarayıcı ayarları"]
+  ]
+}

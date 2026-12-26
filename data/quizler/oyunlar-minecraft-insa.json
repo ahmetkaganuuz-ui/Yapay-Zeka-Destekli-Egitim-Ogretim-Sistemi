@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-minecraft-insa",
+  "title": "Minecraft: İnşa ve Yapılar",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Minecraft'ta yeni bir dünyaya başlarken envanterinde hangi eşya hazır bulunur?", "Hiçbir eşya (boş el)", "Elmas kazma", "Demir kılıç", "Ekmek"],
+    ["Minecraft'ta yatak yapmak için hangi malzemeler gerekir?", "Yün ve tahta", "Taş ve demir", "Kum ve cam", "Kömür ve elmas"],
+    ["Minecraft'ta yaratıcı modda yukarı uçmak için hangi tuş basılı tutulur?", "Boşluk", "Shift", "Ctrl", "Alt"],
+    ["Minecraft'ta bir blok kırıldığında yerine ne olur?", "Boşluk oluşur", "Su dolar", "Taş oluşur", "Ateş çıkar"],
+    ["Minecraft'ta bloğu yanlış yere koyduysan ne yapmalısın?", "Bloğu kırıp yeniden koymalısın", "Dünyayı silmelisin", "Oyunu kapatmalısın", "Karakteri silmelisin"]
+  ]
+}

@@ -37,6 +37,7 @@ import {
 } from '@/lib/catalog';
 import { MAARIF_TOPICS } from '@/lib/maarifTopics';
 import {
+  MAARIF_QUESTION_COUNTS,
   MAARIF_QUESTION_COUNT,
   MAARIF_TEST_COUNT,
   MAARIF_TESTS_PER_TOPIC,
@@ -396,25 +397,28 @@ describe('Maarif Modeli kataloğu', () => {
     expect(MAARIF_TOPICS.length).toBeGreaterThanOrEqual(200);
     expect(MAARIF_TEST_COUNT).toBeGreaterThanOrEqual(19_000);
     expect(MAARIF_QUESTION_COUNT).toBeGreaterThanOrEqual(1_000_000);
-    expect(MAARIF_TEST_COUNT * 5).toBe(MAARIF_QUESTION_COUNT);
+    expect(MAARIF_QUESTION_COUNTS).toEqual([5, 10, 15, 20, 25]);
+    expect(MAARIF_QUESTION_COUNT).toBeGreaterThanOrEqual(MAARIF_TEST_COUNT * 5);
     expect(MAARIF_TESTS_PER_TOPIC * MAARIF_TOPICS.length).toBe(MAARIF_TEST_COUNT);
   });
 
-  test('her Maarif konusunun 5 soruluk geçerli testi vardır', () => {
+  test('her Maarif konusunun 5, 10, 15, 20 ve 25 soruluk geçerli testleri vardır', () => {
     const ids = new Set(MAARIF_TOPICS.map((topic) => topic.id));
     expect(ids.size).toBe(MAARIF_TOPICS.length);
     for (const topic of MAARIF_TOPICS) {
       expect(topic.name.length).toBeGreaterThan(0);
       expect(topic.subject.length).toBeGreaterThan(0);
-      const quiz = getMaarifQuiz(`maarif-${topic.id}-1`);
-      expect(quiz).not.toBeNull();
-      expect(quiz!.questions.length).toBe(5);
-      for (const question of quiz!.questions) {
-        expect(question.questionText.length).toBeGreaterThan(0);
-        expect(question.options.length).toBe(4);
-        expect(new Set(question.options).size).toBe(4);
-        expect(question.correctOptionIndex).toBeGreaterThanOrEqual(0);
-        expect(question.correctOptionIndex).toBeLessThan(4);
+      for (const [index, expected] of MAARIF_QUESTION_COUNTS.entries()) {
+        const quiz = getMaarifQuiz(`maarif-${topic.id}-${index + 1}`);
+        expect(quiz).not.toBeNull();
+        expect(quiz!.questions.length).toBe(expected);
+        for (const question of quiz!.questions) {
+          expect(question.questionText.length).toBeGreaterThan(0);
+          expect(question.options.length).toBe(4);
+          expect(new Set(question.options).size).toBe(4);
+          expect(question.correctOptionIndex).toBeGreaterThanOrEqual(0);
+          expect(question.correctOptionIndex).toBeLessThan(4);
+        }
       }
     }
     expect(getMaarifQuiz('maarif-olmayan-konu-1')).toBeNull();

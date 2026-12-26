@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-terraria",
+  "title": "Terraria: Madencilik ve İnşa",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Terraria'da ilk evi yapmak için en kolay malzeme hangisidir?", "Tahta", "Elmas", "Altın", "Meteor"],
+    ["Terraria'da ağaçları kesmek için hangi alet kullanılır?", "Balta", "Kazma", "Kılıç", "Yay"],
+    ["Terraria'da yer altında maden kazmak için hangi alet kullanılır?", "Kazma", "Balta", "Olta", "Kalkan"],
+    ["Terraria'da gece düşmanlardan korunmak için ne yapılır?", "Kapalı bir ev inşa edilir", "Suda yüzülür", "Gökyüzüne bakılır", "Envanter boşaltılır"],
+    ["Terraria'da yeni eşyalar üretmek için hangi istasyon kullanılır?", "Çalışma tezgâhı", "Halı", "Pencere", "Tabela"]
+  ]
+}
