@@ -1,0 +1,16 @@
+{
+  "id": "lise-matematik-turev",
+  "title": "Lise · Türev ve İntegral",
+  "subject": "Lise Matematik",
+  "difficulty": "hard",
+  "questions": [
+    ["x⁴ fonksiyonunun türevi hangisidir?", "4x³", "x³", "4x⁴", "4x"],
+    ["f(x) = 5x² fonksiyonunun x = 2 noktasındaki türevi kaçtır?", "20", "10", "40", "5"],
+    ["f(x) = cos x fonksiyonunun türevi hangisidir?", "−sin x", "sin x", "−cos x", "tan x"],
+    ["∫ 3x² dx integralinin sonucu hangisidir?", "x³ + C", "3x³ + C", "6x + C", "x² + C"],
+    ["Bir fonksiyonun ikinci türevinin pozitif olduğu noktada grafiği için hangisi söylenebilir?", "Çukur (konveks) olabilir", "Daima doğrusaldır", "Tepe (konkav) olabilir", "Tanımsızdır"],
+    ["f(x) = x² + 3x fonksiyonunun türevi hangisidir?", "2x + 3", "2x", "x² + 3", "2x + 3x"],
+    ["0'dan 2'ye ∫ x dx belirli integralinin değeri kaçtır?", "2", "1", "4", "0"],
+    ["f(x) = e^(2x) fonksiyonunun türevi hangisidir?", "2e^(2x)", "e^(2x)", "2x·e^(2x)", "e²"]
+  ]
+}

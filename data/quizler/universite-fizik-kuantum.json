@@ -1,0 +1,16 @@
+{
+  "id": "universite-fizik-kuantum",
+  "title": "Üniversite · Kuantum Fiziği",
+  "subject": "Üniversite Fizik",
+  "difficulty": "hard",
+  "questions": [
+    ["Frekansı 2 × 10¹⁴ Hz olan fotonun enerjisi hangi ifadeyle hesaplanır? (h: Planck sabiti)", "h × 2 × 10¹⁴", "h / (2 × 10¹⁴)", "2 × 10¹⁴ / h", "h × (2 × 10¹⁴)²"],
+    ["Fotoelektrik olayda koparılan elektronların sayısını artıran etki hangisidir?", "Işık şiddetinin artması", "Işığın dalga boyunun çok büyük olması", "Sıcaklığın sabit kalması", "Frekansın eşik altına inmesi"],
+    ["Süperpozisyon ilkesi hangisini ifade eder?", "Kuantum durumlarının doğrusal birleşimlerinin de geçerli bir durum oluşturmasını", "İki cismin aynı anda aynı yerde olamamasını", "Enerjinin yalnızca ısıyla taşınmasını", "Elektronun çekirdeğe düşmesini"],
+    ["Bir elektronun kütle değeri yaklaşık hangisidir?", "9,11 × 10⁻³¹ kg", "1,67 × 10⁻²⁷ kg", "6,63 × 10⁻³⁴ kg", "1,6 × 10⁻¹⁹ kg"],
+    ["Eşik enerjisi E_eşik olan bir yüzeyden kopan elektronun maksimum kinetik enerjisi hangi bağıntıyla bulunur?", "E_kin = h·f − E_eşik", "E_kin = h·f + E_eşik", "E_kin = E_eşik − h·f", "E_kin = h·f"],
+    ["Kuantum fiziğinde dolanıklık (entanglement) neyi ifade eder?", "İki parçacığın ölçüm sonuçlarının birbirine bağlı olmasını", "Parçacıkların birbirine temas etmesini", "Işığın kırılmasını", "Atom çekirdeğinin bozunmasını"],
+    ["Bir atomun en düşük enerjili durumuna ne denir?", "Temel hâl", "Uyarılmış hâl", "İyonlaşmış hâl", "Plazma hâli"],
+    ["Fotonun momentumu hangi ifadeyle verilir? (λ: dalga boyu)", "p = h/λ", "p = m·g·h", "p = ½·m·v²", "p = q·E"]
+  ]
+}

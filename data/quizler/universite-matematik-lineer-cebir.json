@@ -1,0 +1,16 @@
+{
+  "id": "universite-matematik-lineer-cebir",
+  "title": "Üniversite · Lineer Cebir",
+  "subject": "Üniversite Matematik",
+  "difficulty": "hard",
+  "questions": [
+    ["[[2, 1], [3, 4]] matrisinin determinantı kaçtır?", "5", "11", "8", "−5"],
+    ["[[2, 0], [0, 3]] matrisinin determinantı kaçtır?", "6", "5", "0", "1"],
+    ["İki vektörün dış (vektörel) çarpımının sonucu hangisidir?", "Bir vektör", "Bir skaler", "Bir matris", "Bir karmaşık sayı"],
+    ["İki vektörün iç (skaler) çarpımının sonucu hangisidir?", "Bir skaler", "Bir vektör", "Bir matris", "Bir düzlem"],
+    ["Birim matrisin köşegen elemanları kaçtır?", "1", "0", "−1", "Değişir"],
+    ["Bir A matrisinin transpozunun transpozu hangisidir?", "A'nın kendisi", "A'nın tersi", "Sıfır matris", "Birim matris"],
+    ["[[1, 2], [2, 4]] matrisinin determinantı kaçtır?", "0", "4", "8", "2"],
+    ["Satır sayısı 2, sütun sayısı 3 olan bir matrisle hangi matris çarpılabilir?", "Sütun sayısı 2 olan bir matrisle", "Satır sayısı 2 olan her matrisle", "Satır sayısı 3 olan bir matrisle", "Hiçbir matrisle"]
+  ]
+}

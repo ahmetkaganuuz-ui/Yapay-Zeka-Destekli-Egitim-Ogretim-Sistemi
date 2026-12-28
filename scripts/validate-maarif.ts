@@ -24,6 +24,16 @@ const requiredSubjects = [
   'Felsefe', 'Demokrasi', 'Psikoloji', 'Sosyoloji', 'Ekonomi', 'Girişimcilik',
   'Sağlık Bilgisi', 'Trafik ve İlk Yardım', 'Çevre ve Afet',
 ];
+const requiredLiseSubjects = [
+  'Lise Matematik', 'Lise Fizik', 'Lise Kimya', 'Lise Biyoloji',
+  'Lise Türk Dili ve Edebiyatı', 'Lise Tarih', 'Lise Coğrafya', 'Lise Felsefe',
+  'Lise İngilizce', 'Lise Bilgisayar',
+];
+const requiredUniversiteSubjects = [
+  'Üniversite Matematik', 'Üniversite Fizik', 'Üniversite Kimya', 'Üniversite Biyoloji',
+  'Üniversite Hukuk', 'Üniversite Ekonomi', 'Üniversite Psikoloji', 'Üniversite Mühendislik',
+  'Üniversite Tıp', 'Üniversite Bilgisayar',
+];
 
 const ids = new Set<string>();
 const subjectCounts = new Map<string, number>();
@@ -59,6 +69,12 @@ for (const topic of MAARIF_TOPICS) {
 
 for (const subject of requiredSubjects) {
   if (!subjectCounts.has(subject)) errors.push(`Maarif dersi eksik: ${subject}`);
+}
+for (const subject of requiredLiseSubjects) {
+  if (!subjectCounts.has(subject)) errors.push(`Lise dersi eksik: ${subject}`);
+}
+for (const subject of requiredUniversiteSubjects) {
+  if (!subjectCounts.has(subject)) errors.push(`Üniversite dersi eksik: ${subject}`);
 }
 
 if (MAARIF_QUESTION_COUNT < 1_000_000) {

@@ -10,10 +10,11 @@ import type { Difficulty } from '@/lib/types';
 /**
  * Galeride gösterilecek oyun sayısı.
  * 50 → 100 (2 katı) + 5 yeni oyun + 5 oyun testi = 110 + 5 yeni oyun = 115
- * + 5 yeni oyun = 120 + 5 yeni oyun = 125.
+ * + 5 yeni oyun = 120 + 5 yeni oyun = 125 + 5 yeni oyun = 130
+ * + 5 yeni oyun (lise ve üniversite testleri) = 135.
  * Kullanıcı her mesajda 5 oyun daha ister; bu sayıyı 5 artır.
  */
-export const GALLERY_LIMIT = 130;
+export const GALLERY_LIMIT = 135;
 
 interface CatalogSummary {
   id: string;
@@ -220,6 +221,106 @@ const SUBJECT_STYLE: Record<string, SubjectStyle> = {
     emoji: '🧭',
     cover: 'from-amber-500/70 via-teal-800/50 to-slate-900',
     desc: 'Meslek seçimi ve kariyer planlama.',
+  },
+  'Lise Matematik': {
+    emoji: '📐',
+    cover: 'from-sky-500/70 via-indigo-700/50 to-slate-900',
+    desc: 'Türev, integral ve ileri matematik.',
+  },
+  'Lise Fizik': {
+    emoji: '🔌',
+    cover: 'from-amber-500/70 via-orange-800/50 to-slate-900',
+    desc: 'Elektrik, devreler ve manyetizma.',
+  },
+  'Lise Kimya': {
+    emoji: '⚗️',
+    cover: 'from-pink-500/70 via-rose-800/50 to-slate-900',
+    desc: 'Organik bileşikler ve tepkimeler.',
+  },
+  'Lise Biyoloji': {
+    emoji: '🧬',
+    cover: 'from-emerald-500/70 via-green-800/50 to-slate-900',
+    desc: 'Genetik, DNA ve kalıtım.',
+  },
+  'Lise Türk Dili ve Edebiyatı': {
+    emoji: '📖',
+    cover: 'from-amber-500/70 via-rose-800/50 to-slate-900',
+    desc: 'Divan, Tanzimat ve Cumhuriyet edebiyatı.',
+  },
+  'Lise Tarih': {
+    emoji: '🏯',
+    cover: 'from-yellow-600/70 via-amber-800/50 to-slate-900',
+    desc: 'Osmanlı ve Türkiye tarihi.',
+  },
+  'Lise Coğrafya': {
+    emoji: '🗺️',
+    cover: 'from-teal-500/70 via-emerald-800/50 to-slate-900',
+    desc: 'Doğal ve beşerî coğrafya.',
+  },
+  'Lise Felsefe': {
+    emoji: '💡',
+    cover: 'from-violet-500/70 via-purple-800/50 to-slate-900',
+    desc: 'Bilgi kuramı ve filozoflar.',
+  },
+  'Lise İngilizce': {
+    emoji: '🔤',
+    cover: 'from-indigo-500/70 via-red-800/50 to-slate-900',
+    desc: 'İngilizce dil bilgisi ve zamanlar.',
+  },
+  'Lise Bilgisayar': {
+    emoji: '👨‍💻',
+    cover: 'from-cyan-500/70 via-blue-800/50 to-slate-900',
+    desc: 'Algoritma ve programlamaya giriş.',
+  },
+  'Üniversite Matematik': {
+    emoji: '🧮',
+    cover: 'from-sky-500/70 via-violet-700/50 to-slate-900',
+    desc: 'Lineer cebir ve matrisler.',
+  },
+  'Üniversite Fizik': {
+    emoji: '⚛️',
+    cover: 'from-amber-500/70 via-fuchsia-800/50 to-slate-900',
+    desc: 'Kuantum fiziği ve modern fizik.',
+  },
+  'Üniversite Kimya': {
+    emoji: '🧪',
+    cover: 'from-pink-500/70 via-purple-800/50 to-slate-900',
+    desc: 'Kimyasal termodinamik ve denge.',
+  },
+  'Üniversite Biyoloji': {
+    emoji: '🔬',
+    cover: 'from-emerald-500/70 via-teal-800/50 to-slate-900',
+    desc: 'Moleküler biyoloji ve genetik.',
+  },
+  'Üniversite Hukuk': {
+    emoji: '⚖️',
+    cover: 'from-yellow-600/70 via-rose-800/50 to-slate-900',
+    desc: 'Anayasa hukuku ve temel ilkeler.',
+  },
+  'Üniversite Ekonomi': {
+    emoji: '📊',
+    cover: 'from-emerald-500/70 via-green-800/50 to-slate-900',
+    desc: 'Mikroekonomi ve piyasa dengesi.',
+  },
+  'Üniversite Psikoloji': {
+    emoji: '🧠',
+    cover: 'from-fuchsia-500/70 via-purple-800/50 to-slate-900',
+    desc: 'Psikolojiye giriş ve kuramlar.',
+  },
+  'Üniversite Mühendislik': {
+    emoji: '🛠️',
+    cover: 'from-cyan-500/70 via-slate-700/50 to-slate-900',
+    desc: 'Malzeme, mekanik ve temel mühendislik.',
+  },
+  'Üniversite Tıp': {
+    emoji: '🩺',
+    cover: 'from-rose-500/70 via-pink-800/50 to-slate-900',
+    desc: 'Anatomi ve tıp temelleri.',
+  },
+  'Üniversite Bilgisayar': {
+    emoji: '🖥️',
+    cover: 'from-cyan-500/70 via-indigo-800/50 to-slate-900',
+    desc: 'Veri yapıları ve algoritmalar.',
   },
 };
 

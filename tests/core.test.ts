@@ -438,6 +438,22 @@ describe('Maarif Modeli kataloğu', () => {
     }
   });
 
+  test('lise ve üniversite konuları katalogda kapsanır', () => {
+    const subjects = new Set(MAARIF_TOPICS.map((topic) => topic.subject));
+    for (const subject of [
+      'Lise Matematik', 'Lise Fizik', 'Lise Kimya', 'Lise Biyoloji',
+      'Lise Türk Dili ve Edebiyatı', 'Lise Tarih', 'Lise Coğrafya', 'Lise Felsefe',
+      'Lise İngilizce', 'Lise Bilgisayar',
+      'Üniversite Matematik', 'Üniversite Fizik', 'Üniversite Kimya', 'Üniversite Biyoloji',
+      'Üniversite Hukuk', 'Üniversite Ekonomi', 'Üniversite Psikoloji', 'Üniversite Mühendislik',
+      'Üniversite Tıp', 'Üniversite Bilgisayar',
+    ]) {
+      expect(subjects.has(subject)).toBe(true);
+    }
+    expect(searchMaarifSummaries({ query: 'lise', limit: 5 }).total).toBeGreaterThan(0);
+    expect(searchMaarifSummaries({ query: 'üniversite', limit: 5 }).total).toBeGreaterThan(0);
+  });
+
   test('Maarif kataloğu aranır ve sayfalanır', () => {
     const all = searchMaarifSummaries({ limit: 10 });
     expect(all.quizzes.length).toBe(10);

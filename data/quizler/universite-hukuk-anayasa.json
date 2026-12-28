@@ -1,0 +1,16 @@
+{
+  "id": "universite-hukuk-anayasa",
+  "title": "Üniversite · Anayasa Hukuku",
+  "subject": "Üniversite Hukuk",
+  "difficulty": "medium",
+  "questions": [
+    ["Yasaların Anayasa'ya uygunluğu denetimi hangi yolla yapılır?", "Anayasa Mahkemesinde iptal davası veya itiraz yoluyla", "Yargıtayda temyiz yoluyla", "Danıştayda iptal davasıyla", "Sayıştay denetimiyle"],
+    ["Anayasa'ya göre yürütme organı hangisidir?", "Cumhurbaşkanı", "TBMM", "Anayasa Mahkemesi", "Danıştay"],
+    ["Anayasa'nın bağlayıcılığı bakımından hangisi doğrudur?", "Anayasa hükümleri yasama, yürütme ve yargı organlarını, idare makamlarını ve kişileri bağlar", "Anayasa yalnızca kişileri bağlar", "Anayasa yalnızca mahkemeleri bağlar", "Anayasa idare makamlarını bağlamaz"],
+    ["Temel hak ve özgürlükler hangi durumda sınırlanabilir?", "Kanunla ve Anayasa'nın ilgili maddelerindeki sebeplerle", "Yalnızca Cumhurbaşkanlığı kararnamesiyle", "Yönetmelikle ve sebep gösterilmeden", "Hiçbir koşulda sınırlanamaz"],
+    ["Hukuk kurallarının Anayasa'ya aykırı olmaması gerektiğini ifade eden ilke hangisidir?", "Anayasanın üstünlüğü", "Kuvvetler ayrılığı", "Genellik", "Aleniyet"],
+    ["Yargı bağımsızlığı ilkesi neyi ifade eder?", "Hâkimlerin yargılama sırasında hiçbir organ, makam veya kişiden emir ve talimat almamasını", "Mahkemelerin yürütmenin emrinde olmasını", "Davaların hızlı bitmesini", "Hâkimlerin siyaset yapmasını"],
+    ["Anayasa Mahkemesine bireysel başvuru hakkı hangi hakkın korunması için tanınmıştır?", "Temel hak ve özgürlüklerin", "Vergi ödemelerinin", "Şirket kârlarının", "Seçim sonuçlarının"],
+    ["Anayasa'nın 2. maddesinde Türkiye Cumhuriyeti'nin nitelikleri arasında hangisi yer alır?", "Demokratik, laik ve sosyal bir hukuk devleti", "Federal bir devlet", "Monarşik bir devlet", "Teokratik bir devlet"]
+  ]
+}
