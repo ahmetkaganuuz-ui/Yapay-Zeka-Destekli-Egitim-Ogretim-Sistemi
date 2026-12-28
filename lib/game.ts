@@ -1,7 +1,7 @@
 import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
 import { PLAY, meteorIndexFor, progressForStep, questionSecondsFor, questionTimeLimitFor, readStep } from '@/lib/gameplay';
-import { clearSessionCache, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
+import { clearSessionCache, getChatSnapshot, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
 import { buildTeams, pickWinnerTeams } from '@/lib/teams';
 import { buildTeacherReport } from '@/lib/report';
 
@@ -171,7 +171,8 @@ export async function buildGameState(
       : null;
 
   // Lobi sohbeti: oyun bittiyse gerek yok; tablo yoksa depo boş dizi döner.
-  const chat = session.status === 'finished' ? [] : await store.getChatMessages(session.id);
+  // Kısa süreli önbellekten okunur; her yoklamada ayrı sohbet sorgusu yapılmaz.
+  const chat = session.status === 'finished' ? [] : await getChatSnapshot(store, session.id);
 
   const state: GameState = {
     session: {

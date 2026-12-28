@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-roblox-tycoon",
+  "title": "Roblox: Tycoon ve Üretim",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Roblox'ta tycoon oyunlarında amaç nedir?", "Üretim kurup para kazanmak", "Labirentte nokta toplamak", "Rakip oyuncuyu yenmek", "Harita çizmek"],
+    ["Roblox tycoon oyunlarında para genellikle nasıl kazanılır?", "Üretim bantlarından gelir toplanır", "Zıplanarak", "Yarış kazanılarak", "Sohbet edilerek"],
+    ["Roblox'ta yeni bir makine almak için ne gerekir?", "Yeterli oyun içi para", "Yeni hesap", "Grup kurmak", "Oyunu silmek"],
+    ["Roblox tycoon oyunlarında üretim nerede yapılır?", "Oyuncunun kendi arazisinde", "Başka oyunun içinde", "Tarayıcı ayarlarında", "Sohbet kutusunda"],
+    ["Roblox'ta üretim hızını artırmak için ne yapılır?", "Makineler yükseltilir", "Oyun kapatılır", "Karakter küçültülür", "Harita değiştirilir"]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-pac-man",
+  "title": "Pac-Man: Labirent Kuralları",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Pac-Man oyununda asıl amaç nedir?", "Labirentteki noktaları toplamak", "Hayaletleri yakalamak", "Blokları patlatmak", "Hazine sandığı açmak"],
+    ["Pac-Man'i güçlendirip hayaletleri yenilebilir yapan yiyecek hangisidir?", "Güç topu", "Elma", "Kiraz", "Çilek"],
+    ["Pac-Man labirentin kenarından çıkınca ne olur?", "Karşı kenardan geri girer", "Oyun biter", "Puanı sıfırlanır", "Hayalet olur"],
+    ["Pac-Man'de hayaletlerden kaçmak için ne yapılır?", "Labirent koridorlarında dönülür", "Yerinde beklenir", "Duvara girilir", "Noktalar bırakılır"],
+    ["Pac-Man'de toplanan küçük noktalar ne kazandırır?", "Puan", "Ekstra hayalet", "Yeni labirent", "Süre durur"]
+  ]
+}

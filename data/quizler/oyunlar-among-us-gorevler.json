@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-among-us-gorevler",
+  "title": "Among Us: Görevler ve Sabotaj",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Among Us'ta mürettebatın kazanması için ne gerekir?", "Tüm görevleri bitirmek ya da haini bulmak", "Tüm oyuncuları elemek", "Gemiye hiç dokunmamak", "Havalandırmayı kapatmak"],
+    ["Among Us'ta sabotajın amacı nedir?", "Mürettebatı oyalamak ve güven kaybı yaratmak", "Görevleri hızlandırmak", "Oyunu bitirmek", "Oyuncu sayısını artırmak"],
+    ["Among Us'ta acil toplantı nasıl başlatılır?", "Acil butona basılarak", "Görev yapılarak", "Sabotaj yapılarak", "Havalandırmaya girilerek"],
+    ["Among Us'ta oylama sonucu en çok oy alan oyuncuya ne olur?", "Oyundan çıkarılır", "Hain olur", "Görev alır", "Kalkan kazanır"],
+    ["Among Us'ta mürettebat görevleri nerede görünür?", "Ekranın üstündeki görev çubuğunda", "Sohbet kutusunda", "Haritanın dışında", "Ayarlar menüsünde"]
+  ]
+}

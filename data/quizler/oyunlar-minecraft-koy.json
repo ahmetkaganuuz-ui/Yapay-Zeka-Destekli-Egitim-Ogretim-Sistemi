@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-minecraft-koy",
+  "title": "Minecraft: Köy ve Çiftçilik",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Minecraft'ta köylülerle alışveriş için hangisi gerekir?", "Zümrüt", "Elmas", "Altın elma", "Demir blok"],
+    ["Minecraft'ta tarlada ekin yetiştirmek için toprağa ne yapılır?", "Su ile sulanır ve ışık verilir", "Kum serpilir", "Taşla kapatılır", "Ateş yakılır"],
+    ["Minecraft'ta buğday hasadından ne elde edilir?", "Buğday ve tohum", "Ekmek ve demir", "Elma ve şeker", "Kâğıt ve deri"],
+    ["Minecraft'ta köyde hangi yapı demir golem doğurabilir?", "Köy evleri ve ışıklar", "Kum kalesi", "Kaktüs çiftliği", "Kömür madeni"],
+    ["Minecraft'ta köylülerin mesleği ne ile belirlenir?", "Yakınındaki çalışma bloğu ile", "Köyün rengi ile", "Oyuncunun seviyesi ile", "Havanın durumu ile"]
+  ]
+}

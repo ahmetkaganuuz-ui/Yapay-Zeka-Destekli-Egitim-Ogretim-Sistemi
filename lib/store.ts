@@ -492,7 +492,9 @@ const postgresStore: DataStore = {
       const player = mapPlayerRow(rows[0]);
       // Sınırı aşan en yeni katılımcıları (bu oyuncu dahil) sil. Böylece kalabalık
       // katılımda bile odada en fazla maxPlayers kişi kalır ve kimse sırada beklemez.
-      await sqlClient()`
+      // Silinen satırların kimliklerini geri döndür: bu oyuncu da silindiyse oda dolu.
+      // Böylece ayrı bir "kaldı mı?" sorgusu gerekmez (katılımda bir gidiş-dönüş az).
+      const removed = (await sqlClient()`
         delete from public.players
         where session_id = ${sessionId}
           and id in (
@@ -501,11 +503,9 @@ const postgresStore: DataStore = {
             order by joined_at asc, id asc
             offset ${maxPlayers}
           )
-      `;
-      const kept = (await sqlClient()`
-        select 1 from public.players where id = ${player.id} limit 1
-      `) as Array<{ '?column?': number }>;
-      return kept.length > 0 ? player : null;
+        returning id
+      `) as Array<{ id: string }>;
+      return removed.some((row) => row.id === player.id) ? null : player;
     } catch (error) {
       if ((error as { code?: string }).code === '23505') {
         throw new Error('Bu takma ad bu odada kullanılıyor.');

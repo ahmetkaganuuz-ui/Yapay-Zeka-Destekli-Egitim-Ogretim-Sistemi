@@ -4,7 +4,7 @@ import { getStore } from '@/lib/store';
 import { currentAccountId } from '@/lib/auth';
 import { buildGameState } from '@/lib/game';
 import { calculateScore } from '@/lib/scoring';
-import { clearSessionCache, getQuizBundle } from '@/lib/gameCache';
+import { clearChatCache, clearSessionCache, getQuizBundle } from '@/lib/gameCache';
 import { hasOffensiveName } from '@/lib/nameFilter';
 import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 import { makePlayerToken, verifyPlayerToken } from '@/lib/playerToken';
@@ -358,6 +358,7 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         throw error;
       }
       clearSessionCache(session.id);
+      clearChatCache(session.id);
       break;
     }
 

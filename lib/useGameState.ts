@@ -111,11 +111,11 @@ export function useGameState(pin: string, options: Options = {}) {
   // Ev sahibi ekranı hızlı güncellenir; oyuncuların yenilemesi 1,5 sn'ye yayılır.
   const scheduleRefresh = useCallback(() => {
     if (refreshTimer.current) return;
-    const spread = hostToken ? 150 : 1200;
+    const spread = hostToken ? 80 : 700;
     refreshTimer.current = setTimeout(() => {
       refreshTimer.current = null;
       void refresh();
-    }, 300 + Math.floor(Math.random() * spread));
+    }, 150 + Math.floor(Math.random() * spread));
   }, [refresh, hostToken]);
 
   useEffect(() => {

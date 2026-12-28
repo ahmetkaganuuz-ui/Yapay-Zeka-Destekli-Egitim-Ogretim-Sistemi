@@ -10,10 +10,10 @@ import type { Difficulty } from '@/lib/types';
 /**
  * Galeride gösterilecek oyun sayısı.
  * 50 → 100 (2 katı) + 5 yeni oyun + 5 oyun testi = 110 + 5 yeni oyun = 115
- * + 5 yeni oyun = 120.
+ * + 5 yeni oyun = 120 + 5 yeni oyun = 125.
  * Kullanıcı her mesajda 5 oyun daha ister; bu sayıyı 5 artır.
  */
-export const GALLERY_LIMIT = 120;
+export const GALLERY_LIMIT = 125;
 
 interface CatalogSummary {
   id: string;

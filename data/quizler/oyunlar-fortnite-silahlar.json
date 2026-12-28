@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-fortnite-silahlar",
+  "title": "Fortnite: Silahlar ve Kaynaklar",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Fortnite'ta yapı inşa etmek için hangi kaynak kullanılır?", "Tahta, tuğla ve metal", "Elmas ve altın", "Su ve kum", "Kâğıt ve cam"],
+    ["Fortnite'ta silahla ilk vuruşta hasarı artıran atış türü hangisidir?", "Kafa vuruşu", "Yere atış", "Yandan atış", "Boş atış"],
+    ["Fortnite'ta yapıları yıkmak için hangi araç kullanılır?", "Toplayıcı kazma", "Olta", "Kalkan", "Çadır"],
+    ["Fortnite'ta bir maçta hayatta kalan son oyuncu ne olur?", "Kazanır", "Takımına puan verir", "Oyundan çıkar", "Yeniden doğar"],
+    ["Fortnite'ta can yenilemek için hangi eşya kullanılır?", "Sağlık bandajı", "Kalkan parçası", "Mermi kutusu", "Tahta blok"]
+  ]
+}
