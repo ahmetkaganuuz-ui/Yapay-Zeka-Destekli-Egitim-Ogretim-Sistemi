@@ -447,6 +447,7 @@ describe('Maarif Modeli kataloğu', () => {
       'Üniversite Matematik', 'Üniversite Fizik', 'Üniversite Kimya', 'Üniversite Biyoloji',
       'Üniversite Hukuk', 'Üniversite Ekonomi', 'Üniversite Psikoloji', 'Üniversite Mühendislik',
       'Üniversite Tıp', 'Üniversite Bilgisayar',
+      'Basit Bilgi',
     ]) {
       expect(subjects.has(subject)).toBe(true);
     }

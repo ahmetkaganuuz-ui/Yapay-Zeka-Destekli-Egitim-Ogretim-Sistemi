@@ -1,0 +1,17 @@
+{
+  "id": "basit-renkler-sekiller",
+  "title": "Basit · Renkler ve Şekiller",
+  "subject": "Basit Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Limon hangi renktir?", "Sarı", "Mavi", "Mor", "Gri"],
+    ["Deniz açık havada genellikle hangi renktir?", "Mavi", "Kırmızı", "Turuncu", "Kahverengi"],
+    ["Kar yağarken gökyüzü genellikle hangi renk olur?", "Gri", "Mor", "Pembe", "Lacivert"],
+    ["Beş kenarı olan şekil hangisidir?", "Beşgen", "Üçgen", "Kare", "Altıgen"],
+    ["Dikdörtgenin kaç köşesi vardır?", "4", "3", "5", "6"],
+    ["Güneşli bir günde gökyüzünü gördüğümüzde güneş hangi renk görünür?", "Sarı", "Mavi", "Yeşil", "Siyah"],
+    ["Aşağıdakilerden hangisi bir renk değildir?", "Üçgen", "Kırmızı", "Yeşil", "Mavi"],
+    ["Trafikte geç anlamına gelen ışık hangi renktir?", "Yeşil", "Kırmızı", "Sarı", "Beyaz"],
+    ["Top hangi şekle benzer?", "Daire", "Üçgen", "Kare", "Beşgen"]
+  ]
+}

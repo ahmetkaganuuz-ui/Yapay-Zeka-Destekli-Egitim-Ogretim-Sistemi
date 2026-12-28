@@ -29,6 +29,7 @@ const requiredLiseSubjects = [
   'Lise Türk Dili ve Edebiyatı', 'Lise Tarih', 'Lise Coğrafya', 'Lise Felsefe',
   'Lise İngilizce', 'Lise Bilgisayar',
 ];
+const requiredBasitSubjects = ['Basit Bilgi'];
 const requiredUniversiteSubjects = [
   'Üniversite Matematik', 'Üniversite Fizik', 'Üniversite Kimya', 'Üniversite Biyoloji',
   'Üniversite Hukuk', 'Üniversite Ekonomi', 'Üniversite Psikoloji', 'Üniversite Mühendislik',
@@ -72,6 +73,9 @@ for (const subject of requiredSubjects) {
 }
 for (const subject of requiredLiseSubjects) {
   if (!subjectCounts.has(subject)) errors.push(`Lise dersi eksik: ${subject}`);
+}
+for (const subject of requiredBasitSubjects) {
+  if (!subjectCounts.has(subject)) errors.push(`Basit bilgi dersi eksik: ${subject}`);
 }
 for (const subject of requiredUniversiteSubjects) {
   if (!subjectCounts.has(subject)) errors.push(`Üniversite dersi eksik: ${subject}`);

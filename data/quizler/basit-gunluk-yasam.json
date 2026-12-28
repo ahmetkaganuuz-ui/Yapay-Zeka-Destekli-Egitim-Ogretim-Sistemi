@@ -1,0 +1,17 @@
+{
+  "id": "basit-gunluk-yasam",
+  "title": "Basit · Günlük Yaşam ve Vücudumuz",
+  "subject": "Basit Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Yemek yemek için hangi organımızı kullanırız?", "Ağız", "Kulak", "Göz", "Burun"],
+    ["Yürümek için hangi organlarımızı kullanırız?", "Bacaklar", "Kollar", "Kulaklar", "Gözler"],
+    ["Çok sıcak havalarda hangisini giymek bizi serinletir?", "İnce ve açık renkli giysi", "Kalın kazak", "Atkı", "Eldiven"],
+    ["Yağmur yağarken dışarı çıkarken ne kullanırız?", "Şemsiye", "Gözlük", "Tarak", "Havlu"],
+    ["Işığı açmak için hangi anahtara basarız?", "Elektrik anahtarı", "Su musluğu", "Kapı kolu", "Tencere"],
+    ["Güneş yanığından korunmak için dışarıda ne sürmeliyiz?", "Güneş kremi", "Sabun", "Diş macunu", "Kolonya"],
+    ["Bir gün kaç saattir?", "24", "12", "60", "7"],
+    ["Gece uyumak için ne yaparız?", "Yatağa gider, ışıkları kapatırız", "Koşarız", "Yemek yeriz", "Banyo yaparız"],
+    ["Hapşırdığımızda ağzımızı neyle kapatmalıyız?", "Kağıt mendil veya kolumuzla", "Hiçbir şeyle", "Açık ağızla", "Pencereyle"]
+  ]
+}

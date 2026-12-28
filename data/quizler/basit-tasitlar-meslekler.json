@@ -1,0 +1,17 @@
+{
+  "id": "basit-tasitlar-meslekler",
+  "title": "Basit · Taşıtlar ve Meslekler",
+  "subject": "Basit Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Caddede yolcu taşıyan, dört tekerlekli ve lastikli büyük taşıt hangisidir?", "Otobüs", "Uçak", "Gemi", "Tren"],
+    ["Denizde yüzen taşıt hangisidir?", "Gemi", "Tren", "Otobüs", "Uçak"],
+    ["Elektrik olmadan, rüzgârla hareket eden deniz taşıtı hangisidir?", "Yelkenli", "Tren", "Otobüs", "Kamyon"],
+    ["Yangını söndüren kişi hangisidir?", "İtfaiyeci", "Öğretmen", "Aşçı", "Berber"],
+    ["Hasta hayvanları tedavi eden kişi kimdir?", "Veteriner", "Doktor", "Öğretmen", "Fırıncı"],
+    ["Evlerin elektrik tesisatını yapan kişi kimdir?", "Elektrikçi", "Aşçı", "Terzi", "Şoför"],
+    ["Aşağıdakilerden hangisi bir meslek değildir?", "Oyuncak", "Doktor", "Öğretmen", "Polis"],
+    ["Kargo ve eşya taşıyan büyük kara taşıtı hangisidir?", "Kamyon", "Uçak", "Gemi", "Bisiklet"],
+    ["Okulda öğrencilere ders anlatan kişi kimdir?", "Öğretmen", "Fırıncı", "Terzi", "İtfaiyeci"]
+  ]
+}

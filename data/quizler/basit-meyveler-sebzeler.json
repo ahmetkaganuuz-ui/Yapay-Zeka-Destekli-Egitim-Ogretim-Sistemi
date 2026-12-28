@@ -1,0 +1,17 @@
+{
+  "id": "basit-meyveler-sebzeler",
+  "title": "Basit · Meyveler ve Sebzeler",
+  "subject": "Basit Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Aşağıdakilerden hangisi bir meyvedir?", "Çilek", "Havuç", "Marul", "Soğan"],
+    ["Aşağıdakilerden hangisi bir sebzedir?", "Patates", "Kiraz", "Muz", "Elma"],
+    ["Aşağıdakilerden hangisi bir meyvedir?", "Kavun", "Patlıcan", "Biber", "Ispanak"],
+    ["Aşağıdakilerden hangisi bir sebzedir?", "Domates", "Üzüm", "Şeftali", "Portakal"],
+    ["Aşağıdakilerden hangisi kış sebzesidir?", "Karnabahar", "Karpuz", "Çilek", "Kayısı"],
+    ["Sarı ve ekşi olan, suyu yemeklere tat veren meyve hangisidir?", "Limon", "Elma", "Kavun", "Kiraz"],
+    ["Aşağıdakilerden hangisi salata yapımında kullanılan yeşil bir sebzedir?", "Marul", "Muz", "Armut", "Kavun"],
+    ["Aşağıdakilerden hangisi bir meyvedir?", "Armut", "Kabak", "Lahana", "Pırasa"],
+    ["Meyve ve sebzeleri neden bol bol yemeliyiz?", "Sağlığımız için yararlı oldukları için", "Renkleri güzel olduğu için", "Sadece tadı için", "Hiçbir sebep yok"]
+  ]
+}

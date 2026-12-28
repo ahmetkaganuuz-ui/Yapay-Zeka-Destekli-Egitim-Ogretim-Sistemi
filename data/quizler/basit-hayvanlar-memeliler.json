@@ -1,0 +1,17 @@
+{
+  "id": "basit-hayvanlar-memeliler",
+  "title": "Basit · Memeli Hayvanlar",
+  "subject": "Basit Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Aşağıdaki hayvanlardan hangisi memelidir?", "At", "Kartal", "Hamsi", "Kurbağa"],
+    ["Aşağıdaki hayvanlardan hangisi memelidir?", "Koyun", "Tavuk", "Yılan", "Ahtapot"],
+    ["Aşağıdaki hayvanlardan hangisi memeli değildir?", "Penguen", "Köpek", "Kedi", "Tavşan"],
+    ["Aşağıdaki hayvanlardan hangisi memeli değildir?", "Kaplumbağa", "İnek", "Balina", "Yarasa"],
+    ["Memeli hayvanların yavrularına ne yapar?", "Süt verir", "Balık verir", "Böcek verir", "Ot verir"],
+    ["Aşağıdaki hayvanlardan hangisi denizde yaşayan bir memelidir?", "Yunus", "Köpekbalığı", "Denizanası", "Yengeç"],
+    ["Aşağıdaki hayvanlardan hangisi memelidir?", "Fil", "Timsah", "Kartal", "Hamsi"],
+    ["Aşağıdaki hayvanlardan hangisi memelidir?", "Aslan", "Akbaba", "Timsah", "Sazan"],
+    ["Memelilerin yavrularını nasıl beslediğini hangisi doğru anlatır?", "Sütle besler", "Yumurtayla besler", "Çiğ etle besler", "Suyla besler"]
+  ]
+}
