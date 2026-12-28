@@ -4,7 +4,7 @@ import { getStore } from '@/lib/store';
 import { currentAccountId } from '@/lib/auth';
 import { buildGameState } from '@/lib/game';
 import { calculateScore } from '@/lib/scoring';
-import { clearChatCache, clearSessionCache, getQuizBundle } from '@/lib/gameCache';
+import { clearChatCache, clearQuizCache, clearSessionCache, getQuizBundle } from '@/lib/gameCache';
 import { hasOffensiveName } from '@/lib/nameFilter';
 import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 import { makePlayerToken, verifyPlayerToken } from '@/lib/playerToken';
@@ -49,6 +49,7 @@ interface ActionBody {
   text?: string;
   optionIndex?: number;
   hostToken?: string;
+  imageUrl?: string | null;
 }
 
 export async function POST(request: NextRequest, { params }: { params: { pin: string } }) {
@@ -359,6 +360,23 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
       }
       clearSessionCache(session.id);
       clearChatCache(session.id);
+      break;
+    }
+
+    /* --------------------------- Soru görseli ------------------------------- */
+    case 'questionImage': {
+      if (!isHost) return errorJson('Bu işlem için ev sahibi yetkisi gerekli.', 403);
+      if (session.status !== 'active') return errorJson('Görsel yalnızca oyun sırasında değiştirilir.', 409);
+      const url = body.imageUrl === null || body.imageUrl === undefined ? '' : String(body.imageUrl).trim();
+      if (url && !/^(\/(?!\/)|https?:\/\/|data:image\/)/.test(url)) {
+        return errorJson('Geçersiz görsel adresi.', 400);
+      }
+      if (url.length > 900_000) return errorJson('Görsel çok büyük.', 413);
+      const current = questions[session.currentQuestionIndex];
+      if (!current) return errorJson('Görüntülenecek soru yok.', 409);
+      await store.updateQuestionImage(session.quizId, current.id, url || null);
+      clearQuizCache(session.quizId);
+      clearSessionCache(session.id);
       break;
     }
 

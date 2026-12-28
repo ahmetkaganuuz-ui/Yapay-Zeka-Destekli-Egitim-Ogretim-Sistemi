@@ -1,0 +1,16 @@
+{
+  "id": "gorsel-meyveler",
+  "title": "Görsel · Meyveler",
+  "subject": "Görsel Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Görseldeki meyve hangisidir?", "Elma", "Armut", "Şeftali", "Kayısı", "/soru-gorselleri/meyve-elma.jpg"],
+    ["Görseldeki meyve hangi renktedir?", "Kırmızı", "Mavi", "Mor", "Siyah", "/soru-gorselleri/meyve-elma.jpg"],
+    ["Görseldeki meyve hangisidir?", "Muz", "Limon", "Kavun", "Ananas", "/soru-gorselleri/meyve-muz.jpg"],
+    ["Görseldeki meyve hangi renktedir?", "Sarı", "Kırmızı", "Yeşil", "Mor", "/soru-gorselleri/meyve-muz.jpg"],
+    ["Görseldeki meyve nerede yetişir?", "Elma ağacında", "Toprak altında", "Suda", "Kaktüste", "/soru-gorselleri/meyve-elma.jpg"],
+    ["Görseldeki meyveyi en çok seven hayvan hangisidir?", "Maymun", "Balık", "İnek", "Tavşan", "/soru-gorselleri/meyve-muz.jpg"],
+    ["Görseldeki meyve hangi gruptadır?", "Meyveler", "Sebzeler", "Kuruyemişler", "Tahıllar", "/soru-gorselleri/meyve-elma.jpg"],
+    ["Görseldeki meyvenin içi hangi renktedir?", "Beyaz", "Mor", "Siyah", "Mavi", "/soru-gorselleri/meyve-elma.jpg"]
+  ]
+}

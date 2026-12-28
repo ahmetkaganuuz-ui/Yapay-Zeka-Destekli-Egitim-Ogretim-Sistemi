@@ -66,6 +66,8 @@ export interface DataStore {
   /** Lobi sohbeti: son mesajlar (eskiden yeniye). Tablo yoksa boş dizi döner. */
   getChatMessages(sessionId: string, limit?: number): Promise<ChatMessage[]>;
   addChatMessage(sessionId: string, playerId: string, nickname: string, text: string): Promise<ChatMessage>;
+  /** Bir sorunun görselini değiştirir (null: görseli kaldır). */
+  updateQuestionImage(quizId: string, questionId: string, imageUrl: string | null): Promise<void>;
 }
 
 export function generatePin(): string {
@@ -240,6 +242,15 @@ const memoryStore: DataStore = {
     // Bellek şişmesin: oturum başına en fazla 200 mesaj tutulur.
     db.chat.set(sessionId, list.slice(-200));
     return message;
+  },
+  async updateQuestionImage(quizId, questionId, imageUrl) {
+    const db = memoryDb();
+    const list = db.questions.get(quizId);
+    if (!list) return;
+    db.questions.set(
+      quizId,
+      list.map((question) => (question.id === questionId ? { ...question, imageUrl } : question)),
+    );
   },
 };
 
@@ -623,6 +634,13 @@ const postgresStore: DataStore = {
       text: row.text,
       createdAt: row.created_at,
     };
+  },
+
+  async updateQuestionImage(quizId, questionId, imageUrl) {
+    await sqlClient()`
+      update public.questions set image_url = ${imageUrl}
+      where id = ${questionId} and quiz_id = ${quizId}
+    `;
   },
 };
 

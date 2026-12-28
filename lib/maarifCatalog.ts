@@ -2,6 +2,7 @@ import { loadFileQuizzes } from '@/lib/catalogFiles';
 import type { CatalogQuestion, CatalogQuiz } from '@/lib/catalog';
 import type { Difficulty } from '@/lib/types';
 import { analyzeQuestionTime } from '@/lib/questionTime';
+import { visualForQuestion } from '@/lib/questionVisuals';
 import { MAARIF_TOPICS, type FactRow, type MaarifGen, type MaarifTopicDef } from '@/lib/maarifTopics';
 
 /**
@@ -563,7 +564,10 @@ function buildQuiz(topic: MaarifTopicDef, testNo: number): CatalogQuiz {
     const order = shuffled(pool.map((_, index) => index), `${id}-shuffle`);
     questions = Array.from({ length: questionCount }, (_, q) => {
       const fact = pool[order[q % pool.length]];
-      return poolQuestion(fact, `${id}-${q}`);
+      const seed = `${id}-${q}`;
+      const question = poolQuestion(fact, seed);
+      const visual = visualForQuestion(seed, question.questionText, topic.subject);
+      return visual ? { ...question, imageUrl: visual } : question;
     });
   }
   return {
@@ -578,6 +582,7 @@ function buildQuiz(topic: MaarifTopicDef, testNo: number): CatalogQuiz {
         options: question.options,
         difficulty: topic.difficulty,
         subject: topic.subject,
+        imageUrl: question.imageUrl ?? null,
       }),
     })),
   };

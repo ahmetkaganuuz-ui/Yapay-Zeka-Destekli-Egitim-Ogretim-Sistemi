@@ -1,0 +1,16 @@
+{
+  "id": "gorsel-sekiller",
+  "title": "Görsel · Şekiller",
+  "subject": "Görsel Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Görseldeki şekil hangisidir?", "Üçgen", "Kare", "Daire", "Dikdörtgen", "/soru-gorselleri/sekil-ucgen.svg"],
+    ["Görseldeki şekil hangisidir?", "Kare", "Üçgen", "Daire", "Beşgen", "/soru-gorselleri/sekil-kare.svg"],
+    ["Görseldeki şekil hangisidir?", "Daire", "Kare", "Üçgen", "Dikdörtgen", "/soru-gorselleri/sekil-daire.svg"],
+    ["Görseldeki şekil hangisidir?", "Dikdörtgen", "Kare", "Daire", "Beşgen", "/soru-gorselleri/sekil-dikdortgen.svg"],
+    ["Görseldeki şekil hangisidir?", "Beşgen", "Altıgen", "Üçgen", "Kare", "/soru-gorselleri/sekil-besgen.svg"],
+    ["Görseldeki şekil hangisidir?", "Altıgen", "Beşgen", "Yedigen", "Sekizgen", "/soru-gorselleri/sekil-altigen.svg"],
+    ["Görseldeki şeklin kaç kenarı vardır?", "3", "4", "5", "6", "/soru-gorselleri/sekil-ucgen.svg"],
+    ["Görseldeki şeklin kaç kenarı vardır?", "6", "4", "5", "8", "/soru-gorselleri/sekil-altigen.svg"]
+  ]
+}

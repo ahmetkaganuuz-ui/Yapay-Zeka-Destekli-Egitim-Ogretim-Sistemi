@@ -13,6 +13,7 @@ import { playWin } from '@/lib/sounds';
 import { saveReportArchive } from '@/lib/reportArchive';
 import { getSkin } from '@/lib/skins';
 import { SkinIcon } from '@/components/skins/SkinIcon';
+import { QuestionImageView } from '@/components/image/QuestionImageView';
 
 export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
   const { t } = useI18n();
@@ -260,14 +261,14 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                 </span>
               </div>
               <p className="mt-3 text-lg font-bold leading-snug">{question.text}</p>
-              {question.imageUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={question.imageUrl}
-                  alt={t('host.imageAlt')}
-                  className="mx-auto mt-3 max-h-64 w-auto max-w-full rounded-xl border border-white/10 bg-white p-1 object-contain"
-                />
-              )}
+              <QuestionImageView
+                pin={pin}
+                hostToken={hostToken}
+                questionIndex={session.currentQuestionIndex}
+                src={question.imageUrl}
+                alt={t('host.imageAlt')}
+                onChanged={refresh}
+              />
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 {question.options.map((option, index) => {
                   const isCorrect = state.reveal?.correctOptionIndex === index;

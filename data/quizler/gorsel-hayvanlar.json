@@ -1,0 +1,16 @@
+{
+  "id": "gorsel-hayvanlar",
+  "title": "Görsel · Hayvanları Tanıyalım",
+  "subject": "Görsel Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Görseldeki hayvan hangisidir?", "Aslan", "Kaplan", "Ayı", "Kurt", "/soru-gorselleri/hayvan-aslan.jpg"],
+    ["Görseldeki hayvan hangisidir?", "Fil", "Gergedan", "Su aygırı", "Zürafa", "/soru-gorselleri/hayvan-fil.jpg"],
+    ["Görseldeki hayvan hangisidir?", "Yunus", "Köpekbalığı", "Fok", "Ahtapot", "/soru-gorselleri/hayvan-yunus.jpg"],
+    ["Görseldeki hayvan hangisidir?", "Penguen", "Baykuş", "Papağan", "Martı", "/soru-gorselleri/hayvan-penguen.jpg"],
+    ["Görseldeki hayvan hangisidir?", "Kartal", "Şahin", "Akbaba", "Baykuş", "/soru-gorselleri/hayvan-kartal.jpg"],
+    ["Görseldeki hayvan hangisidir?", "Timsah", "Kertenkele", "İguana", "Kurbağa", "/soru-gorselleri/hayvan-timsah.jpg"],
+    ["Görseldeki hayvan nerede yaşar?", "Kutup bölgelerinde", "Çölde", "Orman tabanında", "Mağarada", "/soru-gorselleri/hayvan-penguen.jpg"],
+    ["Görseldeki hayvan hangi grupta yer alır?", "Memeliler", "Balıklar", "Sürüngenler", "Kuşlar", "/soru-gorselleri/hayvan-yunus.jpg"]
+  ]
+}

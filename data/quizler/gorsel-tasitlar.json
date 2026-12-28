@@ -1,0 +1,16 @@
+{
+  "id": "gorsel-tasitlar",
+  "title": "Görsel · Taşıtlar",
+  "subject": "Görsel Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Görseldeki taşıt hangisidir?", "Gemi", "Otobüs", "Uçak", "Tren", "/soru-gorselleri/tasit-gemi.jpg"],
+    ["Görseldeki taşıt hangisidir?", "Uçak", "Helikopter", "Balon", "Roket", "/soru-gorselleri/tasit-ucak.jpg"],
+    ["Görseldeki taşıt nerede hareket eder?", "Denizde", "Gökyüzünde", "Rayda", "Karada", "/soru-gorselleri/tasit-gemi.jpg"],
+    ["Görseldeki taşıt nerede hareket eder?", "Gökyüzünde", "Denizde", "Rayda", "Toprak altında", "/soru-gorselleri/tasit-ucak.jpg"],
+    ["Görseldeki taşıt hangi ulaşım türüne girer?", "Deniz ulaşımı", "Hava ulaşımı", "Demir yolu ulaşımı", "Kara ulaşımı", "/soru-gorselleri/tasit-gemi.jpg"],
+    ["Görseldeki taşıt hangi ulaşım türüne girer?", "Hava ulaşımı", "Deniz ulaşımı", "Kara ulaşımı", "Demir yolu ulaşımı", "/soru-gorselleri/tasit-ucak.jpg"],
+    ["Görseldeki taşıtı kim kullanır?", "Kaptan", "Pilot", "Şoför", "Makinist", "/soru-gorselleri/tasit-gemi.jpg"],
+    ["Görseldeki taşıtı kim kullanır?", "Pilot", "Kaptan", "Şoför", "Makinist", "/soru-gorselleri/tasit-ucak.jpg"]
+  ]
+}

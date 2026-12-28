@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ErrorMonitor } from '@/components/ErrorMonitor';
+import { VideoHud } from '@/components/hud/VideoHud';
 
 export const metadata: Metadata = {
   title: 'Yörünge — 3D Bilgi Yarışması',
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span />
         </div>
         <div className="relative z-10">{children}</div>
+        <VideoHud />
         <ErrorMonitor />
       </body>
     </html>

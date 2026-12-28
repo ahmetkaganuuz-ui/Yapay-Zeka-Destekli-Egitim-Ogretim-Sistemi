@@ -49,6 +49,7 @@ import { questionTimeLimitFor } from '@/lib/gameplay';
 import { LANG_CODES, LANG_LABELS, RTL_LANGS, isLang } from '@/lib/i18n';
 import { LOCALE_EXTRAS } from '@/lib/locales';
 import { EXTRA_KEYS } from '@/lib/locales/extraKeys';
+import { VISUAL_RATE, visualForQuestion } from '@/lib/questionVisuals';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -465,6 +466,32 @@ describe('Maarif Modeli kataloğu', () => {
     const math = searchMaarifSummaries({ subject: 'Matematik', limit: 5 });
     expect(math.total).toBeGreaterThan(0);
     expect(math.quizzes.every((quiz) => quiz.subject === 'Matematik')).toBe(true);
+  });
+});
+
+describe('soru görselleri', () => {
+  test('soruların yaklaşık %45’i deterministik görsel alır', () => {
+    let withImage = 0;
+    const total = 2000;
+    for (let index = 0; index < total; index += 1) {
+      const visual = visualForQuestion(`gorsel-test-${index}`, 'Bir soru metni', 'Genel Kültür');
+      if (visual) withImage += 1;
+      expect(visualForQuestion(`gorsel-test-${index}`, 'Bir soru metni', 'Genel Kültür')).toBe(visual);
+    }
+    expect(VISUAL_RATE).toBe(45);
+    expect(withImage / total).toBeGreaterThan(0.38);
+    expect(withImage / total).toBeLessThan(0.52);
+  });
+
+  test('görsel adresleri yerel ve dosya tabanlı katalogda görsel vardır', () => {
+    const imageQuestions = CATALOG.flatMap((quiz) => quiz.questions).filter((question) => question.imageUrl);
+    expect(imageQuestions.length).toBeGreaterThan(200);
+    for (const question of imageQuestions) {
+      expect(question.imageUrl!.startsWith('/soru-gorselleri/')).toBe(true);
+    }
+    const visualQuiz = getCatalogQuiz('gorsel-hayvanlar');
+    expect(visualQuiz?.questions[0]?.imageUrl).toBe('/soru-gorselleri/hayvan-aslan.jpg');
+    expect(getCatalogQuiz('gorsel-sekiller')?.questions.length).toBe(8);
   });
 });
 

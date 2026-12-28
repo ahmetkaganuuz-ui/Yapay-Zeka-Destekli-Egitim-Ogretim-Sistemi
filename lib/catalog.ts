@@ -2,6 +2,7 @@ import type { Difficulty } from '@/lib/types';
 import { loadFileQuizzes } from '@/lib/catalogFiles';
 import { findMaarifQuizForQuery, getMaarifQuiz } from '@/lib/maarifCatalog';
 import { analyzeQuestionTime } from '@/lib/questionTime';
+import { visualForQuestion } from '@/lib/questionVisuals';
 
 /**
  * Yerel oyun kütüphanesi.
@@ -1680,7 +1681,30 @@ function elapsedTimeQuizzes(): CatalogQuiz[] {
 /*  Kütüphane                                                                 */
 /* -------------------------------------------------------------------------- */
 
-export const CATALOG: CatalogQuiz[] = [
+/** Açık görseli olmayan soruların yaklaşık %45'ine konuya uygun görsel ekler. */
+function attachVisuals(quiz: CatalogQuiz): CatalogQuiz {
+  let changed = false;
+  const questions = quiz.questions.map((question, index) => {
+    if (question.imageUrl) return question;
+    const visual = visualForQuestion(`${quiz.id}-${index}`, question.questionText, quiz.subject);
+    if (!visual) return question;
+    changed = true;
+    return {
+      ...question,
+      imageUrl: visual,
+      timeLimit: analyzeQuestionTime({
+        text: question.questionText,
+        options: question.options,
+        difficulty: quiz.difficulty,
+        subject: quiz.subject,
+        imageUrl: visual,
+      }),
+    };
+  });
+  return changed ? { ...quiz, questions } : quiz;
+}
+
+const RAW_CATALOG: CatalogQuiz[] = [
   // data/quizler/*.json — elle yazılmış dosya tabanlı soru bankası.
   ...loadFileQuizzes(),
   ...CURATED,
@@ -1721,6 +1745,9 @@ export const CATALOG: CatalogQuiz[] = [
   ...missingFactorQuizzes(),
   ...elapsedTimeQuizzes(),
 ];
+
+// Tüm kütüphanede (dosya + kodla üretilen testler) soruların %45'i görsellidir.
+export const CATALOG: CatalogQuiz[] = RAW_CATALOG.map(attachVisuals);
 
 const BY_ID = new Map(CATALOG.map((quiz) => [quiz.id, quiz]));
 

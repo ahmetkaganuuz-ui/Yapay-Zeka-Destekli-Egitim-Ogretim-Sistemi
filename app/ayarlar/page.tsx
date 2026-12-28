@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { KeybindMenu } from '@/components/settings/KeybindMenu';
 import { AppearanceMenu } from '@/components/settings/AppearanceMenu';
+import { VideoMenu } from '@/components/settings/VideoMenu';
 import { useI18n } from '@/lib/i18n';
 
 export default function SettingsPage() {
@@ -25,6 +26,8 @@ export default function SettingsPage() {
 
       <div className="mt-6 space-y-4">
         <AppearanceMenu />
+
+        <VideoMenu />
 
         <KeybindMenu />
 

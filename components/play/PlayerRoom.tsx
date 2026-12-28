@@ -480,9 +480,10 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             {question.imageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
+                key={question.imageUrl}
                 src={question.imageUrl}
                 alt={t('room.imageAlt')}
-                className="mx-auto mt-2 max-h-52 w-auto max-w-full rounded-xl border border-white/10 bg-white p-1 object-contain"
+                className="animate-img-in mx-auto mt-2 max-h-52 w-auto max-w-full rounded-xl border border-white/10 bg-white p-1 object-contain"
               />
             )}
 

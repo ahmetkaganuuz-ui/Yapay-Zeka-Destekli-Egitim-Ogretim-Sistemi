@@ -12,10 +12,11 @@ import type { Difficulty } from '@/lib/types';
  * 50 → 100 (2 katı) + 5 yeni oyun + 5 oyun testi = 110 + 5 yeni oyun = 115
  * + 5 yeni oyun = 120 + 5 yeni oyun = 125 + 5 yeni oyun = 130
  * + 5 yeni oyun (lise ve üniversite testleri) = 135
- * + 5 yeni oyun (basit bilgi testleri) = 140.
+ * + 5 yeni oyun (basit bilgi testleri) = 140
+ * + 5 yeni oyun (görsel bilgi testleri) = 145.
  * Kullanıcı her mesajda 5 oyun daha ister; bu sayıyı 5 artır.
  */
-export const GALLERY_LIMIT = 140;
+export const GALLERY_LIMIT = 145;
 
 interface CatalogSummary {
   id: string;
@@ -327,6 +328,11 @@ const SUBJECT_STYLE: Record<string, SubjectStyle> = {
     emoji: '🧸',
     cover: 'from-lime-500/70 via-yellow-700/50 to-slate-900',
     desc: 'Hayvanlar, renkler ve günlük yaşamdan kolay sorular.',
+  },
+  'Görsel Bilgi': {
+    emoji: '🖼️',
+    cover: 'from-orange-500/70 via-pink-700/50 to-slate-900',
+    desc: 'Görsele bakarak cevaplanan kolay sorular.',
   },
 };
 

@@ -1,0 +1,16 @@
+{
+  "id": "gorsel-hayvan-gruplari",
+  "title": "Görsel · Hayvan Grupları",
+  "subject": "Görsel Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Görseldeki hayvan hangi grupta yer alır?", "Memeliler", "Kuşlar", "Balıklar", "Sürüngenler", "/soru-gorselleri/hayvan-aslan.jpg"],
+    ["Görseldeki hayvan hangi grupta yer alır?", "Memeliler", "Sürüngenler", "Balıklar", "Kuşlar", "/soru-gorselleri/hayvan-fil.jpg"],
+    ["Görseldeki hayvan hangi grupta yer alır?", "Memeliler", "Balıklar", "Sürüngenler", "Kuşlar", "/soru-gorselleri/hayvan-yunus.jpg"],
+    ["Görseldeki hayvan hangi grupta yer alır?", "Kuşlar", "Memeliler", "Sürüngenler", "Balıklar", "/soru-gorselleri/hayvan-penguen.jpg"],
+    ["Görseldeki hayvan hangi grupta yer alır?", "Kuşlar", "Memeliler", "Balıklar", "Sürüngenler", "/soru-gorselleri/hayvan-kartal.jpg"],
+    ["Görseldeki hayvan hangi grupta yer alır?", "Sürüngenler", "Memeliler", "Kuşlar", "Balıklar", "/soru-gorselleri/hayvan-timsah.jpg"],
+    ["Görseldeki hayvan yavrusunu neyle besler?", "Sütle", "Balıkla", "Böcekle", "Meyveyle", "/soru-gorselleri/hayvan-fil.jpg"],
+    ["Görseldeki hayvan uçabilir mi?", "Evet, uçabilen bir kuştur", "Hayır, yüzen bir balıktır", "Hayır, sürünen bir sürüngendir", "Hayır, uçamayan bir memelidir", "/soru-gorselleri/hayvan-kartal.jpg"]
+  ]
+}
