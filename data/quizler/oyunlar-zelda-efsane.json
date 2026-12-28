@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-zelda-efsane",
+  "title": "Zelda: Efsane Macera",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Zelda oyunlarının baş kahramanı genellikle kimdir?", "Link", "Zelda", "Ganondorf", "Mario"],
+    ["Zelda oyunlarında sıkça toplanan ve parlayan üçgen parçalarına ne denir?", "Triforce", "Rupi", "Yıldız parçası", "Kristal"],
+    ["Zelda serisinde Prenses Zelda'nın krallığının adı nedir?", "Hyrule", "Mushroom Krallığı", "Narnia", "Orta Dünya"],
+    ["Zelda oyunlarında Link'in sık kullandığı kılıç ve kalkan dışında hangi araç macerada yol gösterir?", "Harita ve pusula", "Pusula ve saat", "Telsiz", "Telefon"],
+    ["Zelda oyunlarında bulmacaları çözmek için çoğunlukla ne yapılır?", "Eşyaları doğru sırayla kullanmak", "Sadece koşmak", "Sadece konuşmak", "Hiçbir şey yapmamak"]
+  ]
+}

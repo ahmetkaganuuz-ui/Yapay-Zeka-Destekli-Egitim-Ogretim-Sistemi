@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-god-of-war-efsane",
+  "title": "God of War: Kuzey Efsaneleri",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["God of War serisinin ana kahramanı kimdir?", "Kratos", "Atreus", "Thor", "Ares"],
+    ["God of War (2018) oyununda Kratos'un oğlunun adı nedir?", "Atreus", "Kratos", "Thor", "Baldur"],
+    ["God of War (2018) hangi mitolojiden beslenir?", "Kuzey (İskandinav)", "Mısır", "Yunan", "Japon"],
+    ["God of War'da Kratos'un yanında taşıdığı ve ileride güçlenen baltanın adı nedir?", "Leviathan Baltası", "Mjölnir", "Excalibur", "Zümrüt Kılıç"],
+    ["God of War (2018) oyununda Kratos ve oğlu nereye doğru yolculuk yapar?", "Dokuz Diyar'ın en yüksek dağına", "Deniz dibine", "Ay'a", "Ormanın merkezine"]
+  ]
+}

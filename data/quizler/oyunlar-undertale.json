@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-undertale",
+  "title": "Undertale: Seçimler",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Undertale oyununda düşmanlarla savaşmak yerine hangi seçenek de kullanılabilir?", "Merhamet göstermek", "Sadece kaçmak", "Sihir yapmak", "Harita açmak"],
+    ["Undertale'de savaş ekranında kalbi andıran simge neyi temsil eder?", "Oyuncunun ruhu", "Canavarı", "Haritayı", "Puanı"],
+    ["Undertale'de düşman saldırılarından kaçarken ekranda ne yapılır?", "Kırmızı kalbi hareket ettirmek", "Fareyi tıklamak", "Kamera çevirmek", "Hiçbir şey yapmamak"],
+    ["Undertale'de oyuncunun verdiği kararlar oyunu nasıl etkiler?", "Bitişi ve hikâyeyi değiştirir", "Hiç etkilemez", "Sadece rengi değiştirir", "Sadece süreyi değiştirir"],
+    ["Undertale'de konuşmalarda karakterlerin yüz ifadeleri nasıl gösterilir?", "Karakter portreleriyle", "Sesle", "Videoyla", "Hiç gösterilmez"]
+  ]
+}

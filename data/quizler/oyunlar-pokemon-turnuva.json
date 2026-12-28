@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-pokemon-turnuva",
+  "title": "Pokémon: Türler ve Güç",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Pokémon oyunlarında yaratıkları yakalamak için hangi araç kullanılır?", "Poké Topu", "Sihirli değnek", "Ağ", "Kova"],
+    ["Pokémon oyunlarında yaratıkları yöneten ve eğiten kişiye ne denir?", "Eğitmen", "Hakem", "Kaptan", "Avcı"],
+    ["Ateş türü bir Pokémon hangi türe karşı güçlüdür?", "Çim", "Su", "Taş", "Elektrik"],
+    ["Su türü bir Pokémon hangi türe karşı güçlüdür?", "Ateş", "Çim", "Elektrik", "Rüzgâr"],
+    ["Pokémon oyunlarında bir Pokémon güçlenip yeni beceri kazandığında ne olur?", "Seviye atlar", "Rengini kaybeder", "Kaybolur", "Boyutu değişmez"]
+  ]
+}

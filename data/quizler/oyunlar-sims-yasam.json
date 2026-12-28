@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-sims-yasam",
+  "title": "The Sims: Yaşam Kuralları",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["The Sims oyununda oyuncunun yönettiği karakterlere ne denir?", "Sim", "Avatar", "Bot", "Kahraman"],
+    ["The Sims'te karakterlerin üzerinde beliren ve isteklerini gösteren simge nedir?", "Elmas", "Yıldız", "Kalp", "Bayrak"],
+    ["The Sims'te bir ev inşa etmek için hangi mod kullanılır?", "İnşa modu", "Yarış modu", "Savaş modu", "Keşif modu"],
+    ["The Sims'te karakterlerin ihtiyaçları arasında hangisi yer alır?", "Uyku", "Şarj etme", "Kod yazma", "Pil takma"],
+    ["The Sims'te karakterlerin ruh hâlini etkileyen temel şey nedir?", "İhtiyaçların karşılanması", "Hava sıcaklığı", "Ekran boyutu", "Klavye rengi"]
+  ]
+}
