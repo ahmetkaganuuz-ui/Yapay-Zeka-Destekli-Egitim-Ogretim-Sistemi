@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-roblox-mmo",
+  "title": "Roblox: Rol Yapma ve MMO",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Roblox'ta bir deneyimin içinde farklı roller seçilen oyun türüne ne denir?", "Rol yapma oyunu (RPG)", "Yarış oyunu", "Bulmaca oyunu", "Spor oyunu"],
+    ["Roblox'ta oyuncuların bir araya gelip grup kurduğu kalabalık oyunlara ne denir?", "MMO", "Solo", "Speedrun", "Sandbox"],
+    ["Roblox'ta oyuncuların kendi dünyalarını kurduğu oyun türüne ne denir?", "Sandbox", "RPG", "MMO", "Turnuva"],
+    ["Roblox'ta bir oyunda görev almak için genellikle ne yapılır?", "NPC ile konuşulur", "Oyun silinir", "Robux harcanır", "Tarayıcı kapatılır"],
+    ["Roblox'ta rol yapma oyunlarında oyuncular arası iletişim için ne kullanılır?", "Sohbet ve rol oynama", "Yalnızca ses dosyası", "Kod yazma", "Ekran görüntüsü"]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-satranc",
+  "title": "Satranç: Temel Kurallar",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Satranç tahtasında toplam kaç kare vardır?", "64", "36", "81", "100"],
+    ["Satrançta hangi taş her yöne sınırsız kare gidebilir?", "Vezir", "Piyon", "At", "Şah"],
+    ["Satrançta atın hareketi nasıldır?", "L şeklinde iki bir, bir iki", "Yalnızca düz uzağa", "Yalnızca çapraz bir kare", "Yalnızca geriye bir kare"],
+    ["Satrançta rakibin şahına tehdit oluşturan hamleye ne denir?", "Şah", "Rok", "Pat", "Forsa"],
+    ["Satrançta hangi taş ilk hamlede iki kare gitme hakkına sahiptir?", "Piyon", "Fil", "Kale", "Vezir"]
+  ]
+}

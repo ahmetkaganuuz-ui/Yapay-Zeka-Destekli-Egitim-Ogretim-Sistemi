@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-tetris",
+  "title": "Tetris: Blokları Diz",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Tetris'te amaç nedir?", "Satırları eksiksiz doldurup patlatmak", "Blokları üst üste yığıp kule yapmak", "Topu raketle geri göndermek", "Labirentte hayalet kovalamak"],
+    ["Tetris'te kaç kareden oluşan bloklar vardır?", "4", "2", "5", "6"],
+    ["Tetris'te bir satırı patlatmak için ne gerekir?", "Satırın boşluksuz doldurulması", "Satırın yarısının boş kalması", "Blokların hepsinin aynı renk olması", "Bloğun en alta inmemesi"],
+    ["Tetris'te oyun ne zaman biter?", "Yeni blok üst sınıra ulaşamazsa", "İlk satır patlayınca", "Puan 100 olunca", "İki blok aynı renk gelince"],
+    ["Tetris'te düz dört kareden oluşan blok hangisidir?", "I bloğu", "O bloğu", "T bloğu", "S bloğu"]
+  ]
+}

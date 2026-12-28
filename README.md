@@ -30,7 +30,7 @@ lib/
   store.ts                      Supabase / bellek içi demo deposu
   game.ts useGameState.ts       Durum üretimi ve canlı yenileme
   ai.ts extractText.ts          AI istemcisi, PDF/DOCX/TXT metin çıkarma
-supabase/schema.sql             Tablolar, RLS, Realtime, Storage bucket\nsupabase/accounts.sql           Hesaplar ve kazanılan oyunlar tablosu\nsupabase/custom-games.sql       Özel HTML oyunları tablosu\nsupabase/cleanup.sql            Eski oyun verilerini silme fonksiyonu (30 gün saklama)\ntests/core.test.ts              Puanlama, oyun kuralları, takım ve rapor testleri\nscripts/load-test.mjs           Kalabalık oyun yük testi (ort. 40 oyuncu)\nscripts/e2e-public.mjs          Uçtan uca oyun testi (telefon + bilgisayar)
+supabase/schema.sql             Tablolar, RLS, Realtime, Storage bucket\nsupabase/accounts.sql           Hesaplar ve kazanılan oyunlar tablosu\nsupabase/custom-games.sql       Özel HTML oyunları tablosu\nsupabase/cleanup.sql            Eski oyun verilerini silme fonksiyonu (30 gün saklama)\ntests/core.test.ts              Puanlama, oyun kuralları, takım ve rapor testleri\nscripts/load-test.mjs           Kalabalık oyun yük testi (en az 50 oyuncu)\nscripts/e2e-public.mjs          Uçtan uca oyun testi (telefon + bilgisayar)
 .env.example                    Ortam değişkenleri şablonu
 ```
 
@@ -93,7 +93,7 @@ bun run typecheck
 
 # Kalabalık prova (bellek deposuyla yerel sunucu)
 DATA_BACKEND=memory PORT=3234 bun run start
-bun run test:load http://127.0.0.1:3234 40     # 40 öğrenciyle eşzamanlı katılım + 3 soru
+bun run test:load http://127.0.0.1:3234 50     # 50 öğrenciyle eşzamanlı katılım + 3 soru
 
 # Uçtan uca test (canlı ya da yerel adres)
 bun run test:e2e https://yorunge-mu.vercel.app

@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-mario-kart",
+  "title": "Mario Kart: Yarış Kuralları",
+  "subject": "Oyunlar",
+  "difficulty": "easy",
+  "questions": [
+    ["Mario Kart'ta yarışta hızlanmak için hangi eşya kullanılır?", "Mantar", "Yıldız", "Kaplumbağa kabuğu", "Muz kabuğu"],
+    ["Mario Kart'ta rakipleri yavaşlatmak için yola ne bırakılır?", "Muz kabuğu", "Altın para", "Mantar", "Bayrak"],
+    ["Mario Kart'ta ilk sırada giden oyuncuya hangi eşya daha az çıkar?", "Çok güçlü eşyalar", "Hiç eşya çıkmaz", "Yalnızca altın para", "Yalnızca kalkan"],
+    ["Mario Kart'ta yarışı önde bitiren kaçıncı olur?", "Birinci", "İkinci", "Üçüncü", "Sonuncu"],
+    ["Mario Kart'ta kaygan zeminde ne yapılır?", "Drift yapılır", "Fren basılır", "Geri gidilir", "Zıplanır"]
+  ]
+}

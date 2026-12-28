@@ -1,0 +1,13 @@
+{
+  "id": "oyunlar-minecraft-buyu",
+  "title": "Minecraft: Büyü ve İksirler",
+  "subject": "Oyunlar",
+  "difficulty": "medium",
+  "questions": [
+    ["Minecraft'ta eşyalara büyü basmak için hangi masa kullanılır?", "Büyü masası", "Çalışma tezgâhı", "Fırın", "Köz dumanı"],
+    ["Minecraft'ta büyü basmak için hangi kaynak harcanır?", "Tecrübe puanı ve lapis lazuli", "Altın ve elmas", "Kömür ve demir", "Ekmek ve su"],
+    ["Minecraft'ta iksir kaynatmak için hangi blok gerekir?", "İksir standı", "Anvil", "Fırın", "Sandık"],
+    ["Minecraft'ta iksirlerin ham maddesi hangisidir?", "Nether yawt (cehennem siyahı)", "Buğday", "Kum", "Kızıltaş"],
+    ["Minecraft'ta hasarı artıran iksir hangisidir?", "Güç iksiri", "Su altında nefes iksiri", "Yavaş düşme iksiri", "Gece görüşü iksiri"]
+  ]
+}

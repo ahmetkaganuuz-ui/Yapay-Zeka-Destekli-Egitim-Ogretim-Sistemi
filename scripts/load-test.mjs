@@ -2,12 +2,13 @@
 // Kapasite ve gecikmeyi ölçer; gerçek sınıf provası öncesi yerel sunucuda çalıştırılır.
 //
 //   bun scripts/load-test.mjs [taban-adres] [oyuncu-sayisi]
-//   Örnek: bun scripts/load-test.mjs http://127.0.0.1:3234 40
+//   Örnek: bun scripts/load-test.mjs http://127.0.0.1:3234 50
+// Varsayılan 50 oyuncudur; kapasite sınırı 150 oyuncudur.
 //
 // Bellek deposuyla denemek için sunucuyu şöyle başlat:
 //   DATA_BACKEND=memory PORT=3234 bun run start
 const base = (process.argv[2] ?? 'http://127.0.0.1:3234').replace(/\/$/, '');
-const playerCount = Math.max(2, Number(process.argv[3]) || 40);
+const playerCount = Math.max(2, Number(process.argv[3]) || 50);
 
 let failures = 0;
 function check(label, ok, extra = '') {
