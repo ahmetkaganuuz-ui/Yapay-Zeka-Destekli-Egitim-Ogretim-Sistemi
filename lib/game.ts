@@ -192,6 +192,12 @@ export async function buildGameState(
             index: session.currentQuestionIndex,
             text: question.questionText,
             imageUrl: question.imageUrl,
+            ...(isHost
+              ? {
+                  backupImageUrl: question.backupImageUrl ?? null,
+                  imageOverridden: Boolean(question.imageOverridden),
+                }
+              : {}),
             options: question.options,
             // Süre soruya özeldir (zorluk, okuma ve hesaplama yüküne göre).
             timeLimit: questionTimeLimitFor(question, fallbackSeconds),

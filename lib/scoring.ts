@@ -46,6 +46,8 @@ export function mapQuestionRow(row: {
   quiz_id: string;
   question_text: string;
   image_url: string | null;
+  backup_image_url?: string | null;
+  image_overridden?: boolean | null;
   options: unknown;
   correct_option_index: number;
   time_limit: number;
@@ -55,6 +57,8 @@ export function mapQuestionRow(row: {
     quizId: row.quiz_id,
     questionText: row.question_text,
     imageUrl: row.image_url ?? null,
+    backupImageUrl: row.backup_image_url ?? null,
+    imageOverridden: Boolean(row.image_overridden),
     options: Array.isArray(row.options) ? (row.options as string[]) : [],
     correctOptionIndex: row.correct_option_index,
     timeLimit: row.time_limit,

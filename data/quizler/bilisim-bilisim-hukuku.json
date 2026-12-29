@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-bilisim-hukuku",
+  "title": "Bilişim Hukuku ve Kişisel Veriler",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Türkiye'de kişisel verilerin korunmasını düzenleyen temel kanun hangisidir?",
+      "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK)",
+      "657 sayılı Devlet Memurları Kanunu",
+      "6102 sayılı Türk Ticaret Kanunu",
+      "2828 sayılı Sosyal Hizmetler Kanunu"
+    ],
+    [
+      "Kişisel veri nedir?",
+      "Kimliği belirli veya belirlenebilir bir kişiye ilişkin her türlü bilgi",
+      "Yalnızca şirketlere ait mali tablolar",
+      "Yalnızca hava durumu verileri",
+      "Yalnızca devlet sırları"
+    ],
+    [
+      "Kişisel verileri işleyen bir kurum, veri sahibini ne konuda bilgilendirmelidir?",
+      "Verilerin hangi amaçla ve nasıl işlendiği konusunda",
+      "Çalışanların maaşları konusunda",
+      "Sunucuların markası konusunda",
+      "İnternet hızı konusunda"
+    ],
+    [
+      "Bir bilişim sistemine izinsiz erişim Türk hukukunda nasıl değerlendirilir?",
+      "Suç olarak",
+      "Basit bir hobiolarak",
+      "Vergi indirimi olarak",
+      "Reklam faaliyeti olarak"
+    ],
+    [
+      "Aşağıdakilerden hangisi özel nitelikli kişisel veridir?",
+      "Sağlık verisi",
+      "Okul numarası",
+      "Sınıf adı",
+      "Ders programı"
+    ],
+    [
+      "İnternette işlenen bir suçun mağduru olan kişi nereye başvurabilir?",
+      "Cumhuriyet savcılığına",
+      "Yalnızca sosyal medya şirketine",
+      "Yalnızca okul müdürlüğüne",
+      "Hiçbir yere"
+    ],
+    [
+      "Veri sorumlusu kimdir?",
+      "Kişisel verilerin işleme amaçlarını ve araçlarını belirleyen kişi veya kurum",
+      "İnternet abonesi olan her kullanıcı",
+      "Yalnızca veri girişi yapan memur",
+      "Yalnızca sunucu satıcısı"
+    ],
+    [
+      "Kişisel verilerin yurt dışına aktarılması için temel koşul nedir?",
+      "Kanunda öngörülen güvencelerin sağlanması",
+      "Aktarımın gece yapılması",
+      "Verilerin yalnızca kâğıda yazılması",
+      "Veri sahibinin adının gizlenmesi"
+    ]
+  ]
+}

@@ -49,7 +49,12 @@ import { questionTimeLimitFor } from '@/lib/gameplay';
 import { LANG_CODES, LANG_LABELS, RTL_LANGS, isLang } from '@/lib/i18n';
 import { LOCALE_EXTRAS } from '@/lib/locales';
 import { EXTRA_KEYS } from '@/lib/locales/extraKeys';
-import { VISUAL_RATE, visualForQuestion } from '@/lib/questionVisuals';
+import {
+  VISUAL_RATE,
+  isCalculationQuestion,
+  keywordVisual,
+  visualForQuestion,
+} from '@/lib/questionVisuals';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -492,6 +497,48 @@ describe('soru görselleri', () => {
     const visualQuiz = getCatalogQuiz('gorsel-hayvanlar');
     expect(visualQuiz?.questions[0]?.imageUrl).toBe('/soru-gorselleri/hayvan-aslan.jpg');
     expect(getCatalogQuiz('gorsel-sekiller')?.questions.length).toBe(8);
+  });
+
+  test('hesap sorularına rastgele tema görseli eklenmez', () => {
+    const calcTexts = [
+      '14 + 27 kaçtır?',
+      '84 – 39 kaçtır?',
+      '12 × 8 kaçtır?',
+      '144 ÷ 12 kaçtır?',
+      '200 sayısının %25’i kaçtır?',
+      'f(x) = 2x + 1 ise f(3) kaçtır?',
+      'Kısa kenarı 12 cm, uzun kenarı 18 cm olan dikdörtgenin alanı kaç cm² olur?',
+    ];
+    for (const text of calcTexts) {
+      expect(isCalculationQuestion(text)).toBe(true);
+      for (let index = 0; index < 60; index += 1) {
+        expect(visualForQuestion(`hesap-${index}`, text, 'Matematik')).toBeNull();
+      }
+    }
+    expect(isCalculationQuestion('Türkiye’nin başkenti hangi ildir?')).toBe(false);
+    expect(isCalculationQuestion('İkinci Dünya Savaşı hangi yıllar arasında yaşanmıştır?')).toBe(false);
+    // Hesap sorusu görsel alırsa bu yalnızca soruyla ilgili anahtar sözcük eşleşmesidir.
+    const calcImages = CATALOG.flatMap((quiz) => quiz.questions).filter(
+      (question) => question.imageUrl && isCalculationQuestion(question.questionText),
+    );
+    for (const question of calcImages) {
+      expect(question.imageUrl).toBe(keywordVisual(question.questionText));
+    }
+  });
+
+  test('telif hakları ve bilişim hukuku testleri katalogdadır', () => {
+    const ids = [
+      'bilisim-telif-haklari',
+      'bilisim-acik-kaynak-lisanslar',
+      'bilisim-dijital-etik',
+      'bilisim-fikri-mulkiyet',
+      'bilisim-bilisim-hukuku',
+    ];
+    for (const id of ids) {
+      const quiz = getCatalogQuiz(id);
+      expect(quiz?.subject).toBe('Bilişim');
+      expect(quiz?.questions.length).toBeGreaterThanOrEqual(8);
+    }
   });
 });
 

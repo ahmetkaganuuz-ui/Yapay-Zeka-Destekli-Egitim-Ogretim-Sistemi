@@ -50,6 +50,10 @@ interface ActionBody {
   optionIndex?: number;
   hostToken?: string;
   imageUrl?: string | null;
+  /** Sunucudaki yedek görsele dön. */
+  restore?: boolean;
+  /** Tarayıcıda kalan eski yedeği sunucuya taşı. */
+  adoptBackup?: boolean;
 }
 
 export async function POST(request: NextRequest, { params }: { params: { pin: string } }) {
@@ -367,14 +371,20 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
     case 'questionImage': {
       if (!isHost) return errorJson('Bu işlem için ev sahibi yetkisi gerekli.', 403);
       if (session.status !== 'active') return errorJson('Görsel yalnızca oyun sırasında değiştirilir.', 409);
-      const url = body.imageUrl === null || body.imageUrl === undefined ? '' : String(body.imageUrl).trim();
-      if (url && !/^(\/(?!\/)|https?:\/\/|data:image\/)/.test(url)) {
-        return errorJson('Geçersiz görsel adresi.', 400);
-      }
-      if (url.length > 900_000) return errorJson('Görsel çok büyük.', 413);
       const current = questions[session.currentQuestionIndex];
       if (!current) return errorJson('Görüntülenecek soru yok.', 409);
-      await store.updateQuestionImage(session.quizId, current.id, url || null);
+      if (body.restore) {
+        if (!current.imageOverridden) return errorJson('Yedek görsel yok.', 409);
+        await store.updateQuestionImage(session.quizId, current.id, null, 'restore');
+      } else {
+        const url = body.imageUrl === null || body.imageUrl === undefined ? '' : String(body.imageUrl).trim();
+        if (url && !/^(\/(?!\/)|https?:\/\/|data:image\/)/.test(url)) {
+          return errorJson('Geçersiz görsel adresi.', 400);
+        }
+        if (url.length > 900_000) return errorJson('Görsel çok büyük.', 413);
+        const mode = body.adoptBackup ? 'adopt' : 'change';
+        await store.updateQuestionImage(session.quizId, current.id, url || null, mode);
+      }
       clearQuizCache(session.quizId);
       clearSessionCache(session.id);
       break;

@@ -66,8 +66,18 @@ export interface DataStore {
   /** Lobi sohbeti: son mesajlar (eskiden yeniye). Tablo yoksa boş dizi döner. */
   getChatMessages(sessionId: string, limit?: number): Promise<ChatMessage[]>;
   addChatMessage(sessionId: string, playerId: string, nickname: string, text: string): Promise<ChatMessage>;
-  /** Bir sorunun görselini değiştirir (null: görseli kaldır). */
-  updateQuestionImage(quizId: string, questionId: string, imageUrl: string | null): Promise<void>;
+  /**
+   * Bir sorunun görselini değiştirir.
+   * - change: ilk değişiklikte önceki görsel yedek olarak sunucuda saklanır.
+   * - restore: sunucudaki yedek adrese döner, yedeği temizler.
+   * - adopt: tarayıcıda kalan eski yedeği sunucuya taşır (görseli değiştirmez).
+   */
+  updateQuestionImage(
+    quizId: string,
+    questionId: string,
+    imageUrl: string | null,
+    mode?: 'change' | 'restore' | 'adopt',
+  ): Promise<void>;
 }
 
 export function generatePin(): string {
@@ -243,13 +253,35 @@ const memoryStore: DataStore = {
     db.chat.set(sessionId, list.slice(-200));
     return message;
   },
-  async updateQuestionImage(quizId, questionId, imageUrl) {
+  async updateQuestionImage(quizId, questionId, imageUrl, mode = 'change') {
     const db = memoryDb();
     const list = db.questions.get(quizId);
     if (!list) return;
     db.questions.set(
       quizId,
-      list.map((question) => (question.id === questionId ? { ...question, imageUrl } : question)),
+      list.map((question) => {
+        if (question.id !== questionId) return question;
+        if (mode === 'restore') {
+          if (!question.imageOverridden) return question;
+          return {
+            ...question,
+            imageUrl: question.backupImageUrl ?? null,
+            backupImageUrl: null,
+            imageOverridden: false,
+          };
+        }
+        if (mode === 'adopt') {
+          if (question.imageOverridden) return question;
+          return { ...question, backupImageUrl: imageUrl, imageOverridden: true };
+        }
+        const overridden = Boolean(question.imageOverridden);
+        return {
+          ...question,
+          backupImageUrl: overridden ? (question.backupImageUrl ?? null) : question.imageUrl,
+          imageOverridden: true,
+          imageUrl,
+        };
+      }),
     );
   },
 };
@@ -636,9 +668,30 @@ const postgresStore: DataStore = {
     };
   },
 
-  async updateQuestionImage(quizId, questionId, imageUrl) {
+  async updateQuestionImage(quizId, questionId, imageUrl, mode = 'change') {
+    if (mode === 'restore') {
+      await sqlClient()`
+        update public.questions
+        set image_url = backup_image_url,
+            backup_image_url = null,
+            image_overridden = false
+        where id = ${questionId} and quiz_id = ${quizId} and image_overridden = true
+      `;
+      return;
+    }
+    if (mode === 'adopt') {
+      await sqlClient()`
+        update public.questions
+        set backup_image_url = ${imageUrl}, image_overridden = true
+        where id = ${questionId} and quiz_id = ${quizId} and image_overridden = false
+      `;
+      return;
+    }
     await sqlClient()`
-      update public.questions set image_url = ${imageUrl}
+      update public.questions
+      set backup_image_url = case when image_overridden then backup_image_url else image_url end,
+          image_overridden = true,
+          image_url = ${imageUrl}
       where id = ${questionId} and quiz_id = ${quizId}
     `;
   },

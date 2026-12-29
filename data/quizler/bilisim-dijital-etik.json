@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-dijital-etik",
+  "title": "Dijital Etik ve Mahremiyet",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "İnternette başkalarının özel bilgilerini izinsiz paylaşmak hangi ilkeye aykırıdır?",
+      "Mahremiyete saygı",
+      "Hız kazanma",
+      "Depolama tasarrufu",
+      "Ekran parlaklığı"
+    ],
+    [
+      "Bir kişinin fotoğrafını sosyal medyada paylaşmadan önce ne yapılmalıdır?",
+      "Kişinin izni alınmalıdır",
+      "Fotoğraf bulanıklaştırılmalıdır",
+      "Altına yorum yazılmalıdır",
+      "Hiçbir şey yapmaya gerek yoktur"
+    ],
+    [
+      "Dijital ayak izi nedir?",
+      "İnternette bıraktığımız izlerin tümü",
+      "Bilgisayar faresinin izi",
+      "Klavyedeki toz izleri",
+      "Ekranda kalan parmak izi"
+    ],
+    [
+      "Siber zorbalıkla karşılaşan birine nasıl yardım edilir?",
+      "Durumu güvenilir bir yetişkine bildirmek",
+      "Mesajları gizlice silmek",
+      "Aynı sözlerle karşılık vermek",
+      "Olayı görmezden gelmek"
+    ],
+    [
+      "Başkasına ait bir hesaba izinsiz girmek ne kapsamındadır?",
+      "Siber suç",
+      "Dijital okuryazarlık",
+      "Yazılım güncelleme",
+      "Veri yedekleme"
+    ],
+    [
+      "Yapay zekâ ile üretilen içeriklerde dikkat edilmesi gereken etik kural hangisidir?",
+      "İçeriğin yapay zekâ ile üretildiğini belirtmek",
+      "İçeriği kendi eseri gibi göstermek",
+      "Kaynak kullanmamak",
+      "Yanlış bilgiyi hızla yaymak"
+    ],
+    [
+      "Çerez (cookie) tercihleri neden önemlidir?",
+      "Kişisel verilerin hangi amaçla toplandığını kontrol etmeyi sağlar",
+      "İnternet hızını iki katına çıkarır",
+      "Ekranın çözünürlüğünü artırır",
+      "Pil süresini uzatır"
+    ],
+    [
+      "Bir uygulama gereksiz izinler istediğinde ne yapılmalıdır?",
+      "İzin verilmemelidir",
+      "Tüm izinler hemen onaylanmalıdır",
+      "Uygulama silinmeden tüm izinler açılmalıdır",
+      "Parola paylaşılmalıdır"
+    ]
+  ]
+}

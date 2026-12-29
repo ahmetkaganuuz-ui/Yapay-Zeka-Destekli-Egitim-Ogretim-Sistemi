@@ -50,6 +50,8 @@ create table if not exists public.questions (
   quiz_id uuid not null references public.quizzes (id) on delete cascade,
   question_text text not null,
   image_url text,
+  backup_image_url text,
+  image_overridden boolean not null default false,
   options jsonb not null default '[]'::jsonb,
   correct_option_index integer not null default 0 check (correct_option_index >= 0),
   time_limit integer not null default 20 check (time_limit between 5 and 180),

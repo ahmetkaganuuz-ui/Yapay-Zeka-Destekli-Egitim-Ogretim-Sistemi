@@ -4,6 +4,8 @@
  * Katalogdaki soruların yaklaşık %45'ine deterministik seçimle bir görsel
  * eklenir. Görsel önce soru metnindeki anahtar sözcükle eşleşen resimden,
  * yoksa dersin tema görselinden seçilir. Aynı soru her zaman aynı görseli alır.
+ * Hesap sorularına (ör. "14 + 27 kaçtır?") rastgele tema görseli eklenmez;
+ * yalnızca soruyla gerçekten ilgili bir anahtar sözcük eşleşirse görsel alır.
  */
 
 export const VISUAL_RATE = 45;
@@ -78,8 +80,41 @@ export function keywordVisual(text: string): string | null {
   return null;
 }
 
-/** Soruların %45'ine görsel seçer; bu oranın dışındaki sorular null alır. */
+/**
+ * Hesap sorusu: cevabı sayı işlemiyle bulunur (ör. "14 + 27 kaçtır?").
+ * Yıl aralığı (1939-1945) gibi ifadeler hesap sorusu sayılmaz.
+ */
+export function isCalculationQuestion(text: string): boolean {
+  const raw = text.toLocaleLowerCase('tr-TR');
+  const normalized = normalize(text);
+  const hasDigit = /\d/.test(raw);
+  if (/\d\s*[+×÷*/]\s*\d/.test(raw)) return true;
+  if (/(?<!\d)\d{1,3}\s*[-−–]\s*\d{1,3}(?!\d)/.test(raw)) return true;
+  if (/%\s*\d|\d\s*%/.test(raw)) return true;
+  if (hasDigit && /\b(yuzde)\b/.test(normalized)) return true;
+  if (hasDigit && /[=]/.test(raw) && /[x]/.test(normalized)) return true;
+  if (/\d\s*,\s*\d/.test(raw) && /(oruntu|dizisinde|sirali|siralama)/.test(normalized)) return true;
+  if (
+    hasDigit &&
+    /(kactir|hesapla|hesaplayin|bulunuz|sonucu|toplam|farki|carpimi|carpim|bolumu|bolum|ortalamasi|ortalama|ebob|ekok|karekok|koku|faktoriyel|katinin|kati|fazlasi|eksigi|kacinci)/.test(
+      normalized,
+    )
+  ) {
+    return true;
+  }
+  const numberCount = raw.match(/\d+/g)?.length ?? 0;
+  if (numberCount >= 2 && /(alan|cevre|hacim|kac)/.test(normalized)) return true;
+  return false;
+}
+
+/**
+ * Soruların %45'ine görsel seçer; bu oranın dışındaki sorular null alır.
+ * Hesap sorularında tema görseli kullanılmaz; yalnızca anahtar sözcük eşleşmesi
+ * varsa görsel eklenir.
+ */
 export function visualForQuestion(seed: string, text: string, subject: string): string | null {
+  const keyword = keywordVisual(text);
+  if (isCalculationQuestion(text)) return keyword;
   if (visualHash(seed) % 100 >= VISUAL_RATE) return null;
-  return keywordVisual(text) ?? themeVisual(subject);
+  return keyword ?? themeVisual(subject);
 }

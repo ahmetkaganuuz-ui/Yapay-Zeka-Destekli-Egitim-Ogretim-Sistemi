@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-telif-haklari",
+  "title": "Telif Hakları",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Bir eser üzerindeki telif hakkı kural olarak kime aittir?",
+      "Eseri meydana getiren kişiye",
+      "Eseri satın alan herkese",
+      "İnternet servis sağlayıcısına",
+      "Devlete"
+    ],
+    [
+      "Aşağıdakilerden hangisi telif hakkıyla korunan bir eserdir?",
+      "Bir yazarın romanı",
+      "Trafik ışığı",
+      "Hava durumu tahmini",
+      "Doğal bir kaya"
+    ],
+    [
+      "Bir başkasının fotoğrafını izin almadan kullanmak hangi hakkı ihlal eder?",
+      "Telif hakkını",
+      "Konut dokunulmazlığını",
+      "Seçme ve seçilme hakkını",
+      "Eğitim hakkını"
+    ],
+    [
+      "Eser sahibinin izniyle kullanılan bir eserde ne yapılmalıdır?",
+      "Kaynak belirtilmeli ve izin koşullarına uyulmalıdır",
+      "Eser sahibinin adı silinmelidir",
+      "Eser değiştirilip yeni eser gibi gösterilmelidir",
+      "Eser herkese ücretsiz dağıtılmalıdır"
+    ],
+    [
+      "Telif hakkı bir eser için ne zaman doğar?",
+      "Eser meydana getirildiğinde",
+      "Yalnızca noterde onaylandığında",
+      "Yalnızca internet sitesine yüklendiğinde",
+      "Yalnızca satışa çıkarıldığında"
+    ],
+    [
+      "Okulda ders amaçlı kısa alıntı yaparken hangisi zorunludur?",
+      "Eser sahibine ve kaynağa atıf yapmak",
+      "Eserin tamamını kopyalamak",
+      "Eseri kendi adına yayımlamak",
+      "Eser sahibinin adını değiştirmek"
+    ],
+    [
+      "Aşağıdakilerden hangisi eser sahibinin mali haklarından biridir?",
+      "Çoğaltma hakkı",
+      "Seçme ve seçilme hakkı",
+      "Eğitim hakkı",
+      "Konut dokunulmazlığı"
+    ],
+    [
+      "İnternetten izinsiz film indirip paylaşmak neden hukuka aykırıdır?",
+      "Eser sahibinin izni olmadan çoğaltma ve yayma hakkını ihlal ettiği için",
+      "İnternet hızını düşürdüğü için",
+      "Bilgisayarın pilini azalttığı için",
+      "Ekran parlaklığını değiştirdiği için"
+    ]
+  ]
+}

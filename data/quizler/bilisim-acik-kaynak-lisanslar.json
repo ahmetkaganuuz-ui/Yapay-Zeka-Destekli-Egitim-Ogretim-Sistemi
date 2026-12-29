@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-acik-kaynak-lisanslar",
+  "title": "Açık Kaynak ve Lisanslar",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Açık kaynaklı yazılımlarda kaynak kodunun durumu nedir?",
+      "Herkese açıktır ve incelenebilir",
+      "Yalnızca şirket yöneticilerine açıktır",
+      "Gizlidir ve kimse göremez",
+      "Yalnızca kâğıt olarak saklanır"
+    ],
+    [
+      "GNU GPL lisansıyla dağıtılan bir programı değiştirip dağıtırsanız ne yapmalısınız?",
+      "Değiştirilmiş kaynak kodu da aynı lisansla paylaşmalısınız",
+      "Kaynak kodu gizlemelisiniz",
+      "Programı kapatıp silmelisiniz",
+      "Lisansı kaldırıp ticari lisans yazmalısınız"
+    ],
+    [
+      "MIT lisansı kullanılan bir yazılımda genellikle hangi koşul aranır?",
+      "Telif ve lisans bildirimi korunmalıdır",
+      "Yazılım yalnızca okullarda kullanılmalıdır",
+      "Kaynak kodu asla değiştirilmemelidir",
+      "Yazılım ücretli satılmalıdır"
+    ],
+    [
+      "Creative Commons (CC) lisansları ne için kullanılır?",
+      "Eserlerin paylaşım ve kullanım koşullarını belirtmek için",
+      "Bilgisayar donanımını tamir etmek için",
+      "İnternet hızını ölçmek için",
+      "Parola güvenliğini artırmak için"
+    ],
+    [
+      "CC BY lisansı neyi ifade eder?",
+      "Eser, atıf verilerek kullanılabilir",
+      "Eser yalnızca para ödenerek kullanılabilir",
+      "Eser hiçbir şekilde paylaşılamaz",
+      "Eser yalnızca yazar tarafından kullanılabilir"
+    ],
+    [
+      "Açık kaynak tanımına göre yazılım serbestçe ne yapılabilir?",
+      "Kullanılabilir, incelenebilir, değiştirilebilir ve dağıtılabilir",
+      "Yalnızca satın alınabilir",
+      "Yalnızca kurumsal bilgisayarlarda açılabilir",
+      "Yalnızca okunabilir, değiştirilemez"
+    ],
+    [
+      "Aşağıdakilerden hangisi açık kaynaklı bir işletim sistemidir?",
+      "Linux",
+      "Windows",
+      "macOS",
+      "iOS"
+    ],
+    [
+      "Ücretsiz yazılım (freeware) ile açık kaynak yazılım arasındaki temel fark nedir?",
+      "Ücretsiz yazılımın kaynak kodu kapalı olabilir",
+      "Ücretsiz yazılımın kaynak kodu her zaman açıktır",
+      "Açık kaynak yazılım hiçbir zaman kullanılamaz",
+      "İkisi arasında hiçbir fark yoktur"
+    ]
+  ]
+}

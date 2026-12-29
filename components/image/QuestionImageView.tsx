@@ -9,45 +9,95 @@ interface Props {
   hostToken: string;
   questionIndex: number;
   src: string | null;
+  /** Görsel en az bir kez değiştirildi mi? (Yedek sunucuda saklanır.) */
+  overridden: boolean;
   alt: string;
   onChanged: () => Promise<void> | void;
 }
 
-function backupKey(pin: string, index: number): string {
+function legacyBackupKey(pin: string, index: number): string {
   return `yorunge:img:${pin}:${index}`;
 }
 
 /**
  * Oyun ekranındaki soru görseli (ev sahibi için).
  * Öğretmen kendi resmini yükleyebilir veya soru için hazır gelen yedek görsele dönebilir.
- * Yedek adres, ilk değişiklikten önce tarayıcıda saklanır.
+ * Yedek adres sunucuda saklanır; tarayıcı hafızasına bağlı değildir.
  */
-export function QuestionImageView({ pin, hostToken, questionIndex, src, alt, onChanged }: Props) {
+export function QuestionImageView({
+  pin,
+  hostToken,
+  questionIndex,
+  src,
+  overridden,
+  alt,
+  onChanged,
+}: Props) {
   const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
+  const migratingRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // undefined: değişiklik yok, null: yedek görsel yok, string: yedek görsel adresi
-  const [backup, setBackup] = useState<string | null | undefined>(undefined);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(backupKey(pin, questionIndex));
-      setBackup(raw === null ? undefined : raw === '' ? null : raw);
-    } catch {
-      setBackup(undefined);
-    }
     setError(null);
   }, [pin, questionIndex]);
 
-  async function post(imageUrl: string | null) {
+  // Eski sürümden kalan tarayıcı yedeği varsa bir kez sunucuya taşı.
+  useEffect(() => {
+    if (overridden || migratingRef.current) return;
+    let raw: string | null = null;
+    try {
+      raw = window.localStorage.getItem(legacyBackupKey(pin, questionIndex));
+    } catch {
+      return;
+    }
+    if (raw === null) return;
+    const legacy = raw === '' ? null : raw;
+    const removeLegacy = () => {
+      try {
+        window.localStorage.removeItem(legacyBackupKey(pin, questionIndex));
+      } catch {
+        // yoksay
+      }
+    };
+    if ((legacy ?? null) === (src ?? null)) {
+      removeLegacy();
+      return;
+    }
+    migratingRef.current = true;
+    void (async () => {
+      try {
+        const response = await fetch(`/api/games/${pin}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'questionImage',
+            hostToken,
+            adoptBackup: true,
+            imageUrl: legacy,
+          }),
+        });
+        if (response.ok) {
+          removeLegacy();
+          await onChanged();
+        }
+      } catch {
+        // Sunucuya taşınamazsa eski yedek tarayıcıda kalır; bir sonraki açılışta yeniden denenir.
+      } finally {
+        migratingRef.current = false;
+      }
+    })();
+  }, [pin, hostToken, questionIndex, src, overridden, onChanged]);
+
+  async function post(extra: { imageUrl?: string | null; restore?: boolean }) {
     setBusy(true);
     setError(null);
     try {
       const response = await fetch(`/api/games/${pin}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'questionImage', hostToken, imageUrl }),
+        body: JSON.stringify({ action: 'questionImage', hostToken, ...extra }),
       });
       const payload = await readJson<{ error?: string }>(response);
       if (!response.ok) throw new Error(payload?.error ?? t('host.imageChangeFail'));
@@ -57,30 +107,6 @@ export function QuestionImageView({ pin, hostToken, questionIndex, src, alt, onC
     } finally {
       setBusy(false);
     }
-  }
-
-  async function change(url: string) {
-    if (backup === undefined) {
-      const original = src ?? '';
-      try {
-        window.localStorage.setItem(backupKey(pin, questionIndex), original);
-      } catch {
-        // depolama kapalıysa yedek bu oturumda bellekte kalır
-      }
-      setBackup(src ?? null);
-    }
-    await post(url);
-  }
-
-  async function restore() {
-    if (backup === undefined) return;
-    await post(backup);
-    try {
-      window.localStorage.removeItem(backupKey(pin, questionIndex));
-    } catch {
-      // yoksay
-    }
-    setBackup(undefined);
   }
 
   async function handleFile(file: File) {
@@ -100,15 +126,12 @@ export function QuestionImageView({ pin, hostToken, questionIndex, src, alt, onC
       const response = await fetch('/api/uploads', { method: 'POST', body: form });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || !payload?.url) throw new Error(payload?.error ?? t('host.imageUploadFail'));
-      await change(payload.url);
+      await post({ imageUrl: payload.url });
     } catch (err) {
       setError(err instanceof Error ? err.message : t('host.imageUploadFail'));
-    } finally {
       setBusy(false);
     }
   }
-
-  const overridden = backup !== undefined && src !== (backup ?? null);
 
   return (
     <div className="mt-3">
@@ -135,7 +158,7 @@ export function QuestionImageView({ pin, hostToken, questionIndex, src, alt, onC
             type="button"
             className="btn-secondary px-2.5 py-1 text-[11px]"
             disabled={busy}
-            onClick={() => void restore()}
+            onClick={() => void post({ restore: true })}
           >
             ↺ {t('host.imageRestore')}
           </button>

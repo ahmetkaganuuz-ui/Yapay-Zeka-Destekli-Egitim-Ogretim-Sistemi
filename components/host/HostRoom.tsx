@@ -266,6 +266,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                 hostToken={hostToken}
                 questionIndex={session.currentQuestionIndex}
                 src={question.imageUrl}
+                overridden={question.imageOverridden ?? false}
                 alt={t('host.imageAlt')}
                 onChanged={refresh}
               />

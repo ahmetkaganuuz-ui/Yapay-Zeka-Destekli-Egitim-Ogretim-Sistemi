@@ -18,6 +18,10 @@ export interface Question {
   quizId: string;
   questionText: string;
   imageUrl: string | null;
+  /** İlk görsel değişikliğinden önceki adres; sunucuda saklanır. */
+  backupImageUrl?: string | null;
+  /** Görsel en az bir kez değiştirildi mi? (Yedek "görsel yok" olabilir.) */
+  imageOverridden?: boolean;
   options: string[];
   correctOptionIndex: number;
   timeLimit: number;
@@ -216,6 +220,10 @@ export interface GameState {
       index: number;
       text: string;
       imageUrl: string | null;
+      /** Ev sahibi için: sunucuda saklanan yedek görsel adresi. */
+      backupImageUrl?: string | null;
+      /** Ev sahibi için: görsel değiştirildi mi? */
+      imageOverridden?: boolean;
       options: string[];
       timeLimit: number;
       /** Meteor sorusu: doğru cevap 2 kat puan verir. */

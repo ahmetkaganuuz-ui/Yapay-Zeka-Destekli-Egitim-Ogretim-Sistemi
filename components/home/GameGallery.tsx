@@ -13,10 +13,11 @@ import type { Difficulty } from '@/lib/types';
  * + 5 yeni oyun = 120 + 5 yeni oyun = 125 + 5 yeni oyun = 130
  * + 5 yeni oyun (lise ve üniversite testleri) = 135
  * + 5 yeni oyun (basit bilgi testleri) = 140
- * + 5 yeni oyun (görsel bilgi testleri) = 145.
+ * + 5 yeni oyun (görsel bilgi testleri) = 145
+ * + 5 yeni oyun (telif hakları ve bilişim hukuku testleri) = 150.
  * Kullanıcı her mesajda 5 oyun daha ister; bu sayıyı 5 artır.
  */
-export const GALLERY_LIMIT = 145;
+export const GALLERY_LIMIT = 150;
 
 interface CatalogSummary {
   id: string;

@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-fikri-mulkiyet",
+  "title": "Fikri ve Sınai Mülkiyet",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Bir buluşu korumak için hangi hak kullanılır?",
+      "Patent",
+      "Marka",
+      "Telif hakkı",
+      "Coğrafi işaret"
+    ],
+    [
+      "Marka tescili neyi korur?",
+      "Ürün veya hizmeti tanıtan ad ve işaretleri",
+      "Yazılımın kaynak kodunu",
+      "Bir buluşun çalışma prensibini",
+      "Bir romanın konusunu"
+    ],
+    [
+      "Fikri mülkiyet kavramı hangisini kapsar?",
+      "Telif hakları ve sınai mülkiyet hakları",
+      "Yalnızca bilgisayar donanımlarını",
+      "Yalnızca taşınmaz malları",
+      "Yalnızca devlet belgelerini"
+    ],
+    [
+      "Endüstriyel tasarım tescili neyi korur?",
+      "Ürünün görünümünü (şekil, çizgi ve renk gibi)",
+      "Ürünün fiyatını",
+      "Ürünün satış mağazasını",
+      "Ürünün reklam bütçesini"
+    ],
+    [
+      "Coğrafi işaret neyi korur?",
+      "Belirli bir yöreye özgü ürünleri",
+      "Yalnızca yazılım lisanslarını",
+      "Yalnızca ses kayıtlarını",
+      "Yalnızca spor kulüplerini"
+    ],
+    [
+      "Bir eserin icracı, yapımcı ve yayıncı gibi hak sahiplerine ait haklar hangi gruptadır?",
+      "Bağlantılı haklar",
+      "Mali haklar",
+      "Sınai haklar",
+      "Temel haklar"
+    ],
+    [
+      "Türkiye'de patent hakkı kural olarak kaç yıl korunur?",
+      "20 yıl",
+      "5 yıl",
+      "10 yıl",
+      "50 yıl"
+    ],
+    [
+      "Türkiye'de marka tescili kural olarak kaç yıl geçerlidir?",
+      "10 yıl",
+      "5 yıl",
+      "20 yıl",
+      "Süresiz"
+    ]
+  ]
+}
