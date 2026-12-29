@@ -37,6 +37,78 @@ function clampInt(value: string | null, fallback: number, max: number): number {
   return Math.min(Math.floor(parsed), max);
 }
 
+interface SummaryEntry {
+  id: string;
+  title: string;
+  subject: string;
+  difficulty: string;
+  questionCount: number;
+}
+
+/**
+ * Arama yokken listeyi derslere göre dengeler. Her derste ilk olarak dosya
+ * testi, ardından 10, 15, 20 ve 5 soruluk testler gelir; böylece galeride ve
+ * kütüphanede her dersin 5, 10, 15 ve 20 soruluk testleri görünür.
+ */
+function balancedSummaries(baseAll: SummaryEntry[], generated: SummaryEntry[]): SummaryEntry[] {
+  const subjects: string[] = [];
+  const groups = new Map<string, { base: SummaryEntry[]; gen: SummaryEntry[] }>();
+  const ensure = (subject: string) => {
+    let group = groups.get(subject);
+    if (!group) {
+      group = { base: [], gen: [] };
+      groups.set(subject, group);
+      subjects.push(subject);
+    }
+    return group;
+  };
+  for (const entry of baseAll) ensure(entry.subject).base.push(entry);
+  for (const entry of generated) ensure(entry.subject).gen.push(entry);
+
+  const ordered = new Map<string, SummaryEntry[]>();
+  for (const subject of subjects) {
+    const { base, gen } = groups.get(subject)!;
+    const list: SummaryEntry[] = [];
+    const used = new Set<SummaryEntry>();
+    const takeSize = (count: number) => {
+      const found = gen.find((entry) => !used.has(entry) && entry.questionCount === count);
+      if (found) {
+        used.add(found);
+        list.push(found);
+      }
+    };
+    if (base.length > 0) {
+      list.push(base[0]);
+      takeSize(10);
+      takeSize(15);
+      takeSize(20);
+      takeSize(5);
+    } else {
+      takeSize(5);
+      takeSize(10);
+      takeSize(15);
+      takeSize(20);
+    }
+    for (const entry of base.slice(1)) list.push(entry);
+    for (const entry of gen) if (!used.has(entry)) list.push(entry);
+    ordered.set(subject, list);
+  }
+
+  const out: SummaryEntry[] = [];
+  for (let round = 0; ; round += 1) {
+    let added = false;
+    for (const subject of subjects) {
+      const entry = ordered.get(subject)![round];
+      if (entry) {
+        out.push(entry);
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return out;
+}
+
 export function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const id = params.get('id');
@@ -53,21 +125,19 @@ export function GET(request: NextRequest) {
   const limit = clampInt(params.get('limit'), defaultLimit, 500);
 
   const baseAll = searchCatalog(query).filter((entry) => !subject || entry.subject === subject);
-  const generated = searchMaarifSummaries({ query, subject, limit: limit + offset, offset: 0 });
   let combined;
+  let total;
   if (query) {
+    const generated = searchMaarifSummaries({ query, subject, limit: limit + offset, offset: 0 });
     combined = [...baseAll, ...generated.quizzes];
+    total = baseAll.length + generated.total;
   } else {
-    // Arama yokken dosya testleri ile Maarif testlerini sırayla karıştır.
-    combined = [];
-    const max = Math.max(baseAll.length, generated.quizzes.length);
-    for (let index = 0; index < max; index += 1) {
-      if (index < baseAll.length) combined.push(baseAll[index]);
-      if (index < generated.quizzes.length) combined.push(generated.quizzes[index]);
-    }
+    // Arama yokken dersleri sırayla gez; her derste 5, 10, 15 ve 20 soruluk testler yer alsın.
+    const extended = searchMaarifSummaries({ query, subject, limit: 2000, offset: 0 });
+    combined = balancedSummaries(baseAll, extended.quizzes);
+    total = baseAll.length + extended.total;
   }
   const quizzes = combined.slice(offset, offset + limit);
-  const total = baseAll.length + generated.total;
 
   return json(
     { total, questionTotal: TOTAL_QUESTIONS, subjects: SUBJECTS, quizzes },

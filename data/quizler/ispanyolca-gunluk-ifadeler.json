@@ -1,0 +1,13 @@
+{
+  "id": "ispanyolca-gunluk-ifadeler",
+  "title": "İspanyolca: Günlük İfadeler",
+  "subject": "İspanyolca",
+  "difficulty": "easy",
+  "questions": [
+    ["İspanyolcada '¿Cómo te llamas?' sorusu neyi sorar?", "Adın ne?", "Kaç yaşındasın?", "Nasılsın?", "Nerelisin?"],
+    ["İspanyolcada 'Por favor' ne demektir?", "Lütfen", "Teşekkürler", "Merhaba", "Hoşça kal"],
+    ["İspanyolcada 'Me llamo Ali' cümlesinin Türkçesi nedir?", "Benim adım Ali", "Ali öğretmen", "Ali nerede?", "Ali gidiyor"],
+    ["İspanyolcada 'Buenas noches' ne demektir?", "İyi geceler", "Günaydın", "İyi akşamlar", "Hoşça kal"],
+    ["İspanyolcada '¿Cómo estás?' ne demektir?", "Nasılsın?", "Adın ne?", "Kaç yaşındasın?", "Saat kaç?"]
+  ]
+}

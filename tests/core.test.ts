@@ -403,12 +403,12 @@ describe('Maarif Modeli kataloğu', () => {
     expect(MAARIF_TOPICS.length).toBeGreaterThanOrEqual(200);
     expect(MAARIF_TEST_COUNT).toBeGreaterThanOrEqual(19_000);
     expect(MAARIF_QUESTION_COUNT).toBeGreaterThanOrEqual(1_000_000);
-    expect(MAARIF_QUESTION_COUNTS).toEqual([5, 10, 15, 20, 25]);
+    expect(MAARIF_QUESTION_COUNTS).toEqual([5, 10, 15, 20]);
     expect(MAARIF_QUESTION_COUNT).toBeGreaterThanOrEqual(MAARIF_TEST_COUNT * 5);
     expect(MAARIF_TESTS_PER_TOPIC * MAARIF_TOPICS.length).toBe(MAARIF_TEST_COUNT);
   });
 
-  test('her Maarif konusunun 5, 10, 15, 20 ve 25 soruluk geçerli testleri vardır', () => {
+  test('her Maarif konusunun 5, 10, 15 ve 20 soruluk geçerli testleri vardır', () => {
     const ids = new Set(MAARIF_TOPICS.map((topic) => topic.id));
     expect(ids.size).toBe(MAARIF_TOPICS.length);
     for (const topic of MAARIF_TOPICS) {
@@ -439,8 +439,45 @@ describe('Maarif Modeli kataloğu', () => {
       'Müzik', 'Teknoloji', 'Bilişim', 'Tarih', 'Coğrafya', 'Fizik', 'Kimya', 'Biyoloji',
       'Felsefe', 'Demokrasi', 'Psikoloji', 'Sosyoloji', 'Ekonomi', 'Girişimcilik',
       'Sağlık Bilgisi', 'Trafik ve İlk Yardım', 'Çevre ve Afet',
+      'Almanca', 'Fransızca', 'İspanyolca',
     ]) {
       expect(subjects.has(subject)).toBe(true);
+    }
+  });
+
+  test('Almanca, Fransızca ve İspanyolca 5, 10, 15, 20 soruluk testler üretir', () => {
+    for (const subject of ['Almanca', 'Fransızca', 'İspanyolca']) {
+      const topics = MAARIF_TOPICS.filter((topic) => topic.subject === subject);
+      expect(topics.length).toBeGreaterThanOrEqual(4);
+      for (const topic of topics) {
+        for (const [index, expected] of MAARIF_QUESTION_COUNTS.entries()) {
+          const quiz = getMaarifQuiz(`maarif-${topic.id}-${index + 1}`);
+          expect(quiz).not.toBeNull();
+          expect(quiz!.subject).toBe(subject);
+          expect(quiz!.questions.length).toBe(expected);
+          const texts = quiz!.questions.map((question) => question.questionText);
+          expect(new Set(texts).size).toBe(texts.length);
+          for (const question of quiz!.questions) {
+            expect(question.timeLimit).toBeGreaterThanOrEqual(5);
+            expect(question.timeLimit).toBeLessThanOrEqual(180);
+          }
+        }
+      }
+    }
+  });
+
+  test('beden eğitimi, müzik ve bilişim testleri 5, 10, 15, 20 soruluk üretilir', () => {
+    for (const subject of ['Beden Eğitimi', 'Müzik', 'Bilişim']) {
+      const topic = MAARIF_TOPICS.find((entry) => entry.subject === subject)!;
+      for (const [index, expected] of MAARIF_QUESTION_COUNTS.entries()) {
+        const quiz = getMaarifQuiz(`maarif-${topic.id}-${index + 1}`);
+        expect(quiz).not.toBeNull();
+        expect(quiz!.questions.length).toBe(expected);
+        for (const question of quiz!.questions) {
+          expect(question.timeLimit).toBeGreaterThanOrEqual(5);
+          expect(question.timeLimit).toBeLessThanOrEqual(180);
+        }
+      }
     }
   });
 
@@ -523,6 +560,25 @@ describe('soru görselleri', () => {
     );
     for (const question of calcImages) {
       expect(question.imageUrl).toBe(keywordVisual(question.questionText));
+    }
+  });
+
+  test('yeni dil, beden eğitimi ve müzik testleri katalogdadır', () => {
+    const ids = [
+      'almanca-gunluk-ifadeler',
+      'fransizca-gunluk-ifadeler',
+      'ispanyolca-gunluk-ifadeler',
+      'beden-egitimi-hentbol',
+      'muzik-muzik-turleri',
+    ];
+    for (const id of ids) {
+      const quiz = getCatalogQuiz(id);
+      expect(quiz).not.toBeNull();
+      expect(quiz!.questions.length).toBeGreaterThanOrEqual(5);
+      for (const question of quiz!.questions) {
+        expect(question.timeLimit).toBeGreaterThanOrEqual(5);
+        expect(question.timeLimit).toBeLessThanOrEqual(180);
+      }
     }
   });
 

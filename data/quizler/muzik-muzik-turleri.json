@@ -1,0 +1,13 @@
+{
+  "id": "muzik-muzik-turleri",
+  "title": "Müzik: Türler ve Orkestra",
+  "subject": "Müzik",
+  "difficulty": "medium",
+  "questions": [
+    ["Caz müziği hangi ülkede doğmuştur?", "ABD", "Fransa", "İngiltere", "İtalya"],
+    ["Rock müziğinde en yaygın çalgı grubu hangisidir?", "Elektro gitar, bas ve davul", "Keman, flüt ve piyano", "Bağlama, ney ve zurna", "Org ve koro"],
+    ["Türk sanat müziğinde eser veren bestekârlardan biri kimdir?", "Itrî", "Mozart", "Beethoven", "Chopin"],
+    ["Rap müziğinde ritimli konuşmaya ne denir?", "Flow", "Koro", "Solo", "Akor"],
+    ["Orkestrayı yöneten kişiye ne denir?", "Şef", "Solist", "Besteci", "Tonmayster"]
+  ]
+}

@@ -2,7 +2,7 @@
 /**
  * Maarif Modeli sanal kataloğu doğrulaması:
  *  - her konu benzersiz ve ders/ünite adı dolu mu
- *  - her konu 5, 10, 15, 20 ve 25 soruluk geçerli testler üretiyor mu
+ *  - her konu 5, 10, 15 ve 20 soruluk geçerli testler üretiyor mu
  *  - toplam soru sayısı en az 1.000.000 mu
  *  - Maarif Modeli derslerinin tamamı kapsanıyor mu
  */
@@ -23,6 +23,7 @@ const requiredSubjects = [
   'Müzik', 'Teknoloji', 'Bilişim', 'Tarih', 'Coğrafya', 'Fizik', 'Kimya', 'Biyoloji',
   'Felsefe', 'Demokrasi', 'Psikoloji', 'Sosyoloji', 'Ekonomi', 'Girişimcilik',
   'Sağlık Bilgisi', 'Trafik ve İlk Yardım', 'Çevre ve Afet',
+  'Almanca', 'Fransızca', 'İspanyolca',
 ];
 const requiredLiseSubjects = [
   'Lise Matematik', 'Lise Fizik', 'Lise Kimya', 'Lise Biyoloji',

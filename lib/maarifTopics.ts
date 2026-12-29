@@ -506,9 +506,18 @@ export const MAARIF_TOPICS: MaarifTopicDef[] = [
   /* --------------------------- Yabancı Diller ------------------------- */
   { id: 'ingilizce-kelime', subject: 'İngilizce', name: 'Kelime ve Günlük İfadeler', difficulty: 'easy', sources: ['ingilizce-temel-kelimeler', 'ingilizce-okul', 'ingilizce-gunluk-ifadeler'] },
   { id: 'ingilizce-zamanlar', subject: 'İngilizce', name: 'Zamanlar', difficulty: 'medium', sources: ['ingilizce-zamanlar'] },
-  { id: 'almanca', subject: 'Almanca', name: 'Almanca Temel Bilgiler', difficulty: 'easy', sources: ['almanca-*'] },
-  { id: 'fransizca', subject: 'Fransızca', name: 'Fransızca Temel Bilgiler', difficulty: 'easy', sources: ['fransizca-*'] },
-  { id: 'ispanyolca', subject: 'İspanyolca', name: 'İspanyolca Temel Bilgiler', difficulty: 'easy', sources: ['ispanyolca-*'] },
+  { id: 'almanca-selamlasma', subject: 'Almanca', name: 'Selamlaşma ve Günlük İfadeler', difficulty: 'easy', sources: ['almanca-selamlasma', 'almanca-gunluk-ifadeler'] },
+  { id: 'almanca-sayilar', subject: 'Almanca', name: 'Sayılar', difficulty: 'easy', sources: ['almanca-sayilar'] },
+  { id: 'almanca-renkler', subject: 'Almanca', name: 'Renkler', difficulty: 'easy', sources: ['almanca-renkler'] },
+  { id: 'almanca-aile', subject: 'Almanca', name: 'Aile ve İnsanlar', difficulty: 'easy', sources: ['almanca-aile'] },
+  { id: 'fransizca-selamlasma', subject: 'Fransızca', name: 'Selamlaşma ve Günlük İfadeler', difficulty: 'easy', sources: ['fransizca-selamlasma', 'fransizca-gunluk-ifadeler'] },
+  { id: 'fransizca-sayilar', subject: 'Fransızca', name: 'Sayılar', difficulty: 'easy', sources: ['fransizca-sayilar'] },
+  { id: 'fransizca-renkler', subject: 'Fransızca', name: 'Renkler', difficulty: 'easy', sources: ['fransizca-renkler'] },
+  { id: 'fransizca-aile', subject: 'Fransızca', name: 'Aile ve İnsanlar', difficulty: 'easy', sources: ['fransizca-aile'] },
+  { id: 'ispanyolca-selamlasma', subject: 'İspanyolca', name: 'Selamlaşma ve Günlük İfadeler', difficulty: 'easy', sources: ['ispanyolca-selamlasma', 'ispanyolca-gunluk-ifadeler'] },
+  { id: 'ispanyolca-sayilar', subject: 'İspanyolca', name: 'Sayılar', difficulty: 'easy', sources: ['ispanyolca-sayilar'] },
+  { id: 'ispanyolca-renkler', subject: 'İspanyolca', name: 'Renkler', difficulty: 'easy', sources: ['ispanyolca-renkler'] },
+  { id: 'ispanyolca-aile', subject: 'İspanyolca', name: 'Aile ve İnsanlar', difficulty: 'easy', sources: ['ispanyolca-aile'] },
   {
     id: 'ingilizce-dilbilgisi', subject: 'İngilizce', name: 'İngilizce Dil Bilgisi', difficulty: 'medium',
     facts: F([

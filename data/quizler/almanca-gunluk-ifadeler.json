@@ -1,0 +1,13 @@
+{
+  "id": "almanca-gunluk-ifadeler",
+  "title": "Almanca: Günlük İfadeler",
+  "subject": "Almanca",
+  "difficulty": "easy",
+  "questions": [
+    ["Almancada 'Wie geht es dir?' ne demektir?", "Nasılsın?", "Adın ne?", "Kaç yaşındasın?", "Nerelisin?"],
+    ["Almancada 'Bitte' ne demektir?", "Lütfen", "Teşekkürler", "Hoşça kal", "Evet"],
+    ["Almancada 'Ich heiße Ali' cümlesinin Türkçesi nedir?", "Benim adım Ali", "Ali öğretmen", "Ali nerede?", "Ali gidiyor"],
+    ["Almancada 'Wie alt bist du?' sorusu neyi sorar?", "Kaç yaşındasın?", "Adın ne?", "Nerede oturuyorsun?", "Saat kaç?"],
+    ["Almancada 'Gute Nacht' ne demektir?", "İyi geceler", "Günaydın", "İyi akşamlar", "Hoşça kal"]
+  ]
+}

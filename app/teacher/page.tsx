@@ -30,7 +30,7 @@ interface CatalogEntry {
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 /** Üretilecek testin soru sayısı seçenekleri. */
-const QUESTION_COUNTS = [5, 10, 15, 20, 25];
+const QUESTION_COUNTS = [5, 10, 15, 20];
 
 /** Arama için Türkçe karakterleri sadeleştirir ("gunes" → "güneş"). */
 function normalizeSearch(value: string): string {

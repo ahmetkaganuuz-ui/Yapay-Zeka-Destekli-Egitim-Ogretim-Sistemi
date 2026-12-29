@@ -1,0 +1,13 @@
+{
+  "id": "beden-egitimi-hentbol",
+  "title": "Hentbol",
+  "subject": "Beden Eğitimi",
+  "difficulty": "easy",
+  "questions": [
+    ["Hentbol takımı sahada kaç oyuncuyla oynar?", "7", "5", "6", "11"],
+    ["Hentbolda top hangi organla oynanır?", "Elle", "Ayakla", "Raketle", "Başla"],
+    ["Hentbolda kaleci topu nerede tutabilir?", "Kale alanı içinde", "Orta sahada", "Rakip kalede", "Sahanın dışında"],
+    ["Hentbolda bir maç kaç devre oynanır?", "2", "1", "3", "4"],
+    ["Hentbol hangi spor dalıdır?", "Takım sporu", "Bireysel spor", "Su sporu", "Kış sporu"]
+  ]
+}

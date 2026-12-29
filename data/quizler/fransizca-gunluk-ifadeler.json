@@ -1,0 +1,13 @@
+{
+  "id": "fransizca-gunluk-ifadeler",
+  "title": "Fransızca: Günlük İfadeler",
+  "subject": "Fransızca",
+  "difficulty": "easy",
+  "questions": [
+    ["Fransızcada 'Comment ça va?' ne demektir?", "Nasılsın?", "Adın ne?", "Saat kaç?", "Nerelisin?"],
+    ["Fransızcada 'S'il vous plaît' ne demektir?", "Lütfen", "Teşekkürler", "Özür dilerim", "Hoşça kal"],
+    ["Fransızcada 'Je m'appelle Ali' cümlesinin Türkçesi nedir?", "Benim adım Ali", "Ali öğretmen", "Ali nerede?", "Ali gidiyor"],
+    ["Fransızcada 'Bonne nuit' ne demektir?", "İyi geceler", "Günaydın", "İyi akşamlar", "Hoşça kal"],
+    ["Fransızcada 'Au revoir' ne demektir?", "Hoşça kal", "Merhaba", "Teşekkürler", "Lütfen"]
+  ]
+}

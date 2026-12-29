@@ -8,14 +8,15 @@ import { MAARIF_TOPICS, type FactRow, type MaarifGen, type MaarifTopicDef } from
 /**
  * Maarif Modeli sanal kataloğu.
  *
- * 200.000 test; her konuda 5, 10, 15, 20 ve 25 soruluk testler dönüşümlü
+ * 200.000+ test; her konuda 5, 10, 15 ve 20 soruluk testler dönüşümlü
  * gelir. Toplam 1.000.000+ soru. Testler bellekte tutulmaz; kimlikten
  * (maarif-<konu>-<sıra>) istek anında deterministik üretilir.
  * Böylece liste/arama hızlı kalır ve sayfa yükü büyümez.
+ * Soru başına süre analyzeQuestionTime ile derse ve zorluğa göre hesaplanır.
  */
 
 /** Desteklenen test soru sayıları; test sırasına göre sırayla döner. */
-export const MAARIF_QUESTION_COUNTS = [5, 10, 15, 20, 25] as const;
+export const MAARIF_QUESTION_COUNTS = [5, 10, 15, 20] as const;
 
 export function maarifQuestionCountForTest(testNo: number): number {
   const index = (Math.max(1, Math.trunc(testNo)) - 1) % MAARIF_QUESTION_COUNTS.length;
@@ -659,7 +660,7 @@ export function searchMaarifSummaries(options: {
 }): { total: number; quizzes: MaarifSummary[] } {
   const query = options.query ?? '';
   const subject = options.subject ?? '';
-  const limit = Math.max(1, Math.min(options.limit ?? 60, 500));
+  const limit = Math.max(1, Math.min(options.limit ?? 60, 2000));
   const offset = Math.max(0, options.offset ?? 0);
   const tokens = normalizeMaarifText(query).split(' ').filter(Boolean);
   const topics = MAARIF_TOPICS.filter((topic) => {
