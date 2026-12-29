@@ -23,7 +23,7 @@ const requiredSubjects = [
   'Müzik', 'Teknoloji', 'Bilişim', 'Tarih', 'Coğrafya', 'Fizik', 'Kimya', 'Biyoloji',
   'Felsefe', 'Demokrasi', 'Psikoloji', 'Sosyoloji', 'Ekonomi', 'Girişimcilik',
   'Sağlık Bilgisi', 'Trafik ve İlk Yardım', 'Çevre ve Afet',
-  'Almanca', 'Fransızca', 'İspanyolca',
+  'Almanca', 'Fransızca', 'İspanyolca', 'Anime', 'Yazılım Dilleri',
 ];
 const requiredLiseSubjects = [
   'Lise Matematik', 'Lise Fizik', 'Lise Kimya', 'Lise Biyoloji',

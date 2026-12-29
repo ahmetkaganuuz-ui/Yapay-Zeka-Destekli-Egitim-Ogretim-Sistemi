@@ -45,6 +45,8 @@ import {
   searchMaarifSummaries,
 } from '@/lib/maarifCatalog';
 import { analyzeQuestionTime } from '@/lib/questionTime';
+import { localDateKey, nextDailyStreak } from '@/lib/dailyStreak';
+import { DAILY_QUESTIONS, dailyQuestionFor, dailyQuestionIndex } from '@/lib/dailyQuestion';
 import { questionTimeLimitFor } from '@/lib/gameplay';
 import { LANG_CODES, LANG_LABELS, RTL_LANGS, isLang } from '@/lib/i18n';
 import { LOCALE_EXTRAS } from '@/lib/locales';
@@ -481,6 +483,25 @@ describe('Maarif Modeli kataloğu', () => {
     }
   });
 
+  test('anime ve yazılım dilleri 5, 10, 15, 20 soruluk testler üretir', () => {
+    for (const subject of ['Anime', 'Yazılım Dilleri']) {
+      const topics = MAARIF_TOPICS.filter((topic) => topic.subject === subject);
+      expect(topics.length).toBeGreaterThan(0);
+      for (const topic of topics) {
+        for (const [index, expected] of MAARIF_QUESTION_COUNTS.entries()) {
+          const quiz = getMaarifQuiz(`maarif-${topic.id}-${index + 1}`);
+          expect(quiz).not.toBeNull();
+          expect(quiz!.subject).toBe(subject);
+          expect(quiz!.questions.length).toBe(expected);
+          for (const question of quiz!.questions) {
+            expect(question.timeLimit).toBeGreaterThanOrEqual(5);
+            expect(question.timeLimit).toBeLessThanOrEqual(180);
+          }
+        }
+      }
+    }
+  });
+
   test('lise ve üniversite konuları katalogda kapsanır', () => {
     const subjects = new Set(MAARIF_TOPICS.map((topic) => topic.subject));
     for (const subject of [
@@ -560,6 +581,54 @@ describe('soru görselleri', () => {
     );
     for (const question of calcImages) {
       expect(question.imageUrl).toBe(keywordVisual(question.questionText));
+    }
+  });
+
+  test('anime, yazılım dilleri ve genel kültür testleri katalogdadır', () => {
+    const expected: Record<string, string> = {
+      'anime-death-note': 'Anime',
+      'anime-jujutsu-kaisen': 'Anime',
+      'anime-attack-on-titan': 'Anime',
+      'yazilim-dilleri-temel': 'Yazılım Dilleri',
+      'genel-kultur-karisik': 'Genel Kültür',
+    };
+    for (const [id, subject] of Object.entries(expected)) {
+      const quiz = getCatalogQuiz(id);
+      expect(quiz).not.toBeNull();
+      expect(quiz!.subject).toBe(subject);
+      expect(quiz!.questions.length).toBeGreaterThanOrEqual(5);
+      for (const question of quiz!.questions) {
+        expect(question.timeLimit).toBeGreaterThanOrEqual(5);
+        expect(question.timeLimit).toBeLessThanOrEqual(180);
+      }
+    }
+  });
+
+  test('günlük seri aynı gün artmaz, ertesi gün artar, ara verince sıfırlanır', () => {
+    expect(localDateKey(new Date(2026, 11, 29))).toBe('2026-12-29');
+    const first = nextDailyStreak(null, '2026-12-29');
+    expect(first).toEqual({ lastDate: '2026-12-29', streak: 1 });
+    expect(nextDailyStreak(first, '2026-12-29')).toEqual({ lastDate: '2026-12-29', streak: 1 });
+    expect(nextDailyStreak(first, '2026-12-30')).toEqual({ lastDate: '2026-12-30', streak: 2 });
+    expect(nextDailyStreak({ lastDate: '2026-12-30', streak: 2 }, '2027-01-01')).toEqual({
+      lastDate: '2027-01-01',
+      streak: 1,
+    });
+  });
+
+  test('günün sorusu deterministiktir ve seçenekleri geçerlidir', () => {
+    expect(DAILY_QUESTIONS.length).toBeGreaterThanOrEqual(10);
+    for (let day = 1; day <= 28; day += 1) {
+      const key = `2026-12-${String(day).padStart(2, '0')}`;
+      const question = dailyQuestionFor(key);
+      expect(question).toBe(dailyQuestionFor(key));
+      expect(dailyQuestionIndex(key)).toBeGreaterThanOrEqual(0);
+      expect(dailyQuestionIndex(key)).toBeLessThan(DAILY_QUESTIONS.length);
+      expect(question.options.length).toBe(4);
+      expect(new Set(question.options).size).toBe(4);
+      expect(question.correctOptionIndex).toBeGreaterThanOrEqual(0);
+      expect(question.correctOptionIndex).toBeLessThan(4);
+      expect(question.fact.length).toBeGreaterThan(0);
     }
   });
 

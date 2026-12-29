@@ -170,6 +170,25 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     [pin, stored, sending, refresh, t],
   );
 
+  // 1-4 tuşları ile cevap seçme. Yazı alanında yazarken tetiklenmez.
+  useEffect(() => {
+    if (status !== 'active' || !question || answer || sending || remaining <= 0) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      const index = ['1', '2', '3', '4'].indexOf(event.key);
+      if (index < 0 || index >= question.options.length) return;
+      event.preventDefault();
+      void submitAnswer(index);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [status, question, answer, sending, remaining, submitAnswer]);
+
   // Lobide karakter değiştir: hemen göster, sunucuya jetonla kaydet.
   const changeSkin = useCallback(
     async (nextSkin: string) => {
@@ -524,6 +543,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                 );
               })}
             </div>
+            <p className="mt-2 text-[11px] text-white/35">{t('room.keyHint')}</p>
 
             {answerError && (
               <p className="mt-3 text-xs font-semibold text-neon-pink">{answerError}</p>

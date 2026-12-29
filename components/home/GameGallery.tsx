@@ -16,10 +16,11 @@ import type { Difficulty } from '@/lib/types';
  * + 5 yeni oyun (görsel bilgi testleri) = 145
  * + 5 yeni oyun (telif hakları ve bilişim hukuku testleri) = 150
  * + 5 yeni oyun (yazılım korsanlığı, e-ticaret, yapay zekâ etiği, veri ve siber zorbalık) = 155
- * + 5 yeni oyun (Almanca, Fransızca, İspanyolca günlük ifadeler, hentbol, müzik türleri) = 160.
+ * + 5 yeni oyun (Almanca, Fransızca, İspanyolca günlük ifadeler, hentbol, müzik türleri) = 160
+ * + 5 yeni oyun (Death Note, Jujutsu Kaisen, Attack on Titan, yazılım dilleri, genel kültür) = 165.
  * Kullanıcı her mesajda 5 oyun daha ister; bu sayıyı 5 artır.
  */
-export const GALLERY_LIMIT = 160;
+export const GALLERY_LIMIT = 165;
 
 interface CatalogSummary {
   id: string;
@@ -337,6 +338,16 @@ const SUBJECT_STYLE: Record<string, SubjectStyle> = {
     cover: 'from-orange-500/70 via-pink-700/50 to-slate-900',
     desc: 'Görsele bakarak cevaplanan kolay sorular.',
   },
+  Anime: {
+    emoji: '🎌',
+    cover: 'from-rose-500/70 via-purple-800/50 to-slate-900',
+    desc: 'Sevilen animelerin karakterleri ve hikâyeleri.',
+  },
+  'Yazılım Dilleri': {
+    emoji: '⌨️',
+    cover: 'from-emerald-500/70 via-cyan-800/50 to-slate-900',
+    desc: 'Programlama dilleri, kod ve araçlar.',
+  },
 };
 
 const FALLBACK_STYLE: SubjectStyle = {
@@ -434,6 +445,13 @@ export function GameGallery() {
     }
   }
 
+  // Galerideki oyunlardan rastgele birini seçip başlatır.
+  function playRandom() {
+    if (busyId || games.length === 0) return;
+    const game = games[Math.floor(Math.random() * games.length)];
+    void play(game);
+  }
+
   return (
     <section className="mt-10 animate-fade-up" aria-label={t('home.gallery')}>
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -445,6 +463,14 @@ export function GameGallery() {
           <p className="mt-1 text-sm text-white/55">{t('home.galleryHint')}</p>
         </div>
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="btn-secondary px-3 py-1.5 text-xs"
+            onClick={playRandom}
+            disabled={busyId !== null || games.length === 0}
+          >
+            🎲 {t('home.random')}
+          </button>
           <button
             type="button"
             className="btn-secondary h-9 w-9 px-0 py-0 text-base"

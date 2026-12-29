@@ -1,0 +1,16 @@
+{
+  "id": "anime-death-note",
+  "title": "Anime: Death Note",
+  "subject": "Anime",
+  "difficulty": "medium",
+  "questions": [
+    ["Death Note defterini bulan lise öğrencisi kimdir?", "Light Yagami", "L", "Ryuk", "Soichiro Yagami"],
+    ["Death Note'a adı yazılan kişiye ne olur?", "Ölür", "Uyur", "Hastalanır", "Kaybolur"],
+    ["Light'ı yakalamaya çalışan dedektifin takma adı nedir?", "L", "Kira", "N", "Near"],
+    ["Death Note'u Light'a kim bırakır?", "Ryuk", "Rem", "L", "Misa"],
+    ["Ryuk nasıl bir varlıktır?", "Şinigami (ölüm tanrısı)", "Melek", "İnsan", "Robot"],
+    ["Light'ın babası kimdir?", "Soichiro Yagami", "L Lawliet", "Touta Matsuda", "Teru Mikami"],
+    ["L'in gerçek adı nedir?", "L Lawliet", "Light Yagami", "Near", "Mello"],
+    ["Death Note animesi ilk hangi yıl yayımlanmıştır?", "2006", "2000", "2012", "1998"]
+  ]
+}

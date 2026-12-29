@@ -1,0 +1,28 @@
+{
+  "id": "yazilim-dilleri-temel",
+  "title": "Yazılım Dilleri: Temel Bilgiler",
+  "subject": "Yazılım Dilleri",
+  "difficulty": "medium",
+  "questions": [
+    ["Web sayfalarının görünümünü ve düzenini biçimlendiren dil hangisidir?", "CSS", "HTML", "SQL", "Python"],
+    ["Python'da ekrana yazı yazdırmak için hangi komut kullanılır?", "print", "echo", "display", "write"],
+    ["JavaScript en yaygın hangi alanda kullanılır?", "Web geliştirme", "Veritabanı yönetimi", "Donanım tasarımı", "Ses düzenleme"],
+    ["Java kodunu derleyip çalıştıran sanal makineye ne denir?", "JVM", "JDK", "JRE", "JIT"],
+    ["C dilinde dinamik bellek ayırmak için hangi fonksiyon kullanılır?", "malloc", "printf", "scanf", "strlen"],
+    ["HTML'de bağlantı oluşturan etiket hangisidir?", "a", "p", "img", "div"],
+    ["SQL hangi iş için kullanılır?", "Veritabanı sorgulama", "Resim çizme", "Ses kaydetme", "Donanım montajı"],
+    ["Yapay zekâ ve veri biliminde okunması kolay dili hangisidir?", "Python", "Assembly", "COBOL", "Brainfuck"],
+    ["Değişken nedir?", "Değer saklayan isim", "Bir hata türü", "İnternet bağlantısı", "Klavye kısayolu"],
+    ["Fonksiyon nedir?", "Belirli bir işi yapan kod bloğu", "Bilgisayarın kasası", "Bir dosya uzantısı", "Ekran çözünürlüğü"],
+    ["Programdaki hatayı bulma işlemine ne denir?", "Hata ayıklama", "Derleme", "Biçimlendirme", "Kopyalama"],
+    ["Ruby programlama dili hangi ülkede geliştirilmiştir?", "Japonya", "Almanya", "Fransa", "Brezilya"],
+    ["Swift dili hangi şirketin cihazları için geliştirilmiştir?", "Apple", "Samsung", "Microsoft", "Google"],
+    ["C++ dili hangi dilden türetilmiştir?", "C", "Java", "Pascal", "Python"],
+    ["TypeScript hangi dile tür ekler?", "JavaScript", "HTML", "SQL", "C"],
+    ["Go dilini geliştiren şirket hangisidir?", "Google", "IBM", "Apple", "Oracle"],
+    ["PHP çoğunlukla hangi iş için kullanılır?", "Sunucu taraflı web geliştirme", "Video kurgulama", "Çizim yapma", "Ağ kablosu döşeme"],
+    ["Git ne için kullanılır?", "Sürüm kontrolü", "Resim düzenleme", "Müzik çalma", "E-posta gönderme"],
+    ["İkilik (binary) kodda kaç rakam vardır?", "2", "8", "10", "16"],
+    ["Algoritma nedir?", "Problemi çözen adım adım yöntem", "Bir programlama dili", "Bir tarayıcı", "Bir donanım parçası"]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "genel-kultur-karisik",
+  "title": "Genel Kültür: Karışık Bilgiler",
+  "subject": "Genel Kültür",
+  "difficulty": "medium",
+  "questions": [
+    ["Dünyanın en büyük kıtası hangisidir?", "Asya", "Afrika", "Avrupa", "Kuzey Amerika"],
+    ["İnsan kalbinde kaç odacık vardır?", "4", "2", "3", "6"],
+    ["Güneş Sistemi'nde en çok uyduya sahip gezegen hangisidir?", "Satürn", "Jüpiter", "Mars", "Dünya"],
+    ["Mevlana'nın ünlü eseri hangisidir?", "Mesnevi", "Kutadgu Bilig", "Şehname", "Divan-ı Hümayun"],
+    ["Türkiye Cumhuriyeti'nin ilk anayasası hangi yılda kabul edilmiştir?", "1921", "1923", "1924", "1920"],
+    ["Olimpiyat maratonu yaklaşık kaç kilometredir?", "42", "21", "10", "60"],
+    ["Periyodik tabloda 'Fe' sembolü hangi elementi gösterir?", "Demir", "Flor", "Fosfor", "Karbon"],
+    ["Dünyanın en küçük kıtası hangisidir?", "Avustralya", "Avrupa", "Antarktika", "Güney Amerika"],
+    ["Bir karenin iç açıları toplamı kaç derecedir?", "360", "180", "270", "540"],
+    ["23 Nisan hangi bayram olarak kutlanır?", "Ulusal Egemenlik ve Çocuk Bayramı", "Zafer Bayramı", "Cumhuriyet Bayramı", "Gençlik ve Spor Bayramı"]
+  ]
+}

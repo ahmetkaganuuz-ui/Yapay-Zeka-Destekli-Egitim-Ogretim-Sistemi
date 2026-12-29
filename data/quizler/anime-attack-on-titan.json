@@ -1,0 +1,16 @@
+{
+  "id": "anime-attack-on-titan",
+  "title": "Anime: Attack on Titan",
+  "subject": "Anime",
+  "difficulty": "medium",
+  "questions": [
+    ["Attack on Titan'da insanlar hangi yapının içinde yaşar?", "Yüksek duvarlar", "Yer altı şehirleri", "Uçan adalar", "Denizaltılar"],
+    ["Eren Yeager'ın babası kimdir?", "Grisha Yeager", "Levi Ackerman", "Erwin Smith", "Armin Arlert"],
+    ["Duvarların dışını keşfeden askeri birlik hangisidir?", "Keşif Birliği", "Askeri Polis", "Eğitim Kolordusu", "Deniz Kuvvetleri"],
+    ["Mikasa'nın boynunda taşıdığı kırmızı eşya nedir?", "Atkı", "Kolye", "Bandana", "Madalyon"],
+    ["Levi Ackerman'ın lakabı nedir?", "İnsanlığın En Güçlü Askeri", "Kralın Sağ Kolu", "Duvar Bekçisi", "Titan Avcısı"],
+    ["Zeke Yeager hangi titanın taşıyıcısıdır?", "Canavar Titanı", "Zırhlı Titan", "Dev Titan", "Dişi Titan"],
+    ["Attack on Titan mangasının yazarı kimdir?", "Hajime Isayama", "Eiichiro Oda", "Masashi Kishimoto", "Tite Kubo"],
+    ["İlk yıkılan duvar hangisidir?", "Maria Duvarı", "Rose Duvarı", "Sina Duvarı", "Zeke Duvarı"]
+  ]
+}

@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { DailyQuestion } from '@/components/home/DailyQuestion';
 import { GameGallery } from '@/components/home/GameGallery';
 import { ModeGallery } from '@/components/home/ModeGallery';
+import { StreakBadge } from '@/components/home/StreakBadge';
 import { TestGameButtons } from '@/components/home/TestGameButtons';
 import { AppearanceMenu } from '@/components/settings/AppearanceMenu';
 import { useI18n } from '@/lib/i18n';
@@ -44,7 +46,10 @@ export default function HomePage() {
 
       <section className="mt-14">
         <div className="max-w-3xl animate-fade-up">
-          <span className="badge">{t('home.badge')}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="badge">{t('home.badge')}</span>
+            <StreakBadge />
+          </div>
           <h1 className="mt-5 text-4xl font-black leading-tight sm:text-5xl">
             {t('home.h1a')}
             <span className="animate-gradient-x bg-gradient-to-r from-neon-cyan via-white to-neon-pink bg-clip-text text-transparent">
@@ -68,6 +73,7 @@ export default function HomePage() {
 
           <p className="mt-6 text-sm text-white/45">{t('home.noLuck')}</p>
         </div>
+        <DailyQuestion />
       </section>
 
       <GameGallery />

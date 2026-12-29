@@ -1,0 +1,16 @@
+{
+  "id": "anime-jujutsu-kaisen",
+  "title": "Anime: Jujutsu Kaisen",
+  "subject": "Anime",
+  "difficulty": "medium",
+  "questions": [
+    ["Jujutsu Kaisen'in baş karakteri kimdir?", "Itadori Yuji", "Fushiguro Megumi", "Kugisaki Nobara", "Gojo Satoru"],
+    ["Ryomen Sukuna'nın kaç parmağı vardır?", "20", "10", "15", "25"],
+    ["Itadori, Sukuna'nın parmağını yiyerek ne olur?", "Sukuna'nın kabı olur", "Sukuna'yı yok eder", "Büyücü olur", "Lanetli ruh olur"],
+    ["Itadori'nin öğretmeni olan güçlü büyücü kimdir?", "Gojo Satoru", "Nanami Kento", "Geto Suguru", "Todo Aoi"],
+    ["Gojo Satoru'nun özel göz yeteneği hangisidir?", "Altı Göz", "Paylaşan Göz", "Kızıl Göz", "Kör Göz"],
+    ["Fushiguro Megumi hangi tekniği kullanır?", "On Gölge Tekniği", "Sonsuzluk", "Alev Oku", "Zehirli Kan"],
+    ["Kugisaki Nobara hangi aletlerle savaşır?", "Çekiç ve çiviler", "Katana ve kalkan", "Yay ve ok", "Mızrak ve ağ"],
+    ["İnsanların olumsuz duygularından doğan varlıklara ne denir?", "Lanetli ruh", "Titan", "Şinigami", "Ejderha"]
+  ]
+}

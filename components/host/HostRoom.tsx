@@ -21,6 +21,7 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [joinUrl, setJoinUrl] = useState('');
+  const [copied, setCopied] = useState(false);
 
   // Adres yalnızca tarayıcıda bilinir; ilk çizimde sunucuyla aynı kalsın diye effect'te alınır.
   useEffect(() => {
@@ -99,6 +100,25 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
   const rankOf = (score: number) => players.filter((p) => p.score > score).length + 1;
   const winners = state.winners ?? (state.winner ? [state.winner] : []);
   const winnerTeams = state.winnerTeams ?? (state.winnerTeam ? [state.winnerTeam] : []);
+  // Sonuç kartını panoya kopyala: öğretmen sınıf sonucunu kolayca paylaşır.
+  async function copyResults() {
+    const lines = [
+      `${session.title} · ${session.subject}`,
+      ...(resultLine ? [resultLine] : []),
+      ...players.map(
+        (player) =>
+          `${rankOf(player.score)}. ${player.nickname} — ${player.score} ${t('room.score')}`,
+      ),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   const resultLine =
     winnerTeams.length > 1
       ? t('host.tieLine', {
@@ -461,7 +481,14 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex gap-2">
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => void copyResults()}
+              >
+                {copied ? t('host.copied') : t('host.copyResults')}
+              </button>
               <Link href="/teacher" className="btn-primary flex-1">
                 {t('host.newGame')}
               </Link>
