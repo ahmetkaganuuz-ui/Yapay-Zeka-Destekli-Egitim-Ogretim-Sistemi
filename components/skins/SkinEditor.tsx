@@ -30,7 +30,11 @@ export function SkinEditor({ initial, signedIn, onSaved }: SkinEditorProps) {
 
   async function save() {
     setMessage(null);
-    window.localStorage.setItem(CUSTOM_SKIN_STORAGE_KEY, encoded);
+    try {
+      window.localStorage.setItem(CUSTOM_SKIN_STORAGE_KEY, encoded);
+    } catch {
+      // depolama kapalı olabilir
+    }
     onSaved?.(encoded);
 
     if (!signedIn) {

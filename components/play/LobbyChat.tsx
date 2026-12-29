@@ -115,7 +115,7 @@ export function LobbyChat({
                   : 'self-start border border-white/10 bg-white/5 text-white/85'
               }`}
             >
-              <span className="mr-1.5 text-[11px] font-black text-neon-cyan">{message.nickname}</span>
+              <span className="mr-1.5 text-[11px] font-black text-neon-cyan">{maskProfanity(message.nickname)}</span>
               <span className="break-words">{maskProfanity(message.text)}</span>
             </li>
           );
@@ -145,13 +145,13 @@ export function LobbyChat({
         <button
           type="submit"
           className="btn-primary px-4"
-          disabled={sending || text.trim().length === 0 || hasBadWord}
+          disabled={sending || !playerToken || text.trim().length === 0 || hasBadWord}
         >
           {sending ? t('room.sending') : t('room.chatSend')}
         </button>
       </form>
       {hasBadWord && <p className="mt-2 text-xs font-semibold text-neon-pink">{t('room.chatBad')}</p>}
-      {error && <p className="mt-2 text-xs font-semibold text-neon-pink">{error}</p>}
+      {error && !hasBadWord && <p className="mt-2 text-xs font-semibold text-neon-pink">{error}</p>}
     </section>
   );
 }

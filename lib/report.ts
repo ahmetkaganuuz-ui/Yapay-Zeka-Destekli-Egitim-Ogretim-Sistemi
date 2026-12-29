@@ -1,5 +1,5 @@
 import type { Player, Question, QuestionStat, StudentSummary, TeamState, TeamSummary, TeacherReport } from '@/lib/types';
-import { PLAY } from '@/lib/gameplay';
+import { PLAY, questionTimeLimitFor } from '@/lib/gameplay';
 import { TEAM_DEFS, assignTeams } from '@/lib/teams';
 
 /**
@@ -206,7 +206,6 @@ export function buildTeacherReport(
   if (players.length === 0 || totalAnswered === 0) {
     feedback.push('Bu oyunda yeterli cevap verisi yok. Özet için öğrenciler en az bir soruyu cevaplamalı.');
   } else {
-    const limitMs = PLAY.questionSeconds * 1000;
     feedback.push(
       `Sınıfın genel doğruluk oranı %${accuracy}. Toplam ${totalAnswered} cevabın ${totalCorrect} tanesi doğru.`,
     );
@@ -224,7 +223,10 @@ export function buildTeacherReport(
       feedback.push(`${list} aynı konu başlığı altında tekrar anlatılmalı; sınıfın yarısından fazlası bu sorularda zorlandı.`);
     }
 
-    if (slowest && slowest.avgMs >= limitMs * 0.6) {
+    const slowestLimitMs =
+      (slowest ? questionTimeLimitFor(questions[slowest.index], PLAY.questionSeconds) : PLAY.questionSeconds) *
+      1000;
+    if (slowest && slowest.avgMs >= slowestLimitMs * 0.6) {
       feedback.push(
         `En çok vakit kaybedilen soru ${slowest.index + 1}. soru (ortalama ${(slowest.avgMs / 1000).toFixed(1)} sn). Bu soruda okuma ve düşünme süresi tanınmalı.`,
       );

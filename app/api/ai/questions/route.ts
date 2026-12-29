@@ -24,14 +24,14 @@ export async function POST(request: NextRequest) {
     return errorJson('Geçersiz istek gövdesi.');
   }
 
-  const topic = String(body.topic ?? '').trim();
-  const sourceText = typeof body.sourceText === 'string' ? body.sourceText : '';
+  const topic = String(body.topic ?? '').trim().slice(0, 200);
+  const sourceText = typeof body.sourceText === 'string' ? body.sourceText.slice(0, 20_000) : '';
   if (!topic && !sourceText.trim()) {
     return errorJson('Konu başlığı veya kaynak doküman gerekli.');
   }
 
   // 1) Yerel kütüphane: AI gerekmez. Jüri sunumu bu yoldan çalışır.
-  const catalogQuiz = findCatalogQuiz(topic) ?? findCatalogQuiz(String(body.title ?? ''));
+  const catalogQuiz = findCatalogQuiz(topic) ?? findCatalogQuiz(String(body.title ?? '').slice(0, 200));
   if (catalogQuiz) {
     return json({
       questions: catalogQuiz.questions,
@@ -67,10 +67,10 @@ export async function POST(request: NextRequest) {
   try {
     const questions = await generateQuestions({
       topic,
-      subject: String(body.subject ?? 'Genel'),
+      subject: String(body.subject ?? 'Genel').slice(0, 80),
       difficulty: assertDifficulty(body.difficulty),
       count: Number(body.count) || 5,
-      exampleFormat: typeof body.exampleFormat === 'string' ? body.exampleFormat : undefined,
+      exampleFormat: typeof body.exampleFormat === 'string' ? body.exampleFormat.slice(0, 2000) : undefined,
       sourceText,
       gameMode: assertGameMode(body.gameMode),
     });

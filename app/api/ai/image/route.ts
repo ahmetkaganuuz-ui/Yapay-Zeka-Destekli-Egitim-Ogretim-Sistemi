@@ -1,7 +1,9 @@
 import { NextRequest } from 'next/server';
 import { errorJson, json, preflight } from '@/lib/api';
 import { AiNotConfiguredError, generateImage, imageConfigIssue } from '@/lib/ai';
-import { getStore } from '@/lib/store';
+import { currentAccountId } from '@/lib/auth';
+import { getAccount } from '@/lib/accountStore';
+import { getStore, isDatabaseConfigured } from '@/lib/store';
 import { IMAGE_CONTENT_TYPES, isStorageConfigured, uploadQuizAsset } from '@/lib/storage';
 import { consumeQuota, quotaIdentities, quotaLimitFromEnv } from '@/lib/quota';
 
@@ -28,15 +30,28 @@ export async function POST(request: NextRequest) {
     return errorJson('Geçersiz istek gövdesi.');
   }
 
-  const prompt = String(body.prompt ?? '').trim();
+  const prompt = String(body.prompt ?? '').trim().slice(0, 1000);
   if (!prompt) return errorJson('Görsel istemi (prompt) gerekli.');
 
-  const email = String(body.teacherEmail ?? '').trim().toLowerCase();
-  if (email) {
-    const isPro = await getStore().isProMember(email);
+  // Pro üyelik kontrolü: veritabanı açıkken oturumdaki hesabın e-postası kullanılır.
+  // İstemcinin gönderdiği e-postaya güvenilmez; boş e-postayla kontrol atlanamaz.
+  let quotaEmail: string | undefined;
+  if (isDatabaseConfigured()) {
+    const accountId = currentAccountId();
+    if (!accountId) {
+      return errorJson('Bu özellik için hesabına giriş yapmalısın.', 401);
+    }
+    const account = await getAccount(accountId);
+    if (!account) {
+      return errorJson('Hesap bulunamadı. Lütfen yeniden giriş yap.', 401);
+    }
+    quotaEmail = account.email;
+    const isPro = await getStore().isProMember(account.email);
     if (!isPro) {
       return errorJson('Yapay zekâ ile görsel üretimi Pro üyelere özeldir.', 402);
     }
+  } else {
+    quotaEmail = String(body.teacherEmail ?? '').trim().toLowerCase() || undefined;
   }
 
   // Görsel sağlayıcı yoksa kotadan düşmeden yapılandırma uyarısı dön.
@@ -48,7 +63,7 @@ export async function POST(request: NextRequest) {
   }
 
   const quota = consumeQuota(
-    quotaIdentities(request, 'ai-image', email),
+    quotaIdentities(request, 'ai-image', quotaEmail),
     quotaLimitFromEnv('AI_QUOTA_IMAGES_PER_HOUR', 10),
   );
   if (!quota.ok) {

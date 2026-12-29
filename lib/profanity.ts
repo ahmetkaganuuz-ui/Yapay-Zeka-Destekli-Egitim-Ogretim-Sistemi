@@ -8,18 +8,21 @@
 
 // Kısa veya başka kelimelerle karışabilen kelimeler: yalnızca tam kelime eşleşir.
 const EXACT_WORDS = [
-  'amk', 'aq', 'mk', 'oç', 'oc', 'piç', 'pic', 'sik', 'siki', 'sike', 'sikin', 'sikler',
-  'göt', 'got', 'mal', 'salak', 'aptal', 'hıyar', 'hiyar',
-  'sex', 'seks', 'sexy', 'penis', 'vagina', 'vajina', 'vulva',
+  'amk', 'amq', 'aq', 'mk', 'oç', 'oc', 'piç', 'pic', 'sik', 'siki', 'sike', 'sikin', 'sikler',
+  'göt', 'götü', 'göte', 'götün', 'mal', 'hıyar', 'hiyar',
+  'amına', 'amını',
+  'sex', 'seks', 'sexy', 'penis', 'vagina', 'vajina', 'vulva', 'ass', 'dick', 'cock', 'cunt',
 ];
 
 // Uzun ve ayırt edici kökler: ek almış halleri de (orospuya, siktirgit, fucking) yakalanır.
 const STEM_WORDS = [
   'orospu', 'pezevenk', 'kaltak', 'sürtük', 'siktir', 'sikeyim', 'sikerim', 'sikik', 'sikim',
-  'sikiş', 'sikis', 'yarrak', 'yarak', 'amcık', 'amcik', 'gavat', 'kerhane', 'kahpe',
+  'sikiş', 'sikis', 'sikti', 'siktim', 'sikmek', 'sikmeye', 'sikmeyin', 'sikmiş', 'sikiyor',
+  'sikiyim', 'sikicem', 'sikecem', 'sikecek', 'sikil', 'sikilen', 'sikilmiş',
+  'yarrak', 'yarak', 'amcık', 'amcik', 'amcığ', 'amcig', 'gavat', 'kerhane', 'kahpe',
   'götveren', 'gotveren', 'şerefsiz', 'serefsiz', 'namussuz', 'dangalak', 'embesil',
-  'gerizekalı', 'gerizekali', 'yavşak', 'yavsak', 'puşt', 'pust', 'kancık', 'kancik',
-  'siktirik', 'oçocuğu', 'orospuçocuğu',
+  'gerizekalı', 'gerizekali', 'salak', 'aptal', 'yavşak', 'yavsak', 'yavşağ', 'yavsag',
+  'puşt', 'pust', 'kancık', 'kancik', 'piç', 'siktirik', 'oçocuğu', 'orospuçocuğu',
   'fuck', 'fucking', 'fucked', 'fucker', 'motherfucker', 'shit', 'bitch', 'asshole',
   'bastard', 'whore', 'slut', 'nigger', 'faggot', 'pussy', 'porn', 'porno', 'retard',
   'idiot', 'moron', 'stupid',

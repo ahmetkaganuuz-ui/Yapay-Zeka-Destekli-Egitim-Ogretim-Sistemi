@@ -5,16 +5,17 @@ import { useI18n } from '@/lib/i18n';
 import { useVideoPrefs } from '@/lib/videoPrefs';
 
 async function measurePing(): Promise<number | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
   try {
     const started = performance.now();
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
     const response = await fetch('/api/ping', { cache: 'no-store', signal: controller.signal });
-    clearTimeout(timer);
     if (!response.ok) return null;
     return Math.max(1, Math.round(performance.now() - started));
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

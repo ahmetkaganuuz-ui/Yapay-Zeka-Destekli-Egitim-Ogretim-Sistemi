@@ -3,6 +3,7 @@ import { errorJson, json, preflight } from '@/lib/api';
 import { createAccount, getAccountStats } from '@/lib/accountStore';
 import { sessionCookie, signSession } from '@/lib/auth';
 import { hasOffensiveName } from '@/lib/nameFilter';
+import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +18,13 @@ interface RegisterBody {
 }
 
 export async function POST(request: NextRequest) {
+  const limit = checkRateLimit(`register:${clientKey(request)}`, 10, 60_000);
+  if (!limit.ok) {
+    return errorJson('Çok fazla kayıt denemesi. Lütfen biraz bekleyin.', 429, {
+      'Retry-After': String(limit.retryAfterSec),
+    });
+  }
+
   let body: RegisterBody;
   try {
     body = (await request.json()) as RegisterBody;
@@ -24,9 +32,9 @@ export async function POST(request: NextRequest) {
     return errorJson('Geçersiz istek gövdesi.');
   }
 
-  const email = String(body.email ?? '').trim().toLowerCase();
+  const email = String(body.email ?? '').trim().toLowerCase().slice(0, 120);
   const displayName = String(body.displayName ?? '').trim();
-  const password = String(body.password ?? '');
+  const password = String(body.password ?? '').slice(0, 200);
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return errorJson('Geçerli bir e-posta gir.');
   if (displayName.length < 2 || displayName.length > 24) {

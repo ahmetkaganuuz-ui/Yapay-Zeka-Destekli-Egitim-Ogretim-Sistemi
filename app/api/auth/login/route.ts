@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { errorJson, json, preflight } from '@/lib/api';
 import { getAccountStats, loginAccount } from '@/lib/accountStore';
 import { sessionCookie, signSession } from '@/lib/auth';
+import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,13 @@ interface LoginBody {
 }
 
 export async function POST(request: NextRequest) {
+  const limit = checkRateLimit(`login:${clientKey(request)}`, 30, 60_000);
+  if (!limit.ok) {
+    return errorJson('Çok fazla giriş denemesi. Lütfen biraz bekleyin.', 429, {
+      'Retry-After': String(limit.retryAfterSec),
+    });
+  }
+
   let body: LoginBody;
   try {
     body = (await request.json()) as LoginBody;
@@ -22,8 +30,8 @@ export async function POST(request: NextRequest) {
     return errorJson('Geçersiz istek gövdesi.');
   }
 
-  const email = String(body.email ?? '').trim();
-  const password = String(body.password ?? '');
+  const email = String(body.email ?? '').trim().slice(0, 120);
+  const password = String(body.password ?? '').slice(0, 200);
   if (!email || !password) return errorJson('E-posta ve şifre gerekli.');
 
   try {

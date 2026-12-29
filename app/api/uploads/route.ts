@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { errorJson, json, preflight } from '@/lib/api';
+import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 import {
   IMAGE_CONTENT_TYPES,
   MAX_IMAGE_BYTES,
@@ -20,6 +21,13 @@ export function OPTIONS() {
  * modunda tarayıcı içi data URL'e düşer.
  */
 export async function POST(request: NextRequest) {
+  const limit = checkRateLimit(`image-upload:${clientKey(request)}`, 30, 60_000);
+  if (!limit.ok) {
+    return errorJson('Çok fazla görsel yükleme. Lütfen biraz bekleyin.', 429, {
+      'Retry-After': String(limit.retryAfterSec),
+    });
+  }
+
   if (!isStorageConfigured()) {
     return errorJson(
       'Görsel deposu yapılandırılmamış. .env dosyasına Supabase anahtarlarını ekleyin (quiz-assets bucket).',

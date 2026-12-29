@@ -51,7 +51,11 @@ export function AccountPanel() {
 
   function rememberSkin(skin: string | null) {
     if (!skin) return;
-    window.localStorage.setItem(CUSTOM_SKIN_STORAGE_KEY, skin);
+    try {
+      window.localStorage.setItem(CUSTOM_SKIN_STORAGE_KEY, skin);
+    } catch {
+      // depolama kapalı olabilir
+    }
   }
 
   async function submit() {

@@ -93,13 +93,31 @@ export default function TeacherPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem('tubitak:teacherEmail');
-    // Eski varsayılan adres kayıtlıysa göstermeyelim.
-    if (stored && stored !== 'ogretmen@tubitak.local') setTeacherEmail(stored);
+    try {
+      const stored = window.localStorage.getItem('tubitak:teacherEmail');
+      // Eski varsayılan adres kayıtlıysa göstermeyelim.
+      if (stored && stored !== 'ogretmen@tubitak.local') setTeacherEmail(stored);
+    } catch {
+      // depolama kapalı olabilir
+    }
+    // Giriş yapılmışsa hesabın e-postasını otomatik doldur.
+    void fetch('/api/auth/me', { cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        const email = payload?.account?.email;
+        if (typeof email === 'string' && email.length > 0) {
+          setTeacherEmail((current) => (current.length > 0 ? current : email));
+        }
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem('tubitak:teacherEmail', teacherEmail);
+    try {
+      window.localStorage.setItem('tubitak:teacherEmail', teacherEmail);
+    } catch {
+      // depolama kapalı olabilir
+    }
   }, [teacherEmail]);
 
   useEffect(() => {
@@ -296,7 +314,10 @@ export default function TeacherPage() {
       return;
     }
     const invalid = input.questions.findIndex(
-      (q) => !q.questionText.trim() || q.options.filter((o) => o.trim()).length < 2,
+      (q) =>
+        !q.questionText.trim() ||
+        q.options.filter((o) => o.trim()).length < 2 ||
+        !q.options[q.correctOptionIndex]?.trim(),
     );
     if (invalid !== -1) {
       setMessage({ type: 'error', text: t('teacher.errInvalidQuestion', { n: invalid + 1 }) });
@@ -506,6 +527,7 @@ export default function TeacherPage() {
               <input
                 className="input"
                 value={title}
+                maxLength={120}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder={t('teacher.titlePlaceholder')}
               />
@@ -516,6 +538,7 @@ export default function TeacherPage() {
                 <input
                   className="input"
                   value={subject}
+                  maxLength={60}
                   onChange={(event) => setSubject(event.target.value)}
                   placeholder={t('teacher.subjectPlaceholder')}
                 />

@@ -14,6 +14,7 @@ import { saveReportArchive } from '@/lib/reportArchive';
 import { getSkin } from '@/lib/skins';
 import { SkinIcon } from '@/components/skins/SkinIcon';
 import { QuestionImageView } from '@/components/image/QuestionImageView';
+import { maskProfanity } from '@/lib/profanity';
 
 export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string }) {
   const { t } = useI18n();
@@ -242,8 +243,8 @@ export function HostRoom({ pin, hostToken }: { pin: string; hostToken: string })
                 <ul className="mt-2 max-h-40 space-y-1 overflow-y-auto pr-1 text-xs">
                   {(state.chat ?? []).slice(-10).map((message) => (
                     <li key={message.id} className="rounded-lg bg-white/5 px-2.5 py-1.5 text-white/80 animate-pop-in">
-                      <span className="mr-1.5 font-bold text-neon-cyan">{message.nickname}</span>
-                      {message.text}
+                      <span className="mr-1.5 font-bold text-neon-cyan">{maskProfanity(message.nickname)}</span>
+                      {maskProfanity(message.text)}
                     </li>
                   ))}
                 </ul>

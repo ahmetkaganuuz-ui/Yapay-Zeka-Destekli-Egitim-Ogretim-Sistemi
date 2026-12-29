@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { errorJson, json, preflight } from '@/lib/api';
 import { MAX_GAME_HTML_BYTES, createCustomGame, listCustomGames } from '@/lib/customGames';
 import { currentAccountId } from '@/lib/auth';
+import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,13 @@ interface UploadBody {
 }
 
 export async function POST(request: NextRequest) {
+  const limit = checkRateLimit(`custom-game:${clientKey(request)}`, 15, 60_000);
+  if (!limit.ok) {
+    return errorJson('Çok fazla oyun yükleme. Lütfen biraz bekleyin.', 429, {
+      'Retry-After': String(limit.retryAfterSec),
+    });
+  }
+
   let body: UploadBody;
   try {
     body = (await request.json()) as UploadBody;

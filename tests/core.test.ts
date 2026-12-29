@@ -749,6 +749,7 @@ describe('uygunsuz kelime filtresi', () => {
       'siktir', 'orospu', 'yarrak', 'amk', 'oç', 'salak', 'göt',
       's.i.k', 's i k', 'siiiiktir', 'orooospu', 'FUCK', 'sh1t', 'b!tch', 'p0rn0',
       'orospu çocuğu', 'siktir git', 'fucking', 'bitch',
+      'siktim', 'sikiyorum', 'yavşağım', 'salaklar', 'amına', 'götü',
     ];
     for (const text of blocked) expect(containsProfanity(text)).toBe(true);
     expect(hasOffensiveName('siktir')).toBe(true);
@@ -759,6 +760,7 @@ describe('uygunsuz kelime filtresi', () => {
       'I am fine, thank you', 'yaparak öğrenme', 'Yumurtlayarak çoğalan kuşlar',
       'Yagami Light', 'İstiklal Marşı\'nın bestecisi', 'yaparak yaşayarak',
       'kayarak gelen çığ', 'penisilin antibiyotiktir', 'brainfuck', 'sekstet', '',
+      'I got it, nice picture', 'Amina',
     ];
     for (const text of allowed) expect(containsProfanity(text)).toBe(false);
     expect(hasOffensiveName('Zeynep42')).toBe(false);
