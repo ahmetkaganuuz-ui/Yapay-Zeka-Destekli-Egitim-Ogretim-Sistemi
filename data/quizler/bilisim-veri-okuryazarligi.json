@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-veri-okuryazarligi",
+  "title": "Veri Okuryazarlığı ve Gizlilik",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Bir veri tablosunda satırlar neyi temsil eder?",
+      "Kayıtları",
+      "Sütun başlıklarını",
+      "Sayfa numaralarını",
+      "Yazı tiplerini"
+    ],
+    [
+      "Bir grafikte yatay eksene ne denir?",
+      "X ekseni",
+      "Y ekseni",
+      "Lejant",
+      "Başlık"
+    ],
+    [
+      "Anket sonuçlarını en uygun hangi grafik türü gösterir?",
+      "Sütun grafiği",
+      "Şifre listesi",
+      "Klavye düzeni",
+      "Ekran görüntüsü"
+    ],
+    [
+      "Kişisel verilerin gizliliği için güçlü parola nasıl olmalıdır?",
+      "Uzun, farklı karakterler içeren ve her hesapta farklı",
+      "Kısa ve yalnızca doğum yılı",
+      "Tüm hesaplarda aynı",
+      "Ad ve soyadından oluşan"
+    ],
+    [
+      "İki adımlı doğrulama neyi amaçlar?",
+      "Hesaba girişi ek bir kod veya cihazla korumayı",
+      "İnternet hızını artırmayı",
+      "Ekran parlaklığını ayarlamayı",
+      "Dosyaları küçültmeyi"
+    ],
+    [
+      "Araştırmada alıntı yapılan kaynağın gösterilmesine ne denir?",
+      "Atıf",
+      "Şifreleme",
+      "Sıkıştırma",
+      "Yedekleme"
+    ],
+    [
+      "İnternette paylaşılan bir veri setinin doğruluğu nasıl anlaşılır?",
+      "Kaynağı ve toplama yöntemi kontrol edilerek",
+      "Yalnızca başlık okunarak",
+      "Yalnızca renge bakılarak",
+      "Paylaşım sayısına bakılarak"
+    ],
+    [
+      "Ortalama, veri grubunda neyi gösterir?",
+      "Değerlerin toplamının veri sayısına bölümünü",
+      "En büyük değeri",
+      "En küçük değeri",
+      "Verinin rengini"
+    ]
+  ]
+}

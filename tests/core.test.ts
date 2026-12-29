@@ -533,6 +533,11 @@ describe('soru görselleri', () => {
       'bilisim-dijital-etik',
       'bilisim-fikri-mulkiyet',
       'bilisim-bilisim-hukuku',
+      'bilisim-yazilim-korsanligi',
+      'bilisim-e-ticaret-guvenligi',
+      'bilisim-yapay-zeka-etigi',
+      'bilisim-veri-okuryazarligi',
+      'bilisim-siber-zorbalik',
     ];
     for (const id of ids) {
       const quiz = getCatalogQuiz(id);

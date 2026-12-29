@@ -8,6 +8,7 @@ interface CatalogQuizPayload {
   difficulty: Difficulty;
   questions: Array<{
     questionText: string;
+    imageUrl?: string | null;
     options: string[];
     correctOptionIndex: number;
     timeLimit: number;
@@ -57,6 +58,7 @@ export async function startDemoGame(quizId: string, mode: GameMode): Promise<Dem
       gameMode: mode,
       questions: quiz.questions.map((question) => ({
         questionText: question.questionText,
+        imageUrl: question.imageUrl ?? null,
         options: question.options,
         correctOptionIndex: question.correctOptionIndex,
         timeLimit: question.timeLimit,

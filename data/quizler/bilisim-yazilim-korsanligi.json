@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-yazilim-korsanligi",
+  "title": "Yazılım Korsanlığı ve Yasal Kullanım",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Bir yazılımı lisansı olmadan kopyalayıp dağıtmak ne olarak adlandırılır?",
+      "Yazılım korsanlığı",
+      "Açık kaynak geliştirme",
+      "Veri yedekleme",
+      "Yazılım güncelleme"
+    ],
+    [
+      "Ticari bir yazılımı yasal olarak kullanmak için genellikle ne gerekir?",
+      "Geçerli bir lisans veya kullanım hakkı",
+      "Yalnızca internet bağlantısı",
+      "Yalnızca güçlü bir bilgisayar",
+      "Yalnızca arkadaş tavsiyesi"
+    ],
+    [
+      "Lisanslı bir yazılımın kullanım koşulları nerede belirtilir?",
+      "Son kullanıcı lisans sözleşmesinde (EULA)",
+      "Masa üstünde yapışkan notta",
+      "Klavye kısayollarında",
+      "Görev yöneticisinde"
+    ],
+    [
+      "Korsan yazılım indirmek hangi güvenlik riskini taşır?",
+      "Zararlı yazılım bulaştırma riskini",
+      "İnternet hızının artmasını",
+      "Ekran çözünürlüğünün yükselmesini",
+      "Bilgisayarın sessizleşmesini"
+    ],
+    [
+      "Okul için ücretsiz kullanım hakkı veren bir lisans türü hangisidir?",
+      "Eğitim lisansı",
+      "Süresiz ticari lisans",
+      "Donanım garantisi",
+      "Alan adı tescili"
+    ],
+    [
+      "Açık kaynaklı bir yazılımı kurumda kullanırken ne yapılmalıdır?",
+      "Lisans koşullarına uyulmalıdır",
+      "Yazarın adı silinmelidir",
+      "Kaynak kodu yok sayılmalıdır",
+      "Yazılım gizlice çoğaltılmalıdır"
+    ],
+    [
+      "Bir yazılımın deneme sürümü (trial) süresi bitince ne yapılmalıdır?",
+      "Lisans satın alınmalı veya kullanım durdurulmalıdır",
+      "Sistem saati geri alınmalıdır",
+      "Korsan sürüm indirilmelidir",
+      "Program zorla açık tutulmalıdır"
+    ],
+    [
+      "Kurumda lisans yönetimi neden önemlidir?",
+      "Yasal riskleri ve gereksiz maliyetleri önlemek için",
+      "Bilgisayarları yavaşlatmak için",
+      "İnternet hızını düşürmek için",
+      "Dosyaları silmek için"
+    ]
+  ]
+}

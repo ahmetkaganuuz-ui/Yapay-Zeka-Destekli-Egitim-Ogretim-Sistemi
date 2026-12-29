@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-siber-zorbalik",
+  "title": "Siber Zorbalık ve Dijital Vatandaşlık",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "Siber zorbalık nedir?",
+      "Dijital araçlarla birine yönelik taciz veya tehdit",
+      "Bilgisayar tamiri",
+      "Çevrim içi ders izlemek",
+      "Dosya paylaşmak"
+    ],
+    [
+      "Siber zorbalık mağduru bir öğrenci ilk olarak ne yapmalıdır?",
+      "Ekran görüntüsünü alıp güvenilir bir yetişkine haber vermelidir",
+      "Mesajları silip kimseye söylememelidir",
+      "Aynı şekilde karşılık vermelidir",
+      "Hesabını herkese açmalıdır"
+    ],
+    [
+      "İnternette birinin ardından rahatsız edici yorumlar yazmak hangi davranıştır?",
+      "Siber zorbalık",
+      "Dijital nezaket",
+      "Kaynak gösterme",
+      "Veri yedekleme"
+    ],
+    [
+      "Dijital vatandaşlık neyi ifade eder?",
+      "İnternette hak ve sorumluluklara uygun davranmayı",
+      "Yalnızca oyun oynamayı",
+      "Yalnızca sosyal medyada paylaşım yapmayı",
+      "İnterneti hiç kullanmamayı"
+    ],
+    [
+      "Başkasının fotoğrafını izinsiz paylaşmak hangi ilkeyi ihlal eder?",
+      "Mahremiyet",
+      "Hız",
+      "Depolama",
+      "Çözünürlük"
+    ],
+    [
+      "Bir arkadaşının parolasını izinsiz kullanmak neden yanlıştır?",
+      "Hesabı ele geçirmek suçtur ve güveni zedeler",
+      "Parola kısa olduğu için",
+      "İnternet yavaşladığı için",
+      "Ekran küçüldüğü için"
+    ],
+    [
+      "Siber zorbalığa tanık olan biri ne yapmalıdır?",
+      "Mağdura destek olmalı ve durumu bildirmelidir",
+      "Gülüp paylaşmalıdır",
+      "Video çekip yaymalıdır",
+      "Hiçbir şey yapmamalıdır"
+    ],
+    [
+      "İnternette tanımadığımız kişilere hangi bilgi verilmemelidir?",
+      "Ev adresi ve okul adı gibi kişisel bilgiler",
+      "Sevdiğimiz kitabın adı",
+      "En sevdiğimiz renk",
+      "Favori dersimiz"
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-e-ticaret-guvenligi",
+  "title": "E-Ticaret ve Güvenli Alışveriş",
+  "subject": "Bilişim",
+  "difficulty": "easy",
+  "questions": [
+    [
+      "İnternetten alışveriş yaparken adres çubuğunda hangi ifade güvenli bağlantıyı gösterir?",
+      "https://",
+      "http://",
+      "ftp://",
+      "mailto:"
+    ],
+    [
+      "Bir alışveriş sitesinin güvenilirliğini anlamak için ne kontrol edilmelidir?",
+      "İletişim bilgileri ve iade koşulları",
+      "Yalnızca sayfanın rengi",
+      "Yalnızca reklam sayısı",
+      "Yalnızca yazı tipi"
+    ],
+    [
+      "Kredi kartı bilgileri hangi kanaldan paylaşılmamalıdır?",
+      "Tanımadık kişilerin gönderdiği mesajlardan",
+      "Bankanın resmî uygulamasından",
+      "Güvenilir sitenin ödeme sayfasından",
+      "Kendi telefonundan"
+    ],
+    [
+      "Kapıda ödeme seçeneği alıcıya ne sağlar?",
+      "Ürünü görüp kontrol etme imkânı",
+      "Ücretsiz ürün",
+      "Sınırsız iade",
+      "Reklamsız gezinme"
+    ],
+    [
+      "İnternette çok düşük fiyatlı bir ürün ilanı neden şüpheli olabilir?",
+      "Dolandırıcılık amacı taşıyabilir",
+      "Ürün her zaman en kalitelidir",
+      "Kargo her zaman bedavadır",
+      "Satıcı resmî kurumdur"
+    ],
+    [
+      "Alışveriş sonrası hangi belge saklanmalıdır?",
+      "Sipariş ve ödeme belgesi",
+      "Yalnızca reklam afişi",
+      "Yalnızca site logosu",
+      "Hiçbir belge saklanmamalıdır"
+    ],
+    [
+      "Sosyal medya üzerinden yapılan satışlarda en güvenli ödeme yöntemi hangisidir?",
+      "Güvenilir aracı ödeme sistemi",
+      "Tanımadık kişiye doğrudan havale",
+      "Parolayı karşı tarafa vermek",
+      "Kart bilgilerini mesajla göndermek"
+    ],
+    [
+      "E-ticarette kişisel verilerin korunması için ne yapılmalıdır?",
+      "Gizlilik politikası okunmalı ve gereksiz izin verilmemelidir",
+      "Tüm izinler kabul edilmelidir",
+      "Parola herkesle paylaşılmalıdır",
+      "Kart numarası her yere kaydedilmelidir"
+    ]
+  ]
+}

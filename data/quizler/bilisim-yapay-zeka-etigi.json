@@ -1,0 +1,64 @@
+{
+  "id": "bilisim-yapay-zeka-etigi",
+  "title": "Yapay Zekâ Etiği ve Telif",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    [
+      "Yapay zekâ modeli eğitilirken kullanılan telifli veriler için ne gerekir?",
+      "Yasal izin veya lisans koşullarına uygunluk",
+      "Verilerin gizlice kopyalanması",
+      "Kaynağın yok sayılması",
+      "Telif hakkının kaldırılması"
+    ],
+    [
+      "Yapay zekâ ile üretilen içerikte yanlış bilgiye ne denir?",
+      "Halüsinasyon",
+      "Formatlama",
+      "Şifreleme",
+      "Derleme"
+    ],
+    [
+      "Bir yapay zekâ çıktısını ödevde kullanırken etik davranış hangisidir?",
+      "Yapay zekâ kullanımını belirtmek",
+      "Çıktıyı tamamen kendi emeği gibi göstermek",
+      "Kaynağı tarih olarak değiştirmek",
+      "Başka bir öğrencinin adını yazmak"
+    ],
+    [
+      "Yapay zekâ sistemlerinde önyargı (bias) neden önemlidir?",
+      "Adaletsiz veya yanlı sonuçlara yol açabilir",
+      "İnternet hızını artırır",
+      "Pil süresini uzatır",
+      "Ekran parlaklığını azaltır"
+    ],
+    [
+      "Yüz tanıma teknolojilerinde kişisel verilerin kullanımı için ne gerekir?",
+      "Açık bilgilendirme ve gerekli izinler",
+      "Yalnızca kamera bulunması",
+      "Yalnızca yüksek çözünürlük",
+      "Hiçbir koşul gerekmez"
+    ],
+    [
+      "Yapay zekâ destekli bir sohbet robotuna hangi bilgi verilmemelidir?",
+      "Parola ve kart numarası gibi gizli bilgiler",
+      "Ödev konusu",
+      "Kitap adı",
+      "Matematik sorusu"
+    ],
+    [
+      "Açık lisanslı bir veri kümesini kullanırken ne yapılmalıdır?",
+      "Lisans koşullarına ve atıf kurallarına uyulmalıdır",
+      "Lisans metni silinmelidir",
+      "Veri sahibinin adı değiştirilmelidir",
+      "Veriler izin olmadan satılmalıdır"
+    ],
+    [
+      "Yapay zekâ çıktılarının doğruluğu için en doğru yaklaşım hangisidir?",
+      "Güvenilir kaynaklardan kontrol etmek",
+      "Hiç kontrol etmeden paylaşmak",
+      "Yalnızca başlığa bakmak",
+      "Kaynağı olmayan bilgiye güvenmek"
+    ]
+  ]
+}
