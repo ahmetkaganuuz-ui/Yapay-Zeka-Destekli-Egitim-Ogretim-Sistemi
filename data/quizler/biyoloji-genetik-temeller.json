@@ -1,0 +1,16 @@
+{
+  "id": "biyoloji-genetik-temeller",
+  "title": "Genetik ve DNA",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Kalıtsal bilgiyi taşıyan molekül hangisidir?", "DNA", "Nişasta", "Yağ", "Su"],
+    ["DNA'nın yapı birimine ne denir?", "Nükleotid", "Amino asit", "Glikoz", "Kolesterol"],
+    ["Bir canlının belirli bir özelliğini taşıyan DNA parçasına ne denir?", "Gen", "Kromozom", "Ribozom", "Koful"],
+    ["Kromozomlar hücrenin hangi bölümünde bulunur?", "Çekirdek", "Hücre zarı", "Sitoplazma", "Koful"],
+    ["İnsan vücut hücresinde kaç kromozom bulunur?", "46", "23", "12", "92"],
+    ["Bir özellik için anne ve babadan farklı aleller gelmişse bireye ne denir?", "Melez (heterozigot)", "Arı döl (homozigot)", "Mutant", "Klon"],
+    ["DNA'nın çift sarmal yapısını açıklayan bilim insanları kimlerdir?", "Watson ve Crick", "Einstein ve Newton", "Pasteur ve Koch", "Mendel ve Darwin"],
+    ["Aynı alelleri taşıyan bireye ne denir?", "Arı döl (homozigot)", "Melez (heterozigot)", "Taşıyıcı", "Mutant"]
+  ]
+}

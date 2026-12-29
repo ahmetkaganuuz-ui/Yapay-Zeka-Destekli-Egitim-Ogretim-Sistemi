@@ -352,7 +352,7 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         return errorJson('Mesaj 1-200 karakter olmalı.', 400);
       }
       if (hasOffensiveName(text)) {
-        return errorJson('Bu mesaj uygun değil.', 400);
+        return errorJson('Bu mesaj uygun değil. Lütfen nazik bir dil kullan.', 400);
       }
       try {
         await store.addChatMessage(session.id, player.id, player.nickname, text);

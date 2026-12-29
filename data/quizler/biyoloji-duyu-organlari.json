@@ -1,0 +1,16 @@
+{
+  "id": "biyoloji-duyu-organlari",
+  "title": "Duyu Organları",
+  "subject": "Biyoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Görme duyusunun organı hangisidir?", "Göz", "Kulak", "Burun", "Deri"],
+    ["Gözde ışığa duyarlı hücrelerin bulunduğu tabaka hangisidir?", "Retina", "Kornea", "İris", "Göz kapağı"],
+    ["Ses titreşimlerini toplayan yapı hangisidir?", "Kulak kepçesi", "Kulak zarı", "Retina", "Dil"],
+    ["Koku almayı sağlayan organ hangisidir?", "Burun", "Kulak", "Göz", "Deri"],
+    ["Tat alma duyusunun organı hangisidir?", "Dil", "Burun", "Deri", "Göz"],
+    ["Dokunma ve sıcaklık duyusunu algılayan organ hangisidir?", "Deri", "Dil", "Kulak", "Göz"],
+    ["Gözün en dıştaki saydam tabakasına ne denir?", "Kornea", "Retina", "İris", "Mercek"],
+    ["Kulaktaki ses titreşimlerini beyne ileten yapı hangisidir?", "İşitme siniri", "Kornea", "Dil", "Deri"]
+  ]
+}

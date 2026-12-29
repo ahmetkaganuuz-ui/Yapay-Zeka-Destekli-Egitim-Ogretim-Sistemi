@@ -57,6 +57,10 @@ import {
   keywordVisual,
   visualForQuestion,
 } from '@/lib/questionVisuals';
+import { containsProfanity, maskProfanity } from '@/lib/profanity';
+import { hasOffensiveName } from '@/lib/nameFilter';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
 function player(partial: Partial<Player> & { id: string; nickname: string }): Player {
   return {
@@ -584,6 +588,25 @@ describe('soru görselleri', () => {
     }
   });
 
+  test('ergenlik, genetik, bağışıklık, duyu organları ve hormon testleri katalogdadır', () => {
+    const expected: Record<string, string> = {
+      'biyoloji-ergenlik-sagligi': 'Biyoloji',
+      'biyoloji-genetik-temeller': 'Biyoloji',
+      'biyoloji-bagisiklik': 'Biyoloji',
+      'biyoloji-duyu-organlari': 'Biyoloji',
+      'biyoloji-hormonlar': 'Biyoloji',
+    };
+    for (const [id, subject] of Object.entries(expected)) {
+      const quiz = getCatalogQuiz(id);
+      expect(quiz).not.toBeNull();
+      expect(quiz!.subject).toBe(subject);
+      expect(quiz!.questions.length).toBeGreaterThanOrEqual(8);
+    }
+    for (const topicId of ['biyo-ergenlik', 'biyo-genetik', 'biyo-bagisiklik', 'biyo-duyu', 'biyo-hormonlar']) {
+      expect(MAARIF_TOPICS.some((topic) => topic.id === topicId)).toBe(true);
+    }
+  });
+
   test('anime, yazılım dilleri ve genel kültür testleri katalogdadır', () => {
     const expected: Record<string, string> = {
       'anime-death-note': 'Anime',
@@ -717,6 +740,53 @@ describe('soru süresi analizi', () => {
     );
     expect(sampleTimes.every((time) => time >= 5 && time <= 180)).toBe(true);
     expect(new Set(sampleTimes).size).toBeGreaterThan(3);
+  });
+});
+
+describe('uygunsuz kelime filtresi', () => {
+  test('argo, küfür ve yazım oyunlarını yakalar', () => {
+    const blocked = [
+      'siktir', 'orospu', 'yarrak', 'amk', 'oç', 'salak', 'göt',
+      's.i.k', 's i k', 'siiiiktir', 'orooospu', 'FUCK', 'sh1t', 'b!tch', 'p0rn0',
+      'orospu çocuğu', 'siktir git', 'fucking', 'bitch',
+    ];
+    for (const text of blocked) expect(containsProfanity(text)).toBe(true);
+    expect(hasOffensiveName('siktir')).toBe(true);
+  });
+
+  test('masum kelimeleri ve cümleleri engellemez', () => {
+    const allowed = [
+      'I am fine, thank you', 'yaparak öğrenme', 'Yumurtlayarak çoğalan kuşlar',
+      'Yagami Light', 'İstiklal Marşı\'nın bestecisi', 'yaparak yaşayarak',
+      'kayarak gelen çığ', 'penisilin antibiyotiktir', 'brainfuck', 'sekstet', '',
+    ];
+    for (const text of allowed) expect(containsProfanity(text)).toBe(false);
+    expect(hasOffensiveName('Zeynep42')).toBe(false);
+  });
+
+  test('maskProfanity uygunsuz kelimeyi gizler, temiz metne dokunmaz', () => {
+    expect(maskProfanity('Merhaba arkadaşlar')).toBe('Merhaba arkadaşlar');
+    expect(maskProfanity('siktir git')).not.toContain('siktir');
+    expect(maskProfanity('s i k')).toBe('***');
+  });
+
+  test('üreme ve embriyo testlerinde argo veya uygunsuz kelime yoktur', () => {
+    const dir = join(process.cwd(), 'data', 'quizler');
+    const slang = /vajina|vulva|penis|sikiş|orospu|yarrak|amcık|porno|tecavüz|argo|küfür|hakaret/i;
+    const files = readdirSync(dir).filter(
+      (name) => name.endsWith('.json') && /(ureme|embriyo)/.test(name),
+    );
+    expect(files.length).toBeGreaterThanOrEqual(7);
+    for (const file of files) {
+      const quiz = JSON.parse(readFileSync(join(dir, file), 'utf8')) as {
+        questions: string[][];
+      };
+      for (const row of quiz.questions) {
+        const joined = row.join(' | ');
+        expect(containsProfanity(joined)).toBe(false);
+        expect(slang.test(joined)).toBe(false);
+      }
+    }
   });
 });
 

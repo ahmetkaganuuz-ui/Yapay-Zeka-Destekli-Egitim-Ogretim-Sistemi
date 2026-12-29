@@ -1,0 +1,16 @@
+{
+  "id": "biyoloji-hormonlar",
+  "title": "Hormonlar ve Endokrin Sistem",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Hormonları üreten sistem hangisidir?", "Endokrin sistem", "Sindirim sistemi", "İskelet sistemi", "Solunum sistemi"],
+    ["Kan şekerini düşüren hormon hangisidir?", "İnsülin", "Glukagon", "Adrenalin", "Tiroksin"],
+    ["İnsülin hormonu hangi organda üretilir?", "Pankreas", "Karaciğer", "Böbrek", "Mide"],
+    ["Büyümeyi destekleyen hormon hangisidir?", "Büyüme hormonu", "İnsülin", "Tiroksin", "Adrenalin"],
+    ["Tiroksin hormonu hangi bezde üretilir?", "Tiroid bezi", "Böbrek üstü bezi", "Pankreas", "Yumurtalık"],
+    ["Adrenalin hormonu vücutta hangi etkiyi yapar?", "Kalp atışını hızlandırır", "Kan şekerini düşürür", "Kemikleri eritir", "Uykuyu derinleştirir"],
+    ["Hormonlar vücutta nasıl taşınır?", "Kan yoluyla", "Sinir lifleriyle", "Lenf sıvısıyla", "Hava yoluyla"],
+    ["Kan şekeri yükseldiğinde hangi hormon salgılanır?", "İnsülin", "Glukagon", "Adrenalin", "Büyüme hormonu"]
+  ]
+}

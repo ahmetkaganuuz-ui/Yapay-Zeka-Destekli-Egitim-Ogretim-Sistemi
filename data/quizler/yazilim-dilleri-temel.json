@@ -11,7 +11,7 @@
     ["C dilinde dinamik bellek ayırmak için hangi fonksiyon kullanılır?", "malloc", "printf", "scanf", "strlen"],
     ["HTML'de bağlantı oluşturan etiket hangisidir?", "a", "p", "img", "div"],
     ["SQL hangi iş için kullanılır?", "Veritabanı sorgulama", "Resim çizme", "Ses kaydetme", "Donanım montajı"],
-    ["Yapay zekâ ve veri biliminde okunması kolay dili hangisidir?", "Python", "Assembly", "COBOL", "Brainfuck"],
+    ["Yapay zekâ ve veri biliminde okunması kolay dili hangisidir?", "Python", "Assembly", "COBOL", "Fortran"],
     ["Değişken nedir?", "Değer saklayan isim", "Bir hata türü", "İnternet bağlantısı", "Klavye kısayolu"],
     ["Fonksiyon nedir?", "Belirli bir işi yapan kod bloğu", "Bilgisayarın kasası", "Bir dosya uzantısı", "Ekran çözünürlüğü"],
     ["Programdaki hatayı bulma işlemine ne denir?", "Hata ayıklama", "Derleme", "Biçimlendirme", "Kopyalama"],

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { readJson } from '@/lib/readJson';
 import { useI18n } from '@/lib/i18n';
+import { containsProfanity, maskProfanity } from '@/lib/profanity';
 import type { ChatMessage } from '@/lib/types';
 
 interface LobbyChatProps {
@@ -49,9 +50,15 @@ export function LobbyChat({
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
   }, [messages.length, open]);
 
+  const hasBadWord = containsProfanity(text);
+
   async function send() {
     const clean = text.replace(/\s+/g, ' ').trim();
     if (!clean || sending || !playerToken) return;
+    if (containsProfanity(clean)) {
+      setError(t('room.chatBad'));
+      return;
+    }
     setSending(true);
     setError(null);
     try {
@@ -109,7 +116,7 @@ export function LobbyChat({
               }`}
             >
               <span className="mr-1.5 text-[11px] font-black text-neon-cyan">{message.nickname}</span>
-              <span className="break-words">{message.text}</span>
+              <span className="break-words">{maskProfanity(message.text)}</span>
             </li>
           );
         })}
@@ -127,18 +134,23 @@ export function LobbyChat({
           className="input flex-1"
           value={text}
           maxLength={200}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => {
+            setText(event.target.value);
+            if (error) setError(null);
+          }}
           placeholder={t('room.chatPlaceholder')}
           aria-label={t('room.chatPlaceholder')}
+          aria-invalid={hasBadWord}
         />
         <button
           type="submit"
           className="btn-primary px-4"
-          disabled={sending || text.trim().length === 0}
+          disabled={sending || text.trim().length === 0 || hasBadWord}
         >
           {sending ? t('room.sending') : t('room.chatSend')}
         </button>
       </form>
+      {hasBadWord && <p className="mt-2 text-xs font-semibold text-neon-pink">{t('room.chatBad')}</p>}
       {error && <p className="mt-2 text-xs font-semibold text-neon-pink">{error}</p>}
     </section>
   );

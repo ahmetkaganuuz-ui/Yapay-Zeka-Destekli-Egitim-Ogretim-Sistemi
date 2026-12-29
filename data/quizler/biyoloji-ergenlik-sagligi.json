@@ -1,0 +1,16 @@
+{
+  "id": "biyoloji-ergenlik-sagligi",
+  "title": "Ergenlik Dönemi ve Sağlık",
+  "subject": "Biyoloji",
+  "difficulty": "easy",
+  "questions": [
+    ["Ergenlik dönemindeki hızlı büyüme ve değişimleri düzenleyen sistem hangisidir?", "Endokrin sistem (hormonlar)", "Sindirim sistemi", "Boşaltım sistemi", "İskelet sistemi"],
+    ["Ergenlik döneminde günde kaç saat uyku önerilir?", "8-10 saat", "3-4 saat", "12-14 saat", "5 saat"],
+    ["Kişisel hijyen için aşağıdakilerden hangisi doğrudur?", "Düzenli duş almak ve temiz kıyafet giymek", "Haftada bir kez el yıkamak", "Aynı çorabı günlerce giymek", "Dişleri hiç fırçalamamak"],
+    ["Ergenlik döneminde sağlıklı beslenme için hangisi doğrudur?", "Dengeli ve düzenli beslenmek", "Öğünleri tamamen atlamak", "Yalnızca şekerli içecek içmek", "Sürekli hazır yiyecek yemek"],
+    ["Spora başlamadan önce hangisi yapılmalıdır?", "Isınma hareketleri yapmak", "Hiçbir hazırlık yapmamak", "Bol bol gazoz içmek", "Ağırlık kaldırıp hemen koşmak"],
+    ["Sigara ve alkol hakkında hangisi doğrudur?", "Sağlığa zararlıdır, uzak durulmalıdır", "Büyümeyi hızlandırır", "Spora güç katar", "Zararsızdır"],
+    ["Ergenlik döneminde duygusal değişimler için hangisi doğrudur?", "Bu değişimlerin normal olduğunu bilmek", "Her şeye öfkelenmek", "Kimseyle konuşmamak", "Sorunları görmezden gelmek"],
+    ["Sağlıkla ilgili bir sorun olduğunda kime danışılmalıdır?", "Güvendiğimiz bir yetişkin veya sağlık uzmanı", "İnternetteki her yorum", "Rastgele bir yabancı", "Hiç kimseye"]
+  ]
+}

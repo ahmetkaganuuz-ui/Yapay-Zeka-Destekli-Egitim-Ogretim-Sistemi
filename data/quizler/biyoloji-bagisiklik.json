@@ -1,0 +1,16 @@
+{
+  "id": "biyoloji-bagisiklik",
+  "title": "Bağışıklık ve Aşılar",
+  "subject": "Biyoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Vücudu mikroplara karşı savunan sistem hangisidir?", "Bağışıklık sistemi", "Sindirim sistemi", "İskelet sistemi", "Boşaltım sistemi"],
+    ["Mikropları yok eden kan hücreleri hangileridir?", "Akyuvarlar", "Alyuvarlar", "Kan pulcukları", "Plazma proteinleri"],
+    ["Aşı vücuda ne kazandırır?", "Bağışıklık", "İştah", "Uyku", "Kas gücü"],
+    ["El yıkama neden önemlidir?", "Mikropların yayılmasını önler", "Kemikleri güçlendirir", "Görme yetisini artırır", "Kan şekerini düşürür"],
+    ["Ateş yükselmesi genellikle neyin belirtisidir?", "Vücudun enfeksiyona yanıtı", "Boy uzaması", "Su kaybının tek nedeni", "Göz bozukluğu"],
+    ["Bağışıklık sistemini güçlü tutmak için hangisi doğrudur?", "Dengeli beslenmek ve düzenli uyumak", "Sürekli ilaç kullanmak", "Elleri hiç yıkamamak", "Hareketsiz kalmak"],
+    ["Aşağıdakilerden hangisi lenf sisteminin parçasıdır?", "Dalak", "Mide", "Akciğer", "Böbrek"],
+    ["Antibiyotikler hakkında hangisi doğrudur?", "Doktor önerisiyle kullanılmalıdır", "Her hastalıkta kendi başına kullanılmalıdır", "Grip olunca hemen alınmalıdır", "İhtiyaç olmadan her gün içilmelidir"]
+  ]
+}
