@@ -1,0 +1,18 @@
+{
+  "id": "astronomi-buyuk-patlama",
+  "title": "Evrenin Oluşumu ve Büyük Patlama",
+  "subject": "Astronomi",
+  "difficulty": "medium",
+  "questions": [
+    ["Evrenin yaklaşık 13,8 milyar yıl önce oluştuğu kabul edilen olay hangisidir?", "Büyük Patlama", "Büyük Çöküş", "Güneş Tutulması", "Meteor Yağmuru"],
+    ["Büyük Patlama'dan sonra evrenin ilk maddeleri arasında hangi gazlar çoğunluktaydı?", "Hidrojen ve helyum", "Oksijen ve azot", "Karbondioksit ve metan", "Neon ve argon"],
+    ["Evrenin genişlediğini gösteren kanıtlardan biri nedir?", "Uzak galaksilerin ışığının kırmızıya kayması", "Ay'ın büyümesi", "Dünya'nın yavaşlaması", "Güneş'in sönmesi"],
+    ["Evrendeki ilk yıldızlar hangi gazların bir araya gelmesiyle oluştu?", "Hidrojen ve helyum", "Demir ve nikel", "Oksijen ve karbon", "Uranyum ve kurşun"],
+    ["Büyük Patlama'nın ilk kanıtını bulan ve uzayın genişlediğini gösteren bilgin kimdir?", "Edwin Hubble", "Isaac Newton", "Galileo Galilei", "Nikola Tesla"],
+    ["Evrenin yapısında en yaygın bulunan madde türü hangisidir?", "Karanlık enerji", "Altın", "Su buharı", "Demir"],
+    ["Kozmik fon mikrodalga ışıması hangi olaydan kalan bir kalıntıdır?", "Büyük Patlama", "Güneş tutulması", "Deprem", "Volkan patlaması"],
+    ["Ağır elementler çoğunlukla nasıl oluşmuştur?", "Yıldızların içinde ve süpernova patlamalarında", "Okyanusların dibinde", "Ay'ın yüzeyinde", "Dünya'nın çekirdeğinde"],
+    ["Evrenin yaşı hangi birimle ifade edilir?", "Milyar yıl", "Milimetre", "Derece", "Kilogram"],
+    ["Büyük Patlama öncesi hakkında bu günkü bilimsel görüş nedir?", "Bilinen yasalar orada işlemediği için kesin bir şey söylenemez", "Evrende büyük bir okyanus vardı", "Güneş ile Ay çarpışmıştı", "Evren bu günkü haliyle vardı"]
+  ]
+}

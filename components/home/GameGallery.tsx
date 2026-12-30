@@ -18,10 +18,11 @@ import type { Difficulty } from '@/lib/types';
  * + 5 yeni oyun (yazılım korsanlığı, e-ticaret, yapay zekâ etiği, veri ve siber zorbalık) = 155
  * + 5 yeni oyun (Almanca, Fransızca, İspanyolca günlük ifadeler, hentbol, müzik türleri) = 160
  * + 5 yeni oyun (Death Note, Jujutsu Kaisen, Attack on Titan, yazılım dilleri, genel kültür) = 165
- * + 5 yeni oyun (ergenlik sağlığı, genetik, bağışıklık, duyu organları, hormonlar) = 170.
+ * + 5 yeni oyun (ergenlik sağlığı, genetik, bağışıklık, duyu organları, hormonlar) = 170
+ * + 5 yeni oyun (Büyük Patlama, dünya dağları, elektrikli araçlar, veritabanı, atasözleri) = 175.
  * Kullanıcı her mesajda 5 oyun daha ister; bu sayıyı 5 artır.
  */
-export const GALLERY_LIMIT = 170;
+export const GALLERY_LIMIT = 175;
 
 interface CatalogSummary {
   id: string;

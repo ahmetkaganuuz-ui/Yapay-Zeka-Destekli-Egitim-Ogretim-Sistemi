@@ -1,0 +1,18 @@
+{
+  "id": "bilisim-veritabani",
+  "title": "Veritabanı Temelleri",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    ["Veritabanı nedir?", "Verilerin düzenli biçimde saklandığı sistem", "Bir tür yazıcı", "Ekran görüntüsü", "İnternet tarayıcısı"],
+    ["Veritabanında veriler tablolarda hangi yapıda saklanır?", "Satır ve sütunlarda", "Sadece resim olarak", "Yalnızca ses olarak", "Tek bir cümlede"],
+    ["Tablodaki her satır neyi temsil eder?", "Bir kaydı", "Bir sütun başlığını", "Bir düğmeyi", "Bir dosya uzantısını"],
+    ["Kayıtları benzersiz şekilde tanımlayan alan hangisidir?", "Birincil anahtar", "Yedek anahtar", "Şifre anahtarı", "Kısayol"],
+    ["Veritabanı sorgularında yaygın kullanılan dil hangisidir?", "SQL", "HTML", "CSS", "PNG"],
+    ["Aşağıdakilerden hangisi bir ilişkisel veritabanı yönetim sistemidir?", "PostgreSQL", "Photoshop", "Excel dosyası", "Oyun konsolu"],
+    ["Veritabanında istenen koşula uyan kayıtları seçmek için hangi komut kullanılır?", "SELECT", "DELETE", "STOP", "OPEN"],
+    ["Veritabanı yedeği (backup) neden alınır?", "Veri kaybında geri dönmek için", "Kayıtları silmek için", "Sistemi yavaşlatmak için", "Kabloları düzenlemek için"],
+    ["Aynı verinin tabloda gereksiz tekrarını azaltmak için ne kullanılır?", "İlişkiler ve normalizasyon", "Daha çok kopya", "Daha büyük ekran", "Daha fazla satır"],
+    ["Veritabanına yetkisiz erişimi engellemek için ne yapılmalıdır?", "Güçlü parola ve yetki denetimi kullanmak", "Parolayı herkese yazmak", "Yedeklemeyi kapatmak", "Tüm yetkileri herkese vermek"]
+  ]
+}

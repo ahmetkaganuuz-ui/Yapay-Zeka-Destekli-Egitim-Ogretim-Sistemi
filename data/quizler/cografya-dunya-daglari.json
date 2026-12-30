@@ -1,0 +1,18 @@
+{
+  "id": "cografya-dunya-daglari",
+  "title": "Dünya Dağları ve Zirveleri",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Dünyanın en yüksek dağı hangisidir?", "Everest", "K2", "Ağrı Dağı", "Mont Blanc"],
+    ["Everest hangi sıradağlarda yer alır?", "Himalayalar", "Alpler", "And Dağları", "Kayalık Dağlar"],
+    ["Dünyanın en uzun dağ sırası hangisidir?", "And Dağları", "Himalayalar", "Alpler", "Ural Dağları"],
+    ["Türkiye'nin en yüksek dağı hangisidir?", "Ağrı Dağı", "Erciyes Dağı", "Uludağ", "Kaçkar Dağı"],
+    ["Avrupa'nın en yüksek dağı hangisidir?", "Mont Blanc", "Elbruz Dağı", "Matterhorn", "Everest"],
+    ["Afrika'nın en yüksek dağı hangisidir?", "Kilimanjaro", "Atlas Dağları", "Kenya Dağı", "Table Dağı"],
+    ["Alpler hangi kıtada yer alır?", "Avrupa", "Asya", "Afrika", "Güney Amerika"],
+    ["Aşağıdakilerden hangisi volkanik bir dağdır?", "Ağrı Dağı", "Everest", "Alpler", "Ural Dağları"],
+    ["Dünyanın en yüksek ikinci dağı hangisidir?", "K2", "Everest", "Lhotse", "Mont Blanc"],
+    ["Dağların oluşumunda etkili olan iç kuvvet hangisidir?", "Dağ oluşumu hareketleri", "Rüzgâr", "Yağmur", "Akarsu"]
+  ]
+}

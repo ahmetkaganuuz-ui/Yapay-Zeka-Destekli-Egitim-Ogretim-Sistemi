@@ -1,0 +1,18 @@
+{
+  "id": "turkce-atasozleri",
+  "title": "Atasözleri ve Anlamları",
+  "subject": "Türkçe",
+  "difficulty": "easy",
+  "questions": [
+    ["\"Damlaya damlaya göl olur\" atasözü neyi anlatır?", "Az miktarların zamanla birikerek çoğalacağını", "Suyun çok hızlı aktığını", "Göllerin kuruduğunu", "Yağmurun yağmadığını"],
+    ["\"Ayağını yorganına göre uzat\" atasözü neyi öğütler?", "Harcamaları gelire göre yapmayı", "Hızlı koşmayı", "Uzun uyumayı", "Yorgan dikmeyi"],
+    ["\"Bir elin nesi var, iki elin sesi var\" atasözü neyi vurgular?", "İş birliğinin önemini", "Tek başına çalışmanın yeterliliğini", "Ellerin yorulduğunu", "Sessizliğin gerekliliğini"],
+    ["\"Sabreden derviş muradına ermiş\" atasözü neyi anlatır?", "Sabırlı olanın sonunda amacına ulaşacağını", "Hızlı olanın kazanacağını", "Dervişlerin yolculuğunu", "Zamanın durduğunu"],
+    ["\"Dereyi görmeden paçayı sıvama\" atasözü neyi öğütler?", "Sonucu görmeden hazırlık yapıp güvenmemeyi", "Suyun içinde yüzmeyi", "Paçaları yıkamayı", "Dereden hızlı geçmeyi"],
+    ["\"Küçük yaşta kazanılan alışkanlık\" hangi atasözüyle anlatılır?", "Ağaç yaşken eğilir", "Gülü seven dikenine katlanır", "Besle kargayı oysun gözünü", "Sakla samanı gelir zamanı"],
+    ["\"Sütten ağzı yanan yoğurdu üfleyerek yer\" atasözü kime söylenir?", "Bir kez zarar gören ve artık tedbirli davranan kişiye", "Hiç süt içmemiş kişiye", "Yoğurt yapan kişiye", "Yemek yemeyi seven kişiye"],
+    ["\"Üzüm üzüme baka baka kararır\" atasözü neyi anlatır?", "İnsanların çevresinden etkilendiğini", "Üzümlerin güneşte olgunlaştığını", "Mahsulün azaldığını", "Bağın sulanması gerektiğini"],
+    ["\"Acele işe şeytan karışır\" atasözü neyi öğütler?", "İşleri acele etmeden yapmayı", "Hızlı çalışmanın her zaman iyi olduğunu", "İşi başkasına vermeyi", "Şeytanın yardım ettiğini"],
+    ["\"Sakla samanı gelir zamanı\" atasözü neyi anlatır?", "Değersiz görünen şeyin gün gelince gerekebileceğini", "Samanın çabuk bozulduğunu", "Kışın çok soğuk geçtiğini", "Depoya çok eşya konmaması gerektiğini"]
+  ]
+}

@@ -616,6 +616,11 @@ export const MAARIF_TOPICS: MaarifTopicDef[] = [
   { id: 'iklim-degisikligi', subject: 'Çevre ve Afet', name: 'İklim Değişikliği', difficulty: 'medium', sources: ['cevre-iklim-degisikligi', 'cevre-sifir-atik'] },
   { id: 'geri-donusum', subject: 'Çevre ve Afet', name: 'Geri Dönüşüm ve Atık Yönetimi', difficulty: 'easy', sources: ['cevre-geri-donusum', 'cevre-hava-kirliligi', 'cevre-su-kirliligi'] },
   { id: 'gorsel-beceriler', subject: 'Görsel Beceriler', name: 'Görsel Beceriler', difficulty: 'easy', sources: ['gorsel-beceriler-*'] },
+  { id: 'astronomi-buyuk-patlama', subject: 'Astronomi', name: 'Evrenin Oluşumu ve Büyük Patlama', difficulty: 'medium', sources: ['astronomi-buyuk-patlama'] },
+  { id: 'cografya-dunya-daglari', subject: 'Coğrafya', name: 'Dünya Dağları ve Zirveleri', difficulty: 'medium', sources: ['cografya-dunya-daglari'] },
+  { id: 'teknoloji-elektrikli-araclar', subject: 'Teknoloji', name: 'Elektrikli Araçlar ve Şarj', difficulty: 'medium', sources: ['teknoloji-elektrikli-araclar'] },
+  { id: 'bilisim-veritabani', subject: 'Bilişim', name: 'Veritabanı Temelleri', difficulty: 'medium', sources: ['bilisim-veritabani'] },
+  { id: 'turkce-atasozleri', subject: 'Türkçe', name: 'Atasözleri ve Anlamları', difficulty: 'easy', sources: ['turkce-atasozleri'] },
 
   /* --------------------------- Lise konuları -------------------------- */
   {

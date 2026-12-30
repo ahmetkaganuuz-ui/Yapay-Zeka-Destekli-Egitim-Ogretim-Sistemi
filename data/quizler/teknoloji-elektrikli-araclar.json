@@ -1,0 +1,18 @@
+{
+  "id": "teknoloji-elektrikli-araclar",
+  "title": "Elektrikli Araçlar ve Şarj",
+  "subject": "Teknoloji",
+  "difficulty": "medium",
+  "questions": [
+    ["Elektrikli araçlarda yakıt yerine ne kullanılır?", "Batarya ile depolanan elektrik", "Benzin", "Doğal gaz", "Kömür"],
+    ["Elektrikli araçların egzozundan normalde ne çıkar?", "Zararlı gaz çıkmaz", "Duman", "Kurum", "Karbon monoksit"],
+    ["Batarya dolduğunda aracın hareketini sağlayan parça hangisidir?", "Elektrik motoru", "Bujiler", "Karbüratör", "Egzoz borusu"],
+    ["Elektrikli araçlarda enerji geri kazanımı nasıl olur?", "Fren yaparken motor jeneratör gibi çalışır", "Lastikleri şişirerek", "Camları açarak", "Farları kapatarak"],
+    ["Şarj istasyonlarında yaygın kullanılan bağlantı türü hangisidir?", "Type 2 ve CCS", "USB-A", "HDMI", "Ethernet"],
+    ["Elektrikli araç bataryalarının ömrünü uzatmak için ne yapılmalıdır?", "Aşırı ısınmadan ve tam boşalmaktan kaçınmak", "Her gün tamamen boşaltmak", "Sürekli en yüksek hızda sürmek", "Şarjda bırakıp bekletmek"],
+    ["Elektrikli araçlar hangi çevresel soruna çözüm olarak görülür?", "Hava kirliliği ve sera gazı salımı", "Su kıtlığı", "Deprem", "Gürültü kirliliği dışında hiçbiri"],
+    ["Aracın batarya doluluk oranını gösteren gösterge hangisidir?", "Şarj göstergesi", "Hız göstergesi", "Devir göstergesi", "Kilometre sayacı"],
+    ["Evde yavaş şarj için genellikle hangi kaynak kullanılır?", "Duvar prizi veya ev şarj ünitesi", "Güneş paneli olmadan sanayi hattı", "Benzin pompası", "Jeneratör"],
+    ["Elektrikli araçların yaygınlaşması için en önemli altyapı ihtiyacı hangisidir?", "Şarj istasyonları", "Benzin istasyonları", "Otopark görevlileri", "Kamyon bayileri"]
+  ]
+}
