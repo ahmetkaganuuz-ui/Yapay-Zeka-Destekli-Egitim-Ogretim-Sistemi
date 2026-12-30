@@ -123,8 +123,22 @@ export function GET(request: NextRequest) {
   const offset = Math.max(0, Math.floor(Number(params.get('offset')) || 0));
   const defaultLimit = query || subject ? 60 : 400;
   const limit = clampInt(params.get('limit'), defaultLimit, 500);
+  const filesOnly = params.get('files') === '1';
 
   const baseAll = searchCatalog(query).filter((entry) => !subject || entry.subject === subject);
+  if (filesOnly) {
+    // Galeri yalnızca dosya testlerini ister; üretilen Maarif testleri listeyi doldurmasın.
+    return json(
+      {
+        total: baseAll.length,
+        questionTotal: TOTAL_QUESTIONS,
+        subjects: SUBJECTS,
+        quizzes: baseAll.slice(offset, offset + limit),
+      },
+      200,
+      CACHE_HEADERS,
+    );
+  }
   let combined;
   let total;
   if (query) {

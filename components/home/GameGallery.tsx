@@ -364,6 +364,15 @@ const DIFFICULTY_LABEL: Record<Difficulty, string> = {
   hard: 'Zor',
 };
 
+/** Son eklenen testler; galeride her zaman görünmeleri için önce seçilir. */
+const FEATURED_IDS = [
+  'astronomi-buyuk-patlama',
+  'cografya-dunya-daglari',
+  'teknoloji-elektrikli-araclar',
+  'bilisim-veritabani',
+  'turkce-atasozleri',
+];
+
 /** Dersleri sırayla dolaşıp ilk `limit` oyunu seçer; böylece galeri konu bakımından çeşitli olur. */
 function pickDiverse(quizzes: CatalogSummary[], limit: number): CatalogSummary[] {
   const groups: CatalogSummary[][] = [];
@@ -378,11 +387,15 @@ function pickDiverse(quizzes: CatalogSummary[], limit: number): CatalogSummary[]
     group.push(quiz);
   }
   const picked: CatalogSummary[] = [];
+  for (const id of FEATURED_IDS) {
+    const quiz = quizzes.find((item) => item.id === id);
+    if (quiz && picked.length < limit) picked.push(quiz);
+  }
   for (let round = 0; picked.length < limit; round += 1) {
     let added = false;
     for (const group of groups) {
       const quiz = group[round];
-      if (!quiz) continue;
+      if (!quiz || FEATURED_IDS.includes(quiz.id)) continue;
       picked.push(quiz);
       added = true;
       if (picked.length >= limit) break;
@@ -406,7 +419,7 @@ export function GameGallery() {
 
   useEffect(() => {
     let alive = true;
-    fetch('/api/catalog?limit=500')
+    fetch('/api/catalog?limit=500&files=1')
       .then((response) => response.json())
       .then((data: { quizzes?: CatalogSummary[] } | null) => {
         if (!alive) return;
