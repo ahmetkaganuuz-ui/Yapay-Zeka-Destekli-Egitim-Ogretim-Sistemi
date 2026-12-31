@@ -1,0 +1,18 @@
+{
+  "id": "basit-hayvanlar-kuslar-baliklar",
+  "title": "Basit · Hayvanlar: Kuşlar ve Balıklar",
+  "subject": "Basit Bilgi",
+  "difficulty": "easy",
+  "questions": [
+    ["Aşağıdaki hayvanlardan hangisi kuştur?", "Kartal", "Yarasa", "Yunus", "Kaplumbağa"],
+    ["Kuşların vücudu neyle kaplıdır?", "Tüylerle", "Kıllarla", "Pullarla", "Kabukla"],
+    ["Balıklar suda hangi organla solunum yapar?", "Solungaçlarla", "Akciğerlerle", "Deriyle", "Burunla"],
+    ["Aşağıdaki hayvanlardan hangisi balıktır?", "Hamsi", "Ahtapot", "Yunus", "Yengeç"],
+    ["Penguen uçamaz ama hangi ortamda çok iyi yüzer?", "Denizde", "Çölde", "Ormanda", "Toprak altında"],
+    ["Kuşlar yavrularını nasıl dünyaya getirir?", "Yumurtayla", "Sütle", "Sporla", "Tomurcuklanmayla"],
+    ["Balıkların vücudu neyle kaplıdır?", "Pullarla", "Tüylerle", "Kıllarla", "Kabukla"],
+    ["Aşağıdakilerden hangisi uçabilen bir kuştur?", "Güvercin", "Penguen", "Devekuşu", "Tavuk"],
+    ["Balıklar suda hareket etmek için hangi yapıyı kullanır?", "Yüzgeç", "Kanat", "Ayak", "Hortum"],
+    ["Aşağıdaki hayvanlardan hangisi memelidir?", "Yunus", "Köpekbalığı", "Hamsi", "Ahtapot"]
+  ]
+}

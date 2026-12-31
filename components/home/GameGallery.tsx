@@ -20,10 +20,11 @@ import type { Difficulty } from '@/lib/types';
  * + 5 yeni oyun (Death Note, Jujutsu Kaisen, Attack on Titan, yazılım dilleri, genel kültür) = 165
  * + 5 yeni oyun (ergenlik sağlığı, genetik, bağışıklık, duyu organları, hormonlar) = 170
  * + 5 yeni oyun (Büyük Patlama, dünya dağları, elektrikli araçlar, veritabanı, atasözleri) = 175
- * + 5 yeni oyun (elektromanyetik dalgalar, organik bileşikler, dünya nehirleri, işletim sistemleri, destanlar) = 180.
+ * + 5 yeni oyun (elektromanyetik dalgalar, organik bileşikler, dünya nehirleri, işletim sistemleri, destanlar) = 180
+ * + 5 yeni oyun (dünya çölleri, Anadolu uygarlıkları, ışık ve renkler, düzensiz fiiller, kuşlar ve balıklar) = 185.
  * Kullanıcı her mesajda 5 oyun daha ister; bu sayıyı 5 artır.
  */
-export const GALLERY_LIMIT = 180;
+export const GALLERY_LIMIT = 185;
 
 interface CatalogSummary {
   id: string;
@@ -367,11 +368,11 @@ const DIFFICULTY_LABEL: Record<Difficulty, string> = {
 
 /** Son eklenen testler; galeride her zaman görünmeleri için önce seçilir. */
 const FEATURED_IDS = [
-  'fizik-elektromanyetik-dalgalar',
-  'kimya-organik-bilesikler',
-  'cografya-dunya-nehirleri',
-  'bilisim-isletim-sistemleri',
-  'edebiyat-destanlar',
+  'cografya-dunya-colleri',
+  'tarih-anadolu-uygarliklari',
+  'fizik-isik-renkler',
+  'ingilizce-duzensiz-fiiller',
+  'basit-hayvanlar-kuslar-baliklar',
 ];
 
 /** Dersleri sırayla dolaşıp ilk `limit` oyunu seçer; böylece galeri konu bakımından çeşitli olur. */

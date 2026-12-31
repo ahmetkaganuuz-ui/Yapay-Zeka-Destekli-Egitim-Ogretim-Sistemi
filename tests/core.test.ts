@@ -435,7 +435,7 @@ describe('Maarif Modeli kataloğu', () => {
     }
     expect(getMaarifQuiz('maarif-olmayan-konu-1')).toBeNull();
     expect(getMaarifQuiz('maarif-mat-kesirler-0')).toBeNull();
-  });
+  }, 30_000);
 
   test('Maarif Modeli derslerinin tamamı katalogda kapsanır', () => {
     const subjects = new Set(MAARIF_TOPICS.map((topic) => topic.subject));

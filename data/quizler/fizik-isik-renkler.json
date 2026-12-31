@@ -1,0 +1,18 @@
+{
+  "id": "fizik-isik-renkler",
+  "title": "Işık ve Renkler",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    ["Beyaz ışığın prizmada renklere ayrılması olayına ne denir?", "Işığın renklere ayrışması", "Yansıma", "Soğurulma", "Gölge"],
+    ["Gökkuşağı kaç renkten oluşur?", "7", "3", "5", "9"],
+    ["Bir cismin beyaz görünmesinin nedeni nedir?", "Tüm renkleri yansıtması", "Tüm renkleri soğurması", "Yalnızca maviyi yansıtması", "Hiç ışık yaymaması"],
+    ["Siyah bir cisim üzerine düşen ışığı nasıl etkiler?", "Soğurur", "Yansıtır", "Kırar", "Yayar"],
+    ["Kırmızı bir cismin kırmızı görünmesinin nedeni nedir?", "Kırmızı ışığı yansıtması", "Kırmızı ışığı soğurması", "Kırmızı ışık yayması", "Tüm renkleri yansıtması"],
+    ["Işığın ana renkleri hangileridir?", "Kırmızı, yeşil, mavi", "Kırmızı, sarı, mavi", "Sarı, mor, turuncu", "Siyah, beyaz, gri"],
+    ["Kırmızı ve yeşil ışığın karışmasıyla hangi renk oluşur?", "Sarı", "Mor", "Turuncu", "Beyaz"],
+    ["Gökyüzünün mavi görünmesinin nedeni nedir?", "Mavi ışığın atmosferde daha çok saçılması", "Denizlerin mavi olması", "Güneşin mavi ışık yayması", "Bulutların maviye boyanması"],
+    ["Aynada görüntü hangi olayla oluşur?", "Işığın yansımasıyla", "Işığın soğurulmasıyla", "Işığın kırılmasıyla", "Isının yayılmasıyla"],
+    ["Gökkuşağı hangi olay sonucunda oluşur?", "Güneş ışığının su damlalarında kırılıp yansıması", "Işığın aynada yansıması", "Ses dalgalarının kırılması", "Bulutların ısınması"]
+  ]
+}

@@ -94,7 +94,38 @@ export function dailyQuestionIndex(dateKey: string): number {
   return hash % DAILY_QUESTIONS.length;
 }
 
-/** Günün sorusunu döndürür. */
+/** Gün anahtarından sayısal tohum üretir (seçenek karıştırma için). */
+function dateSeed(dateKey: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < dateKey.length; index += 1) {
+    hash = Math.imul(hash ^ dateKey.charCodeAt(index), 16777619) >>> 0;
+  }
+  return hash;
+}
+
+/** Gün anahtarına göre seçenekleri deterministik karıştırır; doğru cevap hep ilk sırada olmaz. */
+function shuffleOptions(base: DailyQuestionItem, dateKey: string): DailyQuestionItem {
+  const order = base.options.map((_, index) => index);
+  let seed = dateSeed(dateKey);
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return {
+    ...base,
+    options: order.map((index) => base.options[index]),
+    correctOptionIndex: order.indexOf(base.correctOptionIndex),
+  };
+}
+
+const dailyCache = new Map<string, DailyQuestionItem>();
+
+/** Günün sorusunu döndürür. Aynı gün her çağrıda aynı nesne ve aynı seçenek sırası gelir. */
 export function dailyQuestionFor(dateKey: string): DailyQuestionItem {
-  return DAILY_QUESTIONS[dailyQuestionIndex(dateKey)];
+  const cached = dailyCache.get(dateKey);
+  if (cached) return cached;
+  const question = shuffleOptions(DAILY_QUESTIONS[dailyQuestionIndex(dateKey)], dateKey);
+  dailyCache.set(dateKey, question);
+  return question;
 }

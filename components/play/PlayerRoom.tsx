@@ -23,7 +23,7 @@ export function PlayerRoom({
 }: {
   pin: string;
   hostToken?: string;
-  /** Kahoot tarzı sade görünüm: 3D sahne gizlenir, soru büyük gösterilir. */
+  /** Kahoot tarzı büyük ekran: 3D sahne arka planda kalır, soru ve şıklar ortada büyük gösterilir. */
   quizView?: boolean;
 }) {
   const { t } = useI18n();
@@ -317,10 +317,27 @@ export function PlayerRoom({
   return (
     <main
       ref={rootRef}
-      className={`mx-auto w-full px-4 py-6 sm:px-6 [overflow-anchor:none] ${
-        quizView ? 'max-w-5xl' : 'max-w-3xl'
-      } ${isFullscreen ? 'flex min-h-dvh max-w-none flex-col justify-center bg-space-950' : ''}`}
+      className={`relative mx-auto w-full px-4 py-6 sm:px-6 [overflow-anchor:none] ${
+        quizView ? 'flex min-h-dvh max-w-5xl flex-col justify-center' : 'max-w-3xl'
+      } ${isFullscreen ? 'flex min-h-dvh max-w-none flex-col justify-center' : ''} ${
+        isFullscreen && !quizView ? 'bg-space-950' : ''
+      }`}
     >
+      {quizView && (
+        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
+          <div className="absolute inset-0 h-full w-full opacity-80 [&>div]:!h-full [&>div]:w-full">
+            <GameScene
+              mode={state.session.gameMode}
+              lobbyStyle={state.session.lobbyStyle}
+              status={status}
+              players={state.players}
+              teams={state.teams}
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-space-950/85 via-space-950/50 to-space-950/90" />
+        </div>
+      )}
+      <div className="relative z-10">
       {(!online || error) && (
         <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 px-3 py-2 text-xs font-semibold text-neon-amber">
           ⚠️ {online ? t('room.offline') : t('room.noInternet')}
@@ -797,6 +814,7 @@ export function PlayerRoom({
           </div>
         </section>
       )}
+      </div>
     </main>
   );
 }

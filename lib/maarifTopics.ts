@@ -626,6 +626,11 @@ export const MAARIF_TOPICS: MaarifTopicDef[] = [
   { id: 'cografya-dunya-nehirleri', subject: 'Coğrafya', name: 'Dünya Nehirleri', difficulty: 'medium', sources: ['cografya-dunya-nehirleri'] },
   { id: 'bilisim-isletim-sistemleri', subject: 'Bilişim', name: 'İşletim Sistemleri', difficulty: 'medium', sources: ['bilisim-isletim-sistemleri'] },
   { id: 'edebiyat-destanlar', subject: 'Edebiyat', name: 'Destanlar ve Mitolojik Hikâyeler', difficulty: 'easy', sources: ['edebiyat-destanlar'] },
+  { id: 'cografya-dunya-colleri', subject: 'Coğrafya', name: 'Dünya Çölleri', difficulty: 'medium', sources: ['cografya-dunya-colleri'] },
+  { id: 'tarih-anadolu-uygarliklari', subject: 'Tarih', name: 'Anadolu Uygarlıkları', difficulty: 'medium', sources: ['tarih-anadolu-uygarliklari'] },
+  { id: 'fizik-isik-renkler', subject: 'Fizik', name: 'Işık ve Renkler', difficulty: 'medium', sources: ['fizik-isik-renkler'] },
+  { id: 'ingilizce-duzensiz-fiiller', subject: 'İngilizce', name: 'Düzensiz Fiiller', difficulty: 'easy', sources: ['ingilizce-duzensiz-fiiller'] },
+  { id: 'basit-hayvanlar-kuslar-baliklar', subject: 'Basit Bilgi', name: 'Hayvanlar: Kuşlar ve Balıklar', difficulty: 'easy', sources: ['basit-hayvanlar-kuslar-baliklar'] },
 
   /* --------------------------- Lise konuları -------------------------- */
   {

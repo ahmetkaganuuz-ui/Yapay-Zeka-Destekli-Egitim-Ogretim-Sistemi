@@ -1,0 +1,18 @@
+{
+  "id": "ingilizce-duzensiz-fiiller",
+  "title": "İngilizce: Düzensiz Fiiller",
+  "subject": "İngilizce",
+  "difficulty": "easy",
+  "questions": [
+    ["\"go\" fiilinin geçmiş hâli hangisidir?", "went", "goed", "gone", "going"],
+    ["\"see\" fiilinin geçmiş hâli hangisidir?", "saw", "seed", "seen", "seeing"],
+    ["\"eat\" fiilinin geçmiş hâli hangisidir?", "ate", "eated", "eaten", "eating"],
+    ["\"write\" fiilinin geçmiş hâli hangisidir?", "wrote", "writed", "written", "writing"],
+    ["\"take\" fiilinin geçmiş hâli hangisidir?", "took", "taked", "taken", "taking"],
+    ["\"buy\" fiilinin geçmiş hâli hangisidir?", "bought", "buyed", "boughten", "buying"],
+    ["\"come\" fiilinin geçmiş hâli hangisidir?", "came", "comed", "come", "coming"],
+    ["\"drink\" fiilinin geçmiş hâli hangisidir?", "drank", "drinked", "drunk", "drinking"],
+    ["\"make\" fiilinin geçmiş hâli hangisidir?", "made", "maked", "making", "maken"],
+    ["\"sleep\" fiilinin geçmiş hâli hangisidir?", "slept", "sleeped", "slapt", "sleeping"]
+  ]
+}

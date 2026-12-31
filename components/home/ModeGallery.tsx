@@ -73,7 +73,7 @@ export function ModeGallery() {
     setBusyMode(mode);
     setError(false);
     try {
-      // Kahoot tarzı mod: 3D sahne olmadan büyük soru ve renkli seçenekler.
+      // Kahoot tarzı mod: 3D sahne arka planda kalır, soru ve renkli seçenekler ortada büyük görünür.
       const gameMode: GameMode = mode === 'quiz' ? 'tower' : mode;
       const { pinCode, hostToken } = await startDemoGame(TEST_QUIZ_ID, gameMode);
       router.push(`/play/${pinCode}?host=${hostToken}${mode === 'quiz' ? '&view=quiz' : ''}`);
@@ -163,7 +163,7 @@ export function ModeGallery() {
               </p>
               <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-white/50">
                 {item.mode === 'quiz'
-                  ? 'Tam ekran, renkli seçenekler ve sürpriz kutular.'
+                  ? '3D arka plan ortada büyük soru, renkli seçenekler ve sürpriz kutular.'
                   : t(`home.mode.${item.mode}`)}
               </p>
             </button>

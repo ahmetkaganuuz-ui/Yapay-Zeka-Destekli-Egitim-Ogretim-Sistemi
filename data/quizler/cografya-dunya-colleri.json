@@ -1,0 +1,18 @@
+{
+  "id": "cografya-dunya-colleri",
+  "title": "Dünya Çölleri",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Dünyanın en büyük sıcak çölü hangisidir?", "Sahra Çölü", "Gobi Çölü", "Kalahari Çölü", "Atacama Çölü"],
+    ["Atacama Çölü hangi kıtadadır?", "Güney Amerika", "Afrika", "Asya", "Avustralya"],
+    ["Gobi Çölü hangi iki ülke arasındadır?", "Çin ve Moğolistan", "Mısır ve Libya", "Şili ve Peru", "Hindistan ve Pakistan"],
+    ["Kalahari Çölü hangi kıtadadır?", "Afrika", "Asya", "Kuzey Amerika", "Avrupa"],
+    ["Dünyanın en kurak çöllerinden biri olan Atacama hangi ülkededir?", "Şili", "Brezilya", "Meksika", "Kanada"],
+    ["Çöllerde rüzgârın taşıdığı kumların birikmesiyle oluşan tepeye ne denir?", "Kumul", "Vadi", "Delta", "Plato"],
+    ["Çöl ikliminde gündüz ve gece arasındaki sıcaklık farkı neden fazladır?", "Havadaki nem az olduğu için", "Rüzgâr hiç olmadığı için", "Denizler sıcak olduğu için", "Bitki örtüsü çok olduğu için"],
+    ["Çöldeki vahada su genellikle nereden çıkar?", "Yer altı sularından", "Deniz suyundan", "Dolu yağışından", "Çiy damlalarından"],
+    ["Çöl bitkilerinin su kaybını azaltmak için geliştirdiği özellik hangisidir?", "Yapraklarının diken olması", "Yapraklarının geniş olması", "Köklerinin çok kısa olması", "Gövdesinin su tutmaması"],
+    ["Yüzey alanı bakımından dünyanın en büyük çölü kabul edilen soğuk çöl hangisidir?", "Antarktika", "Sahra", "Gobi", "Atacama"]
+  ]
+}

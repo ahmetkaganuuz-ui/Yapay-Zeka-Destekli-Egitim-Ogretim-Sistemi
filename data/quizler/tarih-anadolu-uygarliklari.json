@@ -1,0 +1,18 @@
+{
+  "id": "tarih-anadolu-uygarliklari",
+  "title": "Anadolu Uygarlıkları",
+  "subject": "Tarih",
+  "difficulty": "medium",
+  "questions": [
+    ["Hattuşaş hangi uygarlığın başkentidir?", "Hititler", "Frigler", "Lidyalılar", "Urartular"],
+    ["Parayı ilk kullanan Anadolu uygarlığı hangisidir?", "Lidyalılar", "Hititler", "İyonyalılar", "Urartular"],
+    ["Kral Midas hangi uygarlıkla ilişkilidir?", "Frigler", "Lidyalılar", "Hititler", "Likyalılar"],
+    ["Van ve çevresinde kurulan, su kanallarıyla ünlü uygarlık hangisidir?", "Urartular", "Frigler", "Lidyalılar", "İyonyalılar"],
+    ["Hititler bilgilerini yazmak için hangi yazıyı kullanmıştır?", "Çivi yazısı", "Latin alfabesi", "Kiril alfabesi", "Arap alfabesi"],
+    ["Kadeş Barış Antlaşması hangi iki devlet arasında yapılmıştır?", "Hititler ve Mısırlılar", "Romalılar ve Kartacalılar", "Urartular ve Asurlular", "Persler ve Yunanlılar"],
+    ["Efes ve Milet gibi şehirleri kuran İyonyalılar hangi alanda öne çıkmıştır?", "Bilim ve felsefe", "At yetiştiriciliği", "Kerpiç yapı ustalığı", "Göçebe yaşam"],
+    ["Anadolu'da tarih yazıcılığını başlatan uygarlık hangisidir?", "Hititler", "Lidyalılar", "Frigler", "Urartular"],
+    ["Asur Ticaret Kolonileri'nin Anadolu'ya getirdiği yenilik hangisidir?", "Yazı", "Para", "Pusula", "Kâğıt"],
+    ["Gordion hangi uygarlığın başkentidir?", "Frigler", "Urartular", "Lidyalılar", "Hititler"]
+  ]
+}
