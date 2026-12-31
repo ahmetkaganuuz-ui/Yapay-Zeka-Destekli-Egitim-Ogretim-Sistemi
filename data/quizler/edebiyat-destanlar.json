@@ -1,0 +1,18 @@
+{
+  "id": "edebiyat-destanlar",
+  "title": "Destanlar ve Mitolojik Hikâyeler",
+  "subject": "Edebiyat",
+  "difficulty": "easy",
+  "questions": [
+    ["Türk edebiyatının bilinen en eski destanlarından biri hangisidir?", "Alp Er Tunga Destanı", "Çalıkuşu", "İnce Memed", "Kuyucaklı Yusuf"],
+    ["Dede Korkut hikâyeleri hangi destan geleneğiyle ilişkilidir?", "Oğuz Türkleri destan geleneği", "Roma mitolojisi", "Yunan destan geleneği", "Mısır mitolojisi"],
+    ["Manas Destanı hangi Türk topluluğuna aittir?", "Kırgızlar", "Azerbaycanlılar", "Kazaklar", "Tatarlar"],
+    ["İlyada ve Odysseia hangi destanın parçalarıdır?", "Homeros’un destanları", "Şehname", "Kalevala", "Nibelungenlied"],
+    ["Şehname hangi dilde yazılmıştır?", "Farsça", "Arapça", "Türkçe", "Latince"],
+    ["Kalevala destanı hangi ülkeye aittir?", "Finlandiya", "Yunanistan", "Hindistan", "Norveç"],
+    ["Ramayana ve Mahabharata hangi ülkeye ait destanlardır?", "Hindistan", "Çin", "Japonya", "Mısır"],
+    ["Destanlarda genellikle hangi konular anlatılır?", "Kahramanlık ve olağanüstü olaylar", "Günlük alışveriş", "Bilimsel deneyler", "Trafik kuralları"],
+    ["Göktürk Yazıtları’nın önemi nedir?", "Türk tarihini anlatan ilk yazılı belgelerdir", "İlk romanlardır", "İlk tiyatro eserleridir", "İlk sözlüklerdir"],
+    ["Dede Korkut hikâyelerinin yazarı hakkında doğru olan hangisidir?", "Sözlü gelenekten derlenmiştir", "Tek bir yazarı vardır", "Fransızca yazılmıştır", "Günümüzde yazılmıştır"]
+  ]
+}

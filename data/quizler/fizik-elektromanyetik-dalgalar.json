@@ -1,0 +1,18 @@
+{
+  "id": "fizik-elektromanyetik-dalgalar",
+  "title": "Elektromanyetik Dalgalar",
+  "subject": "Fizik",
+  "difficulty": "medium",
+  "questions": [
+    ["Elektromanyetik dalgalar boşlukta hangi hızla yayılır?", "Işık hızıyla", "Ses hızıyla", "Sıfır hızla", "Rüzgâr hızıyla"],
+    ["Aşağıdakilerden hangisi elektromanyetik dalga değildir?", "Ses dalgası", "Radyo dalgası", "X ışını", "Görünür ışık"],
+    ["Elektromanyetik dalgaların oluşması için ne gerekir?", "Yüklü parçacıkların ivmelenmesi", "Cisimlerin ısınması", "Havanın nemli olması", "Mıknatısın durması"],
+    ["Görünür ışığın dalga boyu hangi aralıktadır?", "Yaklaşık 400-700 nanometre", "Yaklaşık 1 metre", "Yaklaşık 10 kilometre", "Yaklaşık 1 milimetre"],
+    ["Mikrodalga fırınlar hangi dalga türünü kullanır?", "Mikrodalga", "Gama ışını", "Ses dalgası", "Ultraviyole"],
+    ["Hangi elektromanyetik dalganın dalga boyu en kısadır?", "Gama ışınları", "Radyo dalgaları", "Kızılötesi", "Mikrodalga"],
+    ["Güneş yanığına yol açan ultraviyole ışınları hangi spektrum bölümündedir?", "Morötesi (UV)", "Kızılötesi", "Radyo dalgası", "Mikrodalga"],
+    ["Kumanda cihazları genellikle hangi ışınlarla çalışır?", "Kızılötesi", "Gama ışını", "X ışını", "Radyo dalgası"],
+    ["Röntgen cihazları hangi ışınları kullanır?", "X ışınları", "Ses dalgaları", "Kızılötesi", "Radyo dalgaları"],
+    ["Elektromanyetik dalgalar yüklü parçacıkları hareket ettirebilir mi?", "Evet, elektrik ve manyetik alan uygular", "Hayır, hiç etkilemez", "Yalnızca ses üretir", "Yalnızca buzu eritir"]
+  ]
+}

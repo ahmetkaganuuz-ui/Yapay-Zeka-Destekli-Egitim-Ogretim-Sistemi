@@ -11,13 +11,14 @@ const TEST_QUIZ_ID = 'gunes-sistemi';
 const AUTO_SCROLL_MS = 1000;
 
 interface ModeCard {
-  mode: GameMode;
+  mode: GameMode | 'quiz';
   icon: string;
   cover: string;
 }
 
-/** Ana sayfada gösterilen oynanabilir 3D oyun modları. */
+/** Ana sayfada gösterilen oynanabilir oyun modları. */
 export const MODE_CARDS: ModeCard[] = [
+  { mode: 'quiz', icon: '⚡', cover: 'from-violet-500/70 via-fuchsia-800/50 to-slate-900' },
   { mode: 'tower', icon: '🏗️', cover: 'from-cyan-500/70 via-blue-800/50 to-slate-900' },
   { mode: 'race', icon: '🚀', cover: 'from-fuchsia-500/70 via-purple-800/50 to-slate-900' },
   { mode: 'defense', icon: '🏰', cover: 'from-emerald-500/70 via-teal-800/50 to-slate-900' },
@@ -26,6 +27,7 @@ export const MODE_CARDS: ModeCard[] = [
   { mode: 'ice', icon: '❄️', cover: 'from-cyan-300/70 via-sky-700/50 to-slate-900' },
   { mode: 'cloud', icon: '☁️', cover: 'from-slate-300/60 via-indigo-600/50 to-slate-900' },
   { mode: 'desert', icon: '🐪', cover: 'from-amber-500/70 via-orange-800/50 to-slate-900' },
+  { mode: 'station', icon: '🤝', cover: 'from-teal-500/70 via-emerald-800/50 to-slate-900' },
 ];
 
 /**
@@ -37,7 +39,7 @@ export function ModeGallery() {
   const router = useRouter();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
-  const [busyMode, setBusyMode] = useState<GameMode | null>(null);
+  const [busyMode, setBusyMode] = useState<GameMode | 'quiz' | null>(null);
   const [error, setError] = useState(false);
 
   // Şeridi her saniyede bir karta sağa kaydır; sona gelince başa döner.
@@ -66,13 +68,15 @@ export function ModeGallery() {
     });
   }, []);
 
-  async function play(mode: GameMode) {
+  async function play(mode: GameMode | 'quiz') {
     if (busyMode) return;
     setBusyMode(mode);
     setError(false);
     try {
-      const { pinCode, hostToken } = await startDemoGame(TEST_QUIZ_ID, mode);
-      router.push(`/play/${pinCode}?host=${hostToken}`);
+      // Kahoot tarzı mod: 3D sahne olmadan büyük soru ve renkli seçenekler.
+      const gameMode: GameMode = mode === 'quiz' ? 'tower' : mode;
+      const { pinCode, hostToken } = await startDemoGame(TEST_QUIZ_ID, gameMode);
+      router.push(`/play/${pinCode}?host=${hostToken}${mode === 'quiz' ? '&view=quiz' : ''}`);
     } catch {
       setBusyMode(null);
       setError(true);
@@ -155,10 +159,12 @@ export function ModeGallery() {
                 </span>
               </div>
               <p className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-white/90">
-                {t(`mode.${item.mode}`)}
+                {item.mode === 'quiz' ? 'Kahoot Tarzı Hızlı Quiz' : t(`mode.${item.mode}`)}
               </p>
               <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-white/50">
-                {t(`home.mode.${item.mode}`)}
+                {item.mode === 'quiz'
+                  ? 'Tam ekran, renkli seçenekler ve sürpriz kutular.'
+                  : t(`home.mode.${item.mode}`)}
               </p>
             </button>
           );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { GameScene } from '@/components/three/LazyScenes';
 import { useGameState } from '@/lib/useGameState';
@@ -13,10 +13,23 @@ import { readStoredPlayer, saveStoredPlayer, type StoredPlayer } from '@/lib/pla
 import { SkinChooser } from '@/components/skins/SkinChooser';
 import { SkinIcon } from '@/components/skins/SkinIcon';
 import { LobbyChat } from '@/components/play/LobbyChat';
+import { awardGoldOnce, useGold } from '@/lib/gold';
 import type { AnswerResult } from '@/lib/types';
 
-export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string }) {
+export function PlayerRoom({
+  pin,
+  hostToken,
+  quizView = false,
+}: {
+  pin: string;
+  hostToken?: string;
+  /** Kahoot tarzı sade görünüm: 3D sahne gizlenir, soru büyük gösterilir. */
+  quizView?: boolean;
+}) {
   const { t } = useI18n();
+  const { gold } = useGold();
+  const rootRef = useRef<HTMLElement>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [stored, setStored] = useState<StoredPlayer | null>(null);
   const [checked, setChecked] = useState(false);
   const [answer, setAnswer] = useState<AnswerResult | null>(null);
@@ -33,6 +46,25 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     setStored(readStoredPlayer(pin));
     setChecked(true);
   }, [pin]);
+
+  // Tam ekran: Kahoot gibi tüm ekranı kapla. Sayfayı kaydırmadan açılır.
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await (rootRef.current ?? document.documentElement).requestFullscreen();
+      }
+    } catch {
+      // tarayıcı izin vermezse sessizce geç
+    }
+  }, []);
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
 
   // T tuşu lobi sohbetini açar/kapatır. Yazı alanında yazarken tetiklenmez.
   useEffect(() => {
@@ -68,10 +100,29 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
     setAnswerError(null);
   }, [questionIndex, status]);
 
-  // Oyun bitince zafer sesi bir kez çalınır.
+  // Oyun bitince zafer sesi bir kez çalınır; kazananlara altın verilir.
+  const finishedHandled = useRef<string | null>(null);
+  const winnersForGold = state?.winners ?? (state?.winner ? [state.winner] : []);
+  const winnerKey = winnersForGold.map((w) => w.id).join(',');
   useEffect(() => {
-    if (status === 'finished') playWin();
-  }, [status]);
+    if (status !== 'finished' || !state?.session.id) return;
+    const key = `${state.session.id}:${stored?.playerId ?? ''}`;
+    if (finishedHandled.current === key) return;
+    finishedHandled.current = key;
+    playWin();
+    if (stored && winnersForGold.some((w) => w.id === stored.playerId)) {
+      awardGoldOnce(`win:${state.session.id}`, 100);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, state?.session.id, stored?.playerId, winnerKey]);
+
+  // Sürpriz kutu altını aynı soru için bir kez eklenir.
+  useEffect(() => {
+    if (!answer?.box || !state?.session.id || questionIndex < 0) return;
+    if (answer.box.gold > 0) {
+      awardGoldOnce(`box:${state.session.id}:${questionIndex}`, answer.box.gold);
+    }
+  }, [answer, state?.session.id, questionIndex]);
 
   // Deneme modu: bağlantıda host token varsa oyunu bu ekrandan yönetebilirsin.
   const hostAction = useCallback(
@@ -261,8 +312,15 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
   const iTied = winners.length > 1 && winners.some((w) => w.id === stored.playerId);
   const answered = answer !== null;
 
+  const box = answer?.box ?? null;
+
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
+    <main
+      ref={rootRef}
+      className={`mx-auto w-full px-4 py-6 sm:px-6 [overflow-anchor:none] ${
+        quizView ? 'max-w-5xl' : 'max-w-3xl'
+      } ${isFullscreen ? 'flex min-h-dvh max-w-none flex-col justify-center bg-space-950' : ''}`}
+    >
       {(!online || error) && (
         <div className="mb-3 rounded-xl border border-neon-amber/40 bg-neon-amber/10 px-3 py-2 text-xs font-semibold text-neon-amber">
           ⚠️ {online ? t('room.offline') : t('room.noInternet')}
@@ -278,7 +336,7 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-4 text-right">
+        <div className="flex items-center gap-3 text-right sm:gap-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">{t('room.step')}</p>
             <p className="font-mono text-xl font-black text-neon-lime">
@@ -290,6 +348,18 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
             <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">{t('room.score')}</p>
             <p className="font-mono text-xl font-black text-neon-cyan">{state.me?.score ?? 0}</p>
           </div>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white/40">Altın</p>
+            <p className="font-mono text-xl font-black text-amber-300">🪙 {gold}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => void toggleFullscreen()}
+            className="btn-secondary h-9 px-2.5 text-xs"
+            title={isFullscreen ? 'Tam ekrandan çık' : 'Tam ekran'}
+          >
+            {isFullscreen ? '🗗' : '⛶'}
+          </button>
         </div>
       </header>
 
@@ -402,10 +472,12 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
       )}
 
       {status === 'active' && question && (
-        <section key={question.index} className="mt-4 space-y-3 animate-fade-up">
-          <div className="card overflow-hidden p-0">
-            <GameScene mode={state.session.gameMode} status="active" players={state.players} teams={state.teams} />
-          </div>
+        <section className="mt-4 space-y-3">
+          {!quizView && (
+            <div className="card overflow-hidden p-0">
+              <GameScene mode={state.session.gameMode} status="active" players={state.players} teams={state.teams} />
+            </div>
+          )}
 
           {state.teams && state.teams.length > 0 && (
             <div className="card">
@@ -472,6 +544,9 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                 <span className="badge">
                   {t('room.question')} {question.index + 1} / {state.session.totalQuestions}
                 </span>
+                <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-bold text-white/60">
+                  👥 {state.session.answeredCount}/{state.players.length}
+                </span>
                 {question.meteor && (
                   <span className="rounded-full border border-neon-amber/60 bg-neon-amber/15 px-2.5 py-0.5 text-[11px] font-black text-neon-amber">
                     {t('room.meteorQuestion')}
@@ -495,7 +570,9 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               />
             </div>
 
-            <p className="mt-3 text-base font-bold leading-snug">{question.text}</p>
+            <p className={`mt-3 font-black leading-snug ${quizView ? 'text-xl sm:text-2xl' : 'text-base font-bold'}`}>
+              {question.text}
+            </p>
             {question.imageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -506,19 +583,26 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
               />
             )}
 
-            <div className="mt-3 grid gap-2">
+            <div className={`mt-4 grid gap-2.5 ${quizView ? 'sm:grid-cols-2' : ''}`}>
               {question.options.map((option, index) => {
                 const isCorrectOption = answer?.correctOptionIndex === index;
                 const isChosen = chosenIndex === index;
+                const colors = [
+                  'bg-[#e21b3c]',
+                  'bg-[#1368ce]',
+                  'bg-[#d89e00]',
+                  'bg-[#26890c]',
+                ];
+                const symbols = ['▲', '◆', '●', '■'];
 
-                let style = 'border-white/10 bg-space-900/50 text-white/80 hover:border-white/30';
+                let style = `${colors[index % colors.length]} hover:brightness-110`;
                 if (answered) {
                   if (isCorrectOption) {
-                    style = 'border-neon-lime/70 bg-neon-lime/15 text-neon-lime font-bold';
+                    style = 'bg-[#26890c] ring-4 ring-neon-lime';
                   } else if (isChosen) {
-                    style = 'border-neon-pink/70 bg-neon-pink/15 text-neon-pink';
+                    style = 'bg-[#b91c1c] opacity-90';
                   } else {
-                    style = 'border-white/10 bg-space-900/30 text-white/40';
+                    style = 'bg-white/10 opacity-45';
                   }
                 }
 
@@ -528,14 +612,16 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                     type="button"
                     disabled={answered || sending || remaining === 0}
                     onClick={() => void submitAnswer(index)}
-                    className={`rounded-xl border px-3.5 py-3 text-left text-sm transition ${style}`}
+                    className={`flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-base font-bold text-white shadow-lg transition ${style} ${
+                      quizView && !answered ? 'sm:py-6 sm:text-lg' : ''
+                    }`}
                   >
-                    <span className="mr-2 text-[11px] font-black text-white/40">
-                      {['A', 'B', 'C', 'D'][index]}
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/25 text-sm font-black">
+                      {symbols[index] ?? ['A', 'B', 'C', 'D'][index]}
                     </span>
-                    {option}
+                    <span>{option}</span>
                     {sending && isChosen && (
-                      <span className="ml-2 text-[11px] font-semibold text-white/45">
+                      <span className="ml-auto text-[11px] font-semibold text-white/70">
                         {t('room.sending')}
                       </span>
                     )}
@@ -572,6 +658,37 @@ export function PlayerRoom({ pin, hostToken }: { pin: string; hostToken?: string
                   <span className="mt-1 block font-black">{t('room.meteorBonus')}</span>
                 )}
               </div>
+            )}
+
+            {box && (
+              <div
+                className={`mt-3 rounded-2xl border p-4 animate-pop-in ${
+                  box.tier === 'bad'
+                    ? 'border-white/15 bg-space-900/70 text-white/80'
+                    : box.tier === 'gold'
+                      ? 'border-amber-400/60 bg-amber-400/10'
+                      : box.tier === 'silver'
+                        ? 'border-slate-300/50 bg-slate-300/10'
+                        : 'border-orange-400/50 bg-orange-400/10'
+                }`}
+              >
+                <p className="text-[11px] font-bold uppercase tracking-widest text-white/45">
+                  🎁 Sürpriz Kutu
+                </p>
+                <p className="mt-1 text-xl font-black text-white">
+                  {box.emoji} {box.title}
+                </p>
+                <p className="mt-1 text-sm text-white/70">{box.message}</p>
+                {box.gold > 0 && (
+                  <p className="mt-1 text-sm font-black text-amber-300">+{box.gold} altın</p>
+                )}
+              </div>
+            )}
+
+            {answer && state.session.answeredCount < state.players.length && (
+              <p className="mt-3 text-center text-xs font-semibold text-white/50">
+                Cevabın kaydedildi. Herkes cevaplayınca sıradaki soruya geçilir…
+              </p>
             )}
 
             {!answer && remaining === 0 && (

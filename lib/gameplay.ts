@@ -22,6 +22,105 @@ export const PLAY = {
 /** Bir odaya aynı anda katılabilecek en fazla oyuncu sayısı. */
 export const MAX_PLAYERS = 150;
 
+/** Oyun turu: testin soruları bu katla uzatılır (10 soruluk test = 30 soru). */
+export const ROUND_MULTIPLIER = 3;
+
+/**
+ * Testin sorularını oyun turu için uzatır: sorular 3 katına çıkarılır.
+ * İlk tur testin kendi sırasını korur; sonraki turlar oturuma göre
+ * deterministik karıştırılır. Böylece her istemci aynı sırayı görür.
+ */
+export function expandQuestions<T>(questions: T[], sessionId: string): T[] {
+  if (questions.length === 0) return [];
+  const target = questions.length * ROUND_MULTIPLIER;
+  const out: T[] = [];
+  let round = 0;
+  while (out.length < target) {
+    const order = questions.map((_, index) => index);
+    if (round > 0) {
+      let hash = 2166136261;
+      const seed = `${sessionId}:${round}`;
+      for (let i = 0; i < seed.length; i += 1) {
+        hash ^= seed.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const rand = () => {
+        hash = Math.imul(hash ^ (hash >>> 15), 2246822507);
+        hash = Math.imul(hash ^ (hash >>> 13), 3266489909);
+        return ((hash ^= hash >>> 16) >>> 0) / 4294967296;
+      };
+      for (let i = order.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(rand() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+    }
+    for (const index of order) {
+      if (out.length >= target) break;
+      out.push(questions[index]);
+    }
+    round += 1;
+  }
+  return out;
+}
+
+/** Sohbet kuralları: mesajlar arası en az 2 saniye, 3 ihlalde oyun boyu susturma. */
+export const CHAT_MIN_INTERVAL_MS = 2000;
+export const CHAT_SPAM_STRIKES = 3;
+
+export type SurpriseBoxTier = 'bad' | 'bronze' | 'silver' | 'gold';
+
+export interface SurpriseBox {
+  tier: SurpriseBoxTier;
+  emoji: string;
+  title: string;
+  message: string;
+  /** Kutu başına kazanılan altın. */
+  gold: number;
+}
+
+/**
+ * Sürpriz kutu: her sorudan sonra açılır. Sonuç herkese aynıdır; hızlı ve
+ * doğru cevap iyi kutuyu, yanlış cevap kötü kutuyu verir.
+ */
+export function surpriseBoxFor(correct: boolean, elapsedMs: number, timeLimitSec: number): SurpriseBox {
+  if (!correct) {
+    return {
+      tier: 'bad',
+      emoji: '🧦',
+      title: 'Bozuk Kutu',
+      message: 'Kötü sürpriz: eski bir çorap çıktı. Altın yok.',
+      gold: 0,
+    };
+  }
+  const limitMs = Math.max(1, timeLimitSec * 1000);
+  const ratio = clamp((limitMs - elapsedMs) / limitMs, 0, 1);
+  if (ratio >= 0.6) {
+    return {
+      tier: 'gold',
+      emoji: '🏆',
+      title: 'Altın Kutu',
+      message: 'Çok hızlı ve doğru! Büyük ödül senin.',
+      gold: 25,
+    };
+  }
+  if (ratio >= 0.3) {
+    return {
+      tier: 'silver',
+      emoji: '🥈',
+      title: 'Gümüş Kutu',
+      message: 'Doğru ve hızlı cevap. Güzel ödül!',
+      gold: 12,
+    };
+  }
+  return {
+    tier: 'bronze',
+    emoji: '🥉',
+    title: 'Bronz Kutu',
+    message: 'Doğru cevap, biraz daha hızlanırsan daha iyi ödül.',
+    gold: 5,
+  };
+}
+
 /** Meteor sorusunda doğru cevabın puan çarpanı. */
 export const METEOR_MULTIPLIER = 2;
 

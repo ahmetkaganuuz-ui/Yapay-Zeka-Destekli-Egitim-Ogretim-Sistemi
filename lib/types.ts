@@ -174,6 +174,8 @@ export interface AnswerResult {
   speedMs: number;
   /** Bu soru meteor sorusu muydu? (doğru cevap 2 kat puan) */
   meteor?: boolean;
+  /** Sorudan sonra açılan sürpriz kutu (herkese aynı, hıza bağlı). */
+  box?: import('@/lib/gameplay').SurpriseBox;
   /** Cevap daha önce kaydedilmişse (ağ tekrarı) true döner; puan ikinci kez eklenmez. */
   duplicate?: boolean;
 }
@@ -214,6 +216,8 @@ export interface GameState {
     currentQuestionIndex: number;
     totalQuestions: number;
     questionStartedAt: string | null;
+    /** Geçerli soruyu kaç oyuncu cevapladı? */
+    answeredCount: number;
     /** Sunucunun yanıt anındaki saati (ms). Kalan süre cihaz saatine bağlı kalmasın. */
     serverNow: number;
     question: {

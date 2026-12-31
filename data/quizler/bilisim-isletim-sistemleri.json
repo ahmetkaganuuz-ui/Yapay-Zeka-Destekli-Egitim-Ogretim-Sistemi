@@ -1,0 +1,18 @@
+{
+  "id": "bilisim-isletim-sistemleri",
+  "title": "İşletim Sistemleri",
+  "subject": "Bilişim",
+  "difficulty": "medium",
+  "questions": [
+    ["İşletim sisteminin temel görevi nedir?", "Donanım ve yazılımı yönetmek", "Yalnızca oyun oynamak", "İnternet sağlamak", "Metin düzenlemek"],
+    ["Aşağıdakilerden hangisi bir işletim sistemidir?", "Windows", "Word", "Excel", "Chrome"],
+    ["Aşağıdakilerden hangisi açık kaynaklı bir işletim sistemidir?", "Linux", "Windows", "macOS", "iOS"],
+    ["Dosya ve klasörleri düzenlemeye yarayan program hangisidir?", "Dosya yöneticisi", "Tarayıcı", "Hesap makinesi", "Medya oynatıcı"],
+    ["Bilgisayar açılırken ilk çalışan temel yazılım hangisidir?", "İşletim sistemi", "Tarayıcı", "Oyun", "Antivirüs"],
+    ["İşletim sisteminde aynı anda çalışan işlemlerin her birine ne denir?", "Süreç (process)", "Pencere", "Klasör", "Sürücü"],
+    ["İşletim sisteminin bellek yönetimi neyi düzenler?", "RAM’in kullanımını", "Ekran parlaklığını", "Klavye dilini", "Ses seviyesini"],
+    ["Kullanıcı hesapları ve izinler işletim sisteminde neyi sağlar?", "Güvenlik ve erişim kontrolünü", "Daha hızlı interneti", "Daha büyük ekranı", "Sessiz çalışmayı"],
+    ["Mobil cihazlarda kullanılan işletim sistemlerinden biri hangisidir?", "Android", "Photoshop", "PowerPoint", "WinRAR"],
+    ["Bir programın çalışması için işletim sisteminden istediği kaynakları yöneten yapıya ne denir?", "Çekirdek (kernel)", "Masaüstü", "Kısayol", "Görev çubuğu"]
+  ]
+}

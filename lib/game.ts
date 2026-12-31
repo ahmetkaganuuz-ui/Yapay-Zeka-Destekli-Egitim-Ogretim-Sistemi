@@ -1,6 +1,6 @@
 import type { GameSession, GameState, Player, Question } from '@/lib/types';
 import { getStore, type DataStore } from '@/lib/store';
-import { PLAY, meteorIndexFor, progressForStep, questionSecondsFor, questionTimeLimitFor, readStep } from '@/lib/gameplay';
+import { PLAY, expandQuestions, meteorIndexFor, progressForStep, questionSecondsFor, questionTimeLimitFor, readStep } from '@/lib/gameplay';
 import { clearSessionCache, getChatSnapshot, getQuizBundle, getSessionSnapshot } from '@/lib/gameCache';
 import { buildTeams, pickWinnerTeams } from '@/lib/teams';
 import { buildTeacherReport } from '@/lib/report';
@@ -133,7 +133,9 @@ export async function buildGameState(
   const snapshot = await getSessionSnapshot(store, pin);
   if (!snapshot) return null;
 
-  const { quiz, questions } = await getQuizBundle(store, snapshot.session.quizId);
+  const { quiz, questions: baseQuestions } = await getQuizBundle(store, snapshot.session.quizId);
+  // Oyun turu: sorular 3 katına çıkarılır; sıra oturuma göre deterministiktir.
+  const questions = expandQuestions(baseQuestions, snapshot.session.id);
   // Her sorunun kendi süresi vardır; yoksa testin zorluğuna göre yedek süre kullanılır.
   const fallbackSeconds = questionSecondsFor(quiz?.difficulty);
   const session = await advanceOnSchedule(snapshot.session, questions, fallbackSeconds, store);
@@ -186,6 +188,10 @@ export async function buildGameState(
       currentQuestionIndex: session.currentQuestionIndex,
       totalQuestions: questions.length,
       questionStartedAt: session.questionStartedAt,
+      answeredCount:
+        session.status === 'active'
+          ? players.filter((p) => p.answers[String(session.currentQuestionIndex)] !== undefined).length
+          : 0,
       serverNow: Date.now(),
       question: question
         ? {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { CHAT_MIN_INTERVAL_MS } from '@/lib/gameplay';
 import { readJson } from '@/lib/readJson';
 import { useI18n } from '@/lib/i18n';
 import { containsProfanity, maskProfanity } from '@/lib/profanity';
@@ -30,13 +31,22 @@ export function LobbyChat({
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cooldown, setCooldown] = useState(0);
+  const [muted, setMuted] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  // Panel açılınca yazı alanına odaklan.
+  // Panel açılınca yazı alanına odaklan; sayfa aşağı kaymasın.
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (open) inputRef.current?.focus({ preventScroll: true });
   }, [open]);
+
+  // İki mesaj arasında en az 2 saniye bekleme sayacı.
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((value) => Math.max(0, value - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
 
   // Panel açıkken yedek yoklama: Realtime gecikse de mesajlar gelir.
   useEffect(() => {
@@ -54,7 +64,7 @@ export function LobbyChat({
 
   async function send() {
     const clean = text.replace(/\s+/g, ' ').trim();
-    if (!clean || sending || !playerToken) return;
+    if (!clean || sending || !playerToken || muted || cooldown > 0) return;
     if (containsProfanity(clean)) {
       setError(t('room.chatBad'));
       return;
@@ -68,14 +78,19 @@ export function LobbyChat({
         body: JSON.stringify({ action: 'chat', playerId, playerToken, text: clean }),
       });
       const payload = await readJson<{ error?: string }>(response);
-      if (!response.ok) throw new Error(payload?.error ?? t('room.chatErr'));
+      if (!response.ok) {
+        const message = payload?.error ?? t('room.chatErr');
+        if (response.status === 403) setMuted(true);
+        throw new Error(message);
+      }
       setText('');
+      setCooldown(Math.ceil(CHAT_MIN_INTERVAL_MS / 1000));
       await onRefresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : t('room.chatErr'));
     } finally {
       setSending(false);
-      inputRef.current?.focus();
+      inputRef.current?.focus({ preventScroll: true });
     }
   }
 
@@ -134,22 +149,30 @@ export function LobbyChat({
           className="input flex-1"
           value={text}
           maxLength={200}
+          disabled={muted}
           onChange={(event) => {
             setText(event.target.value);
             if (error) setError(null);
           }}
-          placeholder={t('room.chatPlaceholder')}
+          placeholder={muted ? 'Sohbetten susturuldun.' : t('room.chatPlaceholder')}
           aria-label={t('room.chatPlaceholder')}
           aria-invalid={hasBadWord}
         />
         <button
           type="submit"
           className="btn-primary px-4"
-          disabled={sending || !playerToken || text.trim().length === 0 || hasBadWord}
+          disabled={sending || muted || cooldown > 0 || !playerToken || text.trim().length === 0 || hasBadWord}
         >
-          {sending ? t('room.sending') : t('room.chatSend')}
+          {sending
+            ? t('room.sending')
+            : cooldown > 0
+              ? `${cooldown}s`
+              : t('room.chatSend')}
         </button>
       </form>
+      <p className="mt-1.5 text-[11px] text-white/40">
+        Mesajlar arasında en az 2 saniye beklenir. 3 kez hızlı yazarsan oyun boyunca susturulursun.
+      </p>
       {hasBadWord && <p className="mt-2 text-xs font-semibold text-neon-pink">{t('room.chatBad')}</p>}
       {error && !hasBadWord && <p className="mt-2 text-xs font-semibold text-neon-pink">{error}</p>}
     </section>

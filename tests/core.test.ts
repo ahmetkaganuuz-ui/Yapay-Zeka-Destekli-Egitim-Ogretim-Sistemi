@@ -387,7 +387,7 @@ describe('karakter ve jeton ayrıntıları', () => {
   });
 
   test('PNG karakter yalnızca güvenli ve kısa adresleri kabul eder', () => {
-    expect(SKINS.length).toBe(8);
+    expect(SKINS.length).toBe(175);
     expect(getSkin('bilinmeyen').id).toBe('astro');
     expect(decodePngSkin(encodePngSkin('javascript:alert(1)'))).toBeNull();
     expect(decodePngSkin(encodePngSkin('http://ornek.com/a.png'))).toBeNull();

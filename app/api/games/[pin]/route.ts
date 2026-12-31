@@ -10,9 +10,12 @@ import { checkRateLimit, clientKey } from '@/lib/rateLimit';
 import { makePlayerToken, verifyPlayerToken } from '@/lib/playerToken';
 import { normalizeSkinValue } from '@/lib/skins';
 import {
+  CHAT_MIN_INTERVAL_MS,
+  CHAT_SPAM_STRIKES,
   MAX_PLAYERS,
   METEOR_MULTIPLIER,
   PLAY,
+  expandQuestions,
   meteorIndexFor,
   progressForStep,
   questionSecondsFor,
@@ -20,14 +23,17 @@ import {
   readStep,
   rewardForCorrect,
   stepPosition,
+  surpriseBoxFor,
 } from '@/lib/gameplay';
 import type { GameSession, Player, SessionStatus } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
-
 export function OPTIONS() {
   return preflight();
 }
+
+/** Sohbet spam koruması: oyuncu başına son mesaj zamanı ve ihlal sayısı. */
+const chatGuards = new Map<string, { lastAt: number; strikes: number; muted: boolean }>();
 
 /** Lobideki / oyundaki güncel durum. */
 export async function GET(request: NextRequest, { params }: { params: { pin: string } }) {
@@ -101,7 +107,9 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
   }
   if (!session) return errorJson('Bu PIN ile aktif bir oyun bulunamadı.', 404);
 
-  const { quiz, questions } = await getQuizBundle(store, session.quizId);
+  const { quiz, questions: baseQuestions } = await getQuizBundle(store, session.quizId);
+  // Oyun turu: sorular 3 katına çıkarılır; istemci de aynı listeyi alır.
+  const questions = expandQuestions(baseQuestions, session.id);
   const isHost = Boolean(body.hostToken && body.hostToken === session.hostToken);
 
   switch (body.action) {
@@ -146,8 +154,8 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         });
       }
 
+      // Oyun başladıktan sonra da yeni oyuncu girebilir; sıfırdan başlar.
       if (session.status === 'finished') return errorJson('Bu oyun sona erdi.', 409);
-      if (session.status === 'active') return errorJson('Oyun başladı, yeni oyuncu alınmıyor.', 409);
       const skin = normalizeSkinValue(body.skin);
       try {
         const player = await store.addPlayerIfRoom(
@@ -289,6 +297,7 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         : currentStep;
 
       const score = player.score + gained;
+      const box = surpriseBoxFor(correct, elapsedMs, limitSec);
       const answers = { ...player.answers, [questionKey]: optionIndex };
       // Öğretmen özeti için cevap süresi kaydedilir (ms).
       const answerMs = { ...(player.answerMs ?? {}), [questionKey]: Math.round(elapsedMs) };
@@ -304,11 +313,29 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
       });
 
       const summit = nextStep >= PLAY.summitSteps;
-      // Takım modunda oyun bireysel zirveyle değil, tüm sorular bitince sona erer.
-      if (summit && session.gameMode !== 'station') {
-        await store.updateSession(session.id, { status: 'finished' as SessionStatus });
-      }
+      // Tek oyuncunun zirveye ulaşması oyunu bitirmez; oyun herkes bitirince biter.
+      // Amaç: tüm oyuncular bu soruyu cevapladıysa Kahoot gibi hızlıca sıradaki soruya geç.
+      const roster = await store.getPlayers(session.id);
+      const allAnswered =
+        roster.length > 0 && roster.every((item) => item.answers[questionKey] !== undefined);
       clearSessionCache(session.id);
+      if (allAnswered) {
+        // Son cevabı veren oyuncu kutuyu görebilsin diye kısa bir an bekle.
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        const fresh = await store.getSessionByPin(params.pin);
+        if (fresh && fresh.status === 'active' && fresh.currentQuestionIndex === session.currentQuestionIndex) {
+          const nextIndex = session.currentQuestionIndex + 1;
+          if (nextIndex >= questions.length) {
+            await store.updateSession(session.id, { status: 'finished' as SessionStatus });
+          } else {
+            await store.updateSession(session.id, {
+              currentQuestionIndex: nextIndex,
+              questionStartedAt: new Date().toISOString(),
+            });
+          }
+          clearSessionCache(session.id);
+        }
+      }
 
       return json({
         correct,
@@ -322,12 +349,13 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
         progress: progressForStep(nextStep),
         summit,
         meteor,
+        box,
       });
     }
 
     /* ------------------------------ Karakter -------------------------------- */
     case 'skin': {
-      if (session.status !== 'waiting') return errorJson('Karakter yalnızca oyun başlamadan değişir.', 409);
+      if (session.status === 'finished') return errorJson('Oyun sona erdi.', 409);
       const player = body.playerId ? await store.getPlayer(body.playerId) : null;
       if (!player || player.sessionId !== session.id) return errorJson('Oyuncu bulunamadı.', 404);
       if (!verifyPlayerToken(session.hostToken, session.id, player.id, body.playerToken)) {
@@ -354,6 +382,30 @@ async function handlePost(body: ActionBody, params: { pin: string }) {
       if (hasOffensiveName(text)) {
         return errorJson('Bu mesaj uygun değil. Lütfen nazik bir dil kullan.', 400);
       }
+      // Spam koruması: mesajlar arası en az 2 sn; 3 ihlalde oyun boyunca susturma.
+      const chatKey = `${session.id}:${player.id}`;
+      const guard = chatGuards.get(chatKey) ?? { lastAt: 0, strikes: 0, muted: false };
+      if (guard.muted) {
+        return errorJson('Çok fazla spam yaptın. Oyun boyunca sohbetten susturuldun.', 403);
+      }
+      const nowMs = Date.now();
+      if (nowMs - guard.lastAt < CHAT_MIN_INTERVAL_MS) {
+        guard.strikes += 1;
+        if (guard.strikes >= CHAT_SPAM_STRIKES) {
+          guard.muted = true;
+          chatGuards.set(chatKey, guard);
+          return errorJson('Çok hızlı mesaj yazdın. Oyun boyunca sohbetten susturuldun.', 429);
+        }
+        chatGuards.set(chatKey, guard);
+        return errorJson(
+          `Mesajlar arasında en az 2 saniye bekle (${guard.strikes}/${CHAT_SPAM_STRIKES}).`,
+          429,
+        );
+      }
+      guard.lastAt = nowMs;
+      guard.strikes = 0;
+      if (chatGuards.size > 500) chatGuards.clear();
+      chatGuards.set(chatKey, guard);
       try {
         await store.addChatMessage(session.id, player.id, player.nickname, text);
       } catch (error) {

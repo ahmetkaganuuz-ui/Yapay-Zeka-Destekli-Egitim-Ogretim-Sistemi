@@ -1,0 +1,18 @@
+{
+  "id": "cografya-dunya-nehirleri",
+  "title": "Dünya Nehirleri",
+  "subject": "Coğrafya",
+  "difficulty": "medium",
+  "questions": [
+    ["Dünyanın en uzun nehri olarak kabul edilen nehir hangisidir?", "Nil", "Amazon", "Tuna", "Mississippi"],
+    ["Amazon Nehri hangi kıtadadır?", "Güney Amerika", "Afrika", "Asya", "Avrupa"],
+    ["Nil Nehri hangi denize dökülür?", "Akdeniz", "Karadeniz", "Hint Okyanusu", "Atlas Okyanusu"],
+    ["Avrupa’nın birçok ülkesinden geçen ünlü nehir hangisidir?", "Tuna", "Nil", "Ganj", "Mekong"],
+    ["Çin’in en uzun nehri hangisidir?", "Yangtze (Chang Jiang)", "Sarı Nehir", "Mekong", "Ganj"],
+    ["Hindistan’da kutsal sayılan nehir hangisidir?", "Ganj", "İndus", "Brahmaputra", "Godavari"],
+    ["Mısır uygarlığının gelişmesinde en önemli rolü oynayan nehir hangisidir?", "Nil", "Fırat", "Dicle", "Tigris"],
+    ["Amazon Nehri hangi okyanusa dökülür?", "Atlas Okyanusu", "Pasifik Okyanusu", "Hint Okyanusu", "Arktik Okyanusu"],
+    ["Kuzey Amerika’nın en büyük nehir sistemlerinden biri hangisidir?", "Mississippi", "Tuna", "Nil", "Volga"],
+    ["Avrupa’nın en uzun nehri hangisidir?", "Volga", "Ren", "Tuna", "Sen"]
+  ]
+}

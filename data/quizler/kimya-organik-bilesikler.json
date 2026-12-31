@@ -1,0 +1,18 @@
+{
+  "id": "kimya-organik-bilesikler",
+  "title": "Organik Bileşikler",
+  "subject": "Kimya",
+  "difficulty": "medium",
+  "questions": [
+    ["Organik bileşiklerin temel yapı taşı hangi elementtir?", "Karbon", "Demir", "Sodyum", "Klor"],
+    ["Karbon atomu kaç bağ yapabilir?", "4", "2", "3", "6"],
+    ["Aşağıdakilerden hangisi bir hidrokarbondur?", "Metan", "Su", "Karbondioksit", "Sodyum klorür"],
+    ["Alkanlar hangi tür bağ içerir?", "Tek bağ", "Üçlü bağ", "İyonik bağ", "Metal bağı"],
+    ["Etilen (eten) molekülünde karbonlar arasında hangi bağ bulunur?", "Çift bağ", "Tek bağ", "Üçlü bağ", "İyonik bağ"],
+    ["Asetilen (etin) molekülünde karbonlar arasında hangi bağ bulunur?", "Üçlü bağ", "Çift bağ", "Tek bağ", "Hidrojen bağı"],
+    ["Alkollerin karakteristik atom grubu hangisidir?", "-OH", "-CHO", "-COOH", "-NH2"],
+    ["Karboksilik asitlerin karakteristik atom grubu hangisidir?", "-COOH", "-OH", "-C=O", "-Cl"],
+    ["Aynı kapalı formüle sahip farklı yapıdaki bileşiklere ne denir?", "İzomer", "İzotop", "Polimer", "Monomer"],
+    ["Çok sayıda küçük molekülün birleşmesiyle oluşan büyük moleküllere ne denir?", "Polimer", "İzomer", "İyon", "Alaşım"]
+  ]
+}

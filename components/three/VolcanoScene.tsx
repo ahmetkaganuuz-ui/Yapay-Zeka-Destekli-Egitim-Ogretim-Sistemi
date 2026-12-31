@@ -45,14 +45,36 @@ function LavaGlow() {
   );
 }
 
+/** Yavaşça yükselen lav gölü: oyun boyunca volkanın eteğine doğru tırmanır. */
+function RisingLava({ speed = 0.045, maxY = 2.4 }: { speed?: number; maxY?: number }) {
+  const lavaRef = useRef<Mesh>(null);
+  const lava = useMemo(() => lavaTexture('#3a0d05', '#ff7a18', 3), []);
+  useFrame((state) => {
+    if (!lavaRef.current) return;
+    // Yavaşça yükselir: saniyede ~0,045 birim, en fazla maxY'ye ulaşır.
+    lavaRef.current.position.y = Math.min(maxY, -0.05 + state.clock.elapsedTime * speed);
+  });
+  return (
+    <mesh ref={lavaRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
+      <circleGeometry args={[9, 48]} />
+      <meshStandardMaterial
+        map={lava ?? undefined}
+        color={lava ? '#ffffff' : '#3a0d05'}
+        emissive="#ff5a1f"
+        emissiveIntensity={0.45}
+        roughness={0.6}
+      />
+    </mesh>
+  );
+}
+
 /**
  * Mod 5 — 3D Volkan Kaçışı.
- * Doğru cevaplarla volkanın sarmal patikasında yukarı tırmanılır; lavlar yükselirken
- * ilk zirveye ulaşan oyuncu kazanır.
+ * Doğru cevaplarla volkanın sarmal patikasında yukarı tırmanılır; lavlar yavaşça
+ * yükselir, oyun ancak herkes bitirince sona erer.
  */
 export function VolcanoScene({ players }: { players: PublicPlayer[] }) {
   const sorted = [...players].sort((a, b) => b.progress - a.progress);
-  const lava = useMemo(() => lavaTexture('#3a0d05', '#ff7a18', 3), []);
   const rock = useMemo(() => rockTexture('#2a1a18', '#ff7a18', 3), []);
   const fps = useFpsMode();
 
@@ -62,17 +84,8 @@ export function VolcanoScene({ players }: { players: PublicPlayer[] }) {
       firstPerson={{ spawn: [7.5, 2.6, 7.5], lookAt: [0, 4.2, 0] }}
       className="h-[300px] w-full sm:h-[380px]"
     >
-      {/* Lav gölü */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
-        <circleGeometry args={[9, 48]} />
-        <meshStandardMaterial
-          map={lava ?? undefined}
-          color={lava ? '#ffffff' : '#3a0d05'}
-          emissive="#ff5a1f"
-          emissiveIntensity={0.45}
-          roughness={0.6}
-        />
-      </mesh>
+      {/* Yavaşça yükselen lav gölü */}
+      <RisingLava />
 
       {/* Volkan konisi */}
       <mesh position={[0, CONE_HEIGHT / 2 - 0.3, 0]}>

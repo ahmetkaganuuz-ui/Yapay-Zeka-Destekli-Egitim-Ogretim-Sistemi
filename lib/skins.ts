@@ -13,22 +13,85 @@ export interface SkinDefinition {
   hat: 'antenna' | 'crown' | 'ears' | 'none';
   /** PNG karakter: 2D arayüzde ve 3D sahnede gösterilen görsel adresi. */
   image?: string;
+  /** Altınla satın alma fiyatı; 0 ise herkese açıktır. */
+  price: number;
 }
 
 /**
  * Blooket tarzı sevimli karakter havuzu. Tümü prosedürel (dosyasız) üretilir,
  * bu yüzden sahne ekstra model indirmeden akıcı çalışır.
  */
-export const SKINS: SkinDefinition[] = [
-  { id: 'astro', name: 'Astro', color: '#2de2ff', accent: '#0b3c5d', emoji: '👨‍🚀', shape: 'capsule', hat: 'antenna' },
-  { id: 'roxy', name: 'Roxy', color: '#ff2d92', accent: '#5c0b33', emoji: '🦊', shape: 'blob', hat: 'ears' },
-  { id: 'leo', name: 'Leo', color: '#ffb020', accent: '#6b3d00', emoji: '🦁', shape: 'capsule', hat: 'crown' },
-  { id: 'byte', name: 'Byte', color: '#a3ff12', accent: '#1f3d00', emoji: '🤖', shape: 'crystal', hat: 'antenna' },
-  { id: 'nina', name: 'Nina', color: '#9b6bff', accent: '#2a1066', emoji: '🦄', shape: 'orb', hat: 'crown' },
-  { id: 'tako', name: 'Tako', color: '#ff6b6b', accent: '#5c1010', emoji: '🐙', shape: 'blob', hat: 'none' },
-  { id: 'pixel', name: 'Pixel', color: '#3ddc84', accent: '#0b3b22', emoji: '🐸', shape: 'crystal', hat: 'ears' },
-  { id: 'nova', name: 'Nova', color: '#f5f7ff', accent: '#2b2f55', emoji: '👾', shape: 'orb', hat: 'antenna' },
+const BASE_SKINS: SkinDefinition[] = [
+  { id: 'astro', name: 'Astro', color: '#2de2ff', accent: '#0b3c5d', emoji: '👨‍🚀', shape: 'capsule', hat: 'antenna', price: 0 },
+  { id: 'roxy', name: 'Roxy', color: '#ff2d92', accent: '#5c0b33', emoji: '🦊', shape: 'blob', hat: 'ears', price: 0 },
+  { id: 'leo', name: 'Leo', color: '#ffb020', accent: '#6b3d00', emoji: '🦁', shape: 'capsule', hat: 'crown', price: 250 },
+  { id: 'byte', name: 'Byte', color: '#a3ff12', accent: '#1f3d00', emoji: '🤖', shape: 'crystal', hat: 'antenna', price: 300 },
+  { id: 'nina', name: 'Nina', color: '#9b6bff', accent: '#2a1066', emoji: '🦄', shape: 'orb', hat: 'crown', price: 400 },
+  { id: 'tako', name: 'Tako', color: '#ff6b6b', accent: '#5c1010', emoji: '🐙', shape: 'blob', hat: 'none', price: 500 },
+  { id: 'pixel', name: 'Pixel', color: '#3ddc84', accent: '#0b3b22', emoji: '🐸', shape: 'crystal', hat: 'ears', price: 650 },
+  { id: 'nova', name: 'Nova', color: '#f5f7ff', accent: '#2b2f55', emoji: '👾', shape: 'orb', hat: 'antenna', price: 800 },
 ];
+
+/** Kullanılabilir karakter sayısı. */
+export const SKIN_COUNT = 175;
+
+/** 175 karakterlik havuzu üretir: ilk 2 karakter ücretsiz, 173'ü altınla alınır. */
+function buildSkins(): SkinDefinition[] {
+  const list = [...BASE_SKINS];
+  const prefixes = [
+    'Yıldız', 'Ay', 'Güneş', 'Mars', 'Bulut', 'Ateş', 'Buz', 'Gölge', 'Şimşek', 'Rüzgâr',
+    'Deniz', 'Orman', 'Kristal', 'Altın', 'Gümüş', 'Neon', 'Kozmik', 'Siber', 'Turbo', 'Lazer',
+  ];
+  const creatures = [
+    ['Kedi', '🐱', '#f59e0b'],
+    ['Köpek', '🐶', '#d97706'],
+    ['Tilki', '🦊', '#f97316'],
+    ['Baykuş', '🦉', '#92400e'],
+    ['Ejder', '🐉', '#16a34a'],
+    ['Robot', '🤖', '#38bdf8'],
+    ['Ayı', '🐻', '#a16207'],
+    ['Tavşan', '🐰', '#f472b6'],
+    ['Kaplumbağa', '🐢', '#22c55e'],
+    ['Penguen', '🐧', '#0ea5e9'],
+    ['Aslan', '🦁', '#eab308'],
+    ['Kartal', '🦅', '#64748b'],
+    ['Panda', '🐼', '#e5e7eb'],
+    ['Kurbağa', '🐸', '#84cc16'],
+    ['Ahtapot', '🐙', '#fb7185'],
+    ['Arı', '🐝', '#facc15'],
+    ['Kelebek', '🦋', '#a78bfa'],
+    ['Balina', '🐳', '#3b82f6'],
+  ];
+  const shapes: SkinDefinition['shape'][] = ['capsule', 'orb', 'crystal', 'blob'];
+  const hats: SkinDefinition['hat'][] = ['antenna', 'crown', 'ears', 'none'];
+  let index = 0;
+  for (const prefix of prefixes) {
+    for (const [creature, emoji, color] of creatures) {
+      if (list.length >= SKIN_COUNT) return list;
+      const i = index;
+      index += 1;
+      const accent = `#${((i * 2654435761) >>> 0).toString(16).padStart(8, '0').slice(2, 8)}`;
+      list.push({
+        id: `${prefix.toLocaleLowerCase('tr-TR')}-${creature.toLocaleLowerCase('tr-TR')}-${i}`.replace(/[^a-z0-9-]/g, 'x'),
+        name: `${prefix} ${creature}`,
+        color,
+        accent,
+        emoji,
+        shape: shapes[i % shapes.length],
+        hat: hats[(i + 1) % hats.length],
+        // 173 karakterin tamamı altınla alınır; fiyat 150-1.900 arasıdır.
+        price: 150 + ((i * 47) % 1750),
+      });
+    }
+  }
+  return list;
+}
+
+/**
+ * Blooket tarzı sevimli karakter havuzu (175 karakter). Tümü prosedürel
+ * (dosyasız) üretilir; ilk 2 karakter ücretsiz, kalanı altınla alınır.
+ */
+export const SKINS: SkinDefinition[] = buildSkins();
 
 export const DEFAULT_SKIN = SKINS[0].id;
 
@@ -143,6 +206,7 @@ export function getSkin(id: string | null | undefined): SkinDefinition {
       shape: 'capsule',
       hat: 'none',
       image: png,
+      price: 0,
     };
   }
   const custom = decodeCustomSkin(id);
@@ -155,6 +219,7 @@ export function getSkin(id: string | null | undefined): SkinDefinition {
       accent: custom.accent,
       shape: custom.shape,
       hat: custom.hat,
+      price: 0,
     };
   }
   return SKINS.find((skin) => skin.id === id) ?? SKINS[0];

@@ -621,6 +621,11 @@ export const MAARIF_TOPICS: MaarifTopicDef[] = [
   { id: 'teknoloji-elektrikli-araclar', subject: 'Teknoloji', name: 'Elektrikli Araçlar ve Şarj', difficulty: 'medium', sources: ['teknoloji-elektrikli-araclar'] },
   { id: 'bilisim-veritabani', subject: 'Bilişim', name: 'Veritabanı Temelleri', difficulty: 'medium', sources: ['bilisim-veritabani'] },
   { id: 'turkce-atasozleri', subject: 'Türkçe', name: 'Atasözleri ve Anlamları', difficulty: 'easy', sources: ['turkce-atasozleri'] },
+  { id: 'fizik-elektromanyetik-dalgalar', subject: 'Fizik', name: 'Elektromanyetik Dalgalar', difficulty: 'medium', sources: ['fizik-elektromanyetik-dalgalar'] },
+  { id: 'kimya-organik-bilesikler', subject: 'Kimya', name: 'Organik Bileşikler', difficulty: 'medium', sources: ['kimya-organik-bilesikler'] },
+  { id: 'cografya-dunya-nehirleri', subject: 'Coğrafya', name: 'Dünya Nehirleri', difficulty: 'medium', sources: ['cografya-dunya-nehirleri'] },
+  { id: 'bilisim-isletim-sistemleri', subject: 'Bilişim', name: 'İşletim Sistemleri', difficulty: 'medium', sources: ['bilisim-isletim-sistemleri'] },
+  { id: 'edebiyat-destanlar', subject: 'Edebiyat', name: 'Destanlar ve Mitolojik Hikâyeler', difficulty: 'easy', sources: ['edebiyat-destanlar'] },
 
   /* --------------------------- Lise konuları -------------------------- */
   {
